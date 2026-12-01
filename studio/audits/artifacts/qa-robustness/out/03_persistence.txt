@@ -1,0 +1,60 @@
+CASE: clean (nothing stored)
+  seeded: {}
+  result: {"importOk":true,"loaded":{"rent":0,"retYear":2049},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: valid round trip
+  seeded: {"finplan:rent":"2000","finplan:hasModifiedRetirement":"true"}
+  result: {"importOk":true,"loaded":{"rent":2000,"hasModifiedRetirement":true,"retHousing":0},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":2000}
+CASE: corrupted value (not JSON)
+  seeded: {"finplan:rent":"2,000"}
+  result: {"importOk":false,"importError":"SyntaxError: Unexpected non-whitespace character after JSON at position 1 (line 1 column 2)"}
+CASE: corrupted value (truncated)
+  seeded: {"finplan:retYear":"20"}
+  result: {"importOk":true,"loaded":{"retYear":20},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: empty string
+  seeded: {"finplan:rent":""}
+  result: {"importOk":false,"importError":"SyntaxError: Unexpected end of JSON input"}
+CASE: unknown extra key, valid JSON
+  seeded: {"finplan:legacyField":"7"}
+  result: {"importOk":true,"loaded":{"legacyField":7,"rent":0},"keyCount":64,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: unknown extra key, not JSON (e.g. a version tag)
+  seeded: {"finplan:schema":"v2"}
+  result: {"importOk":false,"importError":"SyntaxError: Unexpected token 'v', \"v2\" is not valid JSON"}
+CASE: string for a number ("abc")
+  seeded: {"finplan:rent":"\"abc\""}
+  result: {"importOk":true,"loaded":{"rent":"string:\"abc\"","retHousing":"string:\"abc0000\""},"keyCount":63,"engine":"NON-FINITE: annualRetSpend=NaN, futureAnnualNeed=NaN, requiredPortfolio=NaN, gap=NaN, currentFixed=string","annualRetSpend":null,"requiredPortfolio":null,"currentFixed":"abc0000000000000000"}
+CASE: numeric string for a number ("2500")
+  seeded: {"finplan:rent":"\"2500\""}
+  result: {"importOk":true,"loaded":{"rent":"string:\"2500\"","retHousing":"string:\"25000000\""},"keyCount":63,"engine":"NON-FINITE: currentFixed=string, totalAllocated=string","annualRetSpend":3000000000000000000,"requiredPortfolio":148018988334494550000,"currentFixed":"25000000000000000000"}
+CASE: number for a boolean
+  seeded: {"finplan:hasModifiedRetirement":"1","finplan:rent":"2000"}
+  result: {"importOk":true,"loaded":{"hasModifiedRetirement":1,"retHousing":0},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":2000}
+CASE: null for a number
+  seeded: {"finplan:inflation":"null"}
+  result: {"importOk":true,"loaded":{"inflation":"object:null"},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: null for retYear
+  seeded: {"finplan:retYear":"null"}
+  result: {"importOk":true,"loaded":{"retYear":"object:null"},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: object for a number
+  seeded: {"finplan:rent":"{}"}
+  result: {"importOk":true,"loaded":{"rent":"object:{}","retHousing":"string:\"[object Object]0000\""},"keyCount":63,"engine":"NON-FINITE: annualRetSpend=NaN, futureAnnualNeed=NaN, requiredPortfolio=NaN, gap=NaN, currentFixed=string","annualRetSpend":null,"requiredPortfolio":null,"currentFixed":"[object Object]0000000000000000"}
+CASE: array for a number
+  seeded: {"finplan:retYear":"[]"}
+  result: {"importOk":true,"loaded":{"retYear":"object:[]"},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: 1e999
+  seeded: {"finplan:currentPortfolio":"1e999"}
+  result: {"importOk":true,"loaded":{"currentPortfolio":null},"keyCount":63,"engine":"NON-FINITE: projectedPortfolio=Infinity, gap=Infinity, medianPortfolio=Infinity, medianGap=Infinity, p75AtRetirement=Infinity","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: -0
+  seeded: {"finplan:rent":"-0"}
+  result: {"importOk":true,"loaded":{"rent":0,"retHousing":0},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: negative
+  seeded: {"finplan:rent":"-500","finplan:annualReturn":"-150"}
+  result: {"importOk":true,"loaded":{"rent":-500,"retHousing":-500,"annualReturn":-150},"keyCount":63,"engine":"NON-FINITE: projectedPortfolio=NaN, gap=NaN, starter100FV=NaN, medianPortfolio=NaN, medianGap=NaN","annualRetSpend":-6000,"requiredPortfolio":0,"currentFixed":-500}
+CASE: fractional retYear
+  seeded: {"finplan:retYear":"2049.5"}
+  result: {"importOk":true,"loaded":{"retYear":2049.5},"keyCount":63,"engine":"THROWS: TypeError: Cannot read properties of undefined (reading 'slice')"}
+CASE: stale plan: retYear in the past
+  seeded: {"finplan:retYear":"2024"}
+  result: {"importOk":true,"loaded":{"retYear":2024},"keyCount":63,"engine":"finite","annualRetSpend":0,"requiredPortfolio":0,"currentFixed":0}
+CASE: older schema: no phone/metro/household keys
+  seeded: {"finplan:rent":"1800","finplan:groceries":"500"}
+  result: {"importOk":true,"loaded":{"phone":0,"metro":0,"household":0,"retHousing":1800,"retGroceries":500},"keyCount":63,"engine":"finite","annualRetSpend":27600,"requiredPortfolio":473660.7626703853,"currentFixed":2300}

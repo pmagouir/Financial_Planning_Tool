@@ -1,0 +1,208 @@
+[
+ {
+  "id": "seeded",
+  "raw": true,
+  "lite": true,
+  "inputs": {
+   "retYear": 2051,
+   "retDuration": 25,
+   "inflation": 3.0,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 60000,
+   "monthlyContrib": 0,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  },
+  "steps": [
+   [
+    "takeHomePay",
+    7500
+   ],
+   [
+    "k401",
+    800
+   ],
+   [
+    "employerMatch",
+    400
+   ],
+   [
+    "ira",
+    300
+   ],
+   [
+    "hsa",
+    150
+   ],
+   [
+    "taxable",
+    200
+   ],
+   [
+    "emergency",
+    400
+   ],
+   [
+    "edu529",
+    300
+   ],
+   [
+    "lifeIns",
+    150
+   ],
+   [
+    "hasModifiedRetirement",
+    true
+   ],
+   [
+    "retHousing",
+    5000
+   ]
+  ]
+ },
+ {
+  "id": "retirement-only",
+  "lite": true,
+  "inputs": {
+   "retHousing": 5000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2051,
+   "retDuration": 25,
+   "inflation": 3.0,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 60000,
+   "monthlyContrib": 1850,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0,
+   "takeHomePay": 7500,
+   "k401": 800,
+   "employerMatch": 400,
+   "ira": 300,
+   "hsa": 150,
+   "taxable": 200,
+   "emergency": 400,
+   "edu529": 300,
+   "lifeIns": 150
+  }
+ },
+ {
+  "id": "ex-hsa",
+  "lite": true,
+  "inputs": {
+   "retHousing": 5000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2051,
+   "retDuration": 25,
+   "inflation": 3.0,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 60000,
+   "monthlyContrib": 1700,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0,
+   "takeHomePay": 7500,
+   "k401": 800,
+   "employerMatch": 400,
+   "ira": 300,
+   "hsa": 150,
+   "taxable": 200,
+   "emergency": 400,
+   "edu529": 300,
+   "lifeIns": 150
+  }
+ },
+ {
+  "id": "step2-first",
+  "raw": true,
+  "lite": true,
+  "inputs": {
+   "retYear": 2051,
+   "retDuration": 25,
+   "inflation": 3.0,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 60000,
+   "monthlyContrib": 0,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  },
+  "steps": [
+   [
+    "hasModifiedRetirement",
+    true
+   ],
+   [
+    "retHousing",
+    5000
+   ],
+   [
+    "takeHomePay",
+    7500
+   ],
+   [
+    "k401",
+    800
+   ],
+   [
+    "employerMatch",
+    400
+   ],
+   [
+    "ira",
+    300
+   ],
+   [
+    "hsa",
+    150
+   ],
+   [
+    "taxable",
+    200
+   ],
+   [
+    "emergency",
+    400
+   ],
+   [
+    "edu529",
+    300
+   ],
+   [
+    "lifeIns",
+    150
+   ]
+  ]
+ }
+]

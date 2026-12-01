@@ -1,0 +1,72 @@
+deterministic cases compared: 402
+tolerance for 'beyond floating-point noise': abs > 1e-06 AND rel > 1e-09
+
+quantity                                      n   max abs diff   max rel diff  worst case
+yearsToRet                                  402              0              0  
+inflationMult                               402    1.20792e-13       4.86e-15  typical-114
+withdrawalRate                              402    6.93889e-18       1.93e-16  typical-002
+annualRetSpend                              402              0              0  
+futureAnnualNeed                            402    5.96046e-08       4.97e-15  edge-huge
+requiredPortfolio                           402    1.43051e-06       1.01e-14  edge-huge
+projectedPortfolio                          402    9.91821e-05        5.8e-14  edge-huge
+gap                                         402    0.000102997       1.22e-12  edge-huge
+yearsContributing                           402              0              0  
+starter100FV                                402    7.35745e-08       4.36e-14  typical-157
+currentFixed                                402              0              0  
+currentInvest                               402              0              0  
+currentGuiltFree                            402              0              0  
+totalAllocated                              402              0              0  
+netNeed (required x rate)                   402    5.96046e-08       1.02e-14  edge-huge
+accumulation path (per year)               9816    0.000114441        5.8e-14  edge-huge
+drawdown path (per year)                  11406     0.00114059       1.46e-09  typical-030
+medianGap = median - required               402              0              0  
+monthlyShortfall (formula)                  402    1.92085e-09        4.4e-14  typical-035
+
+cases beyond tolerance: 0
+
+notes (39):
+   ZERO TOP-UP WITH SHORTFALL canon-25x-40k: medianGap -900,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-002: medianGap -4,348,141, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-019: medianGap -667,411, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-041: medianGap -1,035,622, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-060: medianGap -1,907,026, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-070: medianGap -2,436,078, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-079: medianGap -4,203,503, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-114: medianGap -19,387,841, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-121: medianGap -2,310,980, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-126: medianGap -1,356,547, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-136: medianGap -657,432, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL typical-194: medianGap -2,517,608, monthlyShortfall 0 (yearsContributing 0)
+   YEAR LABELS edge-retYear-2016: netWorthData years [2026, 2017, 2018]..2041 vs calendar-consistent [2026, 2027, 2028]..2051; mcNetWorthCone years [2026, 2027, 2028]
+   ZERO TOP-UP WITH SHORTFALL edge-retYear-2016: medianGap -950,000, monthlyShortfall 0 (yearsContributing 0)
+   YEAR LABELS edge-retYear-2025: netWorthData years [2026, 2026, 2027]..2050 vs calendar-consistent [2026, 2027, 2028]..2051; mcNetWorthCone years [2026, 2027, 2028]
+   ZERO TOP-UP WITH SHORTFALL edge-retYear-2025: medianGap -950,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-retYear-2026: medianGap -950,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-stop-2020: medianGap -1,791,824, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-stop-2025: medianGap -1,791,824, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-stop-2026: medianGap -1,791,824, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-stop-2026-retire-now: medianGap -950,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-stop-2027-retire-now: medianGap -950,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-stop-2031-retire-now: medianGap -950,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-fast-depletion: medianGap -1,400,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL edge-depletes-last-year: medianGap -350,000, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-003: medianGap -816,697, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-004: medianGap -821,653, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-005: medianGap -831,618, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-015: medianGap -918,717, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-016: medianGap -955,789, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-017: medianGap -1,034,688, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-027: medianGap -1,281,235, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-028: medianGap -1,437,106, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-029: medianGap -1,752,892, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-039: medianGap -1,789,822, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-040: medianGap -1,996,816, monthlyShortfall 0 (yearsContributing 0)
+   ZERO TOP-UP WITH SHORTFALL sweep-041: medianGap -1,735,293, monthlyShortfall 0 (yearsContributing 0)
+   YEAR LABELS clock-2031-past-retYear: netWorthData years [2031, 2029, 2030]..2053 vs calendar-consistent [2031, 2032, 2033]..2056; mcNetWorthCone years [2031, 2032, 2033]
+   ZERO TOP-UP WITH SHORTFALL clock-2031-past-retYear: medianGap -950,000, monthlyShortfall 0 (yearsContributing 0)
+
+smart-default cases: 60; mismatches: 4
+   ('seed-22', 'retDining', 59, 60.0)
+   ('seed-30', 'retDining', 59, 60.0)
+   ('seed-41', 'retDining', 59, 60.0)
+   ('seed-45', 'retDining', 59, 60.0)

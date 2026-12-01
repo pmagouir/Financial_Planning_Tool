@@ -1,0 +1,60 @@
+[
+ {
+  "id": "early-retiree SS 18k",
+  "lite": true,
+  "inputs": {
+   "retHousing": 5000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2031,
+   "retDuration": 45,
+   "inflation": 3.0,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 1300000,
+   "monthlyContrib": 1000,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  }
+ },
+ {
+  "id": "early-retiree SS 0",
+  "lite": true,
+  "inputs": {
+   "retHousing": 5000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2031,
+   "retDuration": 45,
+   "inflation": 3.0,
+   "socialSecurity": 0,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 1300000,
+   "monthlyContrib": 1000,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  }
+ }
+]

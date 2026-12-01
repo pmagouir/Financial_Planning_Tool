@@ -1,0 +1,25 @@
+node v26.3.0; current year 2026
+cases: U=5500 X=5500; engine evaluations=44440; wall 308.0s
+timing ms/recompute U: {"n":5500,"p50":6.6,"p95":12.46,"p99":14.81,"max":19.96}  X: {"n":5500,"p50":3.81,"p95":30.38,"p99":36.63,"max":96.2}
+slowest U: [{"ms":19.960166000004392,"yearsToRet":37,"retDuration":49,"idx":4858},{"ms":18.722083999979077,"yearsToRet":42,"retDuration":50,"idx":4859},{"ms":18.232791999995243,"yearsToRet":49,"retDuration":35,"idx":3560}]
+violation counts U: {"I14_shortfall_zero_while_gap_negative":107}
+violation counts X: {"I14_shortfall_zero_while_gap_negative":1924,"I3_calendar_divergence":1116,"I3_netWorthData_years_not_consecutive":1116,"I1_nonfinite":1}
+--- minimal triggers (first two per invariant) ---
+[U] I14_shortfall_zero_while_gap_negative (case 4): medianGap -219396370493.6, monthlyShortfall 0, yearsContributing 0
+      minimal input vs defaults: {"retMisc":1727,"retYear":2026}
+[U] I14_shortfall_zero_while_gap_negative (case 19): medianGap -14108630.524285711, monthlyShortfall 0, yearsContributing 0
+      minimal input vs defaults: {"retDining":11750,"retYear":2026}
+[X] I14_shortfall_zero_while_gap_negative (case 0): medianGap -2574617.165, monthlyShortfall 0, yearsContributing 0
+      minimal input vs defaults: {"retDining":1900,"retYear":2026}
+[X] I3_calendar_divergence (case 4): index 1: netWorthData.year 2000 vs mcNetWorthCone.year 2027
+      minimal input vs defaults: {"retYear":1999}
+[X] I3_netWorthData_years_not_consecutive (case 4): index 1: 2026 -> 2000
+      minimal input vs defaults: {"retYear":1999}
+[X] I14_shortfall_zero_while_gap_negative (case 4): medianGap -312000219395261200, monthlyShortfall 0, yearsContributing 0
+      minimal input vs defaults: {"retMisc":1727,"contribStopYear":2016}
+[X] I3_calendar_divergence (case 9): index 1: netWorthData.year 1 vs mcNetWorthCone.year 2027
+      minimal input vs defaults: {"retYear":0}
+[X] I3_netWorthData_years_not_consecutive (case 9): index 1: 2026 -> 1
+      minimal input vs defaults: {"retYear":0}
+[X] I1_nonfinite (case 2837): monthlyShortfall=Infinity
+      minimal input vs defaults: {"retMisc":3289,"retYear":2226,"annualReturn":-99,"contribStopYear":2075}

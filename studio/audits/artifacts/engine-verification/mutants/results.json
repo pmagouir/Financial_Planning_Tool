@@ -1,0 +1,402 @@
+[
+ {
+  "id": "M01",
+  "mutation": "retirement multiplier 0.85 -> 0.8",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "drawdown success \u2248 Wolfram ground truth for the $1M / 4% / 30-yr reference (\u00a710.4 \u2248 73%)"
+  ]
+ },
+ {
+  "id": "M02",
+  "mutation": "drop the 4% retirement-return floor",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M03",
+  "mutation": "retirement-return floor 4% -> 3%",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M04",
+  "mutation": "accumulation sigma 0.16 -> 0.20",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M05",
+  "mutation": "retirement sigma 0.10 -> 0.15",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "drawdown success \u2248 Wolfram ground truth for the $1M / 4% / 30-yr reference (\u00a710.4 \u2248 73%)"
+  ]
+ },
+ {
+  "id": "M06",
+  "mutation": "bracket edge 35 -> 36",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "withdrawal-rate brackets, including the 34\u219235 cliff (Trinity)"
+  ]
+ },
+ {
+  "id": "M07",
+  "mutation": "bracket edge >= 25 -> > 25",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "the Number: $60k/yr spend, $18k SS, 3% inflation, 25y, 4% WR = $2,198,466.83"
+  ]
+ },
+ {
+  "id": "M08",
+  "mutation": "bracket edge >= 15 -> > 15",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M09",
+  "mutation": "bracket rate 4.5% -> 4.25%",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "withdrawal-rate brackets, including the 34\u219235 cliff (Trinity)"
+  ]
+ },
+ {
+  "id": "M10",
+  "mutation": "custom withdrawal rate /100 -> /1000",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M11",
+  "mutation": "contributions start-of-month instead of end-of-month",
+  "status": "KILLED",
+  "failed_tests": 2,
+  "killed_by": [
+   "projectedPortfolio: PV $100k + $1,000/mo, g 3%, r 7%, 25y = $1,574,534.16",
+   "starter100FV equals the closed-form end-of-month annuity at the effective monthly rate"
+  ]
+ },
+ {
+  "id": "M12",
+  "mutation": "remove the annual step-up (deterministic)",
+  "status": "KILLED",
+  "failed_tests": 2,
+  "killed_by": [
+   "projectedPortfolio: PV $100k + $1,000/mo, g 3%, r 7%, 25y = $1,574,534.16",
+   "row 8 (no special-case r==g branch): projectedPortfolio is continuous & monotonic as g crosses r"
+  ]
+ },
+ {
+  "id": "M13",
+  "mutation": "step-up one month early",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "projectedPortfolio: PV $100k + $1,000/mo, g 3%, r 7%, 25y = $1,574,534.16"
+  ]
+ },
+ {
+  "id": "M14",
+  "mutation": "nominal monthly rate r/12 instead of effective",
+  "status": "KILLED",
+  "failed_tests": 3,
+  "killed_by": [
+   "FV lump sum: PV $100k, 7%, 25y, no contributions = $542,743.26",
+   "projectedPortfolio: PV $100k + $1,000/mo, g 3%, r 7%, 25y = $1,574,534.16",
+   "starter100FV equals the closed-form end-of-month annuity at the effective monthly rate"
+  ]
+ },
+ {
+  "id": "M15",
+  "mutation": "percentile index floor(p*n) -> floor(p*n) - 1",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M16",
+  "mutation": "MC contribution step-up y-1 -> y",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M17",
+  "mutation": "MC: remove contribution step-up",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "adding the prescribed monthlyShortfall materially closes the median gap"
+  ]
+ },
+ {
+  "id": "M18",
+  "mutation": "MC: contribute one year fewer (<= -> <)",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M19",
+  "mutation": "MC drawdown: withdraw first, then grow",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M20",
+  "mutation": "MC withdrawal inflated one extra year",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M21",
+  "mutation": "MC: withdrawals not inflated at all",
+  "status": "KILLED",
+  "failed_tests": 3,
+  "killed_by": [
+   "drawdown success \u2248 Wolfram ground truth for the $1M / 4% / 30-yr reference (\u00a710.4 \u2248 73%)",
+   "row 9: a flat (non-COLA) pension funds less than the same amount as COLA Social Security",
+   "textbook $1M / 4% / 30-yr: the p10 path depletes mid-retirement, exactly where the cone says"
+  ]
+ },
+ {
+  "id": "M22",
+  "mutation": "MC: drop max(0, .) on the withdrawal",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M23",
+  "mutation": "lognormal: drop the -s2/2 drift correction",
+  "status": "KILLED",
+  "failed_tests": 2,
+  "killed_by": [
+   "median sits below the deterministic mean path (lognormal skew, \u00a710.4)",
+   "adding the prescribed monthlyShortfall materially closes the median gap"
+  ]
+ },
+ {
+  "id": "M24",
+  "mutation": "MC trials 1000 -> 100",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "drawdown success \u2248 Wolfram ground truth for the $1M / 4% / 30-yr reference (\u00a710.4 \u2248 73%)"
+  ]
+ },
+ {
+  "id": "M25",
+  "mutation": "MC seed changed",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M26",
+  "mutation": "drop max(0, .) on netNeed",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "row 16 (zero-target trigger): an unentered plan has no target, so the UI must not show \"funded\""
+  ]
+ },
+ {
+  "id": "M27",
+  "mutation": "pension not CPI-indexed before retirement in the drawdown (flatIncome)",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M28",
+  "mutation": "pension treated as COLA income in the drawdown",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "row 9: a flat (non-COLA) pension funds less than the same amount as COLA Social Security"
+  ]
+ },
+ {
+  "id": "M29",
+  "mutation": "drop max(0, .) on inflatingNet",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M30",
+  "mutation": "ignore contribStopYear",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M31",
+  "mutation": "drop min(yearsToRet, .) on yearsContributing",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M32",
+  "mutation": "drop max(0, .) on yearsToRet",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M33",
+  "mutation": "deterministic drawdown: withdraw first, then grow",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M34",
+  "mutation": "deterministic drawdown: withdrawals not inflated",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M35",
+  "mutation": "gap solver: start-of-month factor",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M36",
+  "mutation": "gap solver closes the deterministic gap, not the median gap",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M37",
+  "mutation": "gap solver doubled",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "adding the prescribed monthlyShortfall materially closes the median gap"
+  ]
+ },
+ {
+  "id": "M38",
+  "mutation": "p75 -> 60th percentile",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M39",
+  "mutation": "p10DepletionYear keyed on the median path",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "textbook $1M / 4% / 30-yr: the p10 path depletes mid-retirement, exactly where the cone says"
+  ]
+ },
+ {
+  "id": "M40",
+  "mutation": "planReady > 0 -> >= 0",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M41",
+  "mutation": "seed: retChild ratio 0.1 -> 0.5",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M42",
+  "mutation": "seed: retEnt ratio 1.2 -> 1.0",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M43",
+  "mutation": "seed: retMisc ratio 0.8 -> 1.0",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M44",
+  "mutation": "seed: emergency fund excluded from the contribution seed",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M45",
+  "mutation": "budget: employer match counted in totalAllocated",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M46",
+  "mutation": "futureIncome: pension not inflated in the required portfolio",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "row 9: a flat (non-COLA) pension funds less than the same amount as COLA Social Security"
+  ]
+ },
+ {
+  "id": "M47",
+  "mutation": "inflation exponent yearsToRet -> yearsToRet + 1",
+  "status": "KILLED",
+  "failed_tests": 2,
+  "killed_by": [
+   "inflation multiplier: 3% over 25 years = 2.093778",
+   "the Number: $60k/yr spend, $18k SS, 3% inflation, 25y, 4% WR = $2,198,466.83"
+  ]
+ },
+ {
+  "id": "M48",
+  "mutation": "Box-Muller cos -> sin (same distribution, different seeded values)",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "adding the prescribed monthlyShortfall materially closes the median gap"
+  ]
+ },
+ {
+  "id": "M49",
+  "mutation": "success counts paths ending at exactly 0 (<= -> <)",
+  "status": "SURVIVED",
+  "failed_tests": 0,
+  "killed_by": []
+ },
+ {
+  "id": "M50",
+  "mutation": "contribution seed ignores hasModifiedContrib",
+  "status": "KILLED",
+  "failed_tests": 1,
+  "killed_by": [
+   "row 7 (monthlyContrib guard): a hand-entered contribution survives a later Step 1 investment change"
+  ]
+ }
+]

@@ -1,0 +1,1815 @@
+{
+  "domain": "ux-behavior-risk-communication",
+  "anchors": [
+    {
+      "id": "E1a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-wizards.md",
+      "source_url": "https://www.nngroup.com/articles/wizards/",
+      "fetched_at": "2026-12-01T15:49:16+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Use wizards for novice users or infrequent processes (e.g., configuration or setup).",
+      "supports": "F1, UXB-01"
+    },
+    {
+      "id": "E1b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-wizards.md",
+      "source_url": "https://www.nngroup.com/articles/wizards/",
+      "fetched_at": "2026-12-01T15:49:16+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Communicate a clear mental model of the process by displaying a list or a diagram of the steps involved and highlighting the current step.",
+      "supports": "F1, UXB-02"
+    },
+    {
+      "id": "E1c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-wizards.md",
+      "source_url": "https://www.nngroup.com/articles/wizards/",
+      "fetched_at": "2026-12-01T15:49:16+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Allow users to exit the wizard midway and save state. Allow them to resume the process at a later time.",
+      "supports": "F6, UXB-10"
+    },
+    {
+      "id": "E1d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-wizards.md",
+      "source_url": "https://www.nngroup.com/articles/wizards/",
+      "fetched_at": "2026-12-01T15:49:16+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "A long form is often daunting and users may overestimate the amount of work involved in filling it.",
+      "supports": "F1, F2"
+    },
+    {
+      "id": "E1e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-wizards.md",
+      "source_url": "https://www.nngroup.com/articles/wizards/",
+      "fetched_at": "2026-12-01T15:49:16+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Wizards might not allow users to easily transfer or compare information from different steps.",
+      "supports": "F1, UXB-03"
+    },
+    {
+      "id": "E1f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-wizards.md",
+      "source_url": "https://www.nngroup.com/articles/wizards/",
+      "fetched_at": "2026-12-01T15:49:16+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Help and explanations should appear in a window next to the wizard and should not cover the wizard.",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E2a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-progressive-disclosure.md",
+      "source_url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Initially, show users only a few of the most important options.",
+      "supports": "F2, UXB-04"
+    },
+    {
+      "id": "E2b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-progressive-disclosure.md",
+      "source_url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "In practice, designs that go beyond 2 disclosure levels typically have low usability because users often get lost when moving between the levels.",
+      "supports": "F2, UXB-04"
+    },
+    {
+      "id": "E2c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-progressive-disclosure.md",
+      "source_url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Staged disclosure is useful when you can divide a task into distinct steps that have little interaction.",
+      "supports": "F1"
+    },
+    {
+      "id": "E2d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-progressive-disclosure.md",
+      "source_url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "if you divide the task into too many steps, users get bogged down by excess navigation.",
+      "supports": "F1"
+    },
+    {
+      "id": "E3a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-gui-slider-controls.md",
+      "source_url": "https://www.nngroup.com/articles/gui-slider-controls/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Use a slider only when the precise value won’t matter to the user, but rather only the approximate range.",
+      "supports": "F7, UXB-11"
+    },
+    {
+      "id": "E3b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-gui-slider-controls.md",
+      "source_url": "https://www.nngroup.com/articles/gui-slider-controls/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "But whenever the exact value matters, sliders are not okay.",
+      "supports": "F7, UXB-11"
+    },
+    {
+      "id": "E3c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-gui-slider-controls.md",
+      "source_url": "https://www.nngroup.com/articles/gui-slider-controls/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "any slider labels must be displayed above or beside the slider, rather than below it",
+      "supports": "F7, UXB-12"
+    },
+    {
+      "id": "E3d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-gui-slider-controls.md",
+      "source_url": "https://www.nngroup.com/articles/gui-slider-controls/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "consider a different UI element that allows users to tap or even type to specify their choice rather than relying on press-and-drag gestures.",
+      "supports": "F7, UXB-11"
+    },
+    {
+      "id": "E4a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-tooltip-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/tooltip-guidelines/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Don’t use tooltips for information that is vital to task completion.",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E4b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-tooltip-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/tooltip-guidelines/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "They are not normally available on touchscreens.",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E4c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-tooltip-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/tooltip-guidelines/",
+      "fetched_at": "2026-12-01T15:49:17+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Remember that tooltips disappear, so instructions or other directly actionable information, like field requirements, shouldn’t be in a tooltip.",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E5a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-errors-forms-design-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/errors-forms-design-guidelines/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "avoid showing an error until the user has finished with the field and moved to the next field.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E5b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-errors-forms-design-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/errors-forms-design-guidelines/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Keeping error messages next to the fields in error minimizes working-memory load",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E5c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-errors-forms-design-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/errors-forms-design-guidelines/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Remember that when users make errors, it’s not their fault. Errors highlight flaws in your design.",
+      "supports": "F4, F27"
+    },
+    {
+      "id": "E6a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-error-message-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/error-message-guidelines/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Don't use phrasing that blames users or implies they are doing something wrong, such as invalid, illegal, or incorrect.",
+      "supports": "F4, F27, UXB-07"
+    },
+    {
+      "id": "E6b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-error-message-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/error-message-guidelines/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Let users correct errors by editing their original action instead of starting over.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E6c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-error-message-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/error-message-guidelines/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Merely stating the problem is also not enough; offer some potential remedies.",
+      "supports": "F4, F28, UXB-07"
+    },
+    {
+      "id": "E6d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-error-message-guidelines.md",
+      "source_url": "https://www.nngroup.com/articles/error-message-guidelines/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "never use exclusively color or animation to indicate errors.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E7a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-empty-state-interface-design.md",
+      "source_url": "https://www.nngroup.com/articles/empty-state-interface-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Tell the user what could be displayed, and how to populate the area with that content.",
+      "supports": "F6, UXB-09"
+    },
+    {
+      "id": "E7b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-empty-state-interface-design.md",
+      "source_url": "https://www.nngroup.com/articles/empty-state-interface-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "In most cases, this approach is generally more successful than forced tutorials shown to the user at initial use.",
+      "supports": "F5, F6, UXB-09"
+    },
+    {
+      "id": "E7c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-empty-state-interface-design.md",
+      "source_url": "https://www.nngroup.com/articles/empty-state-interface-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Inaccurate system-status messages for empty states are particularly harmful.",
+      "supports": "F6, UXB-09"
+    },
+    {
+      "id": "E8a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "When in doubt, let users type things in rather than forcing them to use a slider.",
+      "supports": "F7, UXB-11"
+    },
+    {
+      "id": "E8b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Open-text fields are essential when users must enter unique, detailed information, such as their monthly budget.",
+      "supports": "F7, UXB-11"
+    },
+    {
+      "id": "E8c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Make only essential inputs required.",
+      "supports": "F2, UXB-04"
+    },
+    {
+      "id": "E8d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Users especially like it when the output is dynamically calculated as they input their information, so they can see how different inputs affect the outputs.",
+      "supports": "F3, UXB-05"
+    },
+    {
+      "id": "E8e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "users often begin by putting in rough, estimated information to gauge the value of the tool.",
+      "supports": "F3, UXB-05"
+    },
+    {
+      "id": "E8f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Do not recommend values when requesting factual information that the user cannot change",
+      "supports": "F8, UXB-13"
+    },
+    {
+      "id": "E8g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Be cautious with default values that can influence user assumptions about what's reasonable.",
+      "supports": "F8, UXB-13"
+    },
+    {
+      "id": "E8h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Frame outputs in meaningful ways, offering interpretations or context to make information actionable.",
+      "supports": "F28, UXB-37"
+    },
+    {
+      "id": "E8i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "transparent explanations of how the tool calculates results can enhance user trust and comprehension.",
+      "supports": "F31, UXB-41"
+    },
+    {
+      "id": "E8j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "They will almost always choose to continue as a guest or otherwise use the tool anonymously when given the option.",
+      "supports": "F3, F31"
+    },
+    {
+      "id": "E8k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Clarifications should be in line with the associated input fields, to help users refer to them as they input information.",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E8l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-recommendations-calculator.md",
+      "source_url": "https://www.nngroup.com/articles/recommendations-calculator/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Change individual inputs without having to reenter all the other inputs",
+      "supports": "F3, F6"
+    },
+    {
+      "id": "E9a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-web-form-design.md",
+      "source_url": "https://www.nngroup.com/articles/web-form-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Every time you cut a field or question from a form, you increase its conversion rate",
+      "supports": "F2, UXB-04"
+    },
+    {
+      "id": "E9b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-web-form-design.md",
+      "source_url": "https://www.nngroup.com/articles/web-form-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "fields which collect information that can be (a) derived in some other way, (b) collected more conveniently at a later date, or (c) simply omitted.",
+      "supports": "F2, UXB-04"
+    },
+    {
+      "id": "E9c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-web-form-design.md",
+      "source_url": "https://www.nngroup.com/articles/web-form-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+      "supports": "F2"
+    },
+    {
+      "id": "E9d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-web-form-design.md",
+      "source_url": "https://www.nngroup.com/articles/web-form-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "placeholder text causes many usability problems",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E9e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-web-form-design.md",
+      "source_url": "https://www.nngroup.com/articles/web-form-design/",
+      "fetched_at": "2026-12-01T15:49:18+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "The risk of accidental deletion outweighs the unlikely need to ‘start over’ on a web form.",
+      "supports": "F6, UXB-10"
+    },
+    {
+      "id": "E10a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-trustworthy-design.md",
+      "source_url": "https://www.nngroup.com/articles/trustworthy-design/",
+      "fetched_at": "2026-12-01T15:49:19+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "design quality, up-front disclosure, comprehensive and current content, and connection to the rest of the web",
+      "supports": "F31, UXB-41"
+    },
+    {
+      "id": "E10b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-trustworthy-design.md",
+      "source_url": "https://www.nngroup.com/articles/trustworthy-design/",
+      "fetched_at": "2026-12-01T15:49:19+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Typos, broken links, and other mistakes quickly degrade credibility",
+      "supports": "F31, UXB-42"
+    },
+    {
+      "id": "E10c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-trustworthy-design.md",
+      "source_url": "https://www.nngroup.com/articles/trustworthy-design/",
+      "fetched_at": "2026-12-01T15:49:19+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Asking for information before providing any value is a breach of trust",
+      "supports": "F3, UXB-05"
+    },
+    {
+      "id": "E11a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "You should make sure you know why you’re asking every question and only ask users for information you really need.",
+      "supports": "F2, UXB-04"
+    },
+    {
+      "id": "E11b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "allow users to answer ‘I do not know’ or ‘I’m not sure’ if they are valid responses",
+      "supports": "F8, UXB-14"
+    },
+    {
+      "id": "E11c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Asking just one question per question page helps users understand what you’re asking them to do, and focus on the specific question and its answer.",
+      "supports": "F1, UXB-01"
+    },
+    {
+      "id": "E11d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Keep each hint to a single short sentence, without any full stops.",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E11e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Avoid using range slider questions, where the user needs to click and drag a selector across a range of answers or values.",
+      "supports": "F7, UXB-11"
+    },
+    {
+      "id": "E11f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "you must provide a method for selecting an answer that doesn’t rely on ‘click and drag’ movements.",
+      "supports": "F7, UXB-11"
+    },
+    {
+      "id": "E11g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Whenever possible, do not ask a user to re-enter information they’ve already provided.",
+      "supports": "F6, F8, UXB-13"
+    },
+    {
+      "id": "E11h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Start by testing your form without a progress indicator to see if it’s simple enough that users do not need one.",
+      "supports": "F1, UXB-02"
+    },
+    {
+      "id": "E11i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-question-pages.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Sometimes it makes sense to group a number of related questions on the same page.",
+      "supports": "F1, UXB-01"
+    },
+    {
+      "id": "E12a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "set the inputmode attribute to numeric to use the numeric keypad on devices with on-screen keyboards.",
+      "supports": "F9, UXB-15"
+    },
+    {
+      "id": "E12b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Do not use <input type=\"number\"> unless your user research shows that there’s a need for it.",
+      "supports": "F9, UXB-15"
+    },
+    {
+      "id": "E12c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "there’s a risk of users accidentally incrementing a number when they’re trying to do something else",
+      "supports": "F9, UXB-15"
+    },
+    {
+      "id": "E12d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Use prefixes and suffixes to help users enter things like currencies and measurements.",
+      "supports": "F9, UXB-16"
+    },
+    {
+      "id": "E12e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Do not rely on prefixes or suffixes alone, because screen readers will not read them out.",
+      "supports": "F9, UXB-16"
+    },
+    {
+      "id": "E12f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Some users may miss that the input already has a suffix or prefix, and enter a prefix or suffix into the input.",
+      "supports": "F9, UXB-16"
+    },
+    {
+      "id": "E12g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it vanishes when the user starts typing, which can cause problems for users with memory conditions or when reviewing answers",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E12h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "A restrictive maximum length can stop users from formatting information in their usual way.",
+      "supports": "F9, UXB-16"
+    },
+    {
+      "id": "E12i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "All text inputs must have labels, and in most cases the label should be visible.",
+      "supports": "F5, UXB-08"
+    },
+    {
+      "id": "E13a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-validation.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/validation/",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Do not validate when the user moves away from a field.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E13b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-validation.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/validation/",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Use validation to ignore unwanted characters, unless it would make the information too unclear for you to use.",
+      "supports": "F9, UXB-16"
+    },
+    {
+      "id": "E13c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-validation.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/validation/",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Generally speaking, avoid validating the information in a field before the user has finished entering it.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E13d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/patterns-validation.md",
+      "source_url": "https://design-system.service.gov.uk/patterns/validation/",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "show them the page again, with the form fields as the user filled them in",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E14a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gov.uk/service-manual-design-form-structure.md",
+      "source_url": "https://www.gov.uk/service-manual/design/form-structure",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Start by splitting the form across multiple pages with each page containing just one thing",
+      "supports": "F1, UXB-01"
+    },
+    {
+      "id": "E14b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gov.uk/service-manual-design-form-structure.md",
+      "source_url": "https://www.gov.uk/service-manual/design/form-structure",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "User research will tell you when you can merge pages together.",
+      "supports": "F1"
+    },
+    {
+      "id": "E14c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gov.uk/service-manual-design-form-structure.md",
+      "source_url": "https://www.gov.uk/service-manual/design/form-structure",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "save a user’s answers automatically as they go",
+      "supports": "F6, UXB-10"
+    },
+    {
+      "id": "E14d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gov.uk/service-manual-design-form-structure.md",
+      "source_url": "https://www.gov.uk/service-manual/design/form-structure",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Use ‘branching’ questions so people only have to answer questions that are relevant to them.",
+      "supports": "F2, UXB-04"
+    },
+    {
+      "id": "E15a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/baymard.com/research-articles-inline-form-validation.md",
+      "source_url": "https://baymard.com/research-articles/inline-form-validation",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "the validity of the input should not be checked before the user has had a chance to fully type a correct input.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E15b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/baymard.com/research-articles-inline-form-validation.md",
+      "source_url": "https://baymard.com/research-articles/inline-form-validation",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "the error message must live update on a keystroke level, disappearing the moment users enter a valid input.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E15c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/baymard.com/research-articles-inline-form-validation.md",
+      "source_url": "https://baymard.com/research-articles/inline-form-validation",
+      "fetched_at": "2026-12-01T15:49:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "only showing errors to users when they’ve tried to submit a form can be a recipe for abandonment.",
+      "supports": "F4"
+    },
+    {
+      "id": "E12j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "For example, ‘Hours worked a week must be a number, like 30’.",
+      "supports": "F4, UXB-07"
+    },
+    {
+      "id": "E16a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w7682.md",
+      "source_url": "https://www.nber.org/papers/w7682",
+      "fetched_at": "2026-12-01T15:57:02+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "First, 401(k) participation is significantly higher under automatic enrollment.",
+      "supports": "F10, UXB-17"
+    },
+    {
+      "id": "E16b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w7682.md",
+      "source_url": "https://www.nber.org/papers/w7682",
+      "fetched_at": "2026-12-01T15:57:02+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "the default contribution rate and investment allocation chosen by the company under automatic enrollment has a strong influence on the savings behavior of 401(k) participants.",
+      "supports": "F10, UXB-17"
+    },
+    {
+      "id": "E16c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w7682.md",
+      "source_url": "https://www.nber.org/papers/w7682",
+      "fetched_at": "2026-12-01T15:57:02+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "many employees taking the default as investment advice on the part of the company.",
+      "supports": "F10, F8, UXB-13, UXB-17"
+    },
+    {
+      "id": "E17a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17927.md",
+      "source_url": "https://www.nber.org/papers/w17927",
+      "fetched_at": "2026-12-01T15:57:02+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Those sent income projections along with enrollment information were more likely to change contribution levels and increase annual contributions relative to the control group.",
+      "supports": "F12, UXB-19"
+    },
+    {
+      "id": "E17b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17927.md",
+      "source_url": "https://www.nber.org/papers/w17927",
+      "fetched_at": "2026-12-01T15:57:02+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Among those who made a change in contribution, the increase in annual contributions was approximately $1,150.",
+      "supports": "F12, UXB-19"
+    },
+    {
+      "id": "E17c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17927.md",
+      "source_url": "https://www.nber.org/papers/w17927",
+      "fetched_at": "2026-12-01T15:57:02+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "the assumptions used to generate the projections influence the saving response.",
+      "supports": "F12, F10, UXB-17, UXB-19"
+    },
+    {
+      "id": "E19a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17345.md",
+      "source_url": "https://www.nber.org/papers/w17345",
+      "fetched_at": "2026-12-01T15:57:03+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "the presence of peer information decreased the savings of non-participants who were ineligible for 401(k) automatic enrollment",
+      "supports": "F16, UXB-23"
+    },
+    {
+      "id": "E19b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17345.md",
+      "source_url": "https://www.nber.org/papers/w17345",
+      "fetched_at": "2026-12-01T15:57:03+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Discouragement from upward social comparisons seems to drive this reaction.",
+      "supports": "F16, UXB-23"
+    },
+    {
+      "id": "E20a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w27057.md",
+      "source_url": "https://www.nber.org/papers/w27057",
+      "fetched_at": "2026-12-01T15:57:03+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "a meta-analysis of 76 randomized experiments with a total sample size of over 160,000 individuals.",
+      "supports": "F19, UXB-26"
+    },
+    {
+      "id": "E20b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w27057.md",
+      "source_url": "https://www.nber.org/papers/w27057",
+      "fetched_at": "2026-12-01T15:57:03+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "financial education programs have, on average, positive causal treatment effects on financial knowledge and downstream financial behaviors.",
+      "supports": "F19, UXB-26"
+    },
+    {
+      "id": "E20c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w27057.md",
+      "source_url": "https://www.nber.org/papers/w27057",
+      "fetched_at": "2026-12-01T15:57:03+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "are at least three times as large as the average effect documented in earlier work.",
+      "supports": "F19"
+    },
+    {
+      "id": "E21a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w16205.md",
+      "source_url": "https://www.nber.org/papers/w16205",
+      "fetched_at": "2026-12-01T15:57:04+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "reminders may increase saving, and that reminders will be more effective when they increase the salience of a specific expenditure.",
+      "supports": "F33, UXB-45"
+    },
+    {
+      "id": "E21b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w16205.md",
+      "source_url": "https://www.nber.org/papers/w16205",
+      "fetched_at": "2026-12-01T15:57:04+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "We find support for these predictions in three field experiments that randomly assign reminders to new savings account holders.",
+      "supports": "F33, UXB-45"
+    },
+    {
+      "id": "E22a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-bla-jfinan-v64y2009i6p2807-2849.html.md",
+      "source_url": "https://ideas.repec.org/a/bla/jfinan/v64y2009i6p2807-2849.html",
+      "fetched_at": "2026-12-01T15:57:05+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Exponential growth bias is the pervasive tendency to linearize exponential functions when assessing them intuitively.",
+      "supports": "F11, UXB-18"
+    },
+    {
+      "id": "E22b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-bla-jfinan-v64y2009i6p2807-2849.html.md",
+      "source_url": "https://ideas.repec.org/a/bla/jfinan/v64y2009i6p2807-2849.html",
+      "fetched_at": "2026-12-01T15:57:05+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "the tendency to underestimate a future value given other investment terms.",
+      "supports": "F11, UXB-18"
+    },
+    {
+      "id": "E22c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-bla-jfinan-v64y2009i6p2807-2849.html.md",
+      "source_url": "https://ideas.repec.org/a/bla/jfinan/v64y2009i6p2807-2849.html",
+      "fetched_at": "2026-12-01T15:57:05+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "More-biased households borrow more, save less, favor shorter maturities, and use and benefit more from financial advice",
+      "supports": "F11, UXB-18"
+    },
+    {
+      "id": "E23a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-oup-qjecon-v112y1997i2p647-661..html.md",
+      "source_url": "https://ideas.repec.org/a/oup/qjecon/v112y1997i2p647-661..html",
+      "fetched_at": "2026-12-01T15:57:08+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "The investors who got the most frequent feedback (and thus the most information) took the least risk and earned the least money.",
+      "supports": "F32, UXB-44"
+    },
+    {
+      "id": "E24a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-oup-rfinst-v29y2016i4p863-897..html.md",
+      "source_url": "https://ideas.repec.org/a/oup/rfinst/v29y2016i4p863-897..html",
+      "fetched_at": "2026-12-01T15:57:09+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Account logins fall by 9.5% after market declines.",
+      "supports": "F17, UXB-24"
+    },
+    {
+      "id": "E24b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-oup-rfinst-v29y2016i4p863-897..html.md",
+      "source_url": "https://ideas.repec.org/a/oup/rfinst/v29y2016i4p863-897..html",
+      "fetched_at": "2026-12-01T15:57:09+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "We find support for selective attention to portfolio information.",
+      "supports": "F17, UXB-24"
+    },
+    {
+      "id": "E25a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-oup-qjecon-v112y1997i2p341-374..html.md",
+      "source_url": "https://ideas.repec.org/a/oup/qjecon/v112y1997i2p341-374..html",
+      "fetched_at": "2026-12-01T15:57:10+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "The term \"money illusion\" refers to a tendency to think in terms of nominal rather than real monetary values.",
+      "supports": "F25, UXB-33"
+    },
+    {
+      "id": "E25b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/ideas.repec.org/a-oup-qjecon-v112y1997i2p341-374..html.md",
+      "source_url": "https://ideas.repec.org/a/oup/qjecon/v112y1997i2p341-374..html",
+      "fetched_at": "2026-12-01T15:57:10+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "which results in a bias toward a nominal evaluation.",
+      "supports": "F25, UXB-33"
+    },
+    {
+      "id": "E26a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.chicagobooth.edu/research-rustandy-social-impact-research-research-papers-2004-save-more-tomorrow-8c9ad873.md",
+      "source_url": "https://www.chicagobooth.edu/research/rustandy/social-impact-research/research-papers/2004/save-more-tomorrow-using-behavioral-economics-to-increase-employee-saving",
+      "fetched_at": "2026-12-01T15:59:55+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "people commit in advance to allocating a portion of their future salary increases toward retirement savings.",
+      "supports": "F13, UXB-20"
+    },
+    {
+      "id": "E26b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.chicagobooth.edu/research-rustandy-social-impact-research-research-papers-2004-save-more-tomorrow-8c9ad873.md",
+      "source_url": "https://www.chicagobooth.edu/research/rustandy/social-impact-research/research-papers/2004/save-more-tomorrow-using-behavioral-economics-to-increase-employee-saving",
+      "fetched_at": "2026-12-01T15:59:55+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "the average saving rates for SMarT program participants increased from 3.5 percent to 13.6 percent over the course of 40 months.",
+      "supports": "F13, UXB-20"
+    },
+    {
+      "id": "E26c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.chicagobooth.edu/research-rustandy-social-impact-research-research-papers-2004-save-more-tomorrow-8c9ad873.md",
+      "source_url": "https://www.chicagobooth.edu/research/rustandy/social-impact-research/research-papers/2004/save-more-tomorrow-using-behavioral-economics-to-increase-employee-saving",
+      "fetched_at": "2026-12-01T15:59:55+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "a high proportion (78 percent) of those offered the plan joined",
+      "supports": "F13, UXB-20"
+    },
+    {
+      "id": "E27a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/business.columbia.edu/faculty-research-how-much-choice-too-much-contributions-401k-retirement-plans.md",
+      "source_url": "https://business.columbia.edu/faculty/research/how-much-choice-too-much-contributions-401k-retirement-plans",
+      "fetched_at": "2026-12-01T15:59:55+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "It was found that 401(k) plans that offered more funds had lower probability of employee participation.",
+      "supports": "F15, UXB-22"
+    },
+    {
+      "id": "E28a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/api.crossref.org/works__filter-doi-10.1287-mnsc.2013.1849-select-DOI-title-abstract-author-contai-e03148b1.md",
+      "source_url": "https://api.crossref.org/works?filter=doi:10.1287/mnsc.2013.1849&select=DOI,title,abstract,author,container-title,issued,volume,issue,page",
+      "fetched_at": "2026-12-01T15:59:57+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "interventions to improve financial literacy explain only 0.1% of the variance in financial behaviors studied, with weaker effects in low-income samples.",
+      "supports": "F19, UXB-26"
+    },
+    {
+      "id": "E28b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/api.crossref.org/works__filter-doi-10.1287-mnsc.2013.1849-select-DOI-title-abstract-author-contai-e03148b1.md",
+      "source_url": "https://api.crossref.org/works?filter=doi:10.1287/mnsc.2013.1849&select=DOI,title,abstract,author,container-title,issued,volume,issue,page",
+      "fetched_at": "2026-12-01T15:59:57+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "even large interventions with many hours of instruction have negligible effects on behavior 20 months or more from the time of intervention.",
+      "supports": "F19, UXB-26"
+    },
+    {
+      "id": "E28c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/api.crossref.org/works__filter-doi-10.1287-mnsc.2013.1849-select-DOI-title-abstract-author-contai-e03148b1.md",
+      "source_url": "https://api.crossref.org/works?filter=doi:10.1287/mnsc.2013.1849&select=DOI,title,abstract,author,container-title,issued,volume,issue,page",
+      "fetched_at": "2026-12-01T15:59:57+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "financial education tied to specific behaviors it intends to help.",
+      "supports": "F19, UXB-26"
+    },
+    {
+      "id": "E28d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/api.crossref.org/works__filter-doi-10.1287-mnsc.2013.1849-select-DOI-title-abstract-author-contai-e03148b1.md",
+      "source_url": "https://api.crossref.org/works?filter=doi:10.1287/mnsc.2013.1849&select=DOI,title,abstract,author,container-title,issued,volume,issue,page",
+      "fetched_at": "2026-12-01T15:59:57+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "We envisage a reduced role for financial education that is not elaborated or acted upon soon afterward.",
+      "supports": "F19, UXB-26"
+    },
+    {
+      "id": "E29a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/api.crossref.org/works__filter-doi-10.1287-mnsc.2014.1901-select-DOI-title-abstract-author-contai-72c81307.md",
+      "source_url": "https://api.crossref.org/works?filter=doi:10.1287/mnsc.2014.1901&select=DOI,title,abstract,author,container-title,issued,volume,issue,page",
+      "fetched_at": "2026-12-01T15:59:58+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "all increase following temporal landmarks (e.g., the outset of a new week, month, year, or semester; a birthday; a holiday).",
+      "supports": "F33, UXB-45"
+    },
+    {
+      "id": "E30a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/researchonline.lse.ac.uk/id-eprint-102087.md",
+      "source_url": "https://researchonline.lse.ac.uk/id/eprint/102087/",
+      "fetched_at": "2026-12-01T15:59:59+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "approximately one third of subjects estimated as the fully biased type.",
+      "supports": "F11, UXB-18"
+    },
+    {
+      "id": "E30b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/researchonline.lse.ac.uk/id-eprint-102087.md",
+      "source_url": "https://researchonline.lse.ac.uk/id/eprint/102087/",
+      "fetched_at": "2026-12-01T15:59:59+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "does not respond to a simple graphical intervention.",
+      "supports": "F11, UXB-18"
+    },
+    {
+      "id": "E31a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w4369.md",
+      "source_url": "https://www.nber.org/papers/w4369",
+      "fetched_at": "2026-12-01T16:00:01+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "investors appear to choose portfolios as if they were operating with a time horizon of about one year.",
+      "supports": "F32, UXB-44"
+    },
+    {
+      "id": "E32a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-EXT_ID-23990553-resultType-core-format-json.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23990553&resultType=core&format=json",
+      "fetched_at": "2026-12-01T15:57:18+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "we experimentally induced thoughts about finances and found that this reduces cognitive performance among poor but not in well-off participants.",
+      "supports": "F18, UXB-25"
+    },
+    {
+      "id": "E32b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-EXT_ID-23990553-resultType-core-format-json.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23990553&resultType=core&format=json",
+      "fetched_at": "2026-12-01T15:57:18+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "poverty-related concerns consume mental resources, leaving less for other tasks.",
+      "supports": "F18, UXB-25"
+    },
+    {
+      "id": "E33a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-EXT_ID-24634544-resultType-core-format-json.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24634544&resultType=core&format=json",
+      "fetched_at": "2026-12-01T15:57:28+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "those who interacted with virtual future selves exhibited an increased tendency to accept later monetary rewards over immediate ones.",
+      "supports": "F14, UXB-21"
+    },
+    {
+      "id": "E34a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-EXT_ID-21670283-resultType-core-format-json.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21670283&resultType=core&format=json",
+      "fetched_at": "2026-12-01T15:57:32+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Employees who received the more specific prompt to write down both a date and a time had a 4.2 percentage point higher vaccination rate",
+      "supports": "F14, UXB-21"
+    },
+    {
+      "id": "E35a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1371-journal.pone.0142444-result-37ad85fa.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1371/journal.pone.0142444&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:13:42+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "HOPs require relatively little background knowledge to interpret.",
+      "supports": "F22, UXB-28"
+    },
+    {
+      "id": "E35b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1371-journal.pone.0142444-result-37ad85fa.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1371/journal.pone.0142444&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:13:42+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "With HOPs, people made much more accurate judgments about plots of two and three quantities.",
+      "supports": "F22, UXB-28"
+    },
+    {
+      "id": "E35c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1371-journal.pone.0142444-result-37ad85fa.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1371/journal.pone.0142444&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:13:42+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Many visual depictions of probability distributions, such as error bars, are difficult for users to accurately interpret.",
+      "supports": "F22, F23, UXB-30"
+    },
+    {
+      "id": "E36a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1037-a0014474-resultType-core-format-json.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1037/a0014474&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:13:44+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Icon arrays increased accuracy of both low- and high-numeracy people, even when transparent numerical representations were used.",
+      "supports": "F21, UXB-27, UXB-28"
+    },
+    {
+      "id": "E36b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1037-a0014474-resultType-core-format-json.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1037/a0014474&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:13:44+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "With larger icon arrays (1,000 instead of 100 icons) risks were perceived more serious, and risk reduction larger.",
+      "supports": "F21, UXB-28"
+    },
+    {
+      "id": "E36c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1037-a0014474-resultType-core-format-json.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1037/a0014474&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:13:44+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Risks presented via icon arrays were perceived as less serious than those presented numerically.",
+      "supports": "F21"
+    },
+    {
+      "id": "E37a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/idl.uw.edu/papers-when-ish-is-my-bus.md",
+      "source_url": "https://idl.uw.edu/papers/when-ish-is-my-bus",
+      "fetched_at": "2026-12-01T16:11:13+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "we propose a novel discrete representation of continuous outcomes designed for small screens, quantile dotplots.",
+      "supports": "F22, UXB-28"
+    },
+    {
+      "id": "E37b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/idl.uw.edu/papers-when-ish-is-my-bus.md",
+      "source_url": "https://idl.uw.edu/papers/when-ish-is-my-bus",
+      "fetched_at": "2026-12-01T16:11:13+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "quantile dotplots reduce the variance of probabilistic estimates by ~1.15 times compared to density plots",
+      "supports": "F22, UXB-28"
+    },
+    {
+      "id": "E38a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/idl.uw.edu/papers-uncertainty-bus.md",
+      "source_url": "https://idl.uw.edu/papers/uncertainty-bus",
+      "fetched_at": "2026-12-01T16:15:20+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Frequency-based visualizations previously shown to allow people to better extract probabilities (quantile dotplots) yielded better decisions.",
+      "supports": "F22, UXB-28"
+    },
+    {
+      "id": "E38b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/idl.uw.edu/papers-uncertainty-bus.md",
+      "source_url": "https://idl.uw.edu/papers/uncertainty-bus",
+      "fetched_at": "2026-12-01T16:15:20+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "both outperformed textual uncertainty, which was sensitive to the probability interval communicated.",
+      "supports": "F22, UXB-29"
+    },
+    {
+      "id": "E38c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/idl.uw.edu/papers-uncertainty-bus.md",
+      "source_url": "https://idl.uw.edu/papers/uncertainty-bus",
+      "fetched_at": "2026-12-01T16:15:20+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Everyday predictive systems typically present point predictions, making it hard for people to account for uncertainty when making decisions.",
+      "supports": "F22, UXB-29"
+    },
+    {
+      "id": "E39a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1186-s41235-017-0076-1-resultTyp-487b7e34.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1186/s41235-017-0076-1&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:16:48+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "salient features of summary displays of geospatial uncertainty can be misunderstood as displaying size information.",
+      "supports": "F23, UXB-30"
+    },
+    {
+      "id": "E39b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1186-s41235-017-0076-1-resultTyp-487b7e34.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1186/s41235-017-0076-1&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:16:48+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "when participants use ensemble displays to make point-based judgments, they may overweight individual ensemble members in their decision-making process.",
+      "supports": "F23, UXB-30"
+    },
+    {
+      "id": "E39c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1186-s41235-017-0076-1-resultTyp-487b7e34.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1186/s41235-017-0076-1&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:16:48+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "decisions about visualization methods should be informed by the viewer's task.",
+      "supports": "F23"
+    },
+    {
+      "id": "E40a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1111-j.1539-6053.2008.00033.x-re-6dd2014e.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1111/j.1539-6053.2008.00033.x&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:16:48+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "We recommend using frequency statements instead of single-event probabilities, absolute risks instead of relative risks",
+      "supports": "F20, UXB-27"
+    },
+    {
+      "id": "E40b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1111-j.1539-6053.2008.00033.x-re-6dd2014e.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1111/j.1539-6053.2008.00033.x&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:16:48+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "natural frequencies instead of conditional probabilities.",
+      "supports": "F20, UXB-27"
+    },
+    {
+      "id": "E40c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ebi.ac.uk/europepmc-webservices-rest-search__query-DOI-10.1111-j.1539-6053.2008.00033.x-re-6dd2014e.md",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1111/j.1539-6053.2008.00033.x&resultType=core&format=json",
+      "fetched_at": "2026-12-01T16:16:48+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "Collective statistical illiteracy refers to the widespread inability to understand the meaning of numbers.",
+      "supports": "F20, F26"
+    },
+    {
+      "id": "E41a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-monte-carlo-guardrails-probability-of-adjustment-success-client-communicati-0141516d.md",
+      "source_url": "https://www.kitces.com/blog/monte-carlo-guardrails-probability-of-adjustment-success-client-communication-dynamic-retirement-spending/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "“probability of adjustment” itself can be prone to ambiguity and misinterpretation without being clear about what type of adjustment might be needed",
+      "supports": "F24, UXB-31"
+    },
+    {
+      "id": "E41b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-monte-carlo-guardrails-probability-of-adjustment-success-client-communicati-0141516d.md",
+      "source_url": "https://www.kitces.com/blog/monte-carlo-guardrails-probability-of-adjustment-success-client-communication-dynamic-retirement-spending/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "outcomes, not probabilities, are what matter to clients",
+      "supports": "F24, UXB-31"
+    },
+    {
+      "id": "E41c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-monte-carlo-guardrails-probability-of-adjustment-success-client-communicati-0141516d.md",
+      "source_url": "https://www.kitces.com/blog/monte-carlo-guardrails-probability-of-adjustment-success-client-communication-dynamic-retirement-spending/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "communicating results from a guardrails-based plan in terms of dollars to clients is likely far more effective for communication",
+      "supports": "F24, UXB-31"
+    },
+    {
+      "id": "E41d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-monte-carlo-guardrails-probability-of-adjustment-success-client-communicati-0141516d.md",
+      "source_url": "https://www.kitces.com/blog/monte-carlo-guardrails-probability-of-adjustment-success-client-communication-dynamic-retirement-spending/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Even when using a 95% constant probability of success, a full 15% of the time saw reductions of 35% or more!",
+      "supports": "F24, UXB-32"
+    },
+    {
+      "id": "E41e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-monte-carlo-guardrails-probability-of-adjustment-success-client-communicati-0141516d.md",
+      "source_url": "https://www.kitces.com/blog/monte-carlo-guardrails-probability-of-adjustment-success-client-communication-dynamic-retirement-spending/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "some experimental research has even found that there are a number of advantages to adjustment-framing over success-framing",
+      "supports": "F24, UXB-31"
+    },
+    {
+      "id": "E42a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-renaming-the-outcomes-of-a-monte-carlo-retirement-projection.md",
+      "source_url": "https://www.kitces.com/blog/renaming-the-outcomes-of-a-monte-carlo-retirement-projection/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "the labels \"success\" and \"failure\" do little to connote the true reality",
+      "supports": "F24, UXB-39"
+    },
+    {
+      "id": "E42b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-renaming-the-outcomes-of-a-monte-carlo-retirement-projection.md",
+      "source_url": "https://www.kitces.com/blog/renaming-the-outcomes-of-a-monte-carlo-retirement-projection/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "relabel Monte Carlo results accordingly as \"probability of adjustment\" and \"probability of excess\"",
+      "supports": "F24, UXB-31"
+    },
+    {
+      "id": "E42c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-renaming-the-outcomes-of-a-monte-carlo-retirement-projection.md",
+      "source_url": "https://www.kitces.com/blog/renaming-the-outcomes-of-a-monte-carlo-retirement-projection/",
+      "fetched_at": "2026-12-01T16:15:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "we could do far better expressing not just the probabilities of retirement planning successes and failures, but also their magnitudes",
+      "supports": "F24, UXB-32"
+    },
+    {
+      "id": "E43a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-animation-purpose-ux.md",
+      "source_url": "https://www.nngroup.com/articles/animation-purpose-ux/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "when UI animations are subtle, unobtrusive, and brief, they can improve the user experience and can communicate feedback and state changes",
+      "supports": "F35, UXB-46"
+    },
+    {
+      "id": "E43b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-animation-purpose-ux.md",
+      "source_url": "https://www.nngroup.com/articles/animation-purpose-ux/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "it’s hard to stop attending to it, and, if irrelevant to the task at hand, it can substantially degrade the user experience",
+      "supports": "F35, UXB-46"
+    },
+    {
+      "id": "E43c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nngroup.com/articles-animation-purpose-ux.md",
+      "source_url": "https://www.nngroup.com/articles/animation-purpose-ux/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Animations are less critical for user experience when they are simply time-filling visual stimulations during moments of transition",
+      "supports": "F35, UXB-46"
+    },
+    {
+      "id": "E44a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Avoiding using legends unless necessary. This is because legends use colour to match labels to data.",
+      "supports": "F29, UXB-34"
+    },
+    {
+      "id": "E44b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "In line charts legends can be avoided by labelling the lines directly.",
+      "supports": "F29, UXB-34"
+    },
+    {
+      "id": "E44c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "If you expect a non-disabled user to read the data from the chart, give a table.",
+      "supports": "F29, UXB-35"
+    },
+    {
+      "id": "E44d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When there is a important point on a scale, such as a policy target or a relevant average, you should always include it.",
+      "supports": "F29, UXB-36"
+    },
+    {
+      "id": "E44e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Remember a chart is there to tell a story not to provide high levels of detail and precision.",
+      "supports": "F29, UXB-36"
+    },
+    {
+      "id": "E44f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "They may be misinterpreted as showing incomplete, forecasted or provisional data, a target or a subcategory",
+      "supports": "F29, UXB-36"
+    },
+    {
+      "id": "E44g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When you have large numbers on an axis, use commas to separate thousands.",
+      "supports": "F29, UXB-36"
+    },
+    {
+      "id": "E44h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "In line charts, the aspect ratio you choose alters the slope of the lines. This can be misleading.",
+      "supports": "F29"
+    },
+    {
+      "id": "E44i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The headline title should communicate the headline message of the chart.",
+      "supports": "F29, UXB-36"
+    },
+    {
+      "id": "E44j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-data-visualisation-charts.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+      "fetched_at": "2026-12-01T16:15:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Use annotations to highlight key features, provide context and aid interpretation",
+      "supports": "F29, UXB-36"
+    },
+    {
+      "id": "E45a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-communicating-quality-uncertainty-and-change.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+      "fetched_at": "2026-12-01T16:16:22+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "To prevent misinterpretation the data visualisation does not provide a line for future outcomes.",
+      "supports": "F23, UXB-30"
+    },
+    {
+      "id": "E45b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-communicating-quality-uncertainty-and-change.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+      "fetched_at": "2026-12-01T16:16:22+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Use words like “estimates” throughout the publication, which helps to indicate that there is uncertainty around the numbers.",
+      "supports": "F36, UXB-39"
+    },
+    {
+      "id": "E45c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-communicating-quality-uncertainty-and-change.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+      "fetched_at": "2026-12-01T16:16:22+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Phrases like “care must be taken” and “exercise caution” are not sufficient by themselves",
+      "supports": "F36, UXB-40"
+    },
+    {
+      "id": "E45d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-communicating-quality-uncertainty-and-change.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+      "fetched_at": "2026-12-01T16:16:22+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Vital messages about quality – those that have a profound impact on what can be drawn from the numbers – should be presented up front.",
+      "supports": "F36, UXB-40"
+    },
+    {
+      "id": "E45e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-communicating-quality-uncertainty-and-change.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+      "fetched_at": "2026-12-01T16:16:22+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "be prepared to use different terms for different audiences—the terms “error” and “bias” could be misinterpreted by a non-statistical audience",
+      "supports": "F30, UXB-39"
+    },
+    {
+      "id": "E45f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-communicating-quality-uncertainty-and-change.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+      "fetched_at": "2026-12-01T16:16:22+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "explain what you can and what you cannot conclude from the findings",
+      "supports": "F28, F36, UXB-37, UXB-40"
+    },
+    {
+      "id": "E45g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/analysisfunction.civilservice.gov.uk/policy-store-communicating-quality-uncertainty-and-change.md",
+      "source_url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+      "fetched_at": "2026-12-01T16:16:22+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Uncertainty is an inherent aspect of statistics, but the term is often misinterpreted, possibly implying that the statistics are unusable, or simply wrong.",
+      "supports": "F36"
+    },
+    {
+      "id": "E46a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/digital.gov/guides-plain-language-principles.md",
+      "source_url": "https://digital.gov/guides/plain-language/principles/",
+      "fetched_at": "2026-12-01T16:16:24+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The first rule of plain language is: **write for your audience**.",
+      "supports": "F30, UXB-38"
+    },
+    {
+      "id": "E46b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/digital.gov/guides-plain-language-principles.md",
+      "source_url": "https://digital.gov/guides/plain-language/principles/",
+      "fetched_at": "2026-12-01T16:16:24+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Only write for 8th graders if your audience is, in fact, an 8th-grade class.",
+      "supports": "F30, UXB-38"
+    },
+    {
+      "id": "E46c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/digital.gov/guides-plain-language-principles.md",
+      "source_url": "https://digital.gov/guides/plain-language/principles/",
+      "fetched_at": "2026-12-01T16:16:24+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "One of the most common plain language myths is that you have to “dumb down” your content so that everyone can read it.",
+      "supports": "F30, UXB-38"
+    },
+    {
+      "id": "E47a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/digital.gov/guides-plain-language-writing.md",
+      "source_url": "https://digital.gov/guides/plain-language/writing/",
+      "fetched_at": "2026-12-01T16:16:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Research shows that content is easier to understand when you use language made up of, among other things,",
+      "supports": "F30, UXB-38"
+    },
+    {
+      "id": "E47b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/digital.gov/guides-plain-language-writing.md",
+      "source_url": "https://digital.gov/guides/plain-language/writing/",
+      "fetched_at": "2026-12-01T16:16:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Active voice makes it clear who should do what.",
+      "supports": "F30, UXB-38"
+    },
+    {
+      "id": "E48a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "design practices that trick or manipulate users into making choices they would not otherwise have made and that may cause harm.",
+      "supports": "F34, UXB-43"
+    },
+    {
+      "id": "E48b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Using shame to steer users away from certain choices by framing the alternatives as a bad decision",
+      "supports": "F34, F27, UXB-43"
+    },
+    {
+      "id": "E48c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Asking repeatedly and disruptively if a user wants to take an action",
+      "supports": "F34, UXB-43, UXB-45"
+    },
+    {
+      "id": "E48d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Making users create an account or share their information to complete a task",
+      "supports": "F34, UXB-47"
+    },
+    {
+      "id": "E48e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "In giving options, using contrasting visual prominence to steer users into making a certain selection",
+      "supports": "F34, UXB-43"
+    },
+    {
+      "id": "E48f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Preselecting a default that’s good for the company, but not the user",
+      "supports": "F34, F8, UXB-43"
+    },
+    {
+      "id": "E48g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Companies are on the hook for the net impression conveyed by the various design elements of their websites",
+      "supports": "F34, UXB-43"
+    },
+    {
+      "id": "E48h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Businesses should collect the data necessary to provide the service the consumer requested, and nothing more.",
+      "supports": "F34, UXB-47"
+    },
+    {
+      "id": "E48i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Hiding material information or significant product limitations from people",
+      "supports": "F34, UXB-40, UXB-43"
+    },
+    {
+      "id": "E48j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123022530id_-https-www.ftc.gov-system-files-ftc_gov-pdf-P214800-20Dark--2d506456.md",
+      "source_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf",
+      "fetched_at": "2026-12-01T16:17:59+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "dark patterns doubled the percentage of consumers who signed up for a dubious identity theft protection service",
+      "supports": "F34"
+    },
+    {
+      "id": "E49a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17107.md",
+      "source_url": "https://www.nber.org/papers/w17107",
+      "fetched_at": "2026-12-01T16:17:22+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "financial illiteracy is widespread when financial markets are well developed",
+      "supports": "F26, UXB-48"
+    },
+    {
+      "id": "E49b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17107.md",
+      "source_url": "https://www.nber.org/papers/w17107",
+      "fetched_at": "2026-12-01T16:17:22+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "answering one additional financial question correctly is associated with a 3-4 percentage point higher chance of planning for retirement",
+      "supports": "F26"
+    },
+    {
+      "id": "E50a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nber.org/papers-w17078.md",
+      "source_url": "https://www.nber.org/papers/w17078",
+      "fetched_at": "2026-12-01T16:17:20+00:00",
+      "tier": 2,
+      "level": "abstract-only",
+      "quote": "the financially savvy are more likely to plan and to succeed in their planning, and they rely on formal methods such as retirement calculators",
+      "supports": "F26"
+    },
+    {
+      "id": "E51a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/gflec.org/wp-content-uploads-2025-05-TIAA-Institute-and-GFLEC_Financial-literacy-and-retir-ac9924dc.md",
+      "source_url": "https://gflec.org/wp-content/uploads/2025/05/TIAA-Institute-and-GFLEC_Financial-literacy-and-retirement-fluency-in-America_P-Fin-2025.pdf",
+      "fetched_at": "2026-12-01T16:19:04+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "On average, U.S. adults correctly answered only 49% of the index questions in 2025, the same as in 2017.",
+      "supports": "F26, UXB-48"
+    },
+    {
+      "id": "E51b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/gflec.org/wp-content-uploads-2025-05-TIAA-Institute-and-GFLEC_Financial-literacy-and-retir-ac9924dc.md",
+      "source_url": "https://gflec.org/wp-content/uploads/2025/05/TIAA-Institute-and-GFLEC_Financial-literacy-and-retirement-fluency-in-America_P-Fin-2025.pdf",
+      "fetched_at": "2026-12-01T16:19:04+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Comprehending risk is the functional area where adult financial literacy continues to be lowest. On average, only 36% of these questions",
+      "supports": "F26, UXB-48"
+    },
+    {
+      "id": "E51c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/gflec.org/wp-content-uploads-2025-05-TIAA-Institute-and-GFLEC_Financial-literacy-and-retir-ac9924dc.md",
+      "source_url": "https://gflec.org/wp-content/uploads/2025/05/TIAA-Institute-and-GFLEC_Financial-literacy-and-retirement-fluency-in-America_P-Fin-2025.pdf",
+      "fetched_at": "2026-12-01T16:19:04+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "even older adults with more financial decision-making experience score low on risk-related questions",
+      "supports": "F26, UXB-48"
+    },
+    {
+      "id": "E51d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/gflec.org/wp-content-uploads-2025-05-TIAA-Institute-and-GFLEC_Financial-literacy-and-retir-ac9924dc.md",
+      "source_url": "https://gflec.org/wp-content/uploads/2025/05/TIAA-Institute-and-GFLEC_Financial-literacy-and-retirement-fluency-in-America_P-Fin-2025.pdf",
+      "fetched_at": "2026-12-01T16:19:04+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "On average, respondents correctly answered slightly more than two questions out of the six (37% of the retirement fluency questions).",
+      "supports": "F26, UXB-48"
+    }
+  ]
+}

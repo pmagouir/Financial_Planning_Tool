@@ -1,0 +1,226 @@
+
+## Rendered-text scan (real components; pattern = raw float after $, NaN/Infinity/undefined, $0K, $1000K+, -$0, $-n, exponent)
+
+### blank plan (shipped defaults)  [required 0, median 0, success 0, shortfall/mo 0]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: (no verdict panel rendered)
+
+### typical shortfall  [required 1256267, median 1300218, success 0.637, shortfall/mo 0]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: "On Track"
+  Step5 text: "000100.0% of target reached"
+  Step5 text: "You're on track in 6 of 10 futures"
+  Step5 text: "64% of 1,000 market simulations"
+  Step5 text: "through 2067"
+
+### small shortfall (the reported bug shape)  [required 1256267, median 2282022, success 0.924, shortfall/mo 0]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: "On Track"
+  Step5 text: "000100.0% of target reached"
+  Step5 text: "You're on track in 9 of 10 futures"
+  Step5 text: "92% of 1,000 market simulations"
+  Step5 text: "through 2081"
+
+### near-funded: surplus under $1,000  [required 31407, median 0, success 0, shortfall/mo 40.108542982406995]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: (no verdict panel rendered)
+  Step5: …· ≈$0 in 2051Shortfall↓$0Today's $ gap — add $40.108542982406995/mo to close itWithdrawal…
+  Step5: …≈$0 in 2051Shortfall↓$0Today's $ gap — add $40.108542982406995/mo to close itWithdrawal…
+  Step5 text: "add $40.108542982406995/mo to close it"
+  Step5 text: "0000.0% of target reached"
+  Step5 text: "through 2051"
+
+### first-timer: $300 saved, nothing monthly  [required 1256267, median 1233, success 0, shortfall/mo 1602.7666082952665]
+  Step4: …$350k$700k$1.1M$1.4MRetirement10th percentile$0Ka 1-in-10 rough marketsho…
+  Step4 text: "Additional monthly investment needed:$1,603"
+  Step4 text: "Action Required"
+  Step5: …Toward TargetProjected (median, today's $): $589.0681450466188Target: $600,0000.1% of t…
+  Step5: …ble — 1 in 4 outcomes reach retirement above $967.3304940238894 in today's dollars (≈$2,…
+  Step5: …ward TargetProjected (median, today's $): $589.0681450466188Target: $600,0000.1% of t…
+  Step5: …— 1 in 4 outcomes reach retirement above $967.3304940238894 in today's dollars (≈$2,…
+  Step5 text: "add $1,603/mo to close it"
+  Step5 text: "0000.1% of target reached"
+  Step5 text: "You're on track in 0 of 10 futures"
+  Step5 text: "0% of 1,000 market simulations"
+  Step5 text: "through 2051"
+
+### small other income ($10/yr)  [required 1255743, median 1300218, success 0.638, shortfall/mo 0]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: "On Track"
+  Step5: …00$37,688$942,200Pension———Other Income$10$21$523.444482413554Total$18,010$37,709$942,7…
+  Step5: …37,688$942,200Pension———Other Income$10$21$523.444482413554Total$18,010$37,709$942,7…
+  Step5 text: "750100.0% of target reached"
+  Step5 text: "You're on track in 6 of 10 futures"
+  Step5 text: "64% of 1,000 market simulations"
+  Step5 text: "through 2067"
+
+### income fully covers spending, zero savings  [required 0, median 0, success 0, shortfall/mo 0]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: (no verdict panel rendered)
+  Step5 text: "00.0% of target reached"
+  Step5 text: "no investment portfolio required"
+  Step5 text: "through 2051"
+
+### retire this year  [required 600000, median 100000, success 0, shortfall/mo 0]
+  Step4 text: "Additional monthly investment needed:$0"
+  Step4 text: "Action Required"
+  Step5 text: "add $0/mo to close it"
+  Step5 text: "00016.7% of target reached"
+  Step5 text: "You're on track in 0 of 10 futures"
+  Step5 text: "0% of 1,000 market simulations"
+  Step5 text: "through 2029"
+
+### contributions stop this year  [required 1256267, median 411126, success 0.109, shortfall/mo 0]
+  Step4 text: "Additional monthly investment needed:$0"
+  Step4 text: "Action Required"
+  Step5 text: "add $0/mo to close it"
+  Step5 text: "00032.7% of target reached"
+  Step5 text: "You're on track in 1 of 10 futures"
+  Step5 text: "11% of 1,000 market simulations"
+  Step5 text: "through 2054"
+
+### zero portfolio and zero contributions  [required 1256267, median 0, success 0, shortfall/mo 1604.3417192962777]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: (no verdict panel rendered)
+  Step5 text: "add $1,604/mo to close it"
+  Step5 text: "0000.0% of target reached"
+  Step5 text: "through 2051"
+
+### decimals typed (1234.56 everywhere)  [required 775468, median 4470, success 0, shortfall/mo 984.6196810664297]
+  Step4 text: "Additional monthly investment needed:$985"
+  Step4 text: "Action Required"
+  Step5: …4,470 in 2051Shortfall↓$0Today's $ gap — add $984.6196810664297/mo to close itWithdrawal…
+  Step5: …crease3.0%Monthly Contrib.$0Current Portfolio$999.999Inflation Mult.2.09xRetir…
+  Step5: …70 in 2051Shortfall↓$0Today's $ gap — add $984.6196810664297/mo to close itWithdrawal…
+  Step5 text: "add $984.6196810664297/mo to close it"
+  Step5 text: "3680.6% of target reached"
+  Step5 text: "You're on track in 0 of 10 futures"
+  Step5 text: "0% of 1,000 market simulations"
+  Step5 text: "through 2051"
+
+### very large (1e9 portfolio, 1e7/mo spend)  [required 6281333789, median 4111983326, success 0.386, shortfall/mo 2770414.3482695986]
+  Step3: …eded at retirement, in today's buying power≈ $6281.33M in 2051 dollars — the ma…
+  Step3: …ation adjustment (25 yrs @ 3.0% = 2.09×)What $120018K today buys in 2051$251,2…
+  Step3: …le for 25–35 year retirements (Trinity Study)$6281.33MIn today's buying power,…
+  Step3: …oday's buying power, that 2051 target equals $3000.00M — the headline figure ab…
+  Step4: …0412042204320442045204620472048204920502051$0$3000.0M$6000.0M$9000.0M$12000.0M…
+  Step4: …04320442045204620472048204920502051$0$3000.0M$6000.0M$9000.0M$12000.0MRetireme…
+  Step4: …045204620472048204920502051$0$3000.0M$6000.0M$9000.0M$12000.0MRetirement10th p…
+  Step4: …0472048204920502051$0$3000.0M$6000.0M$9000.0M$12000.0MRetirement10th percentile…
+  Step4: ….0M$9000.0M$12000.0MRetirement10th percentile$1524.87Ma 1-in-10 rough marketsho…
+  Step4: …0 rough marketshort of targetMedian (typical)$4111.98Mthe typical outcomeshort…
+  Step4: …typical outcomeshort of target90th percentile$10327.85Ma 1-in-10 strong market✓…
+  Step4 text: "Additional monthly investment needed:$2,770,414"
+  Step4 text: "Action Required"
+  Step5: …u're building toward$0in today's dollars · ≈ $6281.33M in 2051 dollarsNeeds att…
+  Step5: …tay funded through 2058.1 in 4 futures clear $3224.85M — room to spend a little…
+  Step5: …ded band = likely range20262041205620712081$0$1500.0M$3000.0M$4050.0Mretire 20…
+  Step5: …= likely range20262041205620712081$0$1500.0M$3000.0M$4050.0Mretire 2051your n…
+  Step5: …y range20262041205620712081$0$1500.0M$3000.0M$4050.0Mretire 2051your numberTry…
+  Step5: …e detailsRequired Portfolio$0In today's $ · ≈$6281.33M in 2051. Funds $10,001,5…
+  Step5: …o$0Median (typical) outcome, in today's $ · ≈$4111.98M in 2051Shortfall↓$0Today…
+  Step5: …Toward TargetProjected (median, today's $): $1963.91MTarget: $3000.00M65.5% of…
+  Step5: …jected (median, today's $): $1963.91MTarget: $3000.00M65.5% of target reached$1…
+  Step5: …3.91MTarget: $3000.00M65.5% of target reached$1036.09M shortfallNet Worth Proje…
+  Step5: …ble — 1 in 4 outcomes reach retirement above $3224.85M in today's dollars (≈$67…
+  Step5: …irement above $3224.85M in today's dollars (≈$6752.12M in 2051). Amber marks re…
+  Step5 text: "add $2.77M/mo to close it"
+  Step5 text: "65.5% of target reached"
+  Step5 text: "You're on track in 4 of 10 futures"
+  Step5 text: "39% of 1,000 market simulations"
+  Step5 text: "through 2058"
+
+### absurd (1e15)  [required 628133378896264800, median 866843344050265200, success 0.844, shortfall/mo 0]
+  Step3: …eded at retirement, in today's buying power≈ $628133378896.26M in 2051 dollars — the ma…
+  Step3: …ation adjustment (25 yrs @ 3.0% = 2.09×)What $12000000000018K today buys in 2051$25,12…
+  Step3: …le for 25–35 year retirements (Trinity Study)$628133378896.26MIn today's buying power,…
+  Step3: …oday's buying power, that 2051 target equals $300000000000.00M — the headline figure ab…
+  Step4: …0412042204320442045204620472048204920502051$0$400000000000.0M$800000000000.0M$12000000…
+  Step4: …045204620472048204920502051$0$400000000000.0M$800000000000.0M$1200000000000.0M$1600000…
+  Step4: …04920502051$0$400000000000.0M$800000000000.0M$1200000000000.0M$1600000000000.0MRetireme…
+  Step4: …000000000.0M$800000000000.0M$1200000000000.0M$1600000000000.0MRetirement10th percentile…
+  Step4: ….0M$1600000000000.0MRetirement10th percentile$500544704944.32Ma 1-in-10 rough marketsho…
+  Step4: …0 rough marketshort of targetMedian (typical)$866843344050.27Mthe typical outcome✓ clea…
+  Step4: …al outcome✓ clears your number90th percentile$1599087357023.25Ma 1-in-10 strong market✓…
+  Step4 text: (no verdict panel rendered)
+  Step4 text: "On Track"
+  Step5: …u're building toward$0in today's dollars · ≈ $628133378896.26M in 2051 dollarsHealthy z…
+  Step5: …tay funded through 2076.1 in 4 futures clear $571096922880.50M — room to spend a little…
+  Step5: …ded band = likely range20262041205620712081$0$150000000000.0M$300000000000.0M$45000000…
+  Step5: …y range20262041205620712081$0$150000000000.0M$300000000000.0M$450000000000.0M$56509441…
+  Step5: …05620712081$0$150000000000.0M$300000000000.0M$450000000000.0M$565094410392.4Mretire 20…
+  Step5: …0000000000.0M$300000000000.0M$450000000000.0M$565094410392.4Mretire 2051your numberTry…
+  Step5: …e detailsRequired Portfolio$0In today's $ · ≈$628133378896.26M in 2051. Funds $1,000,00…
+  Step5: …o$0Median (typical) outcome, in today's $ · ≈$866843344050.27M in 2051Surplus↑$0Today's…
+  Step5: …Toward TargetProjected (median, today's $): $414009208795.81MTarget: $300000000000.00M…
+  Step5: …median, today's $): $414009208795.81MTarget: $300000000000.00M100.0% of target reached$…
+  Step5: …et: $300000000000.00M100.0% of target reached$114009208795.81M surplusNet Worth Project…
+  Step5: …ble — 1 in 4 outcomes reach retirement above $571096922880.50M in today's dollars (≈$11…
+  Step5 text: "100.0% of target reached"
+  Step5 text: "You're on track in 8 of 10 futures"
+  Step5 text: "84% of 1,000 market simulations"
+  Step5 text: "through 2076"
+
+### 95% success  [required 1256267, median 10757916, success 0.999, shortfall/mo 0]
+  Step4 text: (no verdict panel rendered)
+  Step4 text: "On Track"
+  Step5 text: "000100.0% of target reached"
+  Step5 text: "You're on track in 10 of 10 futures"
+  Step5 text: "100% of 1,000 market simulations"
+  Step5 text: "through 2081"
+
+## Step 2 first slider touch (real Step2_RetirementDesign + real store)
+seeded: store retHousing=1873; slider DOM value=1873 (step 50, max 10000); aria-valuetext=$1,873
+after ONE change event to 1900: store retHousing=1873; flag=true; slider DOM value=1900; aria-valuetext=$1,900; row text="HousingToday: $1,873$1,873same as todayOften steady; drops if you reti"; engine annualRetSpend=26436
+after a SECOND change event to 1950: store retHousing=1950; slider DOM value=1950
+Pattern 1 check, Misc row: "MiscToday: $0$80Usually trends down a little" (store seed basis tech+homeImp+subscriptions+misc = 100; retMisc=80)
+Personal row: "PersonalToday: $250$250same as todayRoughly the same as toda"
+
+## NavigationTabs on a brand-new plan (empty localStorage)
+tabs showing a "Complete" dot: ["tab-d-step1","tab-d-step3","tab-m-step1","tab-m-step3"]
+Step 3 panel on the same blank plan says: "Your number isn't ready yetMap your spending in Step 1, then"
+history.length before/after tab switches: 1; location: http://localhost/
+
+## One wrong-typed value with no error boundary
+set inflation=null while Step 3 is open -> thrown: TypeError: Cannot read properties of null (reading 'toFixed'); uncaught errors reported by React: 0 
+DOM left inside the React root: 0 chars -> ""
+
+## MoneyInput (real component): typed/pasted text -> value sent to onChange -> text shown after blur
+attributes: type=text inputMode=numeric min=null max=null maxLength=null autocomplete=null
+  "$1,234.56" -> 1234.56 -> "1,235"
+  "1,2,3" -> 123 -> "123"
+  "-50" -> 50 -> "50"
+  "(500)" -> 500 -> "500"
+  "1e6" -> 16 -> "16"
+  "1.5k" -> 1.5 -> "2"
+  "１２３４" -> 0 -> ""
+  " 2 500 " -> 2500 -> "2,500"
+  "" -> 0 -> ""
+  "." -> 0 -> ""
+  "1.2.3" -> 1.2 -> "1"
+  "0050" -> 50 -> "50"
+  "007" -> 7 -> "7"
+  "2500.999" -> 2500.999 -> "2,501"
+  ".5" -> 0.5 -> "1"
+  "0.4" -> 0.4 -> "0"
+  "12abc34" -> 1234 -> "1,234"
+  "2,500/mo" -> 2500 -> "2,500"
+  "1 000,50" -> 100050 -> "100,050"
+  "99999999999999999999" -> 100000000000000000000 -> "100,000,000,000,000,000,000"
+  "111111111111…(400 chars)" -> 0 -> ""
+  "3000-3500" -> 30003500 -> "30,003,500"
+  "5%" -> 5 -> "5"
+  precision: typed 1234.56, stored 1234.56, shown on blur "1,235", shown on refocus "1234.56"
+
+## diag_localstorage (node v26.3.0)
+after removing the harness alias: 'localStorage' in globalThis = false; typeof = undefined; window === globalThis: true
+jsdom's own Storage exists on the JSDOM instance: [object Storage]
+after src/test-setup.ts: toString = [object Object]; is jsdom Storage: false; has own getItem (polyfill branch 3): true
+property write then getItem -> null (a real Storage returns "1")
+same on jsdom's real Storage -> "1"
+
+## storage event {key:null} (localStorage.clear() in another tab)
+store after the event: 11 keys (was 63); retYear=undefined; error surfaced: TypeError: Cannot read properties of undefined (reading 'push')
+next write: inputs listeners fired 0 time(s) (0 = listener queue wedged until reload)
+
+## storage event for one key from another tab

@@ -1,0 +1,111 @@
+
+=== C1  monthlyContrib seed includes emergency fund, 529 and life-insurance premiums ===
+seeded           monthlyContrib  2,700 | median    2,591,689 (today's $ 1,237,805) | required 2,198,467 | success 0.828 | shortfall/mo 0 | currentInvest 2,700 totalAllocated 2,300
+retirement-only  monthlyContrib  1,850 | median    1,856,890 (today's $ 886,861) | required 2,198,467 | success 0.613 | shortfall/mo 436 | currentInvest 2,700 totalAllocated 2,300
+ex-hsa           monthlyContrib  1,700 | median    1,726,540 (today's $ 824,605) | required 2,198,467 | success 0.559 | shortfall/mo 603 | currentInvest 2,700 totalAllocated 2,300
+step2-first      monthlyContrib      0 | median      243,986 (today's $ 116,529) | required 2,198,467 | success 0.007 | shortfall/mo 2,496 | currentInvest 2,700 totalAllocated 2,300
+overstatement of contribution: +45.9%; of median portfolio: +39.6% ($734,800 nominal); success 0.828 vs 0.613
+
+=== C2  pension / other income: what the engine does ===
+pension-24k  inflationMult 2.0938 | required 1,884,400 | engine flatIncome (pension x inflationMult) 50,251 | inflatingNet 125,627 | success 0.339
+ss-24k       inflationMult 2.0938 | required 1,884,400 | engine flatIncome (pension x inflationMult) 0 | inflatingNet 75,376 | success 0.447
+pension plan net draw: year 1 75,376, year 25 205,122 (x2.72); an all-CPI-indexed income gives x2.03
+=> pension is indexed at CPI for the 25 years BEFORE retirement (24,000 -> 50,251), then held flat in nominal dollars.
+   UI text 'held flat ... we do NOT inflation-adjust pensions' (Step 3) and 'held flat in today's dollars' (Methodology 02) do not describe this.
+exactly-funded, SS 24k   : required 900,000; true success starting with exactly that: 0.878; portfolio for the SS-plan's success level: see next line
+exactly-funded, pension 24k: required 900,000; true success starting with exactly that: 0.713; portfolio for the SS-plan's success level: see next line
+pension plan needs 1,065,756 for the same 87.8% success the SS plan gets at the shared target 900,000 -> target understated by 15.6%
+
+=== C3  clamps: SS above spending; pension pushes year-1 net need to zero ===
+ss72k>spend60k                     required          0 | medianGap    1,288,711 | Step 5 progress 100% | success 1.000 | p10DepletionYear None | planReady True
+ss18k+pension45k, no savings       required          0 | medianGap            0 | Step 5 progress 0% | success 0.000 | p10DepletionYear 2027 | planReady True
+ss18k+pension45k, 50k saved        required          0 | medianGap       50,000 | Step 5 progress 100% | success 0.000 | p10DepletionYear 2038 | planReady True
+ss18k+pension45k, 200k saved       required          0 | medianGap      200,000 | Step 5 progress 100% | success 0.725 | p10DepletionYear 2048 | planReady True
+ss18k+pension45k, retire in 25y    required          0 | medianGap    1,288,711 | Step 5 progress 100% | success 0.987 | p10DepletionYear None | planReady True
+net draws by year (retire now): first positive in year 4; year 10 9,800; year 25 40,377; 25-year total 411,471
+portfolio actually needed at retirement: 75% success 204,432; 90% success 253,702  (app's 'Required Portfolio': $0)
+
+=== C4  retirement return floor max(4%, 0.85r) ===
+return input 3.0%: accumulation mean 3.00% sigma 16% | retirement mean used 4.00% (0.85r = 2.55%) sigma 10% | $1M/4%/30y success with floor 0.382, without floor 0.162
+return input 3.5%: accumulation mean 3.50% sigma 16% | retirement mean used 4.00% (0.85r = 2.98%) sigma 10% | $1M/4%/30y success with floor 0.382, without floor 0.216
+return input 4.0%: accumulation mean 4.00% sigma 16% | retirement mean used 4.00% (0.85r = 3.40%) sigma 10% | $1M/4%/30y success with floor 0.382, without floor 0.280
+return input 4.7%: accumulation mean 4.70% sigma 16% | retirement mean used 4.00% (0.85r = 4.00%) sigma 10% | $1M/4%/30y success with floor 0.382, without floor 0.381
+return input 5.0%: accumulation mean 5.00% sigma 16% | retirement mean used 4.25% (0.85r = 4.25%) sigma 10% | $1M/4%/30y success with floor 0.429, without floor 0.429
+return input 7.0%: accumulation mean 7.00% sigma 16% | retirement mean used 5.95% (0.85r = 5.95%) sigma 10% | $1M/4%/30y success with floor 0.738, without floor 0.738
+inflation8-return3: required 7,190,899 median 694,919 progress 10% success 0.000 p10DepletionYear 2053 (all finite: True)
+inflation8-return3-funded-now: required 1,500,000 median 1,500,000 progress 100% success 0.046 p10DepletionYear 2041 (all finite: True)
+
+=== C5  bracket cliffs, and target (25x-style) vs Monte Carlo success ===
+14 -> 15 years: rate 0.050 -> 0.045; required 1,758,773 -> 1,954,193 (+11.1%, today's $ +93,333); app success 0.679 -> 0.622
+24 -> 25 years: rate 0.045 -> 0.040; required 1,954,193 -> 2,198,467 (+12.5%, today's $ +116,667); app success 0.389 -> 0.341
+34 -> 35 years: rate 0.040 -> 0.035; required 2,198,467 -> 2,512,534 (+14.3%, today's $ +150,000); app success 0.249 -> 0.225
+
+true success of a plan that starts retirement with EXACTLY the app's required portfolio (no income, 3% inflation):
+duration(rate)   r= 3.0%  r= 5.0%  r= 7.0%  r= 9.0%  r=12.0%
+ 10y (5.0%)      100.0%   100.0%   100.0%   100.0%   100.0%
+ 14y (5.0%)       96.9%    97.5%    99.5%    99.9%   100.0%
+ 15y (4.5%)       97.6%    98.1%    99.6%   100.0%   100.0%
+ 20y (4.5%)       75.5%    78.6%    93.1%    98.5%    99.9%
+ 24y (4.5%)       50.5%    54.8%    80.5%    94.6%    99.7%
+ 25y (4.0%)       61.4%    65.6%    87.8%    97.3%    99.9%
+ 30y (4.0%)       38.3%    42.9%    73.6%    92.7%    99.6%
+ 34y (4.0%)       25.7%    29.8%    62.6%    88.0%    99.3%
+ 35y (3.5%)       37.7%    42.7%    75.5%    94.3%    99.8%
+ 40y (3.5%)       25.5%    29.9%    65.4%    90.6%    99.7%
+ 50y (3.5%)       12.3%    15.6%    49.5%    83.7%    99.3%
+
+app output for plans where the two verdicts disagree:
+funded-but-fragile: 100% of target, 35y, return 4%, inflation 4%   required  1,142,857 | median  1,142,857 (100% of target, gap -0) | app success 0.200 | p10DepletionYear 2046
+funded-but-fragile: 100% of target, 30y, return 5%                 required  1,000,000 | median  1,000,000 (100% of target, gap +0) | app success 0.444 | p10DepletionYear 2046
+short-but-safe: 60% of target, 15y retirement                      required    888,889 | median    533,333 (60% of target, gap -355,556) | app success 0.653 | p10DepletionYear 2039
+short-but-safe: 55% of target, 10y retirement                      required    800,000 | median    440,000 (55% of target, gap -360,000) | app success 0.914 | p10DepletionYear None
+short-but-safe: 70% of target, 24y, return 10%                     required    888,889 | median    622,222 (70% of target, gap -266,667) | app success 0.697 | p10DepletionYear 2045
+
+=== C6  the clock: same inputs on 2026-12-31 and 2027-01-01 ===
+2026 -> 2027: yearsToRet 25 -> 24; required today's$ 1,050,000 -> 1,050,000; median today's$ 615,496 -> 605,441 (-1.6%); success 0.341 -> 0.340; add/mo 1,162 -> 1,255
+2026-defaults2049 -> 2027-defaults2049: yearsToRet 23 -> 22; required today's$ 750,000 -> 750,000; median today's$ 542,831 -> 533,024 (-1.8%); success 0.514 -> 0.487; add/mo 618 -> 685
+2026-near -> 2027-near: yearsToRet 5 -> 4; required today's$ 750,000 -> 750,000; median today's$ 1,205,140 -> 1,146,894 (-4.8%); success 0.971 -> 0.970; add/mo 0 -> 0
+retDuration-0                  yearsToRet 25 yearsContributing 25 rate 0.050 required    1,758,773 projected    1,574,534 median    1,288,349 success 1.000 dep None add/mo 601
+retDuration-1                  yearsToRet 25 yearsContributing 25 rate 0.050 required    1,758,773 projected    1,574,534 median    1,288,369 success 1.000 dep None add/mo 601
+retDuration-60                 yearsToRet 25 yearsContributing 25 rate 0.035 required    2,512,534 projected    1,574,534 median    1,279,041 success 0.110 dep 2060 add/mo 1,575
+retYear-now (yearsToRet 0)     yearsToRet  0 yearsContributing  0 rate 0.040 required    1,050,000 projected      100,000 median      100,000 success 0.000 dep 2029 add/mo 0
+retYear-2024 (past)            yearsToRet  0 yearsContributing  0 rate 0.040 required    1,050,000 projected      100,000 median      100,000 success 0.000 dep 2029 add/mo 0 | netWorthData years [2026, 2025, 2026, 2027] vs mcNetWorthCone years [2026, 2027, 2028, 2029]
+stop-2020 (before now)         yearsToRet 25 yearsContributing  0 rate 0.040 required    2,198,467 projected      542,743 median      406,643 success 0.042 dep 2053 add/mo 0
+stop-now                       yearsToRet 25 yearsContributing  0 rate 0.040 required    2,198,467 projected      542,743 median      406,643 success 0.042 dep 2053 add/mo 0
+stop-2060 (after retirement)   yearsToRet 25 yearsContributing 25 rate 0.040 required    2,198,467 projected    1,574,534 median    1,288,711 success 0.341 dep 2060 add/mo 1,162
+stop-0 (default)               yearsToRet 25 yearsContributing 25 rate 0.040 required    2,198,467 projected    1,574,534 median    1,288,711 success 0.341 dep 2060 add/mo 1,162
+
+=== C7  gap solver: after adding the suggested monthly amount ===
+plan | gap before | suggested add/mo | gap after (share of original gap left) | median/target after | success before -> after | amount that truly closes the median gap (ratio to suggestion)
+reference 25y    |     -909,756 |   1,162 |      92,298 (-10.1%) | 104.2% | 0.341 -> 0.743 | 1,022 (0.88x)
+defaults 2049    |     -408,867 |     618 |      44,526 (-10.9%) | 103.0% | 0.514 -> 0.733 | 496 (0.80x)
+young 40y        |   -1,112,510 |     450 |     168,869 (-15.2%) | 105.8% | 0.340 -> 0.642 | 409 (0.91x)
+late 12y         |     -708,929 |   3,201 |      36,253 (-5.1%) | 103.1% | 0.064 -> 0.808 | 2,982 (0.93x)
+5y to go: no shortfall
+high return 10%  |   -1,925,635 |   1,561 |      95,898 (-5.0%) | 102.3% | 0.449 -> 0.870 | 1,474 (0.94x)
+low return 4%: no shortfall
+stop in 10y      |   -1,364,395 |   2,891 |    -142,033 (10.4%) | 93.5% | 0.173 -> 0.647 | 3,240 (1.12x)
+step-up 8%       |     -888,918 |   1,135 |     836,560 (-94.1%) | 129.6% | 0.446 -> 0.890 | 560 (0.49x)
+from zero 30y    |   -1,154,739 |     987 |     159,926 (-13.8%) | 108.8% | 0.105 -> 0.746 | 873 (0.88x)
+
+=== C8  Step 3 four-row chain vs the displayed result ===
+canonical reference (5,000/mo, 25y): row 03 125,626.68 / row 04 rate 4.0% = 3,140,666.89 ($3.14M) but row 04 displays requiredPortfolio 2,198,466.83 ($2.20M); gap 942,200.07 = SS 18,000 x 2.093778 / 0.04 = 942,200.07 (today's $ 450,000)
+app defaults (retire 2049), 4,000/mo: row 03 94,732.15 / row 04 rate 4.0% = 2,368,303.81 ($2.37M) but row 04 displays requiredPortfolio 1,480,189.88 ($1.48M); gap 888,113.93 = SS 18,000 x 1.973587 / 0.04 = 888,113.93 (today's $ 450,000)
+
+=== C9  the same quantity computed two ways ===
+100/mo: Step 3 'starter habit' starter100FV 78,304 vs Step 4/5 median for the identical $100/mo plan 65,155 (-16.8%); deterministic projected 78,304
+100/mo 40y: Step 3 'starter habit' starter100FV 247,154 vs Step 4/5 median for the identical $100/mo plan 185,314 (-25.0%); deterministic projected 247,154
+monthlyShortfall 618.0382797860863: Step 4 prints '$618/mo' (formatCurrency); Step 5 formatLarge (Step5_Summary.tsx:36-40, value < 1000 -> `$${value}`) prints 'add $618.0382797860863/mo to close it'
+$500/mo, 7%, 30y: TryItDemo / engine convention (end of month) 584,726; CompoundCalculator loop (contribution added BEFORE the month's growth) 588,032 (+0.565%); at 15% (slider max) the factor is +1.171%
+Step 1 percentages: take-home 5,000, fixed 2,500, 401(k) 500, match 250, guilt-free 1,750:
+  bar segments: fixed 50.0% + investing 15.0% + guilt-free 35.0% = 100.0%; ribbon usage totalAllocated/takeHome = 95.0%, 'Unallocated: $250'
+Category 'Today' sums: engine seed misc = tech+homeImp+subscriptions+misc (financialPlan.ts:164); Step 2 misc = tech+homeImp+misc (Step2_RetirementDesign.tsx:45).
+  tech 50 + subscriptions 100 -> engine seeds retMisc = round(150 x 0.8) = 120; Step 2 shows 'Today: $50' and '+140% vs today' (true relation: -20%).
+  engine/Step 2 personal = personal+clothes+gifts+dev; Step 5 chart 'Personal' today = personal+clothes+gifts (Step5_Summary.tsx:234) -> dev omitted.
+  oddsOutOfTen(4%) = 0 of 10;  oddsOutOfTen(5%) = 1 of 10;  oddsOutOfTen(44%) = 4 of 10;  oddsOutOfTen(45%) = 5 of 10;  oddsOutOfTen(65%) = 7 of 10;  oddsOutOfTen(74%) = 7 of 10;  oddsOutOfTen(75%) = 8 of 10;  oddsOutOfTen(85%) = 9 of 10;  oddsOutOfTen(94%) = 9 of 10;  oddsOutOfTen(95%) = 10 of 10;  oddsOutOfTen(99%) = 10 of 10;
+
+=== C10  defaults ===
+return chip 5%: arithmetic mean 5%, sigma 16% -> median compound growth 3.80%; retirement mean 4.25% sigma 10% -> implied bond return for a 60/40 mix 3.12%
+return chip 7%: arithmetic mean 7%, sigma 16% -> median compound growth 5.82%; retirement mean 5.95% sigma 10% -> implied bond return for a 60/40 mix 4.38%
+return chip 9%: arithmetic mean 9%, sigma 16% -> median compound growth 7.84%; retirement mean 7.65% sigma 10% -> implied bond return for a 60/40 mix 5.62%
+retire in 5 years for 45 years: default SS 18,000 is credited from retirement year 1 (no age input exists): required today's$ 1,200,000 vs 1,714,286 without it (difference 514,286); success 0.731 vs 0.471

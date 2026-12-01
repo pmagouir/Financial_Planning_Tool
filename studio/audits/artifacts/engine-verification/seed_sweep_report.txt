@@ -1,0 +1,36 @@
+== port fidelity at the app seed (must be exact) ==
+01-reference-accumulation: EXACT  (median index rule vs conventional median: +0.093%)
+02-defaults-2049: EXACT  (median index rule vs conventional median: +0.039%)
+03-young-saver-40y: EXACT  (median index rule vs conventional median: +0.067%)
+04-late-starter-12y: EXACT  (median index rule vs conventional median: +0.127%)
+05-high-saver-15y-35yr-ret: EXACT  (median index rule vs conventional median: +0.136%)
+06-pension-plan: EXACT  (median index rule vs conventional median: +0.051%)
+07-textbook-1M-4pct-30y: EXACT  (median index rule vs conventional median: 0.000%)
+08-boundary-75: EXACT  (median index rule vs conventional median: 0.000%)
+09-boundary-90: EXACT  (median index rule vs conventional median: 0.000%)
+10-boundary-60: EXACT  (median index rule vs conventional median: 0.000%)
+11-low-return-4pct: EXACT  (median index rule vs conventional median: +0.032%)
+12-high-return-10pct: EXACT  (median index rule vs conventional median: +0.059%)
+13-stop-contrib-early: EXACT  (median index rule vs conventional median: +0.195%)
+14-short-retirement-12y: EXACT  (median index rule vs conventional median: +0.023%)
+15-contrib-only-30y: EXACT  (median index rule vs conventional median: +0.018%)
+exact matches: 15/15
+
+== 200 seeds, N=1,000 each: distribution of the headlines ==
+01-reference-accumulation: app seed success 0.637; over 200 seeds mean 0.6416 sd 1.43pp min 0.608 p5 0.619 p95 0.667 max 0.679
+   zone label counts {"below":200}; "N of 10" counts {"6":116,"7":84}; p10DepletionYear counts {"2066":5,"2067":103,"2068":88,"2069":4}; median sd 2.22%
+08-boundary-75: app seed success 0.735; over 200 seeds mean 0.7476 sd 1.44pp min 0.706 p5 0.726 p95 0.772 max 0.779
+   zone label counts {"healthy":118,"below":82}; "N of 10" counts {"7":82,"8":118}; p10DepletionYear counts {"2050":33,"2051":155,"2052":12}
+09-boundary-90: app seed success 0.89; over 200 seeds mean 0.8983 sd 1.01pp min 0.869 p5 0.881 p95 0.915 max 0.926
+   zone label counts {"above":133,"healthy":67}; "N of 10" counts {"9":200}; p10DepletionYear counts {"2055":8,"2056":104,"null":88}
+10-boundary-60: app seed success 0.593; over 200 seeds mean 0.5983 sd 1.52pp min 0.554 p5 0.573 p95 0.626 max 0.634
+   zone label counts {"fragile":83,"below":117}; "N of 10" counts {"6":200}; p10DepletionYear counts {"2047":27,"2048":169,"2049":4}
+
+== re-sampling jitter: the app seed, one input moved one step at a time ==
+success% vs retDuration (truth can only fall as duration grows): 20:97.6 21:95.4 22:94.6 23:92.0 24:91.2 25:87.6 26:85.8 27:82.8 28:81.0 29:75.7 30:73.5 31:72.1 32:69.1 33:66.9 34:64.4 35:60.6 36:58.8 37:57.6 38:52.9 39:53.0 40:49.9 41:47.5 42:45.9 43:44.2 44:43.0 45:43.6
+steps where a LONGER retirement shows a HIGHER success rate: 2 of 25
+success% vs retYear (reference plan): 2036:6.9 2037:11.0 2038:13.7 2039:17.9 2040:23.3 2041:26.5 2042:30.0 2043:35.9 2044:36.2 2045:46.2 2046:47.0 2047:51.8 2048:53.8 2049:57.8 2050:60.9 2051:63.7 2052:67.6 2053:69.7 2054:71.0 2055:72.9 2056:75.6 2057:76.6 2058:78.8 2059:78.0 2060:83.0 2061:83.7 2062:83.9 2063:87.0 2064:87.4 2065:87.9 2066:88.8
+steps where retiring one year LATER shows a LOWER success rate: 1 of 30
+
+== the normal stream at the app seed (first 200,000 Box-Muller draws) ==
+mean 0.00039 variance 0.99831 skew 0.0004 kurtosis 3.0017 lag-1 autocorrelation -0.00318 P(z<-1.2816) 0.1000 (expect 0.1000) max|z| 4.31

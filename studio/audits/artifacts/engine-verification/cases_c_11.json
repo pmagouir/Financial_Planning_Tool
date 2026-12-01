@@ -1,0 +1,60 @@
+[
+ {
+  "id": "canonical reference (5,000/mo, 25y)",
+  "lite": true,
+  "inputs": {
+   "retHousing": 5000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2051,
+   "retDuration": 25,
+   "inflation": 3.0,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 100000,
+   "monthlyContrib": 1000,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  }
+ },
+ {
+  "id": "app defaults (retire 2049), 4,000/mo",
+  "lite": true,
+  "inputs": {
+   "retHousing": 4000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2049,
+   "retDuration": 25,
+   "inflation": 3.0,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 100000,
+   "monthlyContrib": 1000,
+   "contribIncrease": 3.0,
+   "annualReturn": 7.0,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  }
+ }
+]

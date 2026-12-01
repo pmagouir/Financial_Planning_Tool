@@ -1,0 +1,43 @@
+
+> financial-planning-tool@0.0.1 test
+> vitest run
+
+
+ RUN  v4.1.8 ~/Desktop/Financial_Planning_Tool
+
+(node:51256) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51257) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51255) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/stores/financialPlan.test.ts (34 tests | 1 failed) 947ms
+     × row 3 (persistence): a changed input writes through to localStorage 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/stores/financialPlan.test.ts > errors.md regression suite > row 3 (persistence): a changed input writes through to localStorage
+AssertionError: expected null to be '123456' // Object.is equality
+
+- Expected:
+"123456"
+
++ Received:
+null
+
+ ❯ src/stores/financialPlan.test.ts:102:62
+    100|   it('row 3 (persistence): a changed input writes through to localStor…
+    101|     inputs.setKey('currentPortfolio', 123456);
+    102|     expect(localStorage.getItem('finplan:currentPortfolio')).toBe('123…
+       |                                                              ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 51 passed (52)
+   Start at  17:00:31
+   Duration  1.36s (transform 79ms, setup 59ms, import 63ms, tests 956ms, environment 767ms)
+

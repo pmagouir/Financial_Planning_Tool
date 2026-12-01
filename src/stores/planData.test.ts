@@ -85,7 +85,7 @@ describe('load: corrupted values never stop the store from loading', () => {
 
   it('writes the schema version', async () => {
     await freshStore();
-    expect(localStorage.getItem('finplan:schemaVersion')).toBe('2');
+    expect(localStorage.getItem('finplan:schemaVersion')).toBe('3');
   });
 });
 
@@ -173,7 +173,7 @@ describe('export, import, reset', () => {
     const before = s.inputs.get();
     const text = s.exportPlan();
     const parsed = JSON.parse(text);
-    expect(parsed.schemaVersion).toBe(2);
+    expect(parsed.schemaVersion).toBe(3);
     expect(typeof parsed.exportedAt).toBe('string');
     expect(Object.keys(parsed.inputs)).toHaveLength(Object.keys(before).length);
 
@@ -198,7 +198,7 @@ describe('export, import, reset', () => {
   it.each([
     ['not JSON', 'hello'],
     ['no version', JSON.stringify({ inputs: { rent: 1 } })],
-    ['newer version', JSON.stringify({ schemaVersion: 3, inputs: { rent: 1 } })],
+    ['newer version', JSON.stringify({ schemaVersion: 4, inputs: { rent: 1 } })],
     ['inputs missing', JSON.stringify({ schemaVersion: 1 })],
     ['a bad value', JSON.stringify({ schemaVersion: 1, inputs: { rent: 'abc' } })],
     ['an out-of-range value', JSON.stringify({ schemaVersion: 1, inputs: { annualReturn: 50 } })],
@@ -224,5 +224,18 @@ describe('export, import, reset', () => {
     expect(v.rent).toBe(1200);
     expect(v.pension).toBe(0);
     expect(v.extra).toBeUndefined();
+  });
+
+  it('a version-2 plan imports with the Stage 4.2 keys at their defaults', async () => {
+    const s = await freshStore();
+    const res = s.importPlan(JSON.stringify({ schemaVersion: 2, inputs: { rent: 1500 } }));
+    expect(res).toEqual({ ok: true });
+    const v = s.inputs.get();
+    expect(v.rent).toBe(1500);
+    expect(v.cashSavings).toBe(0);
+    expect(v.incomeVaries).toBe(false);
+    expect(v.cardDebt).toBe(0);
+    expect(v.cardApr).toBe(22.36);
+    expect(v.shortTermGoals).toBe(0);
   });
 });

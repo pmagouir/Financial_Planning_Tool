@@ -113,3 +113,39 @@ export const MULTIPLIER_SOURCES: Record<string, { ratio: number; basis: string }
 
 /** Spending that declines with age (option, off by default): Blanchett (2014), −0.96%/yr real. */
 export const SPENDING_DECLINE_PER_YEAR = 0.01;
+
+/**
+ * Emergency fund (canonical §12, Stage 4.2, FAM-05/06). A guideline: the CFPB says the right
+ * amount depends on the person's situation and gives no months figure (research 03, E12b).
+ * Starter = max($2,000, half a month of essentials); full = 3 months, 6 if income varies.
+ * Sources: Vanguard (2025) emergency-savings study, n = 12,443 (E16b, E16c) and its guide (E15a,
+ * E15b); JPMorgan Chase Institute (2019) cash-buffer study (E14a, E14e); FINRA NFCS 2024 data:
+ * 36% say their income varies (E7j).
+ */
+export const EMERGENCY_FUND = {
+  starterFloor: 2000,
+  starterMonths: 0.5,
+  fullMonths: 3,
+  fullMonthsIncomeVaries: 6,
+  vanguardYear: 2025,
+} as const;
+
+/**
+ * Credit-card APR reference (canonical §12; research 03, F4, E28b). Federal Reserve G.19
+ * Consumer Credit release (November 2026): average APR on accounts assessed interest, August
+ * 2026. Refresh from each release. Stage 4.3 (debt payoff) reuses this figure.
+ */
+export const CARD_APR = {
+  assessedInterestPct: 22.36,
+  allAccountsPct: 21.19,
+  asOf: 'August 2026',
+  source: 'Federal Reserve G.19 Consumer Credit',
+  url: 'https://www.federalreserve.gov/releases/g19/current/',
+} as const;
+
+/**
+ * High-rate debt threshold for the order of operations and the card-debt flag (canonical §12,
+ * FAM-08/09): the low end of the Bogleheads "about 8–10%" band (research 03, F7, F9, E22b, E49a).
+ * Debt at or above this rate is paid down before investing beyond the employer match.
+ */
+export const HIGH_RATE_DEBT_PCT = 8;

@@ -7,6 +7,15 @@ import { Button } from './ui/Button';
 import { CountUp } from './ui/CountUp';
 import { Reveal } from './ui/Reveal';
 import { ResultMoment } from './results/ResultMoment';
+import { ChartDataTable } from './results/ChartDataTable';
+import {
+  formatAxis,
+  formatCurrency,
+  formatLarge,
+  formatMonthly,
+  formatPercent,
+} from './results/format';
+import { successPhrase } from './results/confidence';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ComposedChart,
@@ -18,34 +27,12 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   ReferenceLine,
 } from 'recharts';
 
-// ─── Formatters ────────────────────────────────────────────────────────────────
-
-const formatCurrency = (value: number): string =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
-
-const formatLarge = (value: number): string => {
-  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(2)}M`;
-  if (value >= 1_000) return `$${Math.round(value).toLocaleString('en-US')}`;
-  return `$${value}`;
-};
-
-const formatYAxis = (value: number): string => {
-  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(1)}M`;
-  if (value >= 1_000) return `$${(value / 1_000).toFixed(0)}k`;
-  return `$${value}`;
-};
-
-const formatPercent = (value: number): string => `${value.toFixed(1)}%`;
+// Every figure on this screen is formatted by results/format.ts (QA-R-01): no raw float, NaN or
+// Infinity can reach the page.
 
 // ─── Custom Tooltip for Net Worth Chart ────────────────────────────────────────
 
@@ -95,7 +82,7 @@ function NetWorthTooltip({ active, payload, label, requiredPortfolio }: CustomTo
           textTransform: 'uppercase',
         }}
       >
-        Year {label}
+        Year {label} · future dollars
       </div>
       <div style={{ color: '#f8fafc', fontSize: '18px', fontWeight: 700 }}>
         {formatCurrency(median)}
@@ -112,8 +99,8 @@ function NetWorthTooltip({ active, payload, label, requiredPortfolio }: CustomTo
         </span>
       </div>
       <div style={{ borderTop: '1px solid #1d2a44', paddingTop: '8px', marginTop: '8px' }}>
-        <span style={{ fontSize: '11px', color: '#94a3b8' }}>median vs target: </span>
-        <span style={{ fontSize: '12px', fontWeight: 700, color: isAbove ? '#10b981' : '#ef4444' }}>
+        <span style={{ fontSize: '11px', color: '#94a3b8' }}>median vs your number: </span>
+        <span style={{ fontSize: '12px', fontWeight: 700, color: isAbove ? '#10b981' : '#f87171' }}>
           {isAbove ? '+' : ''}
           {formatCurrency(diff)}
         </span>
@@ -141,37 +128,20 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
 
   const handlePrint = () => window.print();
 
-  // ── Spending breakdown ──
-  const currentHousing = i.rent + i.propTax + i.utilities + i.internet + i.phone;
-  const currentTransport = i.carPayment + i.carIns + i.gas + i.carMaint + i.metro;
-
-  const retSpending = {
-    housing: i.retHousing,
-    transport: i.retTransport,
-    groceries: i.retGroceries,
-    health: i.retHealth,
-    child: i.retChild,
-    ins: i.retIns,
-    debt: i.retDebt,
-    ent: i.retEnt,
-    dining: i.retDining,
-    personal: i.retPersonal,
-    misc: i.retMisc,
-  };
-
-  // Single engine (Pattern 1): annualRetSpend already sums the 11 retirement sliders × 12.
-  // Read it rather than re-summing here, so Step 3 / Step 4 / Step 5 can never disagree.
-  const retMonthlySpend = res.annualRetSpend / 12;
-
+  // Single engine (Pattern 1): the retirement monthly spend and the per-category breakdown come
+  // from the store, so Step 2 / Step 3 / Step 5 can never disagree (errors.md rows 22/32).
+  const retMonthlySpend = res.retirementMonthlySpend;
   const monthlyNeedFuture = retMonthlySpend * res.inflationMult;
 
   // ── Progress toward target ── (uses the MEDIAN projection — the headline number, matching
   // the net-worth chart and success rate; not the deterministic mean. errors.md row 13.)
-  const progressPct = Math.min(
-    100,
-    (res.medianPortfolio / Math.max(1, res.requiredPortfolio)) * 100
-  );
+  // A $0 number is fully reached (QA-R-13).
+  const progressPct =
+    res.requiredPortfolio > 0
+      ? Math.min(100, (res.medianPortfolio / res.requiredPortfolio) * 100)
+      : 100;
   const gapIsPositive = res.medianGap >= 0;
+  const phrase = successPhrase(res.successProbability);
 
   // Today's-dollars view (errors.md row 15): the engine works in nominal future dollars, but the
   // headline figures are ALSO shown in today's purchasing power (÷ inflationMult) so "your number"
@@ -183,13 +153,9 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
   const p75Today = res.p75AtRetirement / inflMult;
 
   // ── Chart data: Monte Carlo net-worth band across the full lifecycle (canonical §10) ──
-  // Honest replacement for the old smooth deterministic line — the band shows the
-  // 10th–90th percentile, so depleting (sequence-of-returns) scenarios are visible.
-  // The outcome distribution is heavily right-skewed: over decades the 90th percentile
-  // compounds into the tens of millions, which dwarfs the median and the depletion downside.
-  // A retirement chart should answer "will it last," so we plot the MEDIAN path + the DOWNSIDE
-  // band (10th percentile → median). The explosive upside is reported in the tooltip + the
-  // success-probability banner, not drawn as a giant area.
+  // We plot the MEDIAN path + the DOWNSIDE line (10th percentile). The explosive upside is
+  // reported in the tooltip and the table, not drawn as a giant area. The engine exposes no
+  // per-year inflation factor, so this chart stays in future dollars and says so in its title.
   const netWorthBand = useMemo(
     () => res.mcNetWorthCone.map((p) => ({ year: p.year, p10: p.p10, p50: p.p50, p90: p.p90 })),
     [res.mcNetWorthCone]
@@ -198,68 +164,36 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
   // Scale to the median + target + downside (the decision-relevant range); the upside runs above.
   const peakMedian = netWorthBand.reduce((m, p) => Math.max(m, p.p50), 0);
   const nwYMax = Math.max(res.requiredPortfolio, peakMedian, 1) * 1.5;
+  const lastBand = netWorthBand[netWorthBand.length - 1];
 
   const retirementYear = i.retYear;
 
-  // ── Spending comparison for grouped bar chart ──
-  const spendingComparison = useMemo(() => {
-    const raw = [
-      {
-        category: 'Housing',
-        current: currentHousing,
-        retirement: retSpending.housing,
-      },
-      {
-        category: 'Transport',
-        current: currentTransport,
-        retirement: retSpending.transport,
-      },
-      {
-        category: 'Food & Household',
-        current: i.groceries + i.household,
-        retirement: retSpending.groceries,
-      },
-      {
-        category: 'Healthcare',
-        current: i.healthIns,
-        retirement: retSpending.health,
-      },
-      {
-        category: 'Entertainment',
-        current: i.ent + i.travel + i.hobbies,
-        retirement: retSpending.ent,
-      },
-      {
-        category: 'Personal',
-        current: i.personal + i.clothes + i.gifts,
-        retirement: retSpending.personal,
-      },
-    ];
-    return raw.filter((d) => d.current > 0 || d.retirement > 0);
-  }, [i, currentHousing, currentTransport, retSpending]);
+  // ── Spending comparison: the engine's per-category breakdown (row 22) ──
+  const spendingComparison = res.categoryBreakdown
+    .map((c) => ({ category: c.label, current: c.todayMonthly, retirement: c.retirementMonthly }))
+    .filter((d) => d.current > 0 || d.retirement > 0);
 
   // ── Key assumptions grid data ──
   const currentYear = new Date().getFullYear();
-  const yearsAway = Math.max(0, retirementYear - currentYear);
+  const yearsAway = res.yearsToRet;
 
   // Zero-target guard (errors.md row 16): with no retirement spend entered, requiredPortfolio is
   // $0 and every headline below collapses to a falsely reassuring "$0 / 100% / Surplus / 100%
-  // success." There is nothing to summarize until the user has set what they'll spend in
-  // retirement — so show a prompt instead of fake good news. `planReady` comes from the engine
-  // (single source, Pattern 1) and is `annualRetSpend > 0`; note requiredPortfolio can legitimately
-  // be $0 when passive income fully covers spending — a real funded state, not an empty one (handled below).
+  // success." `planReady` comes from the engine (single source, Pattern 1). requiredPortfolio can
+  // legitimately be $0 when guaranteed income covers year-one spending; ENG-V-01 then decides
+  // whether that is a funded state or one that erodes (res.incomeCoversOnlyEarlyYears).
   const planReady = res.planReady;
   if (!planReady) {
     return (
       <div className="space-y-8">
         <div className="text-center space-y-2">
-          <h1 className="text-4xl font-bold text-text-primary">Executive Summary</h1>
+          <h2 className="text-4xl font-bold text-text-primary">Executive Summary</h2>
         </div>
         <FintechCard variant="info">
           <div className="mx-auto max-w-xl px-6 py-12 text-center space-y-4" role="status">
-            <h2 className="text-2xl font-semibold text-text-primary">
+            <h3 className="text-2xl font-semibold text-text-primary">
               Your summary isn&apos;t ready yet
-            </h2>
+            </h3>
             <p className="text-base text-text-secondary">
               Add your current spending in <span className="font-semibold text-white">Step 1</span>{' '}
               and design your retirement lifestyle in{' '}
@@ -284,6 +218,16 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
     );
   }
 
+  const netWorthFinding = `The typical (median) path reaches about ${formatLarge(res.medianPortfolio)} at retirement in ${retirementYear} and about ${formatLarge(lastBand?.p50 ?? 0)} by ${lastBand?.year ?? retirementYear}, in future dollars. ${
+    res.p10DepletionYear === null
+      ? `Even a 1-in-10 rough market stays funded through all ${i.retDuration} retirement years.`
+      : `A 1-in-10 rough market runs short around ${res.p10DepletionYear}.`
+  }`;
+  const spendingFinding =
+    res.currentMonthlySpend > 0
+      ? `You plan to spend about ${formatMonthly(retMonthlySpend)} in retirement, against ${formatMonthly(res.currentMonthlySpend)} today, in today's dollars.`
+      : `You plan to spend about ${formatMonthly(retMonthlySpend)} in retirement, in today's dollars. Add your current spending in Step 1 to compare.`;
+
   return (
     <div className="space-y-8 print-container">
       {/* ── Print Button ── */}
@@ -307,11 +251,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
         </Button>
       </div>
 
-      {/* ── Header ── */}
+      {/* ── Header (h2: the app shell owns the view's one h1) ── */}
       <div className="text-center space-y-2">
-        <h1 className="text-4xl font-bold text-text-primary">Executive Summary</h1>
+        <h2 className="text-4xl font-bold text-text-primary">Executive Summary</h2>
         <p className="text-base text-text-secondary">
-          Your complete retirement planning overview — as of {currentYear}
+          Your complete retirement planning overview, as of {currentYear}
         </p>
       </div>
 
@@ -327,24 +271,33 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Required Portfolio */}
         <MetricCard variant="info">
-          <div className="uppercase text-xs tracking-widest text-text-secondary mb-2">
+          <h3 className="uppercase text-xs tracking-widest text-text-secondary mb-2">
             Required Portfolio
-          </div>
+          </h3>
           <div className="text-3xl font-light tracking-tighter text-white leading-none">
             <CountUp value={requiredToday} format={formatLarge} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
             {res.requiredPortfolio === 0 ? (
-              <>
-                Your guaranteed income (Social Security / pension) fully covers your{' '}
-                {formatCurrency(retMonthlySpend)}/mo retirement spending — no investment portfolio
-                required.
-              </>
+              res.incomeCoversOnlyEarlyYears ? (
+                <span style={{ color: '#f59e0b' }}>
+                  <span aria-hidden="true">⚠ </span>
+                  Your guaranteed income covers your {formatMonthly(retMonthlySpend)} spending in
+                  the first years only. Pension and other income stay flat after you retire and lose
+                  buying power, so savings must fill a growing gap. Only {phrase.pct} of simulations
+                  fund all {i.retDuration} years.
+                </span>
+              ) : (
+                <>
+                  Your guaranteed income covers your {formatMonthly(retMonthlySpend)} retirement
+                  spending in {retirementYear}, so the rule of thumb needs no portfolio.
+                </>
+              )
             ) : (
               <>
-                In today&apos;s $ · ≈{formatLarge(res.requiredPortfolio)} in {retirementYear}. Funds{' '}
-                {formatCurrency(retMonthlySpend)}/mo for {i.retDuration} yrs at{' '}
-                {formatPercent(res.withdrawalRate * 100)} — lower spending in Step 2 to lower this.
+                In today&apos;s dollars. About {formatLarge(res.requiredPortfolio)} in{' '}
+                {retirementYear}. Funds {formatMonthly(retMonthlySpend)} for {i.retDuration} years
+                at {formatPercent(res.withdrawalRate * 100)}. Lower spending in Step 2 lowers this.
               </>
             )}
           </div>
@@ -352,49 +305,51 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
 
         {/* Projected Portfolio */}
         <MetricCard variant="success">
-          <div className="uppercase text-xs tracking-widest text-text-secondary mb-2">
+          <h3 className="uppercase text-xs tracking-widest text-text-secondary mb-2">
             Projected Portfolio
-          </div>
+          </h3>
           <div className="text-3xl font-light tracking-tighter text-white leading-none">
             <CountUp value={medianToday} format={formatLarge} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
-            Median (typical) outcome, in today's $ · ≈{formatLarge(res.medianPortfolio)} in{' '}
-            {retirementYear}
+            Median (typical) outcome, in today&apos;s dollars. About{' '}
+            {formatLarge(res.medianPortfolio)} in {retirementYear}.
           </div>
         </MetricCard>
 
         {/* Gap */}
         <MetricCard variant={gapIsPositive ? 'success' : 'warning'}>
-          <div className="uppercase text-xs tracking-widest text-text-secondary mb-2">
-            {gapIsPositive ? 'Surplus' : 'Shortfall'}
-          </div>
+          <h3 className="uppercase text-xs tracking-widest text-text-secondary mb-2">
+            {gapIsPositive ? 'Surplus' : 'Gap to close'}
+          </h3>
           <div
             className="text-3xl font-light tracking-tighter leading-none"
             style={{ color: gapIsPositive ? '#10b981' : '#f59e0b' }}
           >
-            <span style={{ marginRight: '4px', fontSize: '22px' }}>
+            <span aria-hidden="true" style={{ marginRight: '4px', fontSize: '22px' }}>
               {gapIsPositive ? '↑' : '↓'}
             </span>
             <CountUp value={Math.abs(medianGapToday)} format={formatLarge} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
             {gapIsPositive
-              ? "Today's $ buffer above target"
-              : `Today's $ gap — add ${formatLarge(res.monthlyShortfall)}/mo to close it`}
+              ? "Today's dollars above your number."
+              : res.gapClosableByContributions
+                ? `Today's dollars. Investing about ${formatMonthly(res.monthlyShortfall)} more would close it.`
+                : "Today's dollars. Contributions have ended, so spend less in retirement or retire later to close it."}
           </div>
         </MetricCard>
 
         {/* Withdrawal Rate */}
         <MetricCard variant="primary">
-          <div className="uppercase text-xs tracking-widest text-text-secondary mb-2">
+          <h3 className="uppercase text-xs tracking-widest text-text-secondary mb-2">
             Withdrawal Rate
-          </div>
+          </h3>
           <div className="text-3xl font-light tracking-tighter text-white leading-none">
-            <CountUp value={res.withdrawalRate * 100} format={(n) => `${n.toFixed(1)}%`} />
+            <CountUp value={res.withdrawalRate * 100} format={formatPercent} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
-            Trinity Study ({i.retDuration} yr retirement)
+            Based on the Trinity Study ({i.retDuration}-year retirement)
           </div>
         </MetricCard>
       </div>
@@ -406,7 +361,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <div className="text-xs text-text-secondary mb-1">Monthly Need (Today's $)</div>
+            <div className="text-xs text-text-secondary mb-1">Monthly Need (Today&apos;s $)</div>
             <div className="text-2xl font-bold text-text-primary">
               {formatCurrency(retMonthlySpend)}
             </div>
@@ -434,17 +389,18 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
       {/* ── Progress Bar / Gap Indicator ── */}
       <FintechCard variant="info">
         <h3 className="text-sm font-semibold text-text-primary mb-4 uppercase tracking-widest">
-          Progress Toward Target
+          Progress Toward Your Number
         </h3>
 
         {/* Labels above bar */}
-        <div className="flex justify-between text-xs text-text-secondary mb-2">
+        <div className="flex flex-wrap justify-between gap-2 text-xs text-text-secondary mb-2">
           <span>
-            Projected (median, today's $):{' '}
+            Projected (median, today&apos;s $):{' '}
             <span className="text-white font-semibold">{formatLarge(medianToday)}</span>
           </span>
           <span>
-            Target: <span className="text-white font-semibold">{formatLarge(requiredToday)}</span>
+            Your number:{' '}
+            <span className="text-white font-semibold">{formatLarge(requiredToday)}</span>
           </span>
         </div>
 
@@ -467,9 +423,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             style={{
               height: '100%',
               borderRadius: '9999px',
-              background: gapIsPositive
-                ? 'linear-gradient(90deg, #16a34a, #10b981)'
-                : 'linear-gradient(90deg, #2563eb, #3b82f6)',
+              background: gapIsPositive ? '#10b981' : '#3b82f6',
             }}
           />
           {/* Target marker at 100% */}
@@ -482,16 +436,15 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 bottom: 0,
                 width: '2px',
                 backgroundColor: '#ef4444',
-                opacity: 0.8,
               }}
             />
           )}
         </div>
 
         {/* Percentage and gap label below bar */}
-        <div className="flex justify-between items-center mt-2">
+        <div className="flex flex-wrap justify-between items-center gap-2 mt-2">
           <span className="text-xs" style={{ color: gapIsPositive ? '#10b981' : '#60a5fa' }}>
-            {progressPct.toFixed(1)}% of target reached
+            {formatPercent(progressPct)} of target reached
           </span>
           <span
             className="text-sm font-bold"
@@ -499,179 +452,198 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           >
             {gapIsPositive
               ? `${formatLarge(medianGapToday)} surplus`
-              : `${formatLarge(Math.abs(medianGapToday))} shortfall`}
+              : `${formatLarge(Math.abs(medianGapToday))} gap to close`}
           </span>
         </div>
+        <p className="mt-3 text-xs text-text-secondary leading-relaxed">
+          Your odds: {phrase.pct} of simulations fund all {i.retDuration} years ({phrase.odds}). The
+          two figures measure different things. Target reached compares your typical balance at
+          retirement with your number. The odds test whether the money lasts through every year of
+          retirement across 1,000 simulated markets.
+        </p>
       </FintechCard>
 
       {/* ── Net Worth Projection Chart ── */}
       <Reveal>
         <FintechCard variant="info">
-          <h3 className="text-sm font-semibold text-text-primary mb-1 uppercase tracking-widest">
-            Net Worth Projection
-          </h3>
-          <p className="text-xs text-text-secondary mb-6">
-            1,000 Monte Carlo simulations. The solid filled line is the median (typical) path; the
-            dashed line is a <strong>1-in-10 rough market</strong> (the 10th percentile).{' '}
-            {res.p10DepletionYear === null ? (
-              <>Even that rough market stays funded through all {i.retDuration} retirement years.</>
-            ) : (
-              <>
-                Where it touches zero, the weakest scenarios have run out — 9 in 10 outcomes stay
-                funded through {res.p10DepletionYear - 1}.
-              </>
-            )}{' '}
-            The luckiest outcomes run far higher and are left off the chart so the typical path
-            stays readable
-            {p75Today > 0 && (
-              <>
-                {' '}
-                — 1 in 4 outcomes reach retirement above{' '}
-                <span className="font-mono">{formatLarge(p75Today)}</span> in today&apos;s dollars
-                (≈{formatLarge(res.p75AtRetirement)} in {retirementYear})
-              </>
-            )}
-            . Amber marks retirement; red is your target. <strong>Shown in future dollars</strong> —
-            the cards above are in today&apos;s dollars.
-          </p>
+          <figure aria-labelledby="nw-chart-title" aria-describedby="nw-chart-finding">
+            <h3
+              id="nw-chart-title"
+              className="text-sm font-semibold text-text-primary mb-1 uppercase tracking-widest"
+            >
+              Net worth projection, in future dollars
+            </h3>
+            <p id="nw-chart-finding" className="text-sm text-text-primary mb-2">
+              {netWorthFinding}
+            </p>
+            <p className="text-xs text-text-secondary mb-6">
+              1,000 simulations. The filled line is the median (typical) path. The dashed line is a{' '}
+              <strong>1-in-10 rough market</strong> (the 10th percentile); where it touches zero,
+              the weakest outcomes have run out. The luckiest outcomes run far higher and are left
+              off the chart so the typical path stays readable
+              {p75Today > 0 && (
+                <>
+                  . 1 in 4 outcomes reach retirement above about{' '}
+                  <span className="font-mono">{formatLarge(p75Today)}</span> in today&apos;s dollars
+                  (about {formatLarge(res.p75AtRetirement)} in {retirementYear})
+                </>
+              )}
+              . This chart is in future dollars, while the cards above and the lifetime timeline are
+              in today&apos;s dollars.
+            </p>
 
-          <div style={{ height: '420px' }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart
-                data={netWorthBand}
-                margin={{ top: 10, right: 24, left: 10, bottom: 20 }}
-              >
-                <defs>
-                  <linearGradient id="gradientBlue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.6} />
-                    <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="gradientPurple" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.6} />
-                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
+            <div style={{ height: '420px' }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart
+                  data={netWorthBand}
+                  margin={{ top: 24, right: 24, left: 10, bottom: 20 }}
+                >
+                  <defs>
+                    <linearGradient id="gradientBlue" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.6} />
+                      <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
 
-                <CartesianGrid strokeDasharray="3 3" stroke="#101828" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" vertical={false} />
 
-                <XAxis
-                  dataKey="year"
-                  type="number"
-                  domain={['dataMin', 'dataMax']}
-                  allowDuplicatedCategory={false}
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
-                  tickLine={false}
-                  axisLine={{ stroke: '#1d2a44' }}
-                  label={{
-                    value: 'Year',
-                    position: 'insideBottom',
-                    offset: -10,
-                    fill: '#94a3b8',
-                    fontSize: 11,
-                  }}
-                />
+                  <XAxis
+                    dataKey="year"
+                    type="number"
+                    domain={['dataMin', 'dataMax']}
+                    allowDecimals={false}
+                    allowDuplicatedCategory={false}
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    tickLine={false}
+                    axisLine={{ stroke: '#1d2a44' }}
+                    label={{
+                      value: 'Year',
+                      position: 'insideBottom',
+                      offset: -10,
+                      fill: '#94a3b8',
+                      fontSize: 11,
+                    }}
+                  />
 
-                <YAxis
-                  domain={[0, nwYMax]}
-                  allowDataOverflow
-                  tickFormatter={formatYAxis}
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
-                  tickLine={false}
-                  axisLine={false}
-                  width={72}
-                />
+                  <YAxis
+                    domain={[0, nwYMax]}
+                    allowDataOverflow
+                    tickFormatter={formatAxis}
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    tickLine={false}
+                    axisLine={false}
+                    width={72}
+                  />
 
-                <Tooltip content={<NetWorthTooltip requiredPortfolio={res.requiredPortfolio} />} />
+                  <Tooltip
+                    content={<NetWorthTooltip requiredPortfolio={res.requiredPortfolio} />}
+                  />
 
-                <Legend
-                  verticalAlign="top"
-                  align="right"
-                  iconType="circle"
-                  iconSize={10}
-                  wrapperStyle={{ paddingBottom: '16px', fontSize: '12px', color: '#94a3b8' }}
-                  formatter={(value: string) => <span style={{ color: '#cbd5e1' }}>{value}</span>}
-                />
+                  {/* Retirement vertical reference line */}
+                  <ReferenceLine
+                    x={retirementYear}
+                    stroke="#f59e0b"
+                    strokeDasharray="6 4"
+                    strokeWidth={1.5}
+                    label={{
+                      value: 'Retirement',
+                      position: 'top',
+                      fill: '#f59e0b',
+                      fontSize: 11,
+                      fontWeight: 600,
+                    }}
+                  />
 
-                {/* Retirement vertical reference line */}
-                <ReferenceLine
-                  x={retirementYear}
-                  stroke="#f59e0b"
-                  strokeDasharray="6 4"
-                  strokeWidth={1.5}
-                  label={{
-                    value: 'Retirement',
-                    position: 'top',
-                    fill: '#f59e0b',
-                    fontSize: 11,
-                    fontWeight: 600,
-                  }}
-                />
+                  {/* Target portfolio horizontal reference line — label sits inside the plot
+                      so it never clips at the right edge. */}
+                  <ReferenceLine
+                    y={res.requiredPortfolio}
+                    stroke="#ef4444"
+                    strokeDasharray="6 4"
+                    strokeWidth={1.5}
+                    label={{
+                      value: 'Your number',
+                      position: 'insideTopLeft',
+                      fill: '#f87171',
+                      fontSize: 11,
+                      fontWeight: 600,
+                    }}
+                  />
 
-                {/* Target portfolio horizontal reference line */}
-                <ReferenceLine
-                  y={res.requiredPortfolio}
-                  stroke="#ef4444"
-                  strokeDasharray="6 4"
-                  strokeWidth={1.5}
-                  label={{
-                    value: 'Target',
-                    position: 'right',
-                    fill: '#ef4444',
-                    fontSize: 11,
-                    fontWeight: 600,
-                  }}
-                />
-
-                {/* Median (typical) path — single clean filled area + line */}
-                <Area
-                  type="monotone"
-                  dataKey="p50"
-                  stroke="#3b82f6"
-                  strokeWidth={3}
-                  fill="url(#gradientBlue)"
-                  name="Median (typical)"
-                  dot={false}
-                  activeDot={{ r: 5, fill: '#3b82f6', stroke: '#1e40af', strokeWidth: 2 }}
-                  isAnimationActive={tween && !reduce}
-                  animationDuration={400}
-                  animationEasing="ease-out"
-                />
-                {/* 10th-percentile downside floor — dashed line; dips to $0 where weak scenarios deplete */}
-                <Line
-                  type="monotone"
-                  dataKey="p10"
-                  stroke="#cbd5e1"
-                  strokeWidth={2}
-                  strokeDasharray="5 4"
-                  name="1-in-10 rough market"
-                  dot={false}
-                  isAnimationActive={tween && !reduce}
-                  animationDuration={400}
-                  animationEasing="ease-out"
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-
-          {/* Manual phase legend */}
-          <div className="mt-4 flex flex-wrap gap-6 text-xs text-text-secondary">
-            <div className="flex items-center gap-2">
-              <div style={{ width: 20, height: 3, borderRadius: 2, background: '#3b82f6' }} />
-              <span>Median (typical) path</span>
+                  {/* Median (typical) path — single clean filled area + line */}
+                  <Area
+                    type="monotone"
+                    dataKey="p50"
+                    stroke="#3b82f6"
+                    strokeWidth={3}
+                    fill="url(#gradientBlue)"
+                    name="Median (typical)"
+                    dot={false}
+                    activeDot={{ r: 5, fill: '#3b82f6', stroke: '#1e40af', strokeWidth: 2 }}
+                    isAnimationActive={tween && !reduce}
+                    animationDuration={400}
+                    animationEasing="ease-out"
+                  />
+                  {/* 10th-percentile downside floor — dashed line; dips to $0 where weak scenarios deplete */}
+                  <Line
+                    type="monotone"
+                    dataKey="p10"
+                    stroke="#cbd5e1"
+                    strokeWidth={2}
+                    strokeDasharray="5 4"
+                    name="1-in-10 rough market"
+                    dot={false}
+                    isAnimationActive={tween && !reduce}
+                    animationDuration={400}
+                    animationEasing="ease-out"
+                  />
+                </ComposedChart>
+              </ResponsiveContainer>
             </div>
-            <div className="flex items-center gap-2">
-              <div style={{ width: 20, height: 0, borderTop: '2px dashed #cbd5e1' }} />
-              <span>1-in-10 rough market (10th pct)</span>
+
+            {/* Legend (the Recharts legend is not used: it named its icons "[object Object]") */}
+            <div className="mt-4 flex flex-wrap gap-6 text-xs text-text-secondary">
+              <div className="flex items-center gap-2">
+                <div
+                  aria-hidden="true"
+                  style={{ width: 20, height: 3, borderRadius: 2, background: '#3b82f6' }}
+                />
+                <span>Median (typical) path</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  aria-hidden="true"
+                  style={{ width: 20, height: 0, borderTop: '2px dashed #cbd5e1' }}
+                />
+                <span>1-in-10 rough market (10th pct)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  aria-hidden="true"
+                  style={{ width: 20, height: 0, borderTop: '2px dashed #f59e0b' }}
+                />
+                <span>Retirement year</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div
+                  aria-hidden="true"
+                  style={{ width: 20, height: 0, borderTop: '2px dashed #ef4444' }}
+                />
+                <span>Your number</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <div style={{ width: 20, height: 2, background: '#f59e0b' }} />
-              <span>Retirement Date</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div style={{ width: 20, height: 2, background: '#ef4444' }} />
-              <span>Target Portfolio</span>
-            </div>
-          </div>
+
+            <ChartDataTable
+              caption="Net worth by year, future dollars, rounded"
+              columns={['Year', 'Rough market (10th pct)', 'Median', 'Strong market (90th pct)']}
+              rows={netWorthBand.map((d) => [
+                String(d.year),
+                formatLarge(d.p10),
+                formatLarge(d.p50),
+                formatLarge(d.p90),
+              ])}
+            />
+          </figure>
         </FintechCard>
       </Reveal>
 
@@ -679,73 +651,107 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Card A: Spending Comparison Bar Chart */}
         <FintechCard variant="primary">
-          <h3 className="text-sm font-semibold text-text-primary mb-1 uppercase tracking-widest">
-            Now vs. Retirement Spending
-          </h3>
-          <p className="text-xs text-text-secondary mb-5">Your main categories, monthly</p>
-
           {spendingComparison.length > 0 ? (
-            <div style={{ height: `${Math.max(200, spendingComparison.length * 52)}px` }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={spendingComparison}
-                  layout="vertical"
-                  margin={{ top: 0, right: 16, left: 0, bottom: 0 }}
-                  barCategoryGap="28%"
-                  barGap={4}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#101828" horizontal={false} />
-                  <XAxis
-                    type="number"
-                    tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
-                    tick={{ fill: '#94a3b8', fontSize: 10 }}
-                    tickLine={false}
-                    axisLine={{ stroke: '#1d2a44' }}
+            <figure aria-labelledby="spend-chart-title" aria-describedby="spend-chart-finding">
+              <h3
+                id="spend-chart-title"
+                className="text-sm font-semibold text-text-primary mb-1 uppercase tracking-widest"
+              >
+                Now vs. Retirement Spending
+              </h3>
+              <p className="text-xs text-text-secondary mb-2">
+                Monthly, by category, in today&apos;s dollars
+              </p>
+              <p id="spend-chart-finding" className="text-sm text-text-primary mb-4">
+                {spendingFinding}
+              </p>
+              <div className="mb-3 flex flex-wrap gap-5 text-xs" style={{ color: '#cbd5e1' }}>
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    style={{ width: 10, height: 10, borderRadius: 999, background: '#3b82f6' }}
                   />
-                  <YAxis
-                    type="category"
-                    dataKey="category"
-                    tick={{ fill: '#cbd5e1', fontSize: 11 }}
-                    tickLine={false}
-                    axisLine={false}
-                    width={80}
+                  Today
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    style={{ width: 10, height: 10, borderRadius: 999, background: '#8b5cf6' }}
                   />
-                  <Tooltip
-                    formatter={(value, name) => [formatCurrency(Number(value)), name]}
-                    contentStyle={{
-                      backgroundColor: '#0a0f1e',
-                      border: '1px solid #1d2a44',
-                      borderRadius: '8px',
-                      color: '#f8fafc',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Legend
-                    iconType="circle"
-                    iconSize={9}
-                    wrapperStyle={{ fontSize: '11px', color: '#94a3b8', paddingTop: '8px' }}
-                  />
-                  <Bar
-                    dataKey="current"
-                    name="Today"
-                    fill="#3b82f6"
-                    radius={[0, 3, 3, 0]}
-                    maxBarSize={14}
-                  />
-                  <Bar
-                    dataKey="retirement"
-                    name="Retirement"
-                    fill="#8b5cf6"
-                    radius={[0, 3, 3, 0]}
-                    maxBarSize={14}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+                  Retirement
+                </div>
+              </div>
+              <div style={{ height: `${Math.max(200, spendingComparison.length * 52)}px` }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={spendingComparison}
+                    layout="vertical"
+                    margin={{ top: 0, right: 16, left: 0, bottom: 0 }}
+                    barCategoryGap="28%"
+                    barGap={4}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" horizontal={false} />
+                    <XAxis
+                      type="number"
+                      tickFormatter={formatAxis}
+                      tick={{ fill: '#94a3b8', fontSize: 10 }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#1d2a44' }}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="category"
+                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      tickLine={false}
+                      axisLine={false}
+                      width={96}
+                    />
+                    <Tooltip
+                      formatter={(value, name) => [formatCurrency(Number(value)), name]}
+                      contentStyle={{
+                        backgroundColor: '#0a0f1e',
+                        border: '1px solid #1d2a44',
+                        borderRadius: '8px',
+                        color: '#f8fafc',
+                        fontSize: '12px',
+                      }}
+                    />
+                    <Bar
+                      dataKey="current"
+                      name="Today"
+                      fill="#3b82f6"
+                      radius={[0, 3, 3, 0]}
+                      maxBarSize={14}
+                    />
+                    <Bar
+                      dataKey="retirement"
+                      name="Retirement"
+                      fill="#8b5cf6"
+                      radius={[0, 3, 3, 0]}
+                      maxBarSize={14}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <ChartDataTable
+                caption="Monthly spending by category, today's dollars"
+                columns={['Category', 'Today', 'Retirement']}
+                rows={spendingComparison.map((d) => [
+                  d.category,
+                  formatCurrency(d.current),
+                  formatCurrency(d.retirement),
+                ])}
+              />
+            </figure>
           ) : (
-            <div className="flex items-center justify-center h-40 text-text-secondary text-sm">
-              Enter spending data in Step 1 to see comparison
-            </div>
+            <>
+              <h3 className="text-sm font-semibold text-text-primary mb-1 uppercase tracking-widest">
+                Now vs. Retirement Spending
+              </h3>
+              <div className="flex items-center justify-center h-40 text-text-secondary text-sm">
+                Enter spending data in Step 1 to see comparison
+              </div>
+            </>
           )}
         </FintechCard>
 
@@ -773,8 +779,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 key={item.label}
                 style={{
                   padding: '10px 12px',
-                  borderBottom: '1px solid #101828',
-                  borderRight: idx % 2 === 0 ? '1px solid #101828' : 'none',
+                  borderBottom: '1px solid #1d2a44',
+                  borderRight: idx % 2 === 0 ? '1px solid #1d2a44' : 'none',
                   backgroundColor: idx % 4 < 2 ? 'transparent' : 'rgba(255,255,255,0.02)',
                 }}
               >
@@ -793,7 +799,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             Retirement Income Sources
           </h3>
           <p className="text-xs text-text-secondary mb-5">
-            Annual income that reduces portfolio draw — reducing your required portfolio size
+            Annual income that reduces what your portfolio must supply, and so your number
           </p>
 
           <div className="overflow-x-auto">
@@ -804,7 +810,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     Source
                   </th>
                   <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase tracking-wider">
-                    Annual (Today's $)
+                    Annual (Today&apos;s $)
                   </th>
                   <th className="text-right py-3 px-4 text-xs font-semibold text-text-secondary uppercase tracking-wider">
                     Annual ({retirementYear} $)
@@ -826,7 +832,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     <tr
                       key={row.label}
                       style={{
-                        borderBottom: '1px solid #101828',
+                        borderBottom: '1px solid #1d2a44',
                         backgroundColor: idx % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.02)',
                       }}
                     >
@@ -886,11 +892,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           </div>
           <p className="mt-4 text-xs text-text-secondary leading-relaxed">
             How this is treated: Social Security keeps pace with inflation through its
-            cost-of-living adjustment, so it holds its value. Pension and other income are shown at
-            their {retirementYear} value but are not inflation-adjusted after that — most pensions
-            have no cost-of-living raise, so their real spending power erodes through retirement.
-            The success probability above already reflects that erosion; this offset is a
-            simplified, retirement-year snapshot. All figures are pre-tax.
+            cost-of-living adjustment, so it holds its value. Pension and other income grow with
+            inflation until retirement and are shown at their {retirementYear} value. After that
+            they stay flat, because most pensions have no cost-of-living raise, so their buying
+            power erodes through retirement. The success odds above already reflect that erosion.
+            The offset is a simplified, retirement-year snapshot. All figures are pre-tax.
           </p>
         </FintechCard>
       </Reveal>
@@ -907,11 +913,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           lineHeight: '1.6',
         }}
       >
-        These projections are estimates. The success probability and ranges come from 1,000 Monte
-        Carlo simulations that vary market returns each year and account for sequence-of-returns
-        risk, so they are probabilities rather than promises. All figures are pre-tax and do not
-        model taxes or fees. This tool is educational and not personalized financial advice;
-        consider reviewing your plan annually with a Certified Financial Planner (CFP).
+        These projections are estimates. The success odds and ranges come from 1,000 simulations
+        that vary market returns each year and account for sequence-of-returns risk, so they are
+        probabilities rather than promises. All figures are pre-tax and do not model taxes or fees.
+        This tool is educational, not personalized financial advice. Consider reviewing your plan
+        each year, and a Certified Financial Planner (CFP) can help.
       </div>
     </div>
   );

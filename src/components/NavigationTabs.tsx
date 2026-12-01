@@ -1,4 +1,5 @@
-import { useState, useRef, lazy, Suspense } from 'react';
+import { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import type { ComponentType } from 'react';
 import { useStore } from '@nanostores/react';
 import { clsx } from 'clsx';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -20,23 +21,42 @@ import { Step3_YourNumber } from './calculator/Step3_YourNumber';
 import { Resources } from './bonus/Resources';
 import { Methodology } from './Methodology';
 import { Welcome } from './Welcome';
-import { inputs } from '../stores/financialPlan';
+import { inputs, results } from '../stores/financialPlan';
+import { resetPlan } from '../stores/planData';
+import { ErrorBoundary } from './ui/ErrorBoundary';
+import { usePlanData, PlanDataList } from './ui/PlanData';
 
 // Recharts is the heaviest dependency (~370 kB). The four chart-bearing screens are
 // lazy-loaded so Recharts splits into on-demand chunks and the initial load
 // (Welcome / Step 1 / Step 3 / Methodology — none of which chart) stays light.
-const Step2_RetirementDesign = lazy(() =>
+//
+// React.lazy remembers a failed download forever, so each screen can be re-created: "Try again"
+// on the error boundary calls resetLazyScreens() and the next render downloads the chunk afresh.
+function retryableLazy<P extends object>(loader: () => Promise<{ default: ComponentType<P> }>) {
+  let Loaded = lazy(loader);
+  function Screen(props: P) {
+    return <Loaded {...props} />;
+  }
+  return { Screen, reset: () => (Loaded = lazy(loader)) };
+}
+
+const step2 = retryableLazy<{ onNext?: () => void }>(() =>
   import('./Step2_RetirementDesign').then((m) => ({ default: m.Step2_RetirementDesign }))
 );
-const Step4_InvestmentPath = lazy(() =>
+const step4 = retryableLazy<{ onNext?: () => void }>(() =>
   import('./Step4_InvestmentPath').then((m) => ({ default: m.Step4_InvestmentPath }))
 );
-const Step5_Summary = lazy(() =>
+const step5 = retryableLazy<{ onEditPlan?: () => void }>(() =>
   import('./Step5_Summary').then((m) => ({ default: m.Step5_Summary }))
 );
-const CompoundCalculator = lazy(() =>
+const compound = retryableLazy<object>(() =>
   import('./bonus/CompoundCalculator').then((m) => ({ default: m.CompoundCalculator }))
 );
+const Step2_RetirementDesign = step2.Screen;
+const Step4_InvestmentPath = step4.Screen;
+const Step5_Summary = step5.Screen;
+const CompoundCalculator = compound.Screen;
+const resetLazyScreens = () => [step2, step4, step5, compound].forEach((s) => s.reset());
 
 type TabId =
   | 'welcome'
@@ -101,11 +121,40 @@ const getPageTitle = (tabId: TabId): string => {
 
 export function NavigationTabs() {
   const [activeTab, setActiveTab] = useState<TabId>('welcome');
+  // Bumped by the error boundary's "Try again" so the failed view mounts fresh.
+  const [attempt, setAttempt] = useState(0);
   // Mobile-only overflow menu: the bottom nav holds the 6 core steps, so the bonus pages
   // (which the desktop sidebar lists) reach the phone through this header menu instead.
   const [menuOpen, setMenuOpen] = useState(false);
   const i = useStore(inputs);
+  const res = useStore(results);
   const reduceMotion = useReducedMotion();
+  const planData = usePlanData();
+
+  // Completion dots depend on saved values the server cannot see, so they render after mount
+  // (no hydration mismatch for a returning user — QA-R-25).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  // Focus management (WCAG 2.4.3): when a step is chosen, focus moves to the view's one h1 in the
+  // banner. Arrow keys inside the tablist keep focus on the tabs (APG). The page is not scrolled
+  // to the top (HSE-49).
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const focusHeadingNext = useRef(false);
+  useEffect(() => {
+    if (!focusHeadingNext.current) return;
+    focusHeadingNext.current = false;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [activeTab]);
+
+  const goTo = (id: TabId) => {
+    focusHeadingNext.current = true;
+    setActiveTab(id);
+    if (id === activeTab) {
+      focusHeadingNext.current = false;
+      headingRef.current?.focus({ preventScroll: true });
+    }
+  };
 
   // Roving-tabindex focus targets per surface (desktop sidebar / mobile bar).
   const desktopTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -117,7 +166,7 @@ export function NavigationTabs() {
   const handleNext = () => {
     const currentIndex = navOrder.indexOf(activeTab);
     if (currentIndex !== -1 && currentIndex < navOrder.length - 1) {
-      setActiveTab(navOrder[currentIndex + 1]);
+      goTo(navOrder[currentIndex + 1]);
     }
   };
 
@@ -144,10 +193,12 @@ export function NavigationTabs() {
     refs.current[nextId]?.focus();
   };
 
-  const step1Complete = i.takeHomePay > 0;
-  const step2Complete = i.hasModifiedRetirement === true || i.retHousing > 0;
-  const step3Complete = i.retYear > 0 && i.retDuration > 0;
-  const step4Complete = i.currentPortfolio > 0 || i.monthlyContrib > 0;
+  // Truthful completion (QA-R-10): a step is complete only when its own inputs are entered, so a
+  // blank plan shows no dots.
+  const step1Complete = mounted && i.takeHomePay > 0 && res.currentMonthlySpend > 0;
+  const step2Complete = mounted && res.planReady;
+  const step3Complete = mounted && res.planReady;
+  const step4Complete = mounted && (i.monthlyContrib > 0 || i.currentPortfolio > 0);
 
   const getCompletionDot = (tabId: TabId): boolean => {
     switch (tabId) {
@@ -173,11 +224,11 @@ export function NavigationTabs() {
       case 'step2':
         return <Step2_RetirementDesign onNext={handleNext} />;
       case 'step3':
-        return <Step3_YourNumber onNext={handleNext} onEditPlan={() => setActiveTab('step1')} />;
+        return <Step3_YourNumber onNext={handleNext} onEditPlan={() => goTo('step1')} />;
       case 'step4':
         return <Step4_InvestmentPath onNext={handleNext} />;
       case 'summary':
-        return <Step5_Summary onEditPlan={() => setActiveTab('step1')} />;
+        return <Step5_Summary onEditPlan={() => goTo('step1')} />;
       case 'compound':
         return <CompoundCalculator />;
       case 'resources':
@@ -213,10 +264,11 @@ export function NavigationTabs() {
         {/* ── Left Sidebar (desktop) ────────────────────────────────────────── */}
         <aside className="nav-sidebar w-64 flex-shrink-0 border-r border-white/5 bg-background-paper/30 backdrop-blur-md print:hidden">
           <nav aria-label="Primary" className="sticky top-0 h-screen overflow-y-auto p-6">
+            {/* App name, not a heading: each view's one h1 is the step name in the banner. */}
             <div className="mb-8 pb-6 border-b border-white/5">
-              <h2 className="text-lg font-semibold text-text-primary tracking-tight">
+              <p className="text-lg font-semibold text-text-primary tracking-tight">
                 Retirement Navigator
-              </h2>
+              </p>
             </div>
 
             <div
@@ -250,15 +302,16 @@ export function NavigationTabs() {
                     ref={(el) => {
                       desktopTabRefs.current[tab.id] = el;
                     }}
-                    onClick={() => setActiveTab(tab.id as TabId)}
+                    onClick={() => goTo(tab.id as TabId)}
                     onKeyDown={(e) =>
                       handleTablistKeyDown(e, desktopTabOrder, 'vertical', desktopTabRefs)
                     }
                     className={clsx(
                       'w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 relative group',
+                      // Active label #60a5fa on its blue tint is 5.74:1 (was #3b82f6, 3.97:1).
                       isActive
-                        ? 'bg-accent-primary/20 text-accent-primary'
-                        : 'text-text-secondary hover:text-accent-primary'
+                        ? 'bg-accent-primary/20 text-accent-primary-text'
+                        : 'text-text-secondary hover:text-accent-primary-text'
                     )}
                   >
                     {tab.icon && (
@@ -294,6 +347,10 @@ export function NavigationTabs() {
                 );
               })}
             </div>
+
+            <div className="mt-8 pt-6 border-t border-white/5">
+              <PlanDataList controls={planData} />
+            </div>
           </nav>
         </aside>
 
@@ -301,7 +358,11 @@ export function NavigationTabs() {
         <main className="flex-1 min-w-0">
           <header className="main-top-header sticky top-0 z-10 border-b border-white/5 bg-background/50 backdrop-blur-sm print:hidden">
             <div className="px-8 py-4 max-w-6xl mx-auto flex items-center justify-between gap-3">
-              <h1 className="text-3xl font-light text-white tracking-tight truncate min-w-0">
+              <h1
+                ref={headingRef}
+                tabIndex={-1}
+                className="text-3xl font-light text-white tracking-tight truncate min-w-0 focus:outline-none"
+              >
                 {getPageTitle(activeTab)}
               </h1>
 
@@ -341,18 +402,37 @@ export function NavigationTabs() {
                           type="button"
                           role="menuitem"
                           onClick={() => {
-                            setActiveTab(tab.id as TabId);
                             setMenuOpen(false);
+                            goTo(tab.id as TabId);
                           }}
                           className={clsx(
                             'w-full flex items-center gap-3 px-4 py-3 text-sm text-left transition-colors',
                             activeTab === tab.id
-                              ? 'bg-accent-primary/15 text-accent-primary'
-                              : 'text-text-secondary hover:bg-white/5 hover:text-accent-primary'
+                              ? 'bg-accent-primary/15 text-accent-primary-text'
+                              : 'text-text-secondary hover:bg-white/5 hover:text-accent-primary-text'
                           )}
                         >
                           {tab.icon && <tab.icon size={17} strokeWidth={1.75} aria-hidden="true" />}
                           <span>{tab.label.replace('Bonus: ', '')}</span>
+                        </button>
+                      ))}
+                      <div role="separator" className="border-t border-white/10" />
+                      {[
+                        { label: 'Export my plan', run: planData.exportFile },
+                        { label: 'Import a plan', run: planData.chooseImportFile },
+                        { label: 'Delete all my data', run: planData.requestDelete },
+                      ].map((action) => (
+                        <button
+                          key={action.label}
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setMenuOpen(false);
+                            action.run();
+                          }}
+                          className="w-full px-4 py-3 text-sm text-left text-text-secondary transition-colors hover:bg-white/5 hover:text-text-primary"
+                        >
+                          {action.label}
                         </button>
                       ))}
                     </div>
@@ -363,12 +443,14 @@ export function NavigationTabs() {
           </header>
 
           <div className="main-content-area relative min-h-[calc(100vh-72px)] p-8">
+            <div className="max-w-6xl mx-auto">{planData.notice}</div>
+            {/* No tabIndex on the panel: an invisible focus stop helped no one. Focus moves to the
+                banner h1 on a step change instead. */}
             <div
               id="tabpanel-main"
               role="tabpanel"
               aria-labelledby={`tab-d-${activeTab}`}
-              tabIndex={0}
-              className="max-w-6xl mx-auto focus:outline-none"
+              className="max-w-6xl mx-auto"
             >
               {/* Transform-only, no exit-wait (errors.md row 10): the new tab mounts immediately at
                   full opacity and slides 16px into place. Content is never invisible and never blocked
@@ -379,20 +461,37 @@ export function NavigationTabs() {
                 animate={{ x: 0 }}
                 transition={reduceMotion ? { duration: 0 } : { duration: 0.25, ease: 'easeOut' }}
               >
-                <Suspense
-                  fallback={
-                    <div className="py-20 text-center text-sm text-text-secondary" role="status">
-                      Loading…
-                    </div>
-                  }
+                {/* One boundary per view and attempt: a render error or a failed chunk download
+                    shows a recover screen while the navigation stays usable (QA-R-04). */}
+                <ErrorBoundary
+                  key={`${activeTab}:${attempt}`}
+                  onRetry={() => {
+                    resetLazyScreens();
+                    setAttempt((a) => a + 1);
+                  }}
+                  onResetPlan={() => {
+                    resetPlan();
+                    resetLazyScreens();
+                    setAttempt((a) => a + 1);
+                  }}
                 >
-                  {renderContent()}
-                </Suspense>
+                  <Suspense
+                    fallback={
+                      <div className="py-20 text-center text-sm text-text-secondary" role="status">
+                        Loading…
+                      </div>
+                    }
+                  >
+                    {renderContent()}
+                  </Suspense>
+                </ErrorBoundary>
               </motion.div>
             </div>
           </div>
         </main>
       </div>
+
+      {planData.hidden}
 
       {/* ── Mobile Bottom Nav (≤639px) ─────────────────────────────────────── */}
       <div
@@ -431,7 +530,7 @@ export function NavigationTabs() {
               ref={(el) => {
                 mobileTabRefs.current[tab.id] = el;
               }}
-              onClick={() => setActiveTab(tab.id as TabId)}
+              onClick={() => goTo(tab.id as TabId)}
               onKeyDown={(e) =>
                 handleTablistKeyDown(e, mobileTabOrder, 'horizontal', mobileTabRefs)
               }

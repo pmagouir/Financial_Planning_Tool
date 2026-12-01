@@ -6,6 +6,7 @@ import { Button } from '../ui/Button';
 import { RangeSlider } from '../ui/RangeSlider';
 import { CountUp } from '../ui/CountUp';
 import { useMemo } from 'react';
+import { formatCurrency, formatLarge, formatPercent } from '../results/format';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -14,44 +15,29 @@ interface Step3Props {
   onEditPlan?: () => void;
 }
 
-// Compact number formatter: $1.25M, $850K, etc.
-function formatLarge(value: number): string {
-  if (value >= 1_000_000) {
-    return `$${(value / 1_000_000).toFixed(2)}M`;
-  }
-  if (value >= 1_000) {
-    return `$${(value / 1_000).toFixed(0)}K`;
-  }
-  return `$${value.toFixed(0)}`;
-}
-
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
-function formatPercent(value: number): string {
-  return `${(value * 100).toFixed(1)}%`;
-}
-
 export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
   const i = useStore(inputs);
   const res = useStore(results);
 
   // Read the single engine (Pattern 1): annualRetSpend is the 11 retirement sliders × 12.
   // Don't re-sum them here — Step 4 and Step 5 read this same store value, so they can't drift.
-  const monthlyNeedToday = res.annualRetSpend / 12;
+  const monthlyNeedToday = res.retirementMonthlySpend;
 
+  // Bracket copy matches the engine's brackets exactly (canonical §1): 35+, 25–34, 15–24, under 15.
   const withdrawalRateExplanation = useMemo(() => {
-    if (i.retDuration >= 35) return 'Extra conservative rate for retirements lasting 35+ years';
-    if (i.retDuration >= 25) return 'Standard 4% rule for 25–35 year retirements (Trinity Study)';
-    if (i.retDuration >= 15) return 'Aggressive rate for shorter 15–25 year retirements';
-    return 'Short duration rate for retirements under 15 years';
-  }, [i.retDuration]);
+    if (i.withdrawalRate > 0) return 'Your custom withdrawal rate';
+    if (i.retDuration >= 35) return 'A lower rate for retirements of 35 years or more';
+    if (i.retDuration >= 25) return 'The 4% rule, for retirements of 25–34 years (Trinity Study)';
+    if (i.retDuration >= 15) return 'A higher rate for shorter retirements of 15–24 years';
+    return 'The highest rate, for retirements under 15 years';
+  }, [i.retDuration, i.withdrawalRate]);
+
+  // Chain terms (ENG-V-02). Guaranteed income is shown at its {retYear} value: the inputs are in
+  // today's dollars and the engine grows all three by the same inflation factor to the retirement
+  // year. Both terms come straight from the engine (futureIncome, netNeed) — Pattern 1 —
+  // so the last two rows follow arithmetically from the rows above them.
+  const guaranteedIncomeAtRetirement = res.futureIncome;
+  const netAnnualNeed = res.netNeed;
 
   const hasRetirementData = res.planReady; // single engine predicate (Pattern 1), = annualRetSpend > 0
 
@@ -63,8 +49,9 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
   // the figure is stable and relatable, with the nominal shown beside it. Step 4/5 already do this.
   const requiredToday = res.requiredPortfolio / (res.inflationMult || 1);
   // What the $100/mo starter habit adds up to in raw contributions (display arithmetic only —
-  // the FV itself comes from the engine: res.starter100FV).
+  // the FV itself comes from the engine: res.starter100FV). Today's dollars lead (row 15).
   const starterContrib = 100 * 12 * res.yearsToRet;
+  const starterToday = res.starter100FV / (res.inflationMult || 1);
 
   return (
     <div className="space-y-8">
@@ -162,13 +149,57 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 position: 'relative',
                 fontSize: '0.8rem',
                 color: '#94a3b8',
-                marginBottom: '32px',
+                marginBottom: res.requiredPortfolio === 0 ? '16px' : '32px',
                 fontVariantNumeric: 'tabular-nums',
               }}
             >
-              ≈ <span className="font-mono">{formatLarge(res.requiredPortfolio)}</span> in{' '}
-              {i.retYear} dollars — the math below builds that future figure
+              About <span className="font-mono">{formatLarge(res.requiredPortfolio)}</span> in{' '}
+              {i.retYear} dollars. The math below builds that future figure.
             </div>
+
+            {/* A $0 number from guaranteed income (ENG-V-01): say what it covers, and warn when
+                flat pension or other income loses buying power and the plan still fails often. */}
+            {res.requiredPortfolio === 0 && (
+              <p
+                className="mx-auto max-w-xl text-sm leading-relaxed"
+                style={{
+                  position: 'relative',
+                  marginBottom: '32px',
+                  padding: '12px 16px',
+                  borderRadius: '10px',
+                  textAlign: 'left',
+                  color: res.incomeCoversOnlyEarlyYears ? '#fbbf24' : '#cbd5e1',
+                  background: res.incomeCoversOnlyEarlyYears
+                    ? 'rgba(245,158,11,0.08)'
+                    : 'rgba(255,255,255,0.03)',
+                  border: res.incomeCoversOnlyEarlyYears
+                    ? '1px solid rgba(245,158,11,0.3)'
+                    : '1px solid rgba(255,255,255,0.08)',
+                }}
+              >
+                {res.incomeCoversOnlyEarlyYears ? (
+                  <>
+                    <span aria-hidden="true">⚠ </span>
+                    Your guaranteed income covers the first years of retirement. Your pension and
+                    other income stay flat after you retire, so they lose buying power each year and
+                    savings must fill a growing gap. See Step 4 for the odds your savings last.
+                  </>
+                ) : (
+                  <>
+                    Your guaranteed income covers your planned spending in {i.retYear}, so the rule
+                    of thumb needs no portfolio. Step 4 shows how the plan holds up year by year.
+                  </>
+                )}
+              </p>
+            )}
+
+            {/* One polite live summary for screen readers (spec item 12). */}
+            <p role="status" aria-live="polite" className="sr-only">
+              {`Your number is about ${formatLarge(requiredToday)} in today's dollars, about ${formatLarge(res.requiredPortfolio)} in ${i.retYear} dollars, at a ${formatPercent(res.withdrawalRate * 100)} withdrawal rate.`}
+              {res.incomeCoversOnlyEarlyYears
+                ? ' Your guaranteed income covers only the first years of retirement.'
+                : ''}
+            </p>
 
             {/* Trio of key stats — stacks on phones, inline strip ≥860px (where 3-up reliably
                 fits even with the desktop sidebar eating width). Scoped <style> below. */}
@@ -195,7 +226,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             >
               {[
                 { label: 'Monthly in retirement', value: formatCurrency(monthlyNeedToday) },
-                { label: 'Withdrawal rate', value: formatPercent(res.withdrawalRate) },
+                { label: 'Withdrawal rate', value: formatPercent(res.withdrawalRate * 100) },
                 { label: 'Years to grow', value: `${res.yearsToRet} yrs` },
               ].map((stat, idx) => (
                 <div
@@ -237,20 +268,20 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
 
           {/* ── How to read this number — anti-paralysis framing (feedback round 1) ── */}
           <FintechCard variant="success">
-            <h3 className="text-lg font-semibold text-text-primary mb-3">
+            <h2 className="text-lg font-semibold text-text-primary mb-3">
               How to read this number
-            </h3>
+            </h2>
             <p className="text-sm text-text-secondary leading-relaxed">
               A first look at your number is usually startling. It funds {i.retDuration} years of
-              living, so it will always dwarf a monthly budget — a big result here is normal, and it
+              living, so it will always dwarf a monthly budget. A big result here is normal, and it
               says nothing about how you&apos;re doing today.
             </p>
             <p className="text-sm text-text-secondary leading-relaxed mt-3">
               Treat it as a planning estimate, in motion: built from your Step 2 lifestyle,{' '}
-              {i.inflation.toFixed(1)}% inflation, and the {formatPercent(res.withdrawalRate)}{' '}
-              withdrawal rate, it recalculates the instant you adjust anything on this page and will
-              keep shifting as your life changes. Revisit it once a year; the estimate sharpens as
-              retirement gets closer.
+              {formatPercent(i.inflation)} inflation, and the{' '}
+              {formatPercent(res.withdrawalRate * 100)} withdrawal rate, it recalculates the instant
+              you adjust anything on this page and will keep shifting as your life changes. Revisit
+              it once a year; the estimate sharpens as retirement gets closer.
             </p>
 
             {res.yearsToRet >= 5 && (
@@ -270,12 +301,16 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 <p className="text-sm leading-relaxed" style={{ color: '#94a3b8' }}>
                   $100 a month, started now, grows to about{' '}
                   <span className="font-mono font-bold" style={{ color: '#34d399' }}>
-                    {formatLarge(res.starter100FV)}
+                    {formatLarge(starterToday)}
                   </span>{' '}
-                  by {i.retYear} at your {i.annualReturn.toFixed(1)}% return assumption. You&apos;d
-                  put in <span className="font-mono">{formatCurrency(starterContrib)}</span>; growth
-                  supplies the rest. Early dollars get the most time to work, so the habit matters
-                  more than the amount — start the trickle now, scale it as income grows.
+                  in today&apos;s dollars by {i.retYear} (about{' '}
+                  <span className="font-mono">{formatLarge(res.starter100FV)}</span> in {i.retYear}{' '}
+                  dollars), if it earned a steady {formatPercent(i.annualReturn)} every year.
+                  You&apos;d put in{' '}
+                  <span className="font-mono">{formatCurrency(starterContrib)}</span> over{' '}
+                  {res.yearsToRet} years, and growth supplies the rest. Real returns vary, so Step 4
+                  shows a range. Early dollars get the most time to work, so the habit matters more
+                  than the amount. Start small now and scale it as income grows.
                 </p>
               </div>
             )}
@@ -304,8 +339,8 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             </div>
 
             <p className="text-xs text-text-secondary italic mt-4">
-              Every figure here is an estimate built on the assumptions below — withdrawal rate per
-              the Trinity Study (Bengen 1994).
+              Every figure here is an estimate built on the assumptions below. The withdrawal rate
+              is based on the Trinity Study (Bengen, 1994; Cooley et al., 1998).
             </p>
           </FintechCard>
 
@@ -314,7 +349,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             <div className="text-center mb-4">
               <h2 className="text-xl font-semibold text-white">How we calculated this</h2>
               <p style={{ fontSize: '0.875rem', color: '#94a3b8' }}>
-                Every number is traceable. Here's the exact chain.
+                Every number is traceable. Here is the chain, rounded to whole dollars.
               </p>
             </div>
 
@@ -341,13 +376,24 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 },
                 {
                   step: '03',
-                  label: `× Inflation adjustment (${res.yearsToRet} yrs @ ${i.inflation.toFixed(1)}% = ${res.inflationMult.toFixed(2)}×)`,
+                  label: `× Inflation adjustment (${res.yearsToRet} yrs at ${formatPercent(i.inflation)} = ${res.inflationMult.toFixed(2)}×)`,
                   value: formatCurrency(res.futureAnnualNeed),
-                  note: `What $${(res.annualRetSpend / 1000).toFixed(0)}K today buys in ${i.retYear}`,
+                  note: `What ${formatCurrency(res.annualRetSpend)} a year of today's spending costs in ${i.retYear}`,
                 },
                 {
                   step: '04',
-                  label: `÷ ${formatPercent(res.withdrawalRate)} withdrawal rate = ${multiplierLabel}× multiplier`,
+                  label: `− Guaranteed income in ${i.retYear} (Social Security, pension, other): ${formatCurrency(guaranteedIncomeAtRetirement)} a year`,
+                  value: formatCurrency(netAnnualNeed),
+                  note:
+                    res.futureIncome === 0
+                      ? 'No guaranteed income entered below, so your portfolio supplies all of it'
+                      : netAnnualNeed === 0
+                        ? `Your income covers ${i.retYear} spending, so your portfolio supplies $0 in the first year`
+                        : `What your portfolio supplies in the first year of retirement. Income is entered in today's dollars and grown to ${i.retYear}.`,
+                },
+                {
+                  step: '05',
+                  label: `÷ ${formatPercent(res.withdrawalRate * 100)} withdrawal rate = ${multiplierLabel}× multiplier`,
                   value: formatLarge(res.requiredPortfolio),
                   note: withdrawalRateExplanation,
                   isResult: true,
@@ -474,7 +520,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
 
           {/* ── Parameters ──────────────────────────────────────────────────────── */}
           <FintechCard variant="info">
-            <h3 className="text-lg font-semibold text-text-primary mb-6">Retirement Parameters</h3>
+            <h2 className="text-lg font-semibold text-text-primary mb-6">Retirement Parameters</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <RangeSlider
                 label="Retirement Year"
@@ -498,19 +544,19 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               />
               <MoneyInput
                 label="Annual Social Security"
-                helperText="Today's dollars. Grows with inflation (COLA); shown pre-tax."
+                helperText="Today's dollars, before tax. It grows with inflation before and during retirement (cost-of-living adjustment)."
                 value={i.socialSecurity}
                 onChange={(value) => inputs.setKey('socialSecurity', value)}
               />
               <MoneyInput
                 label="Annual Pension"
-                helperText="Today's dollars. Held flat — we do NOT inflation-adjust pensions, a conservative choice since most private pensions have no COLA."
+                helperText={`Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise, as most private pensions do.`}
                 value={i.pension}
                 onChange={(value) => inputs.setKey('pension', value)}
               />
               <MoneyInput
                 label="Other Annual Income"
-                helperText="Today's dollars. Held flat (no inflation adjustment) — conservative."
+                helperText={`Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise.`}
                 value={i.otherIncome}
                 onChange={(value) => inputs.setKey('otherIncome', value)}
               />
@@ -521,7 +567,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 min={0}
                 max={8}
                 step={0.1}
-                formatValue={(val) => `${val.toFixed(1)}%`}
+                formatValue={(val) => formatPercent(val)}
                 helperText="Average annual inflation rate (default: 3%)"
               />
             </div>
@@ -535,7 +581,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 min={2.5}
                 max={6.0}
                 step={0.1}
-                formatValue={(val) => `${val.toFixed(1)}%`}
+                formatValue={(val) => formatPercent(val)}
                 helperText={
                   i.withdrawalRate > 0
                     ? 'Custom withdrawal rate (overrides auto-calculation)'

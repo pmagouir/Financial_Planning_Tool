@@ -1,0 +1,345 @@
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { inputs, results } from './stores/financialPlan';
+import { resetPlan } from './stores/planData';
+import { NavigationTabs } from './components/NavigationTabs';
+import { Step1_CurrentReality } from './components/Step1_CurrentReality';
+import { Step2_RetirementDesign } from './components/Step2_RetirementDesign';
+import { Welcome } from './components/Welcome';
+
+// Rendered behavior of the shared navigation and Steps 1–2 (gap-closure Stage 1 items 3, 4, 6 and
+// Stage 2 items 10–13). Each test starts from a blank plan.
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+beforeAll(() => {
+  // jsdom has no ResizeObserver (Recharts' ResponsiveContainer needs one) and no object URLs.
+  class RO {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  (globalThis as { ResizeObserver?: unknown }).ResizeObserver ??= RO;
+  // Framer Motion's whileInView (Reveal) needs an IntersectionObserver.
+  (globalThis as { IntersectionObserver?: unknown }).IntersectionObserver ??= RO;
+  URL.createObjectURL ??= () => 'blob:test';
+  URL.revokeObjectURL ??= () => {};
+});
+
+let host: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  resetPlan();
+  host = document.createElement('div');
+  document.body.appendChild(host);
+  root = createRoot(host);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  host.remove();
+  vi.useRealTimers();
+});
+
+const render = async (el: React.ReactElement) => {
+  await act(async () => root.render(el));
+};
+const click = async (el: Element) => {
+  await act(async () => (el as HTMLElement).click());
+};
+const set = (patch: Partial<ReturnType<typeof inputs.get>>) =>
+  act(() => {
+    for (const [k, v] of Object.entries(patch)) inputs.setKey(k as never, v as never);
+  });
+const byText = (sel: string, text: string | RegExp) =>
+  [...document.querySelectorAll(sel)].find((el) =>
+    typeof text === 'string' ? el.textContent?.trim() === text : text.test(el.textContent ?? '')
+  ) as HTMLElement | undefined;
+
+function fireRange(el: HTMLInputElement, value: number) {
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+  act(() => {
+    setter.call(el, String(value));
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+}
+
+describe('NavigationTabs — truthful completion dots (QA-R-10)', () => {
+  it('a blank plan shows no "Complete" dot anywhere', async () => {
+    await render(<NavigationTabs />);
+    expect(host.querySelectorAll('[aria-label="Complete"]').length).toBe(0);
+  });
+
+  it('Step 1 is complete only with take-home plus at least one spending field', async () => {
+    await render(<NavigationTabs />);
+    set({ takeHomePay: 6000 });
+    expect(host.querySelector('#tab-d-step1 [aria-label="Complete"]')).toBeNull();
+    set({ rent: 1500 });
+    expect(host.querySelector('#tab-d-step1 [aria-label="Complete"]')).not.toBeNull();
+    // Spending seeds Step 2, so the plan is ready: Steps 2 and 3 complete, Step 4 not yet.
+    expect(host.querySelector('#tab-d-step2 [aria-label="Complete"]')).not.toBeNull();
+    expect(host.querySelector('#tab-d-step3 [aria-label="Complete"]')).not.toBeNull();
+    expect(host.querySelector('#tab-d-step4 [aria-label="Complete"]')).toBeNull();
+    set({ currentPortfolio: 10000 });
+    expect(host.querySelector('#tab-d-step4 [aria-label="Complete"]')).not.toBeNull();
+  });
+});
+
+describe('NavigationTabs — structure and focus', () => {
+  it('the tab panel is not an invisible focus stop', async () => {
+    await render(<NavigationTabs />);
+    expect(host.querySelector('[role="tabpanel"]')!.hasAttribute('tabindex')).toBe(false);
+  });
+
+  it('each view has exactly one h1, and it is the step name in the banner', async () => {
+    await render(<NavigationTabs />);
+    for (const id of ['welcome', 'step1', 'step2']) {
+      await click(host.querySelector(`#tab-d-${id}`)!);
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      const h1s = host.querySelectorAll('h1');
+      expect(h1s.length, id).toBe(1);
+      expect(h1s[0].textContent).toBe(host.querySelector(`#tab-d-${id}`)!.textContent?.trim());
+    }
+  });
+
+  it('the sidebar app name is not a heading', async () => {
+    await render(<NavigationTabs />);
+    const title = byText('aside *', 'Retirement Navigator')!;
+    expect(title.tagName).not.toMatch(/^H\d$/);
+  });
+
+  it('choosing a step moves focus to its h1', async () => {
+    await render(<NavigationTabs />);
+    await click(byText('button', /Get Started/)!);
+    expect(document.activeElement?.tagName).toBe('H1');
+    expect(document.activeElement?.textContent).toBe('Step 1: Current Reality');
+  });
+
+  it('never scrolls the page to the top on a step change (HSE-49)', async () => {
+    const scroll = vi.fn();
+    window.scrollTo = scroll as unknown as typeof window.scrollTo;
+    await render(<NavigationTabs />);
+    await click(host.querySelector('#tab-d-step1')!);
+    expect(scroll).not.toHaveBeenCalled();
+  });
+});
+
+describe('NavigationTabs — plan data (export, import, delete with undo)', () => {
+  it('exports JSON, deletes after a confirm with the safe choice focused, and Undo restores', async () => {
+    let downloaded = '';
+    const realCreate = URL.createObjectURL;
+    URL.createObjectURL = ((blob: Blob) => {
+      void blob.text().then((t) => (downloaded = t));
+      return 'blob:test';
+    }) as typeof URL.createObjectURL;
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    await render(<NavigationTabs />);
+    set({ takeHomePay: 7100, rent: 2100 });
+
+    await click(byText('aside button', 'Export my plan')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    expect(anchorClick).toHaveBeenCalled();
+    expect(JSON.parse(downloaded).inputs.rent).toBe(2100);
+
+    await click(byText('aside button', 'Delete all my data')!);
+    const dialog = document.querySelector('[role="alertdialog"]')!;
+    expect(dialog).not.toBeNull();
+    expect(document.activeElement?.textContent).toBe('Keep my data');
+    expect(inputs.get().rent).toBe(2100); // nothing deleted before the confirm
+
+    await click(byText('[role="alertdialog"] button', 'Delete my data')!);
+    expect(inputs.get().rent).toBe(0);
+    expect(byText('[role="status"]', /deleted/)).toBeDefined();
+
+    await click(byText('button', 'Undo')!);
+    expect(inputs.get().rent).toBe(2100);
+    expect(inputs.get().takeHomePay).toBe(7100);
+    expect(byText('button', 'Undo')).toBeUndefined(); // one-time
+
+    URL.createObjectURL = realCreate;
+    anchorClick.mockRestore();
+  });
+
+  it('import shows the error text when the file is not a plan', async () => {
+    await render(<NavigationTabs />);
+    const file = host.querySelector('input[type="file"]') as HTMLInputElement;
+    const bad = new File(['not json'], 'plan.json', { type: 'application/json' });
+    Object.defineProperty(file, 'files', { value: [bad], configurable: true });
+    await act(async () => {
+      file.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 10));
+    });
+    expect(byText('[role="status"]', /not a saved plan/)).toBeDefined();
+  });
+
+  it('the mobile More menu offers the same three actions', async () => {
+    await render(<NavigationTabs />);
+    await click(host.querySelector('button[aria-label="More pages"]')!);
+    const items = [...host.querySelectorAll('[role="menuitem"]')].map((b) => b.textContent);
+    expect(items).toEqual(
+      expect.arrayContaining(['Export my plan', 'Import a plan', 'Delete all my data'])
+    );
+  });
+});
+
+// ── Step 1 ────────────────────────────────────────────────────────────────────────────────────
+const money = (text: string) => Number(text.replace(/[^\d.-]/g, ''));
+
+describe('Step 1 — budget identity and Sethi ranges', () => {
+  beforeEach(() => {
+    set({
+      takeHomePay: 7500,
+      rent: 3000,
+      groceries: 760,
+      k401: 1000,
+      employerMatch: 300,
+      emergency: 200,
+      edu529: 150,
+      dining: 600,
+      subscriptions: 100,
+    });
+  });
+
+  it('"Allocated" equals the sum of the three visible bucket totals; the match is shown apart', async () => {
+    await render(<Step1_CurrentReality />);
+    const read = (key: string) =>
+      money(host.querySelector(`[data-bucket-total="${key}"]`)!.textContent!);
+    const sum = read('fixed') + read('invest') + read('guiltFree');
+    expect(money(host.querySelector('[data-budget="allocated"]')!.textContent!)).toBe(sum);
+    expect(sum).toBe(results.get().totalAllocated);
+    expect(host.textContent).toMatch(/\$300\/mo employer match/);
+    expect(host.textContent).toMatch(/outside take-home/i);
+  });
+
+  it('shows Sethi reference ranges from the dated source, never "≥ 20%" and never a grade', async () => {
+    await render(<Step1_CurrentReality />);
+    const text = host.textContent!;
+    expect(text).not.toMatch(/≥\s*20%/);
+    expect(text).not.toMatch(/Ramit's target/);
+    for (const range of ['50–60%', 'about 10%', '5–10%', '20–35%']) expect(text).toContain(range);
+    expect(text).toMatch(/Conscious Spending Basics/);
+  });
+
+  it('has one polite status summary of the budget (A11Y-30)', async () => {
+    vi.useFakeTimers();
+    await render(<Step1_CurrentReality />);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    const status = host.querySelectorAll('[role="status"]');
+    expect(status.length).toBe(1);
+    expect(status[0].textContent).toMatch(/\$5,810 of your \$7,500 take-home/);
+  });
+
+  it('the budget panel is docked in the layout, never fixed over the form', async () => {
+    await render(<Step1_CurrentReality />);
+    expect(host.innerHTML).not.toMatch(/class="[^"]*\bfixed\b/);
+  });
+
+  it('tells users paycheck deductions are already outside take-home', async () => {
+    await render(<Step1_CurrentReality />);
+    expect(host.textContent).toMatch(/401\(k\), HSA and health premiums/);
+  });
+
+  it('uses h2 card headings under the banner h1 (no level skip)', async () => {
+    await render(<Step1_CurrentReality />);
+    expect(host.querySelector('h1')).toBeNull();
+    expect(host.querySelector('h3')).toBeNull();
+    expect(host.querySelectorAll('h2').length).toBeGreaterThan(0);
+  });
+});
+
+// ── Step 2 ────────────────────────────────────────────────────────────────────────────────────
+describe('Step 2 — retirement design', () => {
+  beforeEach(() => {
+    set({ takeHomePay: 8000, rent: 1873, subscriptions: 100, k401: 500, dining: 400 });
+  });
+
+  it('the first slider change sticks (flag before value, QA-R-02)', async () => {
+    await render(<Step2_RetirementDesign />);
+    const housing = host.querySelector(
+      'input[type="range"][aria-label^="Housing"]'
+    ) as HTMLInputElement;
+    fireRange(housing, 1900);
+    expect(inputs.get().retHousing).toBe(1900);
+    expect(inputs.get().hasModifiedRetirement).toBe(true);
+  });
+
+  it('a retirement slider never freezes the contribution seed (QA-R-07)', async () => {
+    await render(<Step2_RetirementDesign />);
+    fireRange(
+      host.querySelector('input[type="range"][aria-label^="Housing"]') as HTMLInputElement,
+      1900
+    );
+    set({ k401: 1500 });
+    expect(inputs.get().monthlyContrib).toBe(1500);
+  });
+
+  it('reads the engine breakdown: Misc today includes subscriptions (row 22)', async () => {
+    await render(<Step2_RetirementDesign />);
+    const misc = host.querySelector('[data-category="misc"]')!;
+    expect(misc.textContent).toContain('Today: $100');
+  });
+
+  it('"Current monthly" compares spending to spending (no investing in it)', async () => {
+    await render(<Step2_RetirementDesign />);
+    const current = host.querySelector('[data-summary="current"]')!;
+    expect(money(current.textContent!)).toBe(results.get().currentMonthlySpend);
+    expect(money(current.textContent!)).toBe(1873 + 100 + 400);
+  });
+
+  it('every dollar slider has a paired typed entry', async () => {
+    await render(<Step2_RetirementDesign />);
+    const sliders = host.querySelectorAll('input[type="range"]').length;
+    const typed = host.querySelectorAll(
+      'input[type="text"][aria-label$="(type an amount)"]'
+    ).length;
+    expect(sliders).toBe(11);
+    expect(typed).toBe(sliders);
+  });
+
+  it('the chart has a name, a one-sentence finding and a real table behind "Show as table"', async () => {
+    await render(<Step2_RetirementDesign />);
+    const figure = host.querySelector('figure')!;
+    expect(figure).not.toBeNull();
+    const nameId = figure.getAttribute('aria-labelledby')!;
+    expect(document.getElementById(nameId)!.textContent).toMatch(/spending/i);
+    expect(figure.querySelector('[data-chart-finding]')!.textContent).toMatch(
+      /about \$[\d,]+ a month/
+    );
+    const summary = byText('summary', 'Show as table')!;
+    expect(summary).toBeDefined();
+    const table = figure.querySelector('table')!;
+    expect(table.querySelectorAll('th[scope="col"]').length).toBe(3);
+    expect(table.textContent).toContain('Housing');
+  });
+
+  it('series are identifiable without hue (pattern + text legend)', async () => {
+    await render(<Step2_RetirementDesign />);
+    expect(host.innerHTML).toMatch(/<pattern/);
+    expect(host.querySelector('[data-legend]')!.textContent).toMatch(/Today.*Retirement/);
+  });
+});
+
+describe('Welcome — one h1 per view and true claims', () => {
+  it('the content headline is an h2 and the stat label is true', async () => {
+    await render(<Welcome />);
+    expect(host.querySelector('h1')).toBeNull();
+    expect(host.textContent).not.toMatch(/Proven since 1994/);
+    expect(host.textContent).not.toMatch(/taxes,/);
+  });
+
+  it('stats show their real values on first render (no "0%")', async () => {
+    await render(<Welcome />);
+    expect(host.textContent).toContain('4%');
+    expect(host.textContent).toContain('25x');
+  });
+});

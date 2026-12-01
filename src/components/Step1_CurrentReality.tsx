@@ -1,112 +1,252 @@
+import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
+import type { FinancialInputs } from '../stores/financialPlan';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
+import { formatCurrency, formatMonthly } from './results/format';
 
-// Budget Ribbon Component - HUD Style Trading Ticker
-function BudgetRibbon() {
+// Step 1 reads every total from the engine (results): the three Sethi buckets, the budget identity
+// totalAllocated = currentFixed + currentInvestFromTakeHome + currentGuiltFree, and the employer
+// match reported on its own because it is not part of take-home pay (errors.md row 22).
+
+type MoneyKey = {
+  [K in keyof FinancialInputs]: FinancialInputs[K] extends number ? K : never;
+}[keyof FinancialInputs];
+
+interface Field {
+  key: MoneyKey;
+  label: string;
+  helper?: string;
+}
+
+// Sethi's Conscious Spending Plan reference ranges, from his dated page (FAM-20; studio research
+// E29a–E29d, E29m): "Conscious Spending Basics", iwillteachyoutoberich.com, December 2024.
+const SOURCE = 'Ramit Sethi, “Conscious Spending Basics” (December 2024)';
+
+const share = (part: number, whole: number) => (whole > 0 ? (part / whole) * 100 : 0);
+const pct = (p: number) => `${p.toFixed(1)}%`;
+
+// Polite live summary (A11Y-30): one sentence, announced after typing pauses.
+function useSettled<T>(value: T, delayMs = 700): T {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const t = setTimeout(() => setSettled(value), delayMs);
+    return () => clearTimeout(t);
+  }, [value, delayMs]);
+  return settled;
+}
+
+function budgetSentence(takeHome: number, allocated: number, unallocated: number): string {
+  if (takeHome <= 0) return 'Enter your monthly take-home pay to see your budget.';
+  const base = `You have allocated ${formatCurrency(allocated)} of your ${formatCurrency(takeHome)} take-home pay.`;
+  if (unallocated > 0) return `${base} ${formatCurrency(unallocated)} is not yet in a bucket.`;
+  if (unallocated < 0)
+    return `${base} That is ${formatCurrency(-unallocated)} more than your take-home pay.`;
+  return `${base} Every dollar is in a bucket.`;
+}
+
+// Budget status, docked in its own layout column on wide screens (never floating over the form).
+function BudgetStatus() {
   const i = useStore(inputs);
   const res = useStore(results);
-
   const takeHome = i.takeHomePay;
-  const totalAllocated = res.totalAllocated;
-  const remaining = takeHome - totalAllocated;
-  const remainingPercent = takeHome > 0 ? (remaining / takeHome) * 100 : 0;
-
-  // Determine health indicator color
-  let healthColor = '#10b981'; // Green (default: saving)
-  let healthGlow = 'rgba(16, 185, 129, 0.5)';
-
-  if (totalAllocated > takeHome) {
-    healthColor = '#ef4444'; // Red (overspending)
-    healthGlow = 'rgba(239, 68, 68, 0.5)';
-  } else if (remainingPercent <= 10 && remainingPercent > 0) {
-    healthColor = '#f59e0b'; // Amber (balanced)
-    healthGlow = 'rgba(245, 158, 11, 0.5)';
-  }
-
-  // Format currency with monospace
-  const formatCurrency = (value: number): string => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
+  const over = res.unallocated < 0;
+  const remainingColor = over ? '#f87171' : res.unallocated > 0 ? '#10b981' : '#94a3b8';
 
   return (
-    <div className="hidden sm:block fixed bottom-8 left-8 z-50 print:hidden">
-      <div className="fintech-card min-w-[320px]">
-        <div className="p-4">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
-            <span className="text-xs uppercase tracking-widest text-text-secondary font-medium">
-              Budget Status
-            </span>
-            <div
-              className="w-2 h-2 rounded-full"
-              style={{
-                backgroundColor: healthColor,
-                boxShadow: `0 0 8px ${healthGlow}, 0 0 12px ${healthGlow}`,
-              }}
-            />
-          </div>
-
-          {/* Main Metrics */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-text-secondary uppercase tracking-wider">
-                Take Home
-              </span>
-              <span className="font-mono text-sm font-semibold text-text-primary">
-                {formatCurrency(takeHome)}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-text-secondary uppercase tracking-wider">
-                Allocated
-              </span>
-              <span className="font-mono text-sm font-semibold text-text-primary">
-                {formatCurrency(totalAllocated)}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between pt-2 border-t border-white/10">
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-text-secondary uppercase tracking-wider">
-                  Remaining
-                </span>
-                <div
-                  className="w-1.5 h-1.5 rounded-full"
-                  style={{
-                    backgroundColor: healthColor,
-                    boxShadow: `0 0 6px ${healthGlow}`,
-                  }}
-                />
-              </div>
-              <span className="font-mono text-base font-bold" style={{ color: healthColor }}>
-                {formatCurrency(remaining)}
-              </span>
-            </div>
-
-            {/* Percentage */}
-            <div className="pt-1">
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-text-secondary uppercase tracking-wider">Usage</span>
-                <span className="font-mono text-xs font-medium text-text-secondary">
-                  {takeHome > 0 ? ((totalAllocated / takeHome) * 100).toFixed(1) : '0.0'}%
-                </span>
-              </div>
-            </div>
-          </div>
+    <div className="fintech-card p-4">
+      <p className="mb-3 border-b border-white/10 pb-2 text-xs font-medium uppercase tracking-widest text-text-secondary">
+        Budget status
+      </p>
+      <dl className="space-y-2 text-sm">
+        <div className="flex items-center justify-between gap-3">
+          <dt className="text-text-secondary">Take-home</dt>
+          <dd className="font-mono font-semibold text-text-primary">{formatCurrency(takeHome)}</dd>
         </div>
-      </div>
+        <div className="flex items-center justify-between gap-3">
+          <dt className="text-text-secondary">Allocated</dt>
+          <dd className="font-mono font-semibold text-text-primary">
+            {formatCurrency(res.totalAllocated)}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
+          <dt className="text-text-secondary">{over ? 'Over by' : 'Remaining'}</dt>
+          <dd className="font-mono text-base font-bold" style={{ color: remainingColor }}>
+            {formatCurrency(Math.abs(res.unallocated))}
+          </dd>
+        </div>
+      </dl>
+      {res.employerMatchMonthly > 0 && (
+        <p className="mt-3 text-xs text-text-secondary">
+          Plus {formatMonthly(res.employerMatchMonthly)} employer match, outside take-home.
+        </p>
+      )}
     </div>
   );
 }
+
+function FieldList({ fields }: { fields: Field[] }) {
+  const i = useStore(inputs);
+  return (
+    <>
+      {fields.map((f) => (
+        <MoneyInput
+          key={f.key}
+          label={f.label}
+          helperText={f.helper}
+          value={i[f.key]}
+          onChange={(value) => inputs.setKey(f.key, value)}
+        />
+      ))}
+    </>
+  );
+}
+
+function Group({ title, total, fields }: { title: string; total: number; fields: Field[] }) {
+  return (
+    <details className="group">
+      <summary className="cursor-pointer flex items-center justify-between gap-3 py-2 px-3 rounded-md hover:bg-background-paper transition-colors">
+        <span className="font-medium text-text-primary">{title}</span>
+        <span className="font-mono text-sm font-semibold text-text-secondary">
+          {formatCurrency(total)}
+        </span>
+      </summary>
+      <div className="mt-3 space-y-3 pl-4 border-l-2 border-background-subtle">
+        <FieldList fields={fields} />
+      </div>
+    </details>
+  );
+}
+
+function BucketHeader({
+  title,
+  description,
+  total,
+  note,
+}: {
+  title: string;
+  description: string;
+  total: number;
+  note?: string;
+}) {
+  return (
+    <summary className="cursor-pointer">
+      <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="min-w-0">
+          <h2 className="text-lg font-semibold text-text-primary">{title}</h2>
+          <p className="text-sm text-text-secondary">{description}</p>
+        </div>
+        <div className="text-right shrink-0">
+          <div className="font-mono text-2xl font-bold text-text-primary">
+            {formatCurrency(total)}
+          </div>
+          <div className="text-xs text-text-secondary">Total / mo</div>
+          {note && <div className="mt-1 text-xs text-text-secondary">{note}</div>}
+        </div>
+      </div>
+    </summary>
+  );
+}
+
+const HOUSING: Field[] = [
+  { key: 'rent', label: 'Rent/Mortgage' },
+  { key: 'propTax', label: 'Property Tax', helper: 'Monthly: your annual bill ÷ 12' },
+  { key: 'utilities', label: 'Utilities' },
+  { key: 'internet', label: 'Internet' },
+  { key: 'phone', label: 'Phone', helper: 'Cell plan plus any device payment, monthly' },
+];
+const TRANSPORT: Field[] = [
+  { key: 'carPayment', label: 'Car Payment' },
+  { key: 'carIns', label: 'Car Insurance' },
+  { key: 'gas', label: 'Gas' },
+  { key: 'carMaint', label: 'Car Maintenance' },
+  {
+    key: 'metro',
+    label: 'Public Transit',
+    helper: 'Metro, bus, or commuter rail passes and fares',
+  },
+];
+const OTHER_FIXED: Field[] = [
+  { key: 'groceries', label: 'Groceries' },
+  {
+    key: 'household',
+    label: 'Household Essentials',
+    helper: 'Toilet paper, paper towels, cleaning supplies: the rest of the supermarket cart',
+  },
+  {
+    key: 'healthIns',
+    label: 'Health Insurance',
+    helper:
+      'Your share of the monthly premium. Skip it if it comes out of your paycheck before take-home.',
+  },
+  {
+    key: 'otherIns',
+    label: 'Other Insurance',
+    helper: 'Life, disability, or umbrella, billed monthly',
+  },
+  { key: 'debtMin', label: 'Debt Minimums', helper: 'Monthly minimum payments on loans or cards' },
+  { key: 'childcare', label: 'Childcare' },
+  { key: 'banking', label: 'Banking Fees', helper: 'Monthly account, card, or ATM fees' },
+];
+const INVESTMENTS: Field[] = [
+  {
+    key: 'k401',
+    label: '401(k) Contribution',
+    helper:
+      'Enter it here only if you pay it from your take-home pay. A payroll 401(k) can be added to your monthly investing in Step 4.',
+  },
+  {
+    key: 'employerMatch',
+    label: 'Employer 401(k) Match',
+    helper: 'Your employer’s monthly match. It is invested for you and is outside take-home pay.',
+  },
+  { key: 'ira', label: 'IRA', helper: 'Monthly into a Roth or traditional IRA' },
+  {
+    key: 'hsa',
+    label: 'HSA',
+    helper: 'Monthly into a health savings account, if you pay it from take-home pay',
+  },
+  {
+    key: 'taxable',
+    label: 'Taxable Brokerage',
+    helper: 'Monthly into a regular brokerage account',
+  },
+  {
+    key: 'emergency',
+    label: 'Emergency Fund',
+    helper: 'Savings: monthly, until you have saved 3–6 months of expenses',
+  },
+  { key: 'edu529', label: '529 Education', helper: 'Savings: monthly into a 529 college plan' },
+  {
+    key: 'lifeIns',
+    label: 'Life Insurance',
+    helper: 'Monthly premium, if it builds cash value (whole or universal)',
+  },
+];
+const GUILT_FREE: Field[] = [
+  { key: 'dining', label: 'Dining Out' },
+  { key: 'ent', label: 'Entertainment' },
+  { key: 'travel', label: 'Travel' },
+  { key: 'hobbies', label: 'Hobbies' },
+  {
+    key: 'personal',
+    label: 'Personal Care',
+    helper: 'Gym, haircuts, skincare: whatever keeps you feeling good',
+  },
+  { key: 'clothes', label: 'Clothes' },
+  { key: 'gifts', label: 'Gifts' },
+  { key: 'dev', label: 'Personal Development', helper: 'Courses, books, or coaching' },
+  { key: 'tech', label: 'Tech' },
+  { key: 'homeImp', label: 'Home Improvements' },
+  { key: 'subscriptions', label: 'Subscriptions', helper: 'Streaming, apps, and memberships' },
+  {
+    key: 'misc',
+    label: 'Miscellaneous',
+    helper: 'Anything that did not fit the categories above',
+  },
+];
 
 interface Step1Props {
   onNext?: () => void;
@@ -116,68 +256,83 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
   const i = useStore(inputs);
   const res = useStore(results);
 
-  // Format currency helper
-  const formatCurrency = (value: number): string => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
-
-  // Calculate category totals
-  const housingTotal = i.rent + i.propTax + i.utilities + i.internet + i.phone;
-  const transportTotal = i.carPayment + i.carIns + i.gas + i.carMaint + i.metro;
-  const otherFixedTotal =
-    i.groceries + i.household + i.healthIns + i.otherIns + i.debtMin + i.childcare + i.banking;
-
-  // Calculate percentages
   const takeHome = i.takeHomePay;
-  const fixedPercent = takeHome > 0 ? (res.currentFixed / takeHome) * 100 : 0;
-  const investPercent = takeHome > 0 ? (res.currentInvest / takeHome) * 100 : 0;
-  const guiltFreePercent = takeHome > 0 ? (res.currentGuiltFree / takeHome) * 100 : 0;
+  // Shares of take-home pay for display. The invested bucket counts only money paid from
+  // take-home; the employer match sits outside it.
+  const fixedShare = share(res.currentFixed, takeHome);
+  const investShare = share(res.currentInvestFromTakeHome, takeHome);
+  const guiltShare = share(res.currentGuiltFree, takeHome);
+
+  const byKey = (key: string) =>
+    res.categoryBreakdown.find((c) => c.key === key)?.todayMonthly ?? 0;
+  const housingTotal = byKey('housing');
+  const transportTotal = byKey('transport');
+  const otherFixedTotal = res.currentFixed - housingTotal - transportTotal;
+
+  const status = useSettled(budgetSentence(takeHome, res.totalAllocated, res.unallocated));
+
+  const buckets = [
+    {
+      key: 'fixed',
+      label: 'Fixed Costs',
+      swatch: '#3b82f6',
+      value: res.currentFixed,
+      share: fixedShare,
+      range: 'Sethi’s reference range: 50–60%',
+    },
+    {
+      key: 'invest',
+      label: 'Investments',
+      swatch: '#10b981',
+      value: res.currentInvestFromTakeHome,
+      share: investShare,
+      range:
+        'Sethi’s reference range: investments about 10%, plus savings 5–10%. This bucket holds both.',
+    },
+    {
+      key: 'guiltFree',
+      label: 'Guilt-Free Spending',
+      swatch: '#8b5cf6',
+      value: res.currentGuiltFree,
+      share: guiltShare,
+      range: 'Sethi’s reference range: 20–35%',
+    },
+  ];
 
   return (
     <div className="space-y-8">
-      {/* Floating Budget HUD */}
-      <BudgetRibbon />
+      {/* One polite status summary for the whole step (A11Y-30). */}
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {status}
+      </p>
 
-      {/* Budget Allocation Visualization */}
+      {/* ── Budget allocation summary ───────────────────────────────────────── */}
       <FintechCard>
-        {/* Top row: header + unallocated badge */}
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <span className="text-xs uppercase tracking-widest text-text-secondary font-medium">
-              Budget Allocation
-            </span>
-            <div className="text-lg font-semibold text-white mt-0.5">
-              Monthly Budget
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div className="min-w-0">
+            <p className="text-xs uppercase tracking-widest text-text-secondary font-medium">
+              Budget allocation
+            </p>
+            <h2 className="text-lg font-semibold text-white mt-0.5">
+              Monthly budget
               {takeHome > 0 && (
                 <span className="font-mono ml-2 text-text-secondary">
-                  — {formatCurrency(takeHome)} / mo
+                  {formatMonthly(takeHome)} take-home
                 </span>
               )}
-            </div>
+            </h2>
           </div>
-          {takeHome > 0 && res.totalAllocated <= takeHome && takeHome - res.totalAllocated > 0 && (
-            <div
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '9999px',
-                padding: '4px 12px',
-              }}
-            >
-              <span className="text-xs font-mono text-text-secondary">
-                Unallocated: {formatCurrency(takeHome - res.totalAllocated)}
-              </span>
-            </div>
-          )}
+          <p className="text-sm text-text-secondary">
+            Allocated{' '}
+            <span data-budget="allocated" className="font-mono font-semibold text-text-primary">
+              {formatCurrency(res.totalAllocated)}
+            </span>
+          </p>
         </div>
 
-        {/* Stacked progress bar */}
+        {/* Stacked bar: each bucket's share of take-home pay */}
         <div
+          aria-hidden="true"
           style={{
             display: 'flex',
             height: '20px',
@@ -187,124 +342,61 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
             border: '1px solid rgba(255,255,255,0.1)',
           }}
         >
-          <div
-            style={{
-              width: `${Math.min(fixedPercent, 100)}%`,
-              background: '#3b82f6',
-              transition: 'width 0.4s ease',
-              flexShrink: 0,
-            }}
-          />
-          <div
-            style={{
-              width: `${Math.min(investPercent, Math.max(0, 100 - fixedPercent))}%`,
-              background: '#10b981',
-              transition: 'width 0.4s ease',
-              flexShrink: 0,
-            }}
-          />
-          <div
-            style={{
-              width: `${Math.min(guiltFreePercent, Math.max(0, 100 - fixedPercent - investPercent))}%`,
-              background: '#8b5cf6',
-              transition: 'width 0.4s ease',
-              flexShrink: 0,
-            }}
-          />
+          {buckets.map((b, idx) => {
+            const before = buckets.slice(0, idx).reduce((acc, x) => acc + x.share, 0);
+            return (
+              <div
+                key={b.key}
+                style={{
+                  width: `${Math.min(b.share, Math.max(0, 100 - before))}%`,
+                  background: b.swatch,
+                  transition: 'width 0.4s ease',
+                  flexShrink: 0,
+                }}
+              />
+            );
+          })}
         </div>
 
-        {/* Three stat columns — stack on phones (3-up overlaps the numbers under ~768px) */}
+        {/* Three bucket columns. Each sits beside Sethi's reference range, shown for context only. */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
-          {/* Fixed Costs */}
-          <div>
-            <div className="flex items-center gap-1.5 mb-1">
-              <div
-                style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background: '#3b82f6',
-                  boxShadow: '0 0 6px rgba(59,130,246,0.7)',
-                  flexShrink: 0,
-                }}
-              />
-              <span className="text-xs uppercase tracking-widest" style={{ color: '#94a3b8' }}>
-                Fixed Costs
-              </span>
+          {buckets.map((b) => (
+            <div key={b.key} className="min-w-0">
+              <div className="flex items-center gap-1.5 mb-1">
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    background: b.swatch,
+                    flexShrink: 0,
+                  }}
+                />
+                <span className="text-xs uppercase tracking-widest text-text-secondary">
+                  {b.label}
+                </span>
+              </div>
+              <div className="font-mono text-2xl font-semibold text-white">
+                <span data-bucket-total={b.key}>{formatCurrency(b.value)}</span>
+                <span className="text-sm font-normal text-text-secondary ml-1">/mo</span>
+              </div>
+              <div className="text-sm mt-0.5 text-text-secondary">
+                {pct(b.share)} of take-home pay
+              </div>
+              <div className="text-xs mt-1 text-text-secondary">{b.range}</div>
+              {b.key === 'invest' && res.employerMatchMonthly > 0 && (
+                <div className="text-xs mt-1 text-text-secondary">
+                  Plus {formatMonthly(res.employerMatchMonthly)} employer match, outside take-home
+                  pay.
+                </div>
+              )}
             </div>
-            <div className="font-mono text-2xl font-semibold text-white">
-              {formatCurrency(res.currentFixed)}
-              <span className="text-sm font-normal text-text-secondary ml-1">/mo</span>
-            </div>
-            <div className="text-sm mt-0.5" style={{ color: '#94a3b8' }}>
-              {fixedPercent.toFixed(1)}% of income
-            </div>
-            <div className="text-xs italic mt-1" style={{ color: '#94a3b8' }}>
-              Ramit's target: 50–60%
-            </div>
-          </div>
-
-          {/* Investing */}
-          <div>
-            <div className="flex items-center gap-1.5 mb-1">
-              <div
-                style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background: '#10b981',
-                  boxShadow: '0 0 6px rgba(16,185,129,0.7)',
-                  flexShrink: 0,
-                }}
-              />
-              <span className="text-xs uppercase tracking-widest" style={{ color: '#94a3b8' }}>
-                Investing
-              </span>
-            </div>
-            <div className="font-mono text-2xl font-semibold text-white">
-              {formatCurrency(res.currentInvest)}
-              <span className="text-sm font-normal text-text-secondary ml-1">/mo</span>
-            </div>
-            <div className="text-sm mt-0.5" style={{ color: '#94a3b8' }}>
-              {investPercent.toFixed(1)}% of income
-            </div>
-            <div className="text-xs italic mt-1" style={{ color: '#94a3b8' }}>
-              Ramit's target: ≥ 20%
-            </div>
-          </div>
-
-          {/* Guilt-Free Spending */}
-          <div>
-            <div className="flex items-center gap-1.5 mb-1">
-              <div
-                style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background: '#8b5cf6',
-                  boxShadow: '0 0 6px rgba(139,92,246,0.7)',
-                  flexShrink: 0,
-                }}
-              />
-              <span className="text-xs uppercase tracking-widest" style={{ color: '#94a3b8' }}>
-                Guilt-Free Spending
-              </span>
-            </div>
-            <div className="font-mono text-2xl font-semibold text-white">
-              {formatCurrency(res.currentGuiltFree)}
-              <span className="text-sm font-normal text-text-secondary ml-1">/mo</span>
-            </div>
-            <div className="text-sm mt-0.5" style={{ color: '#94a3b8' }}>
-              {guiltFreePercent.toFixed(1)}% of income
-            </div>
-            <div className="text-xs italic mt-1" style={{ color: '#94a3b8' }}>
-              Your money, your choice
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Overspending warning */}
-        {res.totalAllocated > takeHome && takeHome > 0 && (
+        {/* Over-allocation: red tint with #f87171 text (5.92:1 on the tint). */}
+        {res.unallocated < 0 && takeHome > 0 && (
           <div
             className="mt-4 flex items-center gap-2 rounded-lg px-4 py-2.5"
             style={{
@@ -312,365 +404,92 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
               border: '1px solid rgba(239,68,68,0.3)',
             }}
           >
-            <span style={{ color: '#ef4444', fontSize: '15px' }}>⚠</span>
-            <span className="text-sm font-medium" style={{ color: '#ef4444' }}>
-              You've allocated {formatCurrency(res.totalAllocated - takeHome)} more than your
-              take-home pay
+            <span aria-hidden="true" style={{ color: '#f87171', fontSize: '15px' }}>
+              ⚠
+            </span>
+            <span className="text-sm font-medium" style={{ color: '#f87171' }}>
+              You have allocated {formatCurrency(-res.unallocated)} more than your take-home pay.
             </span>
           </div>
         )}
 
-        {/* Unallocated reminder */}
-        {takeHome > 0 && res.totalAllocated <= takeHome && takeHome - res.totalAllocated > 0 && (
-          <div className="mt-3">
-            <span className="text-xs" style={{ color: '#94a3b8' }}>
-              {formatCurrency(takeHome - res.totalAllocated)} unallocated — consider increasing
-              investments
-            </span>
-          </div>
+        {takeHome > 0 && res.unallocated > 0 && (
+          <p className="mt-3 text-xs text-text-secondary">
+            {formatCurrency(res.unallocated)} is not yet in a bucket.
+          </p>
         )}
 
-        {/* Attribution */}
-        <div className="mt-4 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-          <span className="text-xs italic" style={{ color: '#94a3b8' }}>
-            Based on Ramit Sethi's Conscious Spending Plan (I Will Teach You To Be Rich)
-          </span>
+        <p className="mt-4 pt-3 text-xs text-text-secondary border-t border-white/5">
+          Reference ranges are from {SOURCE}, as shares of take-home pay. Sethi calls the
+          percentages flexible; for example, fixed costs can run 65–70% in high-cost areas.
+        </p>
+      </FintechCard>
+
+      {/* ── Form, with the budget status docked in its own column on wide screens ── */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
+        <div className="space-y-6 min-w-0">
+          <FintechCard variant="info">
+            <h2 className="text-lg font-semibold text-text-primary mb-4">Monthly Take-Home Pay</h2>
+            <MoneyInput
+              label="Monthly Take-Home Income"
+              helperText="Your after-tax pay that reaches your bank account each month. 401(k), HSA and health premiums taken out of your paycheck are already outside this amount, so enter them in Investments or Fixed Costs only if you pay them from take-home pay. Planning as a couple? Enter your combined take-home pay and combine both partners’ numbers throughout."
+              value={i.takeHomePay}
+              onChange={(value) => inputs.setKey('takeHomePay', value)}
+            />
+          </FintechCard>
+
+          <FintechCard variant="info">
+            <details className="group">
+              <BucketHeader
+                title="Fixed Costs"
+                description="Monthly bills that stay about the same"
+                total={res.currentFixed}
+              />
+              <div className="space-y-4">
+                <Group title="Housing" total={housingTotal} fields={HOUSING} />
+                <Group title="Transport" total={transportTotal} fields={TRANSPORT} />
+                <Group title="Other" total={otherFixedTotal} fields={OTHER_FIXED} />
+              </div>
+            </details>
+          </FintechCard>
+
+          <FintechCard variant="success">
+            <details className="group">
+              <BucketHeader
+                title="Investments"
+                description="Money you set aside each month for the future, including savings such as an emergency fund. Planning as a couple? Add both partners’ accounts."
+                total={res.currentInvestFromTakeHome}
+                note={
+                  res.employerMatchMonthly > 0
+                    ? `+ ${formatMonthly(res.employerMatchMonthly)} match`
+                    : undefined
+                }
+              />
+              <div className="space-y-3">
+                <FieldList fields={INVESTMENTS} />
+              </div>
+            </details>
+          </FintechCard>
+
+          <FintechCard variant="primary">
+            <details className="group">
+              <BucketHeader
+                title="Guilt-Free Spending"
+                description="Money for fun, experiences, and things you love. Inspired by Ramit Sethi’s conscious spending framework: spend extravagantly on what you love and cut costs mercilessly on what you don’t."
+                total={res.currentGuiltFree}
+              />
+              <div className="space-y-3">
+                <FieldList fields={GUILT_FREE} />
+              </div>
+            </details>
+          </FintechCard>
         </div>
-      </FintechCard>
 
-      {/* Monthly Take-Home Input */}
-      <FintechCard variant="info">
-        <h3 className="text-lg font-semibold text-text-primary mb-4">Monthly Take-Home Pay</h3>
-        <MoneyInput
-          label="Monthly Take-Home Income"
-          helperText="Your after-tax monthly income. Planning as a couple? Enter your combined take-home here and combine both partners' numbers throughout."
-          value={i.takeHomePay}
-          onChange={(value) => inputs.setKey('takeHomePay', value)}
-        />
-      </FintechCard>
-
-      {/* Three Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Fixed Costs Column - Collapsible */}
-        <FintechCard variant="info">
-          <details className="group">
-            <summary className="cursor-pointer">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-text-primary">Fixed Costs</h3>
-                  <p className="text-sm text-text-secondary">
-                    Essential monthly expenses that stay relatively constant
-                  </p>
-                </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-text-primary">
-                    {formatCurrency(res.currentFixed)}
-                  </div>
-                  <div className="text-xs text-text-secondary">Total / mo</div>
-                </div>
-              </div>
-            </summary>
-            <div className="space-y-4">
-              {/* Housing - Collapsible */}
-              <details className="group">
-                <summary className="cursor-pointer flex items-center justify-between py-2 px-3 rounded-md hover:bg-background-paper transition-colors">
-                  <span className="font-medium text-text-primary">Housing</span>
-                  <span className="text-sm text-text-secondary font-semibold">
-                    {formatCurrency(housingTotal)}
-                  </span>
-                </summary>
-                <div className="mt-3 space-y-3 pl-4 border-l-2 border-background-subtle">
-                  <MoneyInput
-                    label="Rent/Mortgage"
-                    value={i.rent}
-                    onChange={(value) => inputs.setKey('rent', value)}
-                  />
-                  <MoneyInput
-                    label="Property Tax"
-                    helperText="Monthly — your annual bill ÷ 12"
-                    value={i.propTax}
-                    onChange={(value) => inputs.setKey('propTax', value)}
-                  />
-                  <MoneyInput
-                    label="Utilities"
-                    value={i.utilities}
-                    onChange={(value) => inputs.setKey('utilities', value)}
-                  />
-                  <MoneyInput
-                    label="Internet"
-                    value={i.internet}
-                    onChange={(value) => inputs.setKey('internet', value)}
-                  />
-                  <MoneyInput
-                    label="Phone"
-                    helperText="Cell plan plus any device payment, monthly"
-                    value={i.phone}
-                    onChange={(value) => inputs.setKey('phone', value)}
-                  />
-                </div>
-              </details>
-
-              {/* Transport - Collapsible */}
-              <details className="group">
-                <summary className="cursor-pointer flex items-center justify-between py-2 px-3 rounded-md hover:bg-background-paper transition-colors">
-                  <span className="font-medium text-text-primary">Transport</span>
-                  <span className="text-sm text-text-secondary font-semibold">
-                    {formatCurrency(transportTotal)}
-                  </span>
-                </summary>
-                <div className="mt-3 space-y-3 pl-4 border-l-2 border-background-subtle">
-                  <MoneyInput
-                    label="Car Payment"
-                    value={i.carPayment}
-                    onChange={(value) => inputs.setKey('carPayment', value)}
-                  />
-                  <MoneyInput
-                    label="Car Insurance"
-                    value={i.carIns}
-                    onChange={(value) => inputs.setKey('carIns', value)}
-                  />
-                  <MoneyInput
-                    label="Gas"
-                    value={i.gas}
-                    onChange={(value) => inputs.setKey('gas', value)}
-                  />
-                  <MoneyInput
-                    label="Car Maintenance"
-                    value={i.carMaint}
-                    onChange={(value) => inputs.setKey('carMaint', value)}
-                  />
-                  <MoneyInput
-                    label="Public Transit"
-                    helperText="Metro, bus, or commuter rail — passes and fares"
-                    value={i.metro}
-                    onChange={(value) => inputs.setKey('metro', value)}
-                  />
-                </div>
-              </details>
-
-              {/* Other Fixed Costs - Collapsible */}
-              <details className="group">
-                <summary className="cursor-pointer flex items-center justify-between py-2 px-3 rounded-md hover:bg-background-paper transition-colors">
-                  <span className="font-medium text-text-primary">Other</span>
-                  <span className="text-sm text-text-secondary font-semibold">
-                    {formatCurrency(otherFixedTotal)}
-                  </span>
-                </summary>
-                <div className="mt-3 space-y-3 pl-4 border-l-2 border-background-subtle">
-                  <MoneyInput
-                    label="Groceries"
-                    value={i.groceries}
-                    onChange={(value) => inputs.setKey('groceries', value)}
-                  />
-                  <MoneyInput
-                    label="Household Essentials"
-                    helperText="The TP fund: toilet paper, paper towels, cleaning supplies — the rest of the supermarket cart"
-                    value={i.household}
-                    onChange={(value) => inputs.setKey('household', value)}
-                  />
-                  <MoneyInput
-                    label="Health Insurance"
-                    helperText="Monthly premium — your share after any employer contribution"
-                    value={i.healthIns}
-                    onChange={(value) => inputs.setKey('healthIns', value)}
-                  />
-                  <MoneyInput
-                    label="Other Insurance"
-                    helperText="Life, disability, or umbrella, billed monthly"
-                    value={i.otherIns}
-                    onChange={(value) => inputs.setKey('otherIns', value)}
-                  />
-                  <MoneyInput
-                    label="Debt Minimums"
-                    helperText="Monthly minimum payments on loans or cards"
-                    value={i.debtMin}
-                    onChange={(value) => inputs.setKey('debtMin', value)}
-                  />
-                  <MoneyInput
-                    label="Childcare"
-                    value={i.childcare}
-                    onChange={(value) => inputs.setKey('childcare', value)}
-                  />
-                  <MoneyInput
-                    label="Banking Fees"
-                    helperText="Monthly account, card, or ATM fees"
-                    value={i.banking}
-                    onChange={(value) => inputs.setKey('banking', value)}
-                  />
-                </div>
-              </details>
-            </div>
-          </details>
-        </FintechCard>
-
-        {/* Investments Column - Collapsible */}
-        <FintechCard variant="success">
-          <details className="group">
-            <summary className="cursor-pointer">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-text-primary">Investments</h3>
-                  <p className="text-sm text-text-secondary">
-                    Money you're setting aside each month for the future (including employer match —
-                    not part of take-home pay). Planning as a couple? Add both partners' accounts
-                    together: both 401(k)s, both matches, both IRAs.
-                  </p>
-                </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-text-primary">
-                    {formatCurrency(res.currentInvest)}
-                  </div>
-                  <div className="text-xs text-text-secondary">Total / mo</div>
-                </div>
-              </div>
-            </summary>
-            <div className="space-y-3">
-              <MoneyInput
-                label="401(k) Contribution"
-                helperText="Your monthly 401(k) contribution (from your paycheck)"
-                value={i.k401}
-                onChange={(value) => inputs.setKey('k401', value)}
-              />
-              <MoneyInput
-                label="Employer 401(k) Match"
-                helperText="Your employer's monthly match (NOT part of take-home pay, but IS part of investments)"
-                value={i.employerMatch}
-                onChange={(value) => inputs.setKey('employerMatch', value)}
-              />
-              <MoneyInput
-                label="IRA"
-                helperText="Monthly into a Roth or traditional IRA"
-                value={i.ira}
-                onChange={(value) => inputs.setKey('ira', value)}
-              />
-              <MoneyInput
-                label="HSA"
-                helperText="Monthly into a health savings account (triple tax-advantaged)"
-                value={i.hsa}
-                onChange={(value) => inputs.setKey('hsa', value)}
-              />
-              <MoneyInput
-                label="Taxable Brokerage"
-                helperText="Monthly into a regular, taxable brokerage account"
-                value={i.taxable}
-                onChange={(value) => inputs.setKey('taxable', value)}
-              />
-              <MoneyInput
-                label="Emergency Fund"
-                helperText="Monthly, until you've saved 3–6 months of expenses"
-                value={i.emergency}
-                onChange={(value) => inputs.setKey('emergency', value)}
-              />
-              <MoneyInput
-                label="529 Education"
-                helperText="Monthly into a 529 college-savings plan"
-                value={i.edu529}
-                onChange={(value) => inputs.setKey('edu529', value)}
-              />
-              <MoneyInput
-                label="Life Insurance"
-                helperText="Monthly premium, if it builds cash value (whole/universal)"
-                value={i.lifeIns}
-                onChange={(value) => inputs.setKey('lifeIns', value)}
-              />
-            </div>
-          </details>
-        </FintechCard>
-
-        {/* Guilt-Free Spending Column - Collapsible */}
-        <FintechCard variant="primary">
-          <details className="group">
-            <summary className="cursor-pointer">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-text-primary">Guilt-Free Spending</h3>
-                  <p className="text-xs text-text-secondary italic mb-3">
-                    Inspired by Ramit Sethi's conscious spending framework — spend extravagantly on
-                    what you love, cut ruthlessly on what you don't.
-                  </p>
-                  <p className="text-sm text-text-secondary">
-                    Money for fun, experiences, and things you love
-                  </p>
-                </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-text-primary">
-                    {formatCurrency(res.currentGuiltFree)}
-                  </div>
-                  <div className="text-xs text-text-secondary">Total / mo</div>
-                </div>
-              </div>
-            </summary>
-            <div className="space-y-3">
-              <MoneyInput
-                label="Dining Out"
-                value={i.dining}
-                onChange={(value) => inputs.setKey('dining', value)}
-              />
-              <MoneyInput
-                label="Entertainment"
-                value={i.ent}
-                onChange={(value) => inputs.setKey('ent', value)}
-              />
-              <MoneyInput
-                label="Travel"
-                value={i.travel}
-                onChange={(value) => inputs.setKey('travel', value)}
-              />
-              <MoneyInput
-                label="Hobbies"
-                value={i.hobbies}
-                onChange={(value) => inputs.setKey('hobbies', value)}
-              />
-              <MoneyInput
-                label="Personal Care"
-                helperText="Gym, haircuts, skincare — whatever keeps you feeling good"
-                value={i.personal}
-                onChange={(value) => inputs.setKey('personal', value)}
-              />
-              <MoneyInput
-                label="Clothes"
-                value={i.clothes}
-                onChange={(value) => inputs.setKey('clothes', value)}
-              />
-              <MoneyInput
-                label="Gifts"
-                value={i.gifts}
-                onChange={(value) => inputs.setKey('gifts', value)}
-              />
-              <MoneyInput
-                label="Personal Development"
-                helperText="Courses, books, or coaching"
-                value={i.dev}
-                onChange={(value) => inputs.setKey('dev', value)}
-              />
-              <MoneyInput
-                label="Tech"
-                value={i.tech}
-                onChange={(value) => inputs.setKey('tech', value)}
-              />
-              <MoneyInput
-                label="Home Improvements"
-                value={i.homeImp}
-                onChange={(value) => inputs.setKey('homeImp', value)}
-              />
-              <MoneyInput
-                label="Subscriptions"
-                helperText="Streaming, apps, and memberships"
-                value={i.subscriptions}
-                onChange={(value) => inputs.setKey('subscriptions', value)}
-              />
-              <MoneyInput
-                label="Miscellaneous"
-                helperText="Anything that didn't fit the categories above"
-                value={i.misc}
-                onChange={(value) => inputs.setKey('misc', value)}
-              />
-            </div>
-          </details>
-        </FintechCard>
+        <aside aria-label="Budget status" className="hidden xl:block xl:sticky xl:top-24">
+          <BudgetStatus />
+        </aside>
       </div>
 
-      {/* Next Step Navigation */}
       {onNext && (
         <div className="flex justify-end">
           <Button onClick={onNext} className="group mt-2">

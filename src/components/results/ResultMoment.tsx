@@ -1,11 +1,12 @@
 import { useStore } from '@nanostores/react';
 import { Lock, ShieldCheck, TrendingUp } from 'lucide-react';
 import { inputs, results } from '../../stores/financialPlan';
+import { setMonthlyContribution } from '../../stores/planData';
 import { CountUp } from '../ui/CountUp';
 import { RangeSlider } from '../ui/RangeSlider';
 import { LifetimeTimeline } from './LifetimeTimeline';
-import { formatCurrency, formatLarge } from './format';
-import { confidenceZone, oddsOutOfTen, downsideStatement } from './confidence';
+import { formatCurrency, formatLarge, formatPercent } from './format';
+import { confidenceZone, downsideStatement, successPhrase } from './confidence';
 
 // The flagship "result moment": one calm, confident screen that answers the three questions a
 // first-timer actually has — how much do I need, will I make it, and what happens if markets are
@@ -24,9 +25,11 @@ export function ResultMoment() {
   const requiredToday = res.requiredPortfolio / inflMult;
   const p75Today = res.p75AtRetirement / inflMult;
 
-  const successPct = Math.round(res.successProbability * 100);
-  const zone = confidenceZone(successPct);
-  const odds = oddsOutOfTen(successPct);
+  // One source for the zone and the plain-odds wording (canonical §10.7, ENG-V-05): above 95%
+  // reads "more than 95 in 100", never "10 in 10".
+  const zone = confidenceZone(res.successProbability * 100);
+  const phrase = successPhrase(res.successProbability);
+  const oddsSentence = phrase.odds.charAt(0).toUpperCase() + phrase.odds.slice(1);
   const lastYear = i.retYear + i.retDuration;
   const downside = downsideStatement(res.p10DepletionYear, i.retDuration, lastYear);
 
@@ -106,10 +109,28 @@ export function ResultMoment() {
           fontVariantNumeric: 'tabular-nums',
         }}
       >
-        in today&apos;s dollars · ≈{' '}
+        in today&apos;s dollars · about{' '}
         <span style={{ fontFamily: 'var(--font-mono)' }}>{formatLarge(res.requiredPortfolio)}</span>{' '}
         in {i.retYear} dollars
       </div>
+      {res.incomeCoversOnlyEarlyYears && (
+        <p
+          style={{
+            marginTop: '12px',
+            padding: '10px 14px',
+            borderRadius: '10px',
+            fontSize: '0.85rem',
+            lineHeight: 1.5,
+            color: '#fbbf24',
+            background: 'rgba(245,158,11,0.08)',
+            border: '1px solid rgba(245,158,11,0.3)',
+          }}
+        >
+          <span aria-hidden="true">⚠ </span>
+          Your guaranteed income covers the first years of retirement only. Pension and other income
+          stay flat after you retire and lose buying power, so savings must fill a growing gap.
+        </p>
+      )}
 
       {/* Confidence */}
       {hasData ? (
@@ -118,7 +139,7 @@ export function ResultMoment() {
             <span
               style={{
                 background: `${zone.color}1f`,
-                color: zone.color,
+                color: zone.textColor,
                 fontSize: '0.72rem',
                 fontWeight: 600,
                 padding: '4px 11px',
@@ -129,12 +150,12 @@ export function ResultMoment() {
               {zone.label}
             </span>
             <span style={{ fontSize: 'clamp(1.05rem, 2.4vw, 1.35rem)', color: '#f8fafc' }}>
-              You&apos;re on track in{' '}
-              <span style={{ fontWeight: 700, color: zone.color }}>{odds} of 10</span> futures.
+              <span style={{ fontWeight: 700, color: zone.color }}>{oddsSentence}</span> simulated
+              futures stay funded.
             </span>
           </div>
           <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '6px' }}>
-            {successPct}% of 1,000 market simulations fund all {i.retDuration} years. {zone.message}
+            {phrase.pct} of 1,000 market simulations fund all {i.retDuration} years. {zone.message}
           </div>
 
           <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -176,11 +197,12 @@ export function ResultMoment() {
                   style={{ color: '#3b82f6', flexShrink: 0, marginTop: '1px' }}
                 />
                 <span>
-                  1 in 4 futures clear{' '}
+                  1 in 4 futures reach retirement above about{' '}
                   <span style={{ fontFamily: 'var(--font-mono)', color: '#f8fafc' }}>
                     {formatLarge(p75Today)}
                   </span>{' '}
-                  — room to spend a little more, or retire a little sooner.
+                  in today&apos;s dollars. That would leave room to spend a little more or retire a
+                  little sooner.
                 </span>
               </div>
             )}
@@ -211,27 +233,13 @@ export function ResultMoment() {
           paddingTop: '20px',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'baseline',
-            marginBottom: '8px',
-            gap: '12px',
-            flexWrap: 'wrap',
-          }}
-        >
-          <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Your money over a lifetime</span>
-          <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
-            today&apos;s dollars · shaded band = likely range
-          </span>
-        </div>
         <LifetimeTimeline
           cone={res.mcNetWorthCone}
           requiredPortfolio={res.requiredPortfolio}
           inflation={i.inflation}
           retYear={i.retYear}
           currentYear={CURRENT_YEAR}
+          successProbability={hasData ? res.successProbability : undefined}
         />
       </div>
 
@@ -266,14 +274,11 @@ export function ResultMoment() {
           <RangeSlider
             label="Monthly investing"
             value={i.monthlyContrib}
-            onChange={(v) => {
-              // Match Step 4: flag manual intent before writing, so the Step 1 smart-default
-              // subscriber doesn't clobber a hand-set contribution (errors.md row 7).
-              inputs.setKey('hasModifiedContrib', true);
-              inputs.setKey('monthlyContrib', Math.round(v));
-            }}
+            // The store action writes the intent flag before the value (errors.md row 7).
+            onChange={(v) => setMonthlyContribution(Math.round(v))}
             min={0}
-            max={10000}
+            // Never clamp a larger saved amount on first touch (QA-R-21).
+            max={Math.max(10000, Math.ceil(i.monthlyContrib / 100) * 100)}
             step={100}
             formatValue={(v) => formatCurrency(v)}
           />
@@ -284,22 +289,26 @@ export function ResultMoment() {
             min={3}
             max={12}
             step={0.1}
-            formatValue={(v) => `${v.toFixed(1)}%`}
+            formatValue={(v) => formatPercent(v)}
           />
         </div>
       </div>
 
       {/* How we calculate this — transparency disclosure */}
       <details style={{ marginTop: '22px' }}>
-        <summary style={{ cursor: 'pointer', fontSize: '0.82rem', color: '#3b82f6' }}>
+        <summary
+          className="inline-flex min-h-6 items-center"
+          style={{ cursor: 'pointer', fontSize: '0.82rem', color: '#60a5fa' }}
+        >
           How we calculate this
         </summary>
         <p style={{ marginTop: '10px', fontSize: '0.8rem', color: '#94a3b8', lineHeight: 1.65 }}>
-          Your number is your Step 2 retirement spending, grown for {i.inflation.toFixed(1)}%
-          inflation, divided by a {(res.withdrawalRate * 100).toFixed(1)}% safe withdrawal rate —
-          the Trinity Study (Bengen, 1994). The odds and the band come from 1,000 Monte Carlo
-          simulations that vary market returns year by year, including the order they arrive in
-          (sequence-of-returns risk). These are estimates, not guarantees — revisit yearly.
+          Your number is your Step 2 retirement spending, grown for {formatPercent(i.inflation)}{' '}
+          inflation to {i.retYear}, minus your guaranteed income (Social Security, pension and other
+          income at their {i.retYear} value), divided by a {formatPercent(res.withdrawalRate * 100)}{' '}
+          safe withdrawal rate based on the Trinity Study (Bengen, 1994). The odds and the band come
+          from 1,000 simulations that vary market returns year by year, including the order they
+          arrive in (sequence-of-returns risk). These are estimates, so revisit them each year.
         </p>
       </details>
     </section>

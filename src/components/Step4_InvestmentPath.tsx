@@ -1,10 +1,19 @@
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
+import { setMonthlyContribution } from '../stores/planData';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { RangeSlider } from './ui/RangeSlider';
-import { CountUp } from './ui/CountUp';
+import { ChartDataTable } from './results/ChartDataTable';
+import {
+  formatAxis,
+  formatCurrency,
+  formatLarge,
+  formatMonthly,
+  formatPercent,
+} from './results/format';
+import { confidenceZone, successPhrase } from './results/confidence';
 import {
   ComposedChart,
   Line,
@@ -13,7 +22,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   ReferenceLine,
 } from 'recharts';
@@ -24,26 +32,9 @@ interface Step4Props {
   onNext?: () => void;
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-const formatCurrency = (value: number): string =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
-
-const formatYAxis = (value: number): string => {
-  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(1)}M`;
-  if (value >= 1_000) return `$${(value / 1_000).toFixed(0)}k`;
-  return `$${value}`;
-};
-
-// ── Project a single portfolio scenario ──────────────────────────────────────
-
 // Projection + Monte Carlo live in the store's single canonical engine (financialPlan.ts,
 // canonical §3 + §10). Step 4 reads res.mcCone — it does not recompute (errors.md rows 2, 1).
+// Every figure is formatted by results/format.ts (QA-R-01).
 
 // ── Custom Tooltip ────────────────────────────────────────────────────────────
 
@@ -56,6 +47,24 @@ interface ConeTooltipProps {
   active?: boolean;
   label?: number;
   payload?: TooltipPayloadEntry[];
+}
+
+function TooltipRow({ label, color, value }: { label: string; color: string; value: number }) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: '16px',
+        marginBottom: '3px',
+      }}
+    >
+      <span style={{ color }}>{label}</span>
+      <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#f8fafc' }}>
+        {formatCurrency(value)}
+      </span>
+    </div>
+  );
 }
 
 function ConeTooltip({ active, label, payload }: ConeTooltipProps) {
@@ -88,76 +97,20 @@ function ConeTooltip({ active, label, payload }: ConeTooltipProps) {
           textTransform: 'uppercase',
         }}
       >
-        Year {label}
+        Year {label} · future dollars
       </div>
-
       {optimistic !== undefined && (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: '16px',
-            marginBottom: '3px',
-          }}
-        >
-          <span style={{ color: '#10b981' }}>Strong market (90th pct)</span>
-          <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#f8fafc' }}>
-            {formatCurrency(optimistic)}
-          </span>
-        </div>
+        <TooltipRow label="Strong market (90th pct)" color="#10b981" value={optimistic} />
       )}
       {median !== undefined && (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: '16px',
-            marginBottom: '3px',
-          }}
-        >
-          <span style={{ color: '#3b82f6' }}>Median (typical)</span>
-          <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#f8fafc' }}>
-            {formatCurrency(median)}
-          </span>
-        </div>
+        <TooltipRow label="Median (typical)" color="#60a5fa" value={median} />
       )}
       {pessimistic !== undefined && (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: '16px',
-            marginBottom: '3px',
-          }}
-        >
-          <span style={{ color: '#f59e0b' }}>Rough market (10th pct)</span>
-          <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#f8fafc' }}>
-            {formatCurrency(pessimistic)}
-          </span>
-        </div>
+        <TooltipRow label="Rough market (10th pct)" color="#f59e0b" value={pessimistic} />
       )}
       {target !== undefined && (
-        <div
-          style={{
-            borderTop: '1px solid #1d2a44',
-            marginTop: '8px',
-            paddingTop: '8px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: '16px',
-          }}
-        >
-          <span style={{ color: '#ef4444' }}>Target</span>
-          <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#ef4444' }}>
-            {formatCurrency(target)}
-          </span>
-        </div>
-      )}
-      {median !== undefined && (
-        <div style={{ marginTop: '8px', borderTop: '1px solid #1d2a44', paddingTop: '6px' }}>
-          <span style={{ fontSize: '11px', color: '#94a3b8' }}>
-            10th–90th pct range: {formatCurrency(Math.abs((optimistic ?? 0) - (pessimistic ?? 0)))}
-          </span>
+        <div style={{ borderTop: '1px solid #1d2a44', marginTop: '8px', paddingTop: '8px' }}>
+          <TooltipRow label="Your number" color="#f87171" value={target} />
         </div>
       )}
     </div>
@@ -183,21 +136,20 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
     coneBand: p.p90 - p.p10,
     Target: res.requiredPortfolio,
   }));
+  const last = coneData[coneData.length - 1];
 
   // ── Gap/track status ──────────────────────────────────────────────────────
-  const p10Final = coneData[coneData.length - 1]?.P10 ?? 0;
+  const p10Final = last?.P10 ?? 0;
   const onTrackP10 = p10Final >= res.requiredPortfolio;
-  const successPct = Math.round(res.successProbability * 100);
-  // Confidence-zone verdict (canonical §10.7): 75–90% is the healthy zone professional planning
-  // practice targets (MoneyGuidePro Confidence Zone; see the Methodology page for sources).
+  // One source for the zone and the plain-odds wording (confidence.ts, canonical §10.7).
+  const phrase = successPhrase(res.successProbability);
+  const zone = confidenceZone(res.successProbability * 100);
   const zoneMsg =
-    successPct >= 90
-      ? 'Above the 75–90% zone professional planners target — if staying here takes real sacrifice, that margin could fund more living today.'
-      : successPct >= 75
-        ? 'Inside the 75–90% healthy zone professional planners target.'
-        : successPct >= 60
-          ? 'Slightly below the 75–90% healthy zone — more contributions or a later retirement would lift it.'
-          : 'Fragile — more contributions or a later retirement would help.';
+    zone.tone === 'above'
+      ? 'Above the 75–90% zone professional planners target. If staying here takes real sacrifice, that margin could fund more living today.'
+      : zone.tone === 'healthy'
+        ? 'Inside the 75–90% healthy zone professional planners target. That zone assumes you revisit the plan about once a year and adjust it as life changes.'
+        : 'Below the 75–90% healthy zone. More contributions, lower retirement spending or a later retirement would lift it.';
   // Today's-dollars gap (errors.md row 15) — shown so the figure doesn't move with the calendar.
   const medianGapToday = res.medianGap / (res.inflationMult || 1);
 
@@ -206,13 +158,20 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
   // is $0, so every "on track" verdict below is vacuously true (everything clears $0). Read the
   // single `planReady` predicate from the engine (Pattern 1) — until then, prompt rather than reassure.
   const planReady = res.planReady;
+  const hasGap = planReady && res.medianGap < 0;
+
+  const chartFinding = !hasData
+    ? 'With no savings or contributions entered yet, every path stays at $0.'
+    : `By ${i.retYear}, the typical (median) path reaches about ${formatLarge(last?.Median ?? 0)} in future dollars${
+        planReady ? `, against your number of about ${formatLarge(res.requiredPortfolio)}` : ''
+      }. A 1-in-10 rough market reaches about ${formatLarge(p10Final)}.`;
 
   return (
     <div className="space-y-8">
       {/* ── Inputs ──────────────────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <FintechCard variant="info">
-          <h3 className="text-lg font-semibold text-text-primary mb-4">Current Portfolio</h3>
+          <h2 className="text-lg font-semibold text-text-primary mb-4">Current Portfolio</h2>
           <MoneyInput
             label="Current Portfolio Value"
             helperText="Total value of all your current investments"
@@ -222,18 +181,13 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
         </FintechCard>
 
         <FintechCard variant="success">
-          <h3 className="text-lg font-semibold text-text-primary mb-4">Monthly Contribution</h3>
+          <h2 className="text-lg font-semibold text-text-primary mb-4">Monthly Contribution</h2>
           <MoneyInput
             label="Monthly Investment Contribution"
-            helperText="How much you'll invest each month going forward"
+            helperText="How much you'll invest for retirement each month going forward"
             value={i.monthlyContrib}
-            onChange={(value) => {
-              // Row 7: flag manual intent BEFORE writing the value. The Step 1 smart-default
-              // subscriber fires synchronously on the setKey below; setting the flag first means
-              // it sees hasModifiedContrib and won't clobber this hand-entered contribution.
-              inputs.setKey('hasModifiedContrib', true);
-              inputs.setKey('monthlyContrib', value);
-            }}
+            // Row 7: the store action writes the intent flag before the value.
+            onChange={(value) => setMonthlyContribution(value)}
           />
           <div className="mt-4">
             <RangeSlider
@@ -243,7 +197,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
               min={0}
               max={10}
               step={0.1}
-              formatValue={(val) => `${val.toFixed(1)}%`}
+              formatValue={(val) => formatPercent(val)}
               helperText="Expected annual increase in contributions"
             />
           </div>
@@ -252,7 +206,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
 
       {/* ── Return Selection ─────────────────────────────────────────────────── */}
       <FintechCard variant="primary">
-        <h3 className="text-lg font-semibold text-text-primary mb-4">Expected Annual Return</h3>
+        <h2 className="text-lg font-semibold text-text-primary mb-4">Expected Annual Return</h2>
         <RangeSlider
           label="Annual Return Rate"
           value={i.annualReturn}
@@ -260,7 +214,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           min={3}
           max={12}
           step={0.1}
-          formatValue={(val) => `${val.toFixed(1)}%`}
+          formatValue={(val) => formatPercent(val)}
           helperText="Conservative: 5%, Moderate: 7%, Aggressive: 9%"
         />
         <div className="mt-4 flex gap-4 flex-wrap">
@@ -268,21 +222,23 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             {
               label: 'Conservative (5%)',
               value: 5,
-              activeClass: 'bg-accent-primary text-white shadow-card',
+              activeClass: 'bg-accent-primary-strong text-white shadow-card',
             },
             {
               label: 'Moderate (7%)',
               value: 7,
-              activeClass: 'bg-accent-primary text-white shadow-card',
+              activeClass: 'bg-accent-primary-strong text-white shadow-card',
             },
             {
               label: 'Aggressive (9%)',
               value: 9,
-              activeClass: 'bg-accent-success text-white shadow-card',
+              activeClass: 'bg-accent-primary-strong text-white shadow-card',
             },
           ].map((btn) => (
             <button
               key={btn.value}
+              type="button"
+              aria-pressed={i.annualReturn === btn.value}
               onClick={() => inputs.setKey('annualReturn', btn.value)}
               className={`px-4 py-2 rounded-lg font-medium transition-all ${
                 i.annualReturn === btn.value
@@ -298,7 +254,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
 
       {/* ── Contribution Timeline ─────────────────────────────────────────────── */}
       <FintechCard variant="info">
-        <h3 className="text-lg font-semibold text-text-primary mb-4">Contribution Timeline</h3>
+        <h2 className="text-lg font-semibold text-text-primary mb-4">Contribution Timeline</h2>
         <RangeSlider
           label="Stop Contributions Year"
           value={i.contribStopYear > 0 ? i.contribStopYear : i.retYear}
@@ -320,8 +276,8 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
         </p>
       </FintechCard>
 
-      {/* ── Gap Panel ────────────────────────────────────────────────────────── */}
-      {hasData && planReady && res.medianGap < 0 && (
+      {/* ── Gap Panel (glossary: "gap to close") ────────────────────────────── */}
+      {hasGap && (
         <div
           style={{
             borderRadius: '16px',
@@ -330,33 +286,61 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
           }}
         >
-          <h2 className="text-2xl font-bold text-white mb-3">Action Required</h2>
+          <h2 className="text-2xl font-bold text-white mb-3">Gap to close</h2>
           <p className="text-lg text-slate-300 mb-4">
-            Even in the <span style={{ color: '#f59e0b', fontWeight: 700 }}>median scenario</span>,
-            you're projected to fall short by{' '}
+            In the typical (median) outcome, your savings reach about{' '}
             <span className="font-bold" style={{ color: '#fbbf24' }}>
-              {formatCurrency(Math.abs(medianGapToday))}
+              {formatLarge(Math.abs(medianGapToday))}
             </span>{' '}
-            (today's $).
+            less than your number by {i.retYear}, in today&apos;s dollars. Any of these levers
+            narrows the gap:
           </p>
-          <div
-            style={{
-              background: 'rgba(255,255,255,0.06)',
-              borderRadius: '10px',
-              padding: '20px 24px',
-              display: 'inline-block',
-            }}
-          >
-            <div className="text-sm text-slate-400 mb-1">Additional monthly investment needed:</div>
-            <div className="text-3xl font-bold text-white">
-              {formatCurrency(res.monthlyShortfall)}
-              <span className="text-lg font-normal text-slate-400">/mo</span>
-            </div>
-            <div className="text-xs text-slate-400 mt-2">
-              Approximate — a starting point. Because real returns vary, the typical (median)
-              outcome may need a bit more.
-            </div>
-          </div>
+          <ul className="space-y-3 text-sm text-slate-300">
+            <li
+              style={{
+                background: 'rgba(255,255,255,0.06)',
+                borderRadius: '10px',
+                padding: '14px 18px',
+              }}
+            >
+              {res.gapClosableByContributions ? (
+                <>
+                  <span className="font-semibold text-white">Invest more each month.</span> About{' '}
+                  <span className="font-mono font-bold text-white">
+                    {formatMonthly(res.monthlyShortfall)}
+                  </span>{' '}
+                  more would lift the typical outcome to your number. This is a starting estimate,
+                  so check the odds below after you change your contribution.
+                </>
+              ) : (
+                <>
+                  <span className="font-semibold text-white">Contributions have ended.</span> No
+                  investing months remain before {i.retYear}, so a monthly amount cannot close this
+                  gap. Spend less in retirement or retire later, using the levers below.
+                </>
+              )}
+            </li>
+            <li
+              style={{
+                background: 'rgba(255,255,255,0.06)',
+                borderRadius: '10px',
+                padding: '14px 18px',
+              }}
+            >
+              <span className="font-semibold text-white">Spend less in retirement.</span> Lowering
+              your Step 2 spending lowers your number directly.
+            </li>
+            <li
+              style={{
+                background: 'rgba(255,255,255,0.06)',
+                borderRadius: '10px',
+                padding: '14px 18px',
+              }}
+            >
+              <span className="font-semibold text-white">Retire later.</span> Each extra working
+              year adds growth and contributions and shortens the retirement your savings fund.
+            </li>
+          </ul>
         </div>
       )}
 
@@ -369,28 +353,32 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
           }}
         >
-          <h2 className="text-2xl font-bold text-white mb-2">On Track</h2>
+          <h2 className="text-2xl font-bold text-white mb-2">On track</h2>
           <p className="text-lg text-slate-300">
-            Your <span style={{ color: '#10b981', fontWeight: 700 }}>median projection</span>{' '}
-            exceeds your target by{' '}
+            Your <span style={{ color: '#10b981', fontWeight: 700 }}>median projection</span> is
+            about{' '}
             <span className="font-bold" style={{ color: '#34d399' }}>
-              {formatCurrency(medianGapToday)}
+              {formatLarge(medianGapToday)}
             </span>{' '}
-            (today's $).
+            above your number, in today&apos;s dollars.
             {onTrackP10 && (
               <span className="text-slate-400 text-base ml-2">
-                Even the 10th-percentile outcome clears the target.
+                Even a 1-in-10 rough market clears your number at retirement.
               </span>
             )}
           </p>
-          {successPct < 75 && (
+          {res.successProbability < 0.75 && (
             <p className="text-sm text-slate-400 mt-3">
-              Your balance clears the target at retirement, yet only {successPct}% of simulations
-              fund all {i.retDuration} years — below the 75–90% healthy zone. The order of returns
-              in early retirement is why a clearing balance can still fall short. A later retirement
-              or a larger buffer would raise it.
+              Your balance clears your number at retirement, yet {phrase.pct} of simulations fund
+              all {i.retDuration} years, below the 75–90% healthy zone. Your number uses a rule of
+              thumb withdrawal rate. The simulations test your own return and inflation assumptions
+              year by year, so the two measures can disagree. More savings, lower spending or a
+              later retirement would raise the odds.
             </p>
           )}
+          <p className="text-sm text-slate-400 mt-3">
+            The plan assumes you revisit it about once a year and adjust as life changes.
+          </p>
         </div>
       )}
 
@@ -408,7 +396,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           <p className="text-lg text-slate-300">
             You&apos;ve entered your savings, but you haven&apos;t set what you&apos;ll spend in
             retirement. Design your retirement spending in{' '}
-            <span style={{ color: '#3b82f6', fontWeight: 700 }}>Step 2</span> to see whether
+            <span style={{ color: '#60a5fa', fontWeight: 700 }}>Step 2</span> to see whether
             you&apos;re on track.
           </p>
         </div>
@@ -416,227 +404,233 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
 
       {/* ── Monte Carlo Cone Chart ────────────────────────────────────────────── */}
       <FintechCard variant="info">
-        <h3 className="text-lg font-semibold text-text-primary mb-1">Projected Range</h3>
-        <p className="text-sm text-text-secondary mb-4">
-          1,000 Monte Carlo simulations of your plan. The shaded band spans the 10th–90th percentile
-          of outcomes; the line is the median (typical) path. An estimate under the stated return
-          assumptions, not a guarantee.
-        </p>
-        {hasData && (
-          <div
-            role="status"
-            style={{
-              display: 'flex',
-              alignItems: 'baseline',
-              gap: '14px',
-              marginBottom: '18px',
-              padding: '16px 20px',
-              borderRadius: '10px',
-              background: 'rgba(59,130,246,0.08)',
-              border: '1px solid rgba(59,130,246,0.2)',
-            }}
-          >
-            <span
+        <figure aria-labelledby="step4-chart-title" aria-describedby="step4-chart-finding">
+          <h2 id="step4-chart-title" className="text-lg font-semibold text-text-primary mb-1">
+            Projected range, in future dollars
+          </h2>
+          <p className="text-sm text-text-secondary mb-4">
+            1,000 simulations of your plan. The shaded band spans the 10th–90th percentile of
+            outcomes, and the line is the median (typical) path. Every figure is an estimate under
+            the return assumption above.
+          </p>
+          {hasData && (
+            <div
+              role="status"
+              aria-live="polite"
               style={{
-                fontSize: '2.25rem',
-                fontWeight: 700,
-                fontFamily: 'var(--font-mono)',
-                lineHeight: 1,
-                color: successPct >= 75 ? '#10b981' : successPct >= 60 ? '#f59e0b' : '#ef4444',
+                display: 'flex',
+                alignItems: 'baseline',
+                flexWrap: 'wrap',
+                gap: '14px',
+                marginBottom: '18px',
+                padding: '16px 20px',
+                borderRadius: '10px',
+                background: 'rgba(59,130,246,0.08)',
+                border: '1px solid rgba(59,130,246,0.2)',
               }}
             >
-              <CountUp value={successPct} format={(n) => `${Math.round(n)}%`} />
-            </span>
-            <span className="text-sm text-text-secondary">
-              of simulations fund your full {i.retDuration}-year retirement. {zoneMsg}
-              {planReady && (
-                <span style={{ display: 'block', marginTop: '6px' }}>
-                  {res.p10DepletionYear === null
-                    ? `Even a 1-in-10 rough market keeps it funded through all ${i.retDuration} years.`
-                    : `A 1-in-10 rough market runs short around ${res.p10DepletionYear} — 9 in 10 outcomes stay funded through ${res.p10DepletionYear - 1}.`}
-                </span>
-              )}
-            </span>
-          </div>
-        )}
+              <span
+                style={{
+                  fontSize: '2.25rem',
+                  fontWeight: 700,
+                  fontFamily: 'var(--font-mono)',
+                  lineHeight: 1,
+                  color: zone.color,
+                }}
+              >
+                {phrase.pct}
+              </span>
+              <span className="text-sm text-text-secondary" style={{ flex: '1 1 240px' }}>
+                of 1,000 simulations fund your full {i.retDuration}-year retirement ({phrase.odds}
+                ). {zoneMsg}
+                {planReady && (
+                  <span style={{ display: 'block', marginTop: '6px' }}>
+                    {res.p10DepletionYear === null
+                      ? `Even a 1-in-10 rough market keeps it funded through all ${i.retDuration} years.`
+                      : `A 1-in-10 rough market runs short around ${res.p10DepletionYear}. About 9 in 10 outcomes stay funded through ${res.p10DepletionYear - 1}.`}
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
 
-        {/* Scenario legend */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '20px',
-            flexWrap: 'wrap',
-            marginBottom: '20px',
-            padding: '12px 16px',
-            borderRadius: '8px',
-            background: 'rgba(255,255,255,0.02)',
-            border: '1px solid rgba(255,255,255,0.06)',
-          }}
-        >
-          {[
-            { label: '1-in-10 strong market (90th pct)', color: '#10b981' },
-            { label: 'Median (typical)', color: '#3b82f6' },
-            { label: '1-in-10 rough market (10th pct)', color: '#f59e0b' },
-            { label: 'Target', color: '#ef4444', dashed: true },
-          ].map((item) => (
-            <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {item.dashed ? (
-                <svg width="20" height="2" style={{ flexShrink: 0 }}>
+          <p id="step4-chart-finding" className="text-sm text-text-primary mb-4">
+            {chartFinding}
+          </p>
+
+          {/* Scenario legend */}
+          <div
+            style={{
+              display: 'flex',
+              gap: '20px',
+              flexWrap: 'wrap',
+              marginBottom: '20px',
+              padding: '12px 16px',
+              borderRadius: '8px',
+              background: 'rgba(255,255,255,0.02)',
+              border: '1px solid rgba(255,255,255,0.06)',
+            }}
+          >
+            {[
+              { label: '1-in-10 strong market (90th pct)', color: '#10b981', dashed: true },
+              { label: 'Median (typical)', color: '#3b82f6', dashed: false },
+              { label: '1-in-10 rough market (10th pct)', color: '#f59e0b', dashed: true },
+              { label: 'Your number', color: '#ef4444', dashed: true },
+            ].map((item) => (
+              <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="20" height="3" aria-hidden="true" style={{ flexShrink: 0 }}>
                   <line
                     x1="0"
-                    y1="1"
+                    y1="1.5"
                     x2="20"
-                    y2="1"
+                    y2="1.5"
                     stroke={item.color}
-                    strokeWidth="2"
-                    strokeDasharray="4 3"
+                    strokeWidth="3"
+                    strokeDasharray={item.dashed ? '4 3' : undefined}
                   />
                 </svg>
-              ) : (
-                <div
-                  style={{
-                    width: '20px',
-                    height: '3px',
-                    borderRadius: '2px',
-                    background: item.color,
-                    flexShrink: 0,
-                  }}
-                />
-              )}
-              <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{item.label}</span>
+                <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{item.label}</span>
+              </div>
+            ))}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div
+                aria-hidden="true"
+                style={{
+                  width: '20px',
+                  height: '12px',
+                  borderRadius: '3px',
+                  background: 'rgba(59,130,246,0.12)',
+                  border: '1px solid #3b82f6',
+                  flexShrink: 0,
+                }}
+              />
+              <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                Likely range (10th–90th pct)
+              </span>
             </div>
-          ))}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div
-              style={{
-                width: '20px',
-                height: '12px',
-                borderRadius: '3px',
-                background: 'rgba(59,130,246,0.12)',
-                border: '1px solid rgba(59,130,246,0.2)',
-                flexShrink: 0,
-              }}
-            />
-            <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-              Probability band (10th–90th)
-            </span>
           </div>
-        </div>
 
-        <div style={{ height: '400px' }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={coneData} margin={{ top: 10, right: 24, left: 10, bottom: 10 }}>
-              <defs>
-                {/* Cone fill — layered approach using stacked areas */}
-                <linearGradient id="coneGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.18} />
-                  <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.04} />
-                </linearGradient>
-              </defs>
+          <div style={{ height: '400px' }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={coneData} margin={{ top: 10, right: 24, left: 10, bottom: 10 }}>
+                <defs>
+                  {/* Cone fill — layered approach using stacked areas */}
+                  <linearGradient id="coneGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.18} />
+                    <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.04} />
+                  </linearGradient>
+                </defs>
 
-              <CartesianGrid strokeDasharray="3 3" stroke="#101828" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" vertical={false} />
 
-              <XAxis
-                dataKey="year"
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
-                tickLine={false}
-                axisLine={{ stroke: '#1d2a44' }}
-              />
-              <YAxis
-                tickFormatter={formatYAxis}
-                tick={{ fill: '#94a3b8', fontSize: 11 }}
-                tickLine={false}
-                axisLine={false}
-                width={72}
-              />
-
-              <Tooltip content={<ConeTooltip />} />
-
-              {/* Hide default legend — we have the custom one above */}
-              <Legend wrapperStyle={{ display: 'none' }} />
-
-              {/* ── Cone band: stacked area from pessimistic → optimistic ── */}
-              {/* Bottom of band (transparent fill, no stroke) */}
-              <Area
-                type="monotone"
-                dataKey="coneBase"
-                stroke="none"
-                fill="transparent"
-                dot={false}
-                legendType="none"
-                name="__coneBase"
-                stackId="cone"
-              />
-              {/* Top of band (blue fill = the spread) */}
-              <Area
-                type="monotone"
-                dataKey="coneBand"
-                stroke="none"
-                fill="url(#coneGradient)"
-                dot={false}
-                legendType="none"
-                name="__coneBand"
-                stackId="cone"
-              />
-
-              {/* ── Three scenario lines ── */}
-              <Line
-                type="monotone"
-                dataKey="P90"
-                stroke="#10b981"
-                strokeWidth={1.5}
-                strokeDasharray="5 3"
-                dot={false}
-                name="P90"
-              />
-              <Line
-                type="monotone"
-                dataKey="Median"
-                stroke="#3b82f6"
-                strokeWidth={3}
-                dot={false}
-                name="Median"
-              />
-              <Line
-                type="monotone"
-                dataKey="P10"
-                stroke="#f59e0b"
-                strokeWidth={1.5}
-                strokeDasharray="5 3"
-                dot={false}
-                name="P10"
-              />
-
-              {/* ── Target line ── */}
-              <Line
-                type="monotone"
-                dataKey="Target"
-                stroke="#ef4444"
-                strokeWidth={2}
-                strokeDasharray="10 5"
-                dot={false}
-                name="Target"
-              />
-
-              {/* ── Retirement year reference line ── */}
-              {i.retYear > CURRENT_YEAR && (
-                <ReferenceLine
-                  x={i.retYear}
-                  stroke="#f59e0b"
-                  strokeWidth={2}
-                  strokeDasharray="6 4"
-                  label={{
-                    value: 'Retirement',
-                    position: 'insideTopRight',
-                    fill: '#f59e0b',
-                    fontSize: 11,
-                    fontWeight: 600,
-                  }}
+                <XAxis
+                  dataKey="year"
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tickLine={false}
+                  axisLine={{ stroke: '#1d2a44' }}
                 />
-              )}
-            </ComposedChart>
-          </ResponsiveContainer>
-        </div>
+                <YAxis
+                  tickFormatter={formatAxis}
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tickLine={false}
+                  axisLine={false}
+                  width={72}
+                />
+
+                <Tooltip content={<ConeTooltip />} />
+
+                {/* ── Cone band: stacked area from pessimistic → optimistic ── */}
+                <Area
+                  type="monotone"
+                  dataKey="coneBase"
+                  stroke="none"
+                  fill="transparent"
+                  dot={false}
+                  legendType="none"
+                  name="__coneBase"
+                  stackId="cone"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="coneBand"
+                  stroke="none"
+                  fill="url(#coneGradient)"
+                  dot={false}
+                  legendType="none"
+                  name="__coneBand"
+                  stackId="cone"
+                />
+
+                {/* ── Three scenario lines ── */}
+                <Line
+                  type="monotone"
+                  dataKey="P90"
+                  stroke="#10b981"
+                  strokeWidth={1.5}
+                  strokeDasharray="5 3"
+                  dot={false}
+                  name="P90"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="Median"
+                  stroke="#3b82f6"
+                  strokeWidth={3}
+                  dot={false}
+                  name="Median"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="P10"
+                  stroke="#f59e0b"
+                  strokeWidth={1.5}
+                  strokeDasharray="5 3"
+                  dot={false}
+                  name="P10"
+                />
+
+                {/* ── Target line ── */}
+                <Line
+                  type="monotone"
+                  dataKey="Target"
+                  stroke="#ef4444"
+                  strokeWidth={2}
+                  strokeDasharray="10 5"
+                  dot={false}
+                  name="Target"
+                />
+
+                {/* ── Retirement year reference line ── */}
+                {i.retYear > CURRENT_YEAR && (
+                  <ReferenceLine
+                    x={i.retYear}
+                    stroke="#f59e0b"
+                    strokeWidth={2}
+                    strokeDasharray="6 4"
+                    label={{
+                      value: 'Retirement',
+                      position: 'insideTopRight',
+                      fill: '#f59e0b',
+                      fontSize: 11,
+                      fontWeight: 600,
+                    }}
+                  />
+                )}
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+
+          <ChartDataTable
+            caption="Projected portfolio by year, future dollars, rounded"
+            columns={['Year', 'Rough market (10th pct)', 'Median', 'Strong market (90th pct)']}
+            rows={coneData.map((d) => [
+              String(d.year),
+              formatLarge(d.P10),
+              formatLarge(d.Median),
+              formatLarge(d.P90),
+            ])}
+          />
+        </figure>
 
         {/* Outcome summary below chart */}
         {hasData && (
@@ -651,74 +645,62 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             }}
           >
             {[
-              {
-                label: '10th percentile',
-                value: coneData[coneData.length - 1]?.P10 ?? 0,
-                rate: 'a 1-in-10 rough market',
-                onTrack: (coneData[coneData.length - 1]?.P10 ?? 0) >= res.requiredPortfolio,
-              },
-              {
-                label: 'Median (typical)',
-                value: coneData[coneData.length - 1]?.Median ?? 0,
-                rate: 'the typical outcome',
-                onTrack: (coneData[coneData.length - 1]?.Median ?? 0) >= res.requiredPortfolio,
-              },
-              {
-                label: '90th percentile',
-                value: coneData[coneData.length - 1]?.P90 ?? 0,
-                rate: 'a 1-in-10 strong market',
-                onTrack: (coneData[coneData.length - 1]?.P90 ?? 0) >= res.requiredPortfolio,
-              },
-            ].map((item, idx) => (
-              <div
-                key={item.label}
-                style={{
-                  flex: 1,
-                  padding: '14px 16px',
-                  textAlign: 'center',
-                  borderRight: idx < 2 ? '1px solid rgba(255,255,255,0.07)' : 'none',
-                  background: 'rgba(255,255,255,0.02)',
-                }}
-              >
+              { label: '10th percentile', value: last?.P10 ?? 0, rate: 'a 1-in-10 rough market' },
+              { label: 'Median (typical)', value: last?.Median ?? 0, rate: 'the typical outcome' },
+              { label: '90th percentile', value: last?.P90 ?? 0, rate: 'a 1-in-10 strong market' },
+            ].map((item, idx) => {
+              const onTrack = item.value >= res.requiredPortfolio;
+              return (
                 <div
+                  key={item.label}
                   style={{
-                    fontSize: '0.65rem',
-                    color: '#94a3b8',
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
-                    marginBottom: '5px',
+                    flex: 1,
+                    minWidth: 0,
+                    padding: '14px 12px',
+                    textAlign: 'center',
+                    borderRight: idx < 2 ? '1px solid rgba(255,255,255,0.07)' : 'none',
+                    background: 'rgba(255,255,255,0.02)',
                   }}
                 >
-                  {item.label}
-                </div>
-                <div
-                  style={{
-                    fontSize: '1rem',
-                    fontWeight: 700,
-                    color: !planReady ? '#cbd5e1' : item.onTrack ? '#10b981' : '#f59e0b',
-                    fontVariantNumeric: 'tabular-nums',
-                    marginBottom: '3px',
-                  }}
-                >
-                  {item.value >= 1_000_000
-                    ? `$${(item.value / 1_000_000).toFixed(2)}M`
-                    : `$${(item.value / 1_000).toFixed(0)}K`}
-                </div>
-                <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>{item.rate}</div>
-                {planReady && (
                   <div
                     style={{
-                      marginTop: '4px',
                       fontSize: '0.65rem',
-                      fontWeight: 600,
-                      color: item.onTrack ? '#10b981' : '#f59e0b',
+                      color: '#94a3b8',
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      marginBottom: '5px',
                     }}
                   >
-                    {item.onTrack ? '✓ clears your number' : 'short of target'}
+                    {item.label}
                   </div>
-                )}
-              </div>
-            ))}
+                  <div
+                    style={{
+                      fontSize: '1rem',
+                      fontWeight: 700,
+                      fontFamily: 'var(--font-mono)',
+                      color: !planReady ? '#cbd5e1' : onTrack ? '#10b981' : '#f59e0b',
+                      fontVariantNumeric: 'tabular-nums',
+                      marginBottom: '3px',
+                    }}
+                  >
+                    {formatLarge(item.value)}
+                  </div>
+                  <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>{item.rate}</div>
+                  {planReady && (
+                    <div
+                      style={{
+                        marginTop: '4px',
+                        fontSize: '0.65rem',
+                        fontWeight: 600,
+                        color: onTrack ? '#10b981' : '#f59e0b',
+                      }}
+                    >
+                      {onTrack ? '✓ clears your number' : 'short of target'}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </FintechCard>

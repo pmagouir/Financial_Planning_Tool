@@ -1,458 +1,388 @@
+import { useId } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
+import { setRetirementSpend, restoreSuggestedRetirementSpending } from '../stores/planData';
 import { FintechCard } from './ui/FintechCard';
 import { RangeSlider } from './ui/RangeSlider';
 import { Button } from './ui/Button';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from 'recharts';
+import { formatAxis, formatCurrency, formatMonthly } from './results/format';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface Step2Props {
   onNext?: () => void;
 }
 
-const formatCurrency = (value: number): string =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
+// Every "today" total, suggested value and retirement value comes from the engine's one category
+// breakdown (results.categoryBreakdown), so Step 2 can never re-sum a category differently from
+// Step 5 or the seed (errors.md rows 22/32). Writes go through setRetirementSpend, which sets the
+// guard flag before the value (errors.md row 7, QA-R-02).
+
+type Breakdown = ReturnType<typeof results.get>['categoryBreakdown'][number];
+
+// Display copy per engine category key. `fixed` places the slider in the Fixed Costs card.
+const COPY: Record<string, { fixed: boolean; why: string }> = {
+  housing: { fixed: true, why: 'Often steady; drops if you retire mortgage-free' },
+  transport: { fixed: true, why: 'Usually lower without a daily commute' },
+  food: { fixed: true, why: 'Roughly the same as today' },
+  health: { fixed: true, why: 'Tends to rise with age' },
+  child: { fixed: true, why: 'Usually near zero once kids are grown' },
+  ins: { fixed: true, why: 'Often slightly higher in retirement' },
+  debt: { fixed: true, why: 'Most debt is paid off by retirement' },
+  ent: { fixed: false, why: 'More free time often means a bit more' },
+  dining: { fixed: false, why: 'Often a little lower than today' },
+  personal: { fixed: false, why: 'Roughly the same as today' },
+  misc: { fixed: false, why: 'Usually trends down a little' },
+};
+
+// Chart series. Today is solid blue (#3b82f6, 4.83:1 on Paper); Retirement is violet (#8b5cf6,
+// 4.19:1, chart-only) drawn with diagonal stripes, so the two differ without hue (WCAG 1.4.1).
+const TODAY_COLOR = '#3b82f6';
+const RET_COLOR = '#8b5cf6';
+const RET_PATTERN = 'step2-retirement-stripes';
+
+function changeLabel(today: number, retirement: number): { text: string; color: string } | null {
+  if (today <= 0) return null;
+  const p = Math.round((retirement / today) * 100);
+  if (p > 100) return { text: `+${p - 100}% vs today`, color: '#f59e0b' };
+  if (p < 100) return { text: `−${100 - p}% vs today`, color: '#10b981' };
+  return { text: 'same as today', color: '#94a3b8' };
+}
+
+function CategorySlider({ cat }: { cat: Breakdown }) {
+  const change = changeLabel(cat.todayMonthly, cat.retirementMonthly);
+  // The slider reaches at least $10,000, twice today's figure, and the stored value.
+  const max = Math.max(cat.todayMonthly * 2, 10000, cat.retirementMonthly);
+  return (
+    <div data-category={cat.key}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm mb-2">
+        <span className="font-medium text-text-primary">{cat.label}</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+          <span className="text-text-secondary text-xs">
+            Today: {formatCurrency(cat.todayMonthly)}
+          </span>
+          {change && (
+            <span className="text-xs font-semibold" style={{ color: change.color }}>
+              {change.text}
+            </span>
+          )}
+        </div>
+      </div>
+      <RangeSlider
+        aria-label={`${cat.label}: monthly spending in retirement`}
+        helperText={COPY[cat.key]?.why}
+        value={cat.retirementMonthly}
+        onChange={(value) => setRetirementSpend(cat.retKey, value)}
+        min={0}
+        max={max}
+        step={50}
+        formatValue={formatMonthly}
+        typedEntry
+      />
+    </div>
+  );
+}
+
+function biggestChange(rows: Breakdown[]): Breakdown | null {
+  let best: Breakdown | null = null;
+  for (const r of rows) {
+    const d = Math.abs(r.retirementMonthly - r.todayMonthly);
+    if (d > 0 && (!best || d > Math.abs(best.retirementMonthly - best.todayMonthly))) best = r;
+  }
+  return best;
+}
+
+function chartFinding(current: number, retirement: number, rows: Breakdown[]): string {
+  const diff = retirement - current;
+  const head =
+    diff === 0
+      ? `You plan to spend about ${formatCurrency(retirement)} a month in retirement, the same as today.`
+      : `You plan to spend about ${formatCurrency(retirement)} a month in retirement, ${formatCurrency(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'} than today.`;
+  const big = biggestChange(rows);
+  if (!big) return head;
+  const d = big.retirementMonthly - big.todayMonthly;
+  return `${head} The biggest change is ${big.label} (${d > 0 ? '+' : '−'}${formatCurrency(Math.abs(d))}).`;
+}
 
 export function Step2_RetirementDesign({ onNext }: Step2Props) {
   const i = useStore(inputs);
   const res = useStore(results);
+  const titleId = useId();
 
-  // ── Current values (from Step 1) ───────────────────────────────────────────
-  const currentValues: Record<string, number> = {
-    housing: i.rent + i.propTax + i.utilities + i.internet + i.phone,
-    transport: i.carPayment + i.carIns + i.gas + i.carMaint + i.metro,
-    groceries: i.groceries + i.household,
-    health: i.healthIns,
-    child: i.childcare,
-    ins: i.otherIns,
-    debt: i.debtMin,
-    ent: i.ent + i.travel + i.hobbies,
-    dining: i.dining,
-    personal: i.personal + i.clothes + i.gifts + i.dev,
-    misc: i.tech + i.homeImp + i.misc,
-  };
+  const rows = res.categoryBreakdown;
+  const current = res.currentMonthlySpend; // spending only: Fixed Costs + Guilt-Free Spending
+  const retirement = res.retirementMonthlySpend;
+  const delta = retirement - current;
 
-  const retirementValues: Record<string, number> = {
-    housing: i.retHousing,
-    transport: i.retTransport,
-    groceries: i.retGroceries,
-    health: i.retHealth,
-    child: i.retChild,
-    ins: i.retIns,
-    debt: i.retDebt,
-    ent: i.retEnt,
-    dining: i.retDining,
-    personal: i.retPersonal,
-    misc: i.retMisc,
-  };
+  const chartData = rows
+    .filter((r) => r.todayMonthly > 0 || r.retirementMonthly > 0)
+    .map((r) => ({ name: r.label, Today: r.todayMonthly, Retirement: r.retirementMonthly }));
+  const hasData = current > 0 && chartData.length > 0;
 
-  // Handle slider change
-  const handleSliderChange = (category: string, value: number) => {
-    const keyMap: Record<
-      string,
-      | 'retHousing'
-      | 'retTransport'
-      | 'retGroceries'
-      | 'retHealth'
-      | 'retChild'
-      | 'retIns'
-      | 'retDebt'
-      | 'retEnt'
-      | 'retDining'
-      | 'retPersonal'
-      | 'retMisc'
-    > = {
-      housing: 'retHousing',
-      transport: 'retTransport',
-      groceries: 'retGroceries',
-      health: 'retHealth',
-      child: 'retChild',
-      ins: 'retIns',
-      debt: 'retDebt',
-      ent: 'retEnt',
-      dining: 'retDining',
-      personal: 'retPersonal',
-      misc: 'retMisc',
-    };
-    inputs.setKey(keyMap[category], value);
-    inputs.setKey('hasModifiedRetirement', true);
-  };
-
-  const getMaxValue = (currentValue: number): number => Math.max(currentValue * 2, 10000);
-
-  const categories = [
+  const summary = [
+    { key: 'current', label: 'Current monthly spending', value: formatCurrency(current) },
+    { key: 'retirement', label: 'Retirement monthly spending', value: formatCurrency(retirement) },
     {
-      key: 'housing',
-      label: 'Housing',
-      isFixed: true,
-      why: 'Often steady; drops if you retire mortgage-free',
+      key: 'change',
+      label: delta >= 0 ? 'Increase' : 'Decrease',
+      value: `${delta > 0 ? '+' : delta < 0 ? '−' : ''}${formatCurrency(Math.abs(delta))}`,
     },
-    {
-      key: 'transport',
-      label: 'Transport',
-      isFixed: true,
-      why: 'Usually lower without a daily commute',
-    },
-    { key: 'groceries', label: 'Groceries', isFixed: true, why: 'Roughly the same as today' },
-    { key: 'health', label: 'Healthcare', isFixed: true, why: 'Tends to rise with age' },
-    {
-      key: 'child',
-      label: 'Childcare',
-      isFixed: true,
-      why: 'Usually near zero once kids are grown',
-    },
-    { key: 'ins', label: 'Insurance', isFixed: true, why: 'Often slightly higher in retirement' },
-    {
-      key: 'debt',
-      label: 'Debt Payments',
-      isFixed: true,
-      why: 'Most debt is paid off by retirement',
-    },
-    {
-      key: 'ent',
-      label: 'Entertainment',
-      isFixed: false,
-      why: 'More free time often means a bit more',
-    },
-    { key: 'dining', label: 'Dining Out', isFixed: false, why: 'Often a little lower than today' },
-    { key: 'personal', label: 'Personal', isFixed: false, why: 'Roughly the same as today' },
-    { key: 'misc', label: 'Misc', isFixed: false, why: 'Usually trends down a little' },
   ];
-
-  // ── Per-category chart data (only rows with any value) ─────────────────────
-  const chartData = categories
-    .map((cat) => ({
-      name: cat.label,
-      Today: currentValues[cat.key],
-      Retirement: retirementValues[cat.key],
-    }))
-    .filter((d) => d.Today > 0 || d.Retirement > 0);
-
-  const retMonthlySpend =
-    i.retHousing +
-    i.retTransport +
-    i.retGroceries +
-    i.retHealth +
-    i.retChild +
-    i.retIns +
-    i.retDebt +
-    i.retEnt +
-    i.retDining +
-    i.retPersonal +
-    i.retMisc;
-
-  const delta = retMonthlySpend - res.totalAllocated;
-  const deltaPositive = delta >= 0;
-
-  const hasCurrent = res.totalAllocated > 0;
 
   return (
     <div className="space-y-8">
       {/* ── Intro ──────────────────────────────────────────────────────────── */}
       <FintechCard variant="info">
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-text-primary">
+          <h2 className="text-lg font-semibold text-text-primary">
             Design Your Retirement Lifestyle
-          </h3>
+          </h2>
           <p className="text-sm text-text-secondary leading-relaxed">
             Spending shifts in retirement. Some costs drop (no commute, no childcare). Others rise
-            (healthcare, travel, hobbies you finally have time for). Sliders start from your current
-            spending — adjust each to reflect your vision.
+            (healthcare, travel, hobbies you finally have time for). Each slider starts from your
+            current spending. Move it, or type an amount, to match the life you want.
           </p>
           <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm text-text-secondary space-y-1">
-            <p className="font-medium text-text-primary mb-2">Smart defaults applied:</p>
+            <p className="font-medium text-text-primary mb-2">Starting suggestions applied:</p>
             <p>• Healthcare: +30% (medical costs rise with age)</p>
             <p>• Transportation: −50% (no daily commute)</p>
             <p>• Entertainment: +20% (more time for the things you love)</p>
             <p>• Debt: −80% (most debt paid off by retirement)</p>
           </div>
+          {i.hasModifiedRetirement && (
+            <Button variant="ghost" onClick={restoreSuggestedRetirementSpending}>
+              Go back to the suggested amounts
+            </Button>
+          )}
         </div>
       </FintechCard>
 
-      {/* ── Live Category Comparison Chart ─────────────────────────────────── */}
+      {/* ── Category comparison chart ───────────────────────────────────────── */}
       <FintechCard variant="primary">
-        <h3 className="text-lg font-semibold text-text-primary mb-1">
-          Now vs. Retirement — by Category
-        </h3>
-        <p className="text-sm text-text-secondary mb-5">
-          Updates live as you adjust sliders below. Blue = today, violet = retirement.
-        </p>
+        <figure aria-labelledby={titleId} className="m-0">
+          <h2 id={titleId} className="text-lg font-semibold text-text-primary mb-1">
+            Monthly spending by category: today and in retirement
+          </h2>
 
-        {hasCurrent && chartData.length > 0 ? (
-          <>
-            {/* Chart */}
-            <div style={{ height: `${Math.max(220, chartData.length * 48)}px` }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={chartData}
-                  layout="vertical"
-                  margin={{ top: 0, right: 20, left: 0, bottom: 0 }}
-                  barCategoryGap="28%"
-                  barGap={3}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#101828" horizontal={false} />
-                  <XAxis
-                    type="number"
-                    tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
-                    tick={{ fill: '#94a3b8', fontSize: 10 }}
-                    tickLine={false}
-                    axisLine={{ stroke: '#1d2a44' }}
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="name"
-                    tick={{ fill: '#cbd5e1', fontSize: 11 }}
-                    tickLine={false}
-                    axisLine={false}
-                    width={82}
-                  />
-                  <Tooltip
-                    formatter={(value, name) => [formatCurrency(Number(value)), name]}
-                    contentStyle={{
-                      backgroundColor: '#0a0f1e',
-                      border: '1px solid #1d2a44',
-                      borderRadius: '8px',
-                      color: '#f8fafc',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Legend
-                    iconType="circle"
-                    iconSize={9}
-                    wrapperStyle={{ fontSize: '11px', color: '#94a3b8', paddingTop: '8px' }}
-                  />
-                  <Bar dataKey="Today" fill="#3b82f6" radius={[0, 3, 3, 0]} maxBarSize={13} />
-                  <Bar dataKey="Retirement" fill="#8b5cf6" radius={[0, 3, 3, 0]} maxBarSize={13} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+          {hasData ? (
+            <>
+              <p data-chart-finding="" className="text-sm text-text-secondary mb-4">
+                {chartFinding(current, retirement, rows)}
+              </p>
 
-            {/* Summary strip below chart */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'stretch',
-                marginTop: '20px',
-                borderRadius: '10px',
-                border: '1px solid rgba(255,255,255,0.07)',
-                overflow: 'hidden',
-              }}
-            >
-              {[
-                {
-                  label: 'Current Monthly',
-                  value: formatCurrency(res.totalAllocated),
-                  color: '#3b82f6',
-                },
-                {
-                  label: 'Retirement Monthly',
-                  value: formatCurrency(retMonthlySpend),
-                  color: '#a78bfa',
-                },
-                {
-                  label: deltaPositive ? 'Increase' : 'Decrease',
-                  value: `${deltaPositive ? '+' : ''}${formatCurrency(delta)}`,
-                  color: deltaPositive ? '#f59e0b' : '#10b981',
-                },
-              ].map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  style={{
-                    flex: 1,
-                    padding: '14px 16px',
-                    textAlign: 'center',
-                    borderRight: idx < 2 ? '1px solid rgba(255,255,255,0.07)' : 'none',
-                    background: 'rgba(255,255,255,0.02)',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: '0.65rem',
-                      color: '#94a3b8',
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                      marginBottom: '5px',
-                    }}
+              <div data-legend="" className="flex flex-wrap gap-4 mb-3 text-xs text-text-secondary">
+                <span className="inline-flex items-center gap-1.5">
+                  <svg width="14" height="10" aria-hidden="true">
+                    <rect width="14" height="10" rx="2" fill={TODAY_COLOR} />
+                  </svg>
+                  Today (solid)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <svg width="14" height="10" aria-hidden="true">
+                    <defs>
+                      <pattern
+                        id={`${RET_PATTERN}-key`}
+                        width="4"
+                        height="4"
+                        patternUnits="userSpaceOnUse"
+                        patternTransform="rotate(45)"
+                      >
+                        <rect width="4" height="4" fill={RET_COLOR} />
+                        <rect width="1.5" height="4" fill="#101828" />
+                      </pattern>
+                    </defs>
+                    <rect width="14" height="10" rx="2" fill={`url(#${RET_PATTERN}-key)`} />
+                  </svg>
+                  Retirement (striped)
+                </span>
+              </div>
+
+              {/* The drawn chart is decorative for assistive tech; the table below carries the
+                  same numbers. */}
+              <div
+                aria-hidden="true"
+                style={{ height: `${Math.max(220, chartData.length * 48)}px` }}
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={chartData}
+                    layout="vertical"
+                    margin={{ top: 0, right: 28, left: 0, bottom: 0 }}
+                    barCategoryGap="28%"
+                    barGap={3}
                   >
-                    {stat.label}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: '1.05rem',
-                      fontWeight: 700,
-                      color: stat.color,
-                      fontVariantNumeric: 'tabular-nums',
-                    }}
-                  >
-                    {stat.value}
-                  </div>
+                    <defs>
+                      <pattern
+                        id={RET_PATTERN}
+                        width="4"
+                        height="4"
+                        patternUnits="userSpaceOnUse"
+                        patternTransform="rotate(45)"
+                      >
+                        <rect width="4" height="4" fill={RET_COLOR} />
+                        <rect width="1.5" height="4" fill="#101828" />
+                      </pattern>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" horizontal={false} />
+                    <XAxis
+                      type="number"
+                      allowDecimals={false}
+                      tickCount={5}
+                      tickFormatter={(v: number) => formatAxis(v)}
+                      tick={{ fill: '#94a3b8', fontSize: 11 }}
+                      tickLine={false}
+                      axisLine={{ stroke: '#5b6b82' }}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      tickLine={false}
+                      axisLine={false}
+                      width={104}
+                    />
+                    <Tooltip
+                      formatter={(value, name) => [formatMonthly(Number(value)), String(name)]}
+                      contentStyle={{
+                        backgroundColor: '#0a0f1e',
+                        border: '1px solid #1d2a44',
+                        borderRadius: '8px',
+                        color: '#f8fafc',
+                        fontSize: '12px',
+                      }}
+                    />
+                    <Bar
+                      dataKey="Today"
+                      fill={TODAY_COLOR}
+                      radius={[0, 3, 3, 0]}
+                      maxBarSize={13}
+                      isAnimationActive={false}
+                    />
+                    <Bar
+                      dataKey="Retirement"
+                      fill={`url(#${RET_PATTERN})`}
+                      stroke={RET_COLOR}
+                      radius={[0, 3, 3, 0]}
+                      maxBarSize={13}
+                      isAnimationActive={false}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <details className="mt-4">
+                <summary className="cursor-pointer text-sm font-medium text-accent-primary-text">
+                  Show as table
+                </summary>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <caption className="sr-only">
+                      Monthly spending by category, today and in retirement
+                    </caption>
+                    <thead>
+                      <tr className="text-left text-text-secondary">
+                        <th scope="col" className="py-1.5 pr-4 font-medium">
+                          Category
+                        </th>
+                        <th scope="col" className="py-1.5 pr-4 font-medium text-right">
+                          Today
+                        </th>
+                        <th scope="col" className="py-1.5 font-medium text-right">
+                          Retirement
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {chartData.map((d) => (
+                        <tr key={d.name} className="border-t border-white/5">
+                          <th
+                            scope="row"
+                            className="py-1.5 pr-4 text-left font-normal text-text-primary"
+                          >
+                            {d.name}
+                          </th>
+                          <td className="py-1.5 pr-4 text-right font-mono text-text-primary">
+                            {formatMonthly(d.Today)}
+                          </td>
+                          <td className="py-1.5 text-right font-mono text-text-primary">
+                            {formatMonthly(d.Retirement)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              ))}
-            </div>
-          </>
-        ) : (
-          <div
-            style={{
-              height: '120px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#94a3b8',
-              fontSize: '0.875rem',
-              borderRadius: '8px',
-              border: '1px dashed rgba(255,255,255,0.07)',
-            }}
-          >
-            Complete Step 1 to see a live spending comparison here
-          </div>
-        )}
+              </details>
+
+              {/* Summary strip: spending compared to spending (investing is not part of either). */}
+              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-[10px] border border-white/10">
+                {summary.map((stat, idx) => (
+                  <div
+                    key={stat.key}
+                    className={`px-4 py-3.5 text-center bg-white/[0.02] ${idx < 2 ? 'border-b sm:border-b-0 sm:border-r border-white/10' : ''}`}
+                  >
+                    <dt className="text-[0.7rem] uppercase tracking-wider text-text-secondary mb-1">
+                      {stat.label}
+                    </dt>
+                    <dd
+                      data-summary={stat.key}
+                      className="font-mono text-lg font-bold"
+                      style={{
+                        color:
+                          stat.key === 'retirement'
+                            ? '#a78bfa'
+                            : stat.key === 'change'
+                              ? delta > 0
+                                ? '#f59e0b'
+                                : '#10b981'
+                              : '#60a5fa',
+                      }}
+                    >
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : (
+            <p className="mt-3 flex h-[120px] items-center justify-center rounded-lg border border-dashed border-white/10 text-sm text-text-secondary">
+              Enter your spending in Step 1 to see a live comparison here.
+            </p>
+          )}
+        </figure>
       </FintechCard>
 
-      {/* ── Fixed Costs Sliders ─────────────────────────────────────────────── */}
+      {/* ── Sliders ─────────────────────────────────────────────────────────── */}
       <FintechCard variant="info">
-        <h3 className="text-lg font-semibold text-text-primary mb-2">Fixed Costs in Retirement</h3>
+        <h2 className="text-lg font-semibold text-text-primary mb-2">Fixed Costs in Retirement</h2>
         <p className="text-sm text-text-secondary mb-6">
           Essentials: housing, transport, food, healthcare, insurance, debt.
         </p>
         <div className="space-y-6">
-          {categories
-            .filter((cat) => cat.isFixed)
-            .map((category) => {
-              const current = currentValues[category.key];
-              const retirement = retirementValues[category.key];
-              const pct = current > 0 ? Math.round((retirement / current) * 100) : null;
-              const pctLabel =
-                pct === null
-                  ? null
-                  : pct > 100
-                    ? `+${pct - 100}% vs today`
-                    : pct < 100
-                      ? `−${100 - pct}% vs today`
-                      : 'same as today';
-              const pctColor =
-                pct === null
-                  ? '#94a3b8'
-                  : pct > 100
-                    ? '#f59e0b'
-                    : pct < 100
-                      ? '#10b981'
-                      : '#94a3b8';
-
-              return (
-                <div key={category.key}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm mb-2">
-                    <span className="font-medium text-text-primary">{category.label}</span>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                      <span className="text-text-secondary text-xs">
-                        Today: {formatCurrency(current)}
-                      </span>
-                      <span className="font-bold text-text-primary">
-                        {formatCurrency(retirement)}
-                      </span>
-                      {pctLabel && (
-                        <span style={{ fontSize: '0.7rem', color: pctColor, fontWeight: 600 }}>
-                          {pctLabel}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <RangeSlider
-                    aria-label={`${category.label} — monthly spending in retirement`}
-                    helperText={category.why}
-                    value={retirement}
-                    onChange={(value) => handleSliderChange(category.key, value)}
-                    min={0}
-                    max={getMaxValue(current || 1000)}
-                    step={50}
-                    formatValue={formatCurrency}
-                  />
-                </div>
-              );
-            })}
+          {rows
+            .filter((r) => COPY[r.key]?.fixed)
+            .map((cat) => (
+              <CategorySlider key={cat.key} cat={cat} />
+            ))}
         </div>
       </FintechCard>
 
-      {/* ── Guilt-Free Sliders ──────────────────────────────────────────────── */}
       <FintechCard variant="primary">
-        <h3 className="text-lg font-semibold text-text-primary mb-2">
+        <h2 className="text-lg font-semibold text-text-primary mb-2">
           Guilt-Free Spending in Retirement
-        </h3>
+        </h2>
         <p className="text-sm text-text-secondary mb-6">
-          The fun part — entertainment, dining, personal care, and the rest. Spend here on what you
+          The fun part: entertainment, dining, personal care, and the rest. Spend here on what you
           love.
         </p>
         <div className="space-y-6">
-          {categories
-            .filter((cat) => !cat.isFixed)
-            .map((category) => {
-              const current = currentValues[category.key];
-              const retirement = retirementValues[category.key];
-              const pct = current > 0 ? Math.round((retirement / current) * 100) : null;
-              const pctLabel =
-                pct === null
-                  ? null
-                  : pct > 100
-                    ? `+${pct - 100}% vs today`
-                    : pct < 100
-                      ? `−${100 - pct}% vs today`
-                      : 'same as today';
-              const pctColor =
-                pct === null
-                  ? '#94a3b8'
-                  : pct > 100
-                    ? '#f59e0b'
-                    : pct < 100
-                      ? '#10b981'
-                      : '#94a3b8';
-
-              return (
-                <div key={category.key}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm mb-2">
-                    <span className="font-medium text-text-primary">{category.label}</span>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                      <span className="text-text-secondary text-xs">
-                        Today: {formatCurrency(current)}
-                      </span>
-                      <span className="font-bold text-text-primary">
-                        {formatCurrency(retirement)}
-                      </span>
-                      {pctLabel && (
-                        <span style={{ fontSize: '0.7rem', color: pctColor, fontWeight: 600 }}>
-                          {pctLabel}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <RangeSlider
-                    aria-label={`${category.label} — monthly spending in retirement`}
-                    helperText={category.why}
-                    value={retirement}
-                    onChange={(value) => handleSliderChange(category.key, value)}
-                    min={0}
-                    max={getMaxValue(current || 1000)}
-                    step={50}
-                    formatValue={formatCurrency}
-                  />
-                </div>
-              );
-            })}
+          {rows
+            .filter((r) => !COPY[r.key]?.fixed)
+            .map((cat) => (
+              <CategorySlider key={cat.key} cat={cat} />
+            ))}
         </div>
       </FintechCard>
 
-      {/* Next Step */}
       {onNext && (
         <div className="flex justify-end">
           <Button onClick={onNext} className="group mt-2">

@@ -44,7 +44,7 @@ function Section({ tag, title, children }: { tag: string; title: string; childre
         >
           {tag}
         </span>
-        <h2 className="text-lg font-semibold text-text-primary">{title}</h2>
+        <h3 className="text-lg font-semibold text-text-primary">{title}</h3>
       </div>
       <div className="space-y-3 text-sm text-text-secondary" style={{ lineHeight: 1.7 }}>
         {children}
@@ -74,7 +74,7 @@ export function Methodology() {
         >
           Open methodology
         </div>
-        <h1 className="text-4xl font-bold text-text-primary">How every number is calculated</h1>
+        <h2 className="text-4xl font-bold text-text-primary">How every number is calculated</h2>
         <p className="text-base text-text-secondary max-w-2xl mx-auto" style={{ lineHeight: 1.7 }}>
           Every figure this tool shows traces to a formula and a primary source below. Each finance
           value was recomputed independently in WolframAlpha before it shipped. Nothing is hidden.
@@ -86,16 +86,16 @@ export function Methodology() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
             {
-              h: 'Every figure validated',
-              b: 'Each formula is recomputed in WolframAlpha and locked to a reference value a test asserts against.',
+              h: 'Every figure checked',
+              b: 'Each formula is recomputed independently and locked to a reference value an automated test checks.',
             },
             {
-              h: 'No data leaves your browser',
-              b: 'There are no accounts and no servers. Everything is calculated locally and saved only to your browser.',
+              h: 'Your plan stays in your browser',
+              b: 'There are no accounts, and no server receives your plan. Everything is calculated and saved in your browser. Fonts and code load from this site only, and an automated check of every build looks for requests to other sites.',
             },
             {
-              h: 'Educational, not advice',
-              b: 'Every projection is an estimate, never a guarantee. This is a coach, not a substitute for a CFP.',
+              h: 'Educational, not personalized financial advice',
+              b: 'Every projection is an estimate. For advice on your own situation, talk with a Certified Financial Planner (CFP).',
             },
           ].map((c) => (
             <div key={c.h}>
@@ -150,14 +150,13 @@ export function Methodology() {
         </div>
         <p>
           The brackets are a step function, so a one-year change in duration can move the rate (34
-          vs. 35 years steps 4.0% → 3.5%) and with it your number. The 4% / 30-year anchor is
-          high-confidence; the longer and shorter brackets are this tool's own interpolation.
+          vs. 35 years steps 4.0% → 3.5%) and with it your number. The 4% / 30-year anchor comes
+          from the studies below. The longer and shorter brackets are this tool&apos;s own
+          interpolation.
         </p>
         <Source>
-          Bengen, W.P. (1994), "Determining Withdrawal Rates Using Historical Data,"{' '}
-          <em>Journal of Financial Planning</em> 7(4):171–180; Cooley, Hubbard &amp; Walz (1998),
-          the Trinity Study,
-          <em> AAII Journal</em>.
+          Bengen (1994); Cooley, Hubbard &amp; Walz (1998), the Trinity Study. Full references in
+          section 07.
         </Source>
       </Section>
 
@@ -166,17 +165,27 @@ export function Methodology() {
         <p>
           Your number is the portfolio that funds your retirement spending net of any guaranteed
           income, at your withdrawal rate. It restates the 4% rule as the 25× rule (1 ÷ 0.04 = 25).
+          Step 3 shows each term of this chain with your own figures.
         </p>
         <Formula>{`futureAnnualNeed  = annual retirement spend × (1 + inflation)^years
 futureIncome      = (Social Security + pension + other) × (1 + inflation)^years
 netNeed           = max(0, futureAnnualNeed − futureIncome)
-requiredPortfolio = netNeed ÷ withdrawalRate`}</Formula>
+requiredPortfolio = netNeed ÷ withdrawalRate
+
+each retirement year t (the simulations):
+withdrawal_t = max(0, (futureAnnualNeed − Social Security at retirement) × (1 + inflation)^(t−1)
+                     − (pension + other) at retirement)`}</Formula>
         <p>
-          <span className="text-text-primary font-medium">Income treatment.</span> Social Security
-          grows with inflation (it has a cost-of-living adjustment), so it keeps its value. Pensions
-          and other income are held flat in today's dollars — most private pensions have no
-          cost-of-living raise, so this is a deliberately conservative default whose effect shows up
-          in the success probability, not in this headline number.
+          <span className="text-text-primary font-medium">Income treatment.</span> All three income
+          amounts are entered in today&apos;s dollars. Social Security grows with inflation before
+          and during retirement, because it has a cost-of-living adjustment. Pension and other
+          income are counted at their retirement-year value: each grows with inflation until
+          retirement, then stays flat in dollars with no cost-of-living raise, as most private
+          pensions do. Their buying power therefore erodes through retirement. Your number uses the
+          first retirement year, when all income is at full value. The simulations draw a little
+          more from savings each year as that income erodes, so the success odds carry the effect.
+          When income covers the first years but the odds fall below 75%, the app shows a warning
+          beside a $0 number.
         </p>
         <p>
           <span className="text-text-primary font-medium">Today's dollars.</span> The engine works
@@ -185,29 +194,38 @@ requiredPortfolio = netNeed ÷ withdrawalRate`}</Formula>
           sooner. <span className="text-text-primary font-medium">All figures are pre-tax.</span>
         </p>
         <Source>
-          The 25× rule restated from the 4% rule (Bengen 1994). SS COLA: SSA methodology. Pre-tax
-          caveat per IRS Pub 590-B / 915.
+          The 25× rule restates the 4% rule (Bengen, 1994). Social Security cost-of-living
+          adjustment: Social Security Administration (n.d.). Pre-tax caveat: Internal Revenue
+          Service (n.d.).
         </Source>
       </Section>
 
       {/* §3 Projection */}
       <Section tag="03" title="Growing your portfolio (the projection)">
         <p>
-          One month-by-month simulation grows your current portfolio and your contributions at an
-          effective monthly rate, so a stated "7%" is a true 7% annual return. Contributions post at
-          month-end, step up once a year, and stop when you say.
+          The reference projection grows your current portfolio and your contributions month by
+          month at an effective monthly rate, so a 7% input compounds to exactly 7% a year.
+          Contributions post at month-end, step up once a year, and stop when you say. The
+          simulations that drive every figure on screen add each year&apos;s contributions at the
+          end of that year, which understates growth by about 1–3% compared with monthly investing.
         </p>
         <Formula>{`m           = (1 + annualReturn)^(1/12) − 1        // (1 + m)^12 = 1 + annualReturn
 projected   = currentPortfolio compounded at m
             + each monthly contribution compounded at m to retirement`}</Formula>
         <p>
-          Return chips: Conservative 5% · Moderate 7% · Aggressive 9%. These are long-run,
-          equity-heavy nominal estimates — educational assumptions, not guarantees.
+          <span className="text-text-primary font-medium">Where the contribution starts.</span>{' '}
+          Until you type a monthly contribution in Step 4, it starts from the retirement accounts
+          you entered in Step 1: 401(k), employer match, IRA, HSA and taxable brokerage. Emergency
+          savings, 529 deposits and life-insurance premiums stay in your Step 1 budget but are not
+          projected as retirement savings, because they are meant for other goals.
         </p>
-        <Source>
-          Collins, <em>The Simple Path to Wealth</em>; Bogleheads wiki — the low-cost index-fund
-          premise.
-        </Source>
+        <p>
+          Return chips: Conservative 5% · Moderate 7% · Aggressive 9%. These are long-run,
+          equity-heavy nominal estimates and educational assumptions. The input is an average annual
+          return; in the simulations the typical (median) path compounds at a lower rate, because
+          returns vary from year to year.
+        </p>
+        <Source>Collins (2016); Bogleheads (n.d.). The low-cost index-fund premise.</Source>
       </Section>
 
       {/* §10 Monte Carlo */}
@@ -227,40 +245,46 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
           withdrawal — so a bad early sequence permanently impairs the plan. This is{' '}
           <span className="text-text-primary font-medium">sequence-of-returns risk</span>, the
           single biggest threat the deterministic math misses. The cone shows the 10th, 50th, and
-          90th percentiles; the headline "projected" figure is the median (typical) path, not the
-          mean — returns are right-skewed, so the mean overstates the typical outcome.
+          90th percentiles. The headline projected figure is the median (typical) path. Returns are
+          right-skewed, so the average path would overstate the typical outcome.
         </p>
         <p>
           <span className="text-text-primary font-medium">How we display it.</span> The success rate
           is judged against the{' '}
           <span className="text-text-primary font-medium">75–90% "healthy zone"</span> used by
-          professional planning software: below it the plan leans on luck, and research on
-          retirement income treats results above ~90% as possible <em>over</em>-saving — security
-          bought with living you could be doing now. The downside line is framed by what it funds
-          ("9 in 10 outcomes stay funded through {'{year}'}"), the way Fidelity's retirement score
-          judges plans in a significantly-below-average market rather than presenting a doom date.
-          Percentiles are labeled in plain odds ("a 1-in-10 rough market") with the statistic kept
-          in parentheses. None of this changes the math — only how the same numbers are said.
+          professional planning software. Below it the plan leans on luck. Kitces (n.d.) argues that
+          results above about 90% can signal <em>over</em>-saving: security bought with living you
+          could be doing now. The healthy zone assumes you revisit the plan about once a year and
+          adjust it. The downside line is framed by what it funds (&ldquo;9 in 10 outcomes stay
+          funded through {'{year}'}&rdquo;), the way Fidelity&apos;s retirement score judges plans
+          in a significantly below-average market. Percentiles are labeled in plain odds (&ldquo;a
+          1-in-10 rough market&rdquo;) with the statistic kept in parentheses.
+        </p>
+        <p>
+          <span className="text-text-primary font-medium">How the odds are worded.</span> The
+          success rate reads as &ldquo;about N in 10&rdquo;, with N rounded to the nearest whole
+          number and held between 1 and 9. Above 95% it reads &ldquo;more than 95 in 100&rdquo; and
+          below 5% it reads &ldquo;fewer than 5 in 100&rdquo;, because 1,000 simulations cannot show
+          certainty. The percentage beside it is rounded to a whole percent. The wording changes how
+          the numbers are said and leaves the math as it is.
         </p>
         <p>
           <span className="text-text-primary font-medium">A known conservatism.</span> Each year's
           return is drawn independently, with no memory — so the model ignores the mild long-horizon
           mean reversion real markets have shown, and its deep downside paths run bleaker than
           anything in the post-1927 US record (though markets abroad have done worse). Treat the
-          rough-market line as a stress case, and expect a future version using historical
-          block-sampling to tighten it honestly.
+          rough-market line as a stress case. A future version may use historical block-sampling to
+          tighten it.
         </p>
         <Source>
-          Volatility: macrotrends S&amp;P 500 annual returns 1927–2026; NYU Stern V-Lab GARCH
-          volatility; CFA Institute, <em>The Performance of the 60/40 Portfolio</em> (2025). Display
-          conventions: MoneyGuidePro's Confidence Zone (75–90% success target); Fidelity Retirement
-          Score methodology ("significantly below average market" = the 10% of scenarios that
-          perform worst); Kitces, <em>Reframing Retirement Risk As Over- And Under-Spending</em>.
+          Volatility: Macrotrends (n.d.); NYU Stern V-Lab (n.d.); CFA Institute (2025). Display
+          conventions: MoneyGuidePro (n.d.); Fidelity Investments (n.d.); Kitces (n.d.). Full
+          references in section 07.
         </Source>
       </Section>
 
       {/* What we don't model */}
-      <Section tag="05" title="What this tool does not model (the honest limits)">
+      <Section tag="05" title="What this tool does not model">
         <ul className="space-y-2 list-disc pl-5">
           <li>
             <span className="text-text-primary font-medium">Taxes.</span> All figures are pre-tax.
@@ -268,9 +292,13 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
             income, so real spendable income is lower than shown.
           </li>
           <li>
+            <span className="text-text-primary font-medium">Investment fees.</span> Returns are
+            before fees. A fund costing 0.5% a year lowers every projection.
+          </li>
+          <li>
             <span className="text-text-primary font-medium">Fat tails and crashes.</span> The
-            lognormal model misses extreme events, regime changes, and serial correlation. It is a
-            guide, not a forecast.
+            lognormal model misses extreme events, regime changes, and serial correlation. Treat it
+            as a guide.
           </li>
           <li>
             <span className="text-text-primary font-medium">Personal circumstances.</span> Health,
@@ -286,8 +314,8 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
       {/* Reference values */}
       <Section tag="06" title="Reference values (independently recomputed)">
         <p>
-          These are locked in WolframAlpha; an automated test asserts the engine reproduces each
-          one. Any code path that returns a different number is a regression.
+          These were recomputed in WolframAlpha and locked. An automated test checks that the engine
+          reproduces each one, so any code path that returns a different number fails.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -329,35 +357,127 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
 
       {/* Sources */}
       <Section tag="07" title="Full source list">
+        <p>References in APA author-date style. Undated web sources are marked (n.d.).</p>
         <ul className="space-y-2 list-disc pl-5">
           <li>
-            Bengen, W.P. (1994) — the 4% rule. <em>Journal of Financial Planning</em>.
+            Bengen, W. P. (1994). Determining withdrawal rates using historical data.{' '}
+            <em>Journal of Financial Planning, 7</em>(4), 171–180.
           </li>
           <li>
-            Cooley, Hubbard &amp; Walz (1998) — the Trinity Study. <em>AAII Journal</em>.
+            Bogleheads. (n.d.). <em>Safe withdrawal rates</em> [Wiki].
           </li>
           <li>
-            JL Collins — <em>The Simple Path to Wealth</em> (index-fund premise, simplicity).
+            CFA Institute. (2025). <em>The performance of the 60/40 portfolio</em>.
           </li>
           <li>
-            Ramit Sethi — <em>I Will Teach You To Be Rich</em> (the Fixed / Investments / Guilt-Free
-            structure).
+            Collins, J. L. (2016). <em>The simple path to wealth</em>.
           </li>
           <li>
-            Morgan Housel — <em>The Psychology of Money</em> (behavior over math, anti-abandonment).
-          </li>
-          <li>Bogleheads wiki — safe withdrawal rate and variable withdrawal.</li>
-          <li>
-            MoneyGuidePro Confidence Zone &amp; Fidelity Retirement Score methodology — the 75–90%
-            healthy-zone and funded-through display conventions; Kitces.com on over- vs
-            under-spending risk.
+            Cooley, P. L., Hubbard, C. M., &amp; Walz, D. T. (1998). Retirement savings: Choosing a
+            withdrawal rate that is sustainable. <em>AAII Journal, 20</em>(2), 16–21.
           </li>
           <li>
-            IRS Pub 590-B (account taxation, RMDs), Pub 915 (Social Security taxation); SSA COLA
-            history.
+            Fidelity Investments. (n.d.). <em>Retirement Score methodology</em>.
           </li>
-          <li>W3C WCAG 2.2 — the contrast and accessibility standard this tool is built to.</li>
+          <li>
+            Housel, M. (2020). <em>The psychology of money</em>. Harriman House.
+          </li>
+          <li>
+            Internal Revenue Service. (n.d.). <em>Publication 590-B</em> and{' '}
+            <em>Publication 915</em>.
+          </li>
+          <li>
+            Kitces, M. (n.d.). <em>Reframing retirement risk as over- and under-spending</em>.
+            Kitces.com.
+          </li>
+          <li>
+            Macrotrends. (n.d.). <em>S&amp;P 500 historical annual returns</em>.
+          </li>
+          <li>
+            MoneyGuidePro. (n.d.). <em>Confidence Zone</em>.
+          </li>
+          <li>
+            NYU Stern Volatility Lab. (n.d.). <em>GARCH volatility</em>.
+          </li>
+          <li>
+            Sethi, R. (2019). <em>I will teach you to be rich</em> (2nd ed.). Workman.
+          </li>
+          <li>
+            Social Security Administration. (n.d.). <em>Cost-of-living adjustment history</em>.
+          </li>
+          <li>
+            World Wide Web Consortium. (2023).{' '}
+            <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>.
+          </li>
         </ul>
+      </Section>
+
+      {/* Version and review (spec Stage 2 item 14) */}
+      <Section tag="08" title="Version and review">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+          <div>
+            <dt className="text-xs uppercase tracking-wider">Version</dt>
+            <dd className="font-mono text-text-primary">Version 2.0</dd>
+          </div>
+          <div>
+            <dt className="text-xs uppercase tracking-wider">Last reviewed</dt>
+            <dd className="font-mono text-text-primary">2026-12-01</dd>
+          </div>
+        </dl>
+        <p>
+          <span className="text-text-primary font-medium">Who is responsible.</span> This tool is an
+          independent open-source project. The source code is public at{' '}
+          <a
+            href="https://github.com/pmagouir/Financial_Planning_Tool"
+            className="underline"
+            style={{ color: '#60a5fa' }}
+          >
+            github.com/pmagouir/Financial_Planning_Tool
+          </a>
+          .
+        </p>
+        <p>
+          <span className="text-text-primary font-medium">Report a problem.</span> If a number looks
+          wrong, open an issue on the{' '}
+          <a
+            href="https://github.com/pmagouir/Financial_Planning_Tool/issues"
+            className="underline"
+            style={{ color: '#60a5fa' }}
+          >
+            project&apos;s issues page
+          </a>
+          . Please do not include personal financial details.
+        </p>
+        <div>
+          <div className="text-text-primary font-medium mb-1">Change log</div>
+          <p className="mb-1">Version 2.0 (2026-12-01) corrected:</p>
+          <ul className="space-y-1 list-disc pl-5">
+            <li>
+              Step 3 now subtracts guaranteed income in its calculation chain, so each row follows
+              from the one before.
+            </li>
+            <li>Pension and other income are described as the engine counts them.</li>
+            <li>
+              The monthly contribution now starts from retirement accounts only, and touching a Step
+              2 slider no longer stops it from updating.
+            </li>
+            <li>
+              The odds never read as certain: above 95% they read &ldquo;more than 95 in 100&rdquo;.
+            </li>
+            <li>
+              A gap with no contribution years left names the levers that remain, and a $0 number
+              from income that erodes shows a warning.
+            </li>
+            <li>Every figure uses one rounding rule, so no long decimals reach the screen.</li>
+            <li>The compound calculator adds contributions at month-end, matching your plan.</li>
+            <li>
+              Book descriptions are paraphrases with the author named, and the claim that every
+              projection uses constant returns was removed.
+            </li>
+            <li>Saved plans are checked when they load, and fonts load from this site.</li>
+            <li>Every chart has a written finding and a table view.</li>
+          </ul>
+        </div>
       </Section>
 
       {/* Footer */}
@@ -372,8 +492,16 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
         }}
       >
         <span className="text-text-primary font-semibold">Open by design.</span> Every figure here
-        is validated and traceable, the tool is open source, and no data ever leaves your browser.
-        If a number ever looks wrong, the formula and its source are on this page — check our work.
+        is traceable, the tool is{' '}
+        <a
+          href="https://github.com/pmagouir/Financial_Planning_Tool"
+          className="underline"
+          style={{ color: '#60a5fa' }}
+        >
+          open source
+        </a>
+        , and your plan stays in your browser. If a number ever looks wrong, the formula and its
+        source are on this page, so you can check our work.
       </div>
     </div>
   );

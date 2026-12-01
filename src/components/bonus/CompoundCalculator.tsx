@@ -9,12 +9,13 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
 } from 'recharts';
+import { ChartDataTable } from '../results/ChartDataTable';
+import { formatAxis, formatCurrency, formatLarge, formatPercent } from '../results/format';
 
 export function CompoundCalculator() {
-  // Inputs from line 1756: Initial, Monthly, Rate, Years
+  // Inputs: Initial, Monthly, Rate (decimal), Years. Local state: a standalone illustration.
   const [initial, setInitial] = useState(10000);
   const [monthly, setMonthly] = useState(500);
   const [rate, setRate] = useState(0.07);
@@ -28,9 +29,10 @@ export function CompoundCalculator() {
   // Calculate compound interest projection
   const projectionData = useMemo(() => {
     const data = [];
-    // Effective monthly rate, so a stated "7%" is a true 7% annual ((1+m)^12 = 1+rate) —
-    // the same convention as the main plan engine (canonical §3). This tab is a simplified,
-    // standalone illustration; the authoritative projection of your plan is Step 4.
+    // Effective monthly rate, so a stated "7%" is a true 7% annual ((1+m)^12 = 1+rate), and
+    // contributions post at the END of each month: the same conventions as the main plan engine
+    // and the Welcome demo (canonical §3, ENG-V-24). This tab is a simplified, standalone
+    // illustration; the authoritative projection of your plan is Step 4.
     const monthlyRate = Math.pow(1 + rate, 1 / 12) - 1;
 
     let currentBalance = initial;
@@ -49,14 +51,13 @@ export function CompoundCalculator() {
     for (let year = 1; year <= years; year++) {
       // Calculate for the 12 months in this year
       for (let month = 1; month <= 12; month++) {
-        // Add monthly contribution to principal
-        totalPrincipal += monthly;
-        currentBalance += monthly;
-
-        // Compound the entire balance
+        // Grow the balance for the month, then add the end-of-month contribution.
         const interestEarned = currentBalance * monthlyRate;
         totalInterest += interestEarned;
         currentBalance += interestEarned;
+
+        totalPrincipal += monthly;
+        currentBalance += monthly;
       }
 
       data.push({
@@ -70,20 +71,8 @@ export function CompoundCalculator() {
     return data;
   }, [initial, monthly, rate, years]);
 
-  // Format currency
-  const formatCurrency = (value: number): string => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
-
-  // Format percentage
-  const formatPercent = (value: number): string => {
-    return `${(value * 100).toFixed(1)}%`;
-  };
+  // Rate is stored as a decimal (0.07); the shared formatter takes a percent value.
+  const ratePct = (value: number): string => formatPercent(value * 100);
 
   // Final values
   const finalData = projectionData[projectionData.length - 1];
@@ -95,33 +84,39 @@ export function CompoundCalculator() {
     <div className="space-y-8">
       {/* Quick Scenario Buttons */}
       <FintechCard variant="primary">
-        <h3 className="text-lg font-semibold text-text-primary mb-4">Quick Scenarios</h3>
+        <h2 className="text-lg font-semibold text-text-primary mb-4">Quick Scenarios</h2>
         <div className="flex flex-wrap gap-4">
           <button
+            type="button"
+            aria-pressed={rate === 0.05}
             onClick={() => handleScenario(0.05)}
             className={`px-6 py-3 rounded-lg font-medium transition-all ${
               rate === 0.05
-                ? 'bg-accent-primary text-white shadow-card'
+                ? 'bg-accent-primary-strong text-white shadow-card'
                 : 'bg-background-paper text-text-primary hover:bg-background-subtle'
             }`}
           >
             Conservative (5%)
           </button>
           <button
+            type="button"
+            aria-pressed={rate === 0.07}
             onClick={() => handleScenario(0.07)}
             className={`px-6 py-3 rounded-lg font-medium transition-all ${
               rate === 0.07
-                ? 'bg-accent-primary text-white shadow-card'
+                ? 'bg-accent-primary-strong text-white shadow-card'
                 : 'bg-background-paper text-text-primary hover:bg-background-subtle'
             }`}
           >
             Moderate (7%)
           </button>
           <button
+            type="button"
+            aria-pressed={rate === 0.09}
             onClick={() => handleScenario(0.09)}
             className={`px-6 py-3 rounded-lg font-medium transition-all ${
               rate === 0.09
-                ? 'bg-accent-success text-white shadow-card'
+                ? 'bg-accent-primary-strong text-white shadow-card'
                 : 'bg-background-paper text-text-primary hover:bg-background-subtle'
             }`}
           >
@@ -133,7 +128,7 @@ export function CompoundCalculator() {
       {/* Inputs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <FintechCard variant="info">
-          <h3 className="text-lg font-semibold text-text-primary mb-4">Investment Inputs</h3>
+          <h2 className="text-lg font-semibold text-text-primary mb-4">Investment Inputs</h2>
           <div className="space-y-4">
             <MoneyInput
               label="Initial Investment"
@@ -151,7 +146,7 @@ export function CompoundCalculator() {
         </FintechCard>
 
         <FintechCard variant="primary">
-          <h3 className="text-lg font-semibold text-text-primary mb-4">Growth Parameters</h3>
+          <h2 className="text-lg font-semibold text-text-primary mb-4">Growth Parameters</h2>
           <div className="space-y-4">
             <RangeSlider
               label="Annual Return Rate"
@@ -160,8 +155,8 @@ export function CompoundCalculator() {
               min={0}
               max={0.15}
               step={0.001}
-              formatValue={formatPercent}
-              helperText={`Current rate: ${formatPercent(rate)}`}
+              formatValue={ratePct}
+              helperText={`Current rate: ${ratePct(rate)}`}
             />
             <RangeSlider
               label="Years"
@@ -201,81 +196,115 @@ export function CompoundCalculator() {
 
       {/* Stacked Area Chart */}
       <FintechCard variant="primary">
-        <h3 className="text-lg font-semibold text-text-primary mb-4">Growth Over Time</h3>
-        <p className="text-sm text-text-secondary mb-6">
-          Visual breakdown of principal contributions vs. interest earned
-        </p>
-        <div className="h-96">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={projectionData}>
-              <defs>
-                <linearGradient id="colorPrincipal" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8} />
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="colorInterest" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.8} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" />
-              <XAxis
-                dataKey="year"
-                tick={{ fill: '#94a3b8' }}
-                tickLine={{ stroke: '#1d2a44' }}
-                label={{ value: 'Years', position: 'insideBottom', offset: -5, fill: '#94a3b8' }}
+        <figure aria-labelledby="compound-chart-title" aria-describedby="compound-chart-finding">
+          <h2 id="compound-chart-title" className="text-lg font-semibold text-text-primary mb-1">
+            Growth Over Time
+          </h2>
+          <p className="text-sm text-text-secondary mb-2">
+            What you put in and what growth adds, by year. Years run along the bottom; the balance
+            runs up the side.
+          </p>
+          <p id="compound-chart-finding" className="text-sm text-text-primary mb-4">
+            After {years} years the balance reaches about {formatLarge(finalTotal)}:{' '}
+            {formatLarge(finalPrincipal)} you put in and {formatLarge(finalInterest)} of growth.
+          </p>
+          <div className="mb-3 flex flex-wrap gap-5 text-xs" style={{ color: '#cbd5e1' }}>
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                style={{ width: 10, height: 10, borderRadius: 999, background: '#3b82f6' }}
               />
-              <YAxis
-                tick={{ fill: '#94a3b8' }}
-                tickLine={{ stroke: '#1d2a44' }}
-                tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
-                label={{ value: 'Value ($)', angle: -90, position: 'insideLeft', fill: '#94a3b8' }}
+              Total principal
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                style={{ width: 10, height: 10, borderRadius: 999, background: '#10b981' }}
               />
-              <Tooltip
-                formatter={(value: number | undefined) =>
-                  value !== undefined ? formatCurrency(value) : ''
-                }
-                contentStyle={{
-                  backgroundColor: '#101828',
-                  border: '1px solid #1d2a44',
-                  borderRadius: '8px',
-                  color: '#f8fafc',
-                }}
-                labelStyle={{ color: '#f8fafc' }}
-              />
-              <Legend wrapperStyle={{ color: '#94a3b8' }} />
-              <Area
-                type="monotone"
-                dataKey="principal"
-                stackId="1"
-                stroke="#3b82f6"
-                fillOpacity={1}
-                fill="url(#colorPrincipal)"
-                name="Total Principal"
-              />
-              <Area
-                type="monotone"
-                dataKey="interest"
-                stackId="1"
-                stroke="#10b981"
-                fillOpacity={1}
-                fill="url(#colorInterest)"
-                name="Interest Earned"
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
+              Growth (interest earned)
+            </div>
+          </div>
+          <div className="h-96">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={projectionData} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
+                <defs>
+                  <linearGradient id="colorPrincipal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8} />
+                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                  </linearGradient>
+                  <linearGradient id="colorInterest" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.8} />
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" />
+                <XAxis
+                  dataKey="year"
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tickLine={{ stroke: '#1d2a44' }}
+                />
+                <YAxis
+                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tickLine={{ stroke: '#1d2a44' }}
+                  tickFormatter={formatAxis}
+                  width={64}
+                />
+                <Tooltip
+                  formatter={(value: number | undefined) =>
+                    value !== undefined ? formatCurrency(value) : ''
+                  }
+                  labelFormatter={(label) => `Year ${String(label)}`}
+                  contentStyle={{
+                    backgroundColor: '#101828',
+                    border: '1px solid #1d2a44',
+                    borderRadius: '8px',
+                    color: '#f8fafc',
+                  }}
+                  labelStyle={{ color: '#f8fafc' }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="principal"
+                  stackId="1"
+                  stroke="#3b82f6"
+                  fillOpacity={1}
+                  fill="url(#colorPrincipal)"
+                  name="Total Principal"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="interest"
+                  stackId="1"
+                  stroke="#10b981"
+                  fillOpacity={1}
+                  fill="url(#colorInterest)"
+                  name="Interest Earned"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+          <ChartDataTable
+            caption="Balance by year, rounded"
+            columns={['Year', 'Total principal', 'Growth', 'Balance']}
+            rows={projectionData.map((d) => [
+              String(d.year),
+              formatCurrency(d.principal),
+              formatCurrency(d.interest),
+              formatCurrency(d.total),
+            ])}
+          />
+        </figure>
       </FintechCard>
 
       {/* Rule of 72 */}
       <FintechCard variant="info">
-        <h3 className="text-lg font-semibold text-text-primary mb-2">Rule of 72</h3>
+        <h2 className="text-lg font-semibold text-text-primary mb-2">Rule of 72</h2>
         <p className="text-sm text-text-secondary">
-          Your investment will approximately double every{' '}
+          Your investment would double about every{' '}
           <span className="font-bold text-text-primary font-mono">
             {rate > 0 ? `${(72 / (rate * 100)).toFixed(1)} years` : '—'}
           </span>{' '}
-          at a {formatPercent(rate)} annual return rate.
+          at a {ratePct(rate)} annual return rate.
         </p>
       </FintechCard>
 
@@ -291,8 +320,9 @@ export function CompoundCalculator() {
         }}
       >
         A simplified illustration: it assumes the same return every year, which real markets never
-        deliver. Treat the result as an estimate. For the actual projection of your retirement plan,
-        use Step 4 — it runs 1,000 market simulations on your real numbers.
+        deliver. Treat the result as an estimate. Contributions are added at the end of each month,
+        as in your plan. For the actual projection of your retirement plan, use Step 4 — it runs
+        1,000 market simulations on your real numbers.
       </div>
     </div>
   );

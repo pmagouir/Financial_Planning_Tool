@@ -1,0 +1,228 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+
+// Storage hardening (QA-R-03, QA-R-06, QA-R-12, QA-R-17, ENG-27). Every case seeds localStorage,
+// then imports a FRESH copy of the store, because the load runs once at import.
+const CURRENT_YEAR = new Date().getFullYear();
+
+async function freshStore() {
+  vi.resetModules();
+  const plan = await import('./financialPlan');
+  const data = await import('./planData');
+  return { ...plan, ...data };
+}
+
+beforeEach(() => {
+  localStorage.clear();
+});
+
+describe('load: corrupted values never stop the store from loading', () => {
+  it.each([
+    ['non-JSON text', 'rent', '2,000', 0],
+    ['empty string', 'rent', '', 0],
+    ['wrong type (string)', 'rent', '"abc"', 0],
+    ['wrong type (boolean in a number)', 'pension', 'true', 0],
+    ['null (what NaN serializes to)', 'inflation', 'null', 3],
+    ['1e999 (Infinity)', 'currentPortfolio', '1e999', 0],
+    ['negative money', 'rent', '-500', 0],
+    ['out-of-range rate', 'annualReturn', '-150', 7],
+    ['fractional year', 'retDuration', '25.5', 25],
+    ['number in a boolean', 'hasModifiedContrib', '1', false],
+    ['an object', 'retYear', '{"a":1}', 2049],
+  ])('%s → default, listed as repaired', async (_label, key, raw, expected) => {
+    localStorage.setItem(`finplan:${key}`, raw);
+    localStorage.setItem('finplan:otherIncome', '2400'); // a good neighbor survives
+    const s = await freshStore();
+    const v = s.inputs.get() as unknown as Record<string, unknown>;
+    expect(v[key]).toBe(expected);
+    expect(s.lastLoadRepairs()).toEqual([key]);
+    expect(v.otherIncome).toBe(2400);
+    expect(s.results.get().resultsValid).toBe(true);
+    // The bad value is rewritten once with the valid one.
+    expect(JSON.parse(localStorage.getItem(`finplan:${key}`) as string)).toEqual(expected);
+  });
+
+  it('a non-JSON value falls back to the exact default', async () => {
+    localStorage.setItem('finplan:annualReturn', 'seven');
+    const s = await freshStore();
+    expect(s.inputs.get().annualReturn).toBe(7);
+  });
+
+  it('unknown keys are ignored and never enter the plan', async () => {
+    localStorage.setItem('finplan:schema', 'v2');
+    localStorage.setItem('finplan:notAField', '123');
+    localStorage.setItem('finplan:rent', '1800');
+    const s = await freshStore();
+    const v = s.inputs.get() as unknown as Record<string, unknown>;
+    expect(v.notAField).toBeUndefined();
+    expect(v.schema).toBeUndefined();
+    expect(v.rent).toBe(1800);
+    expect(s.lastLoadRepairs()).toEqual([]);
+  });
+
+  it('missing keys take their defaults without a repair notice', async () => {
+    const s = await freshStore();
+    expect(s.inputs.get().takeHomePay).toBe(5000);
+    expect(s.lastLoadRepairs()).toEqual([]);
+  });
+
+  it('valid saved values load with their types', async () => {
+    localStorage.setItem('finplan:retYear', String(CURRENT_YEAR + 20));
+    localStorage.setItem('finplan:hasModifiedContrib', 'true');
+    localStorage.setItem('finplan:monthlyContrib', '1234.5');
+    const s = await freshStore();
+    const v = s.inputs.get();
+    expect(v.retYear).toBe(CURRENT_YEAR + 20);
+    expect(v.hasModifiedContrib).toBe(true);
+    expect(v.monthlyContrib).toBe(1234.5);
+  });
+
+  it('a retirement year that has passed moves to this year', async () => {
+    localStorage.setItem('finplan:retYear', String(CURRENT_YEAR - 1));
+    const s = await freshStore();
+    expect(s.inputs.get().retYear).toBe(CURRENT_YEAR);
+    expect(s.lastLoadRepairs()).toEqual(['retYear']);
+  });
+
+  it('writes the schema version', async () => {
+    await freshStore();
+    expect(localStorage.getItem('finplan:schemaVersion')).toBe('1');
+  });
+});
+
+describe('cross-tab events', () => {
+  it('a cross-tab clear (null key) resets this tab to defaults and results keep computing', async () => {
+    localStorage.setItem('finplan:rent', '2000');
+    const s = await freshStore();
+    expect(s.inputs.get().rent).toBe(2000);
+    const seen: number[] = [];
+    const unsub = s.results.subscribe((r) => seen.push(r.requiredPortfolio));
+    localStorage.clear();
+    window.dispatchEvent(new StorageEvent('storage', { key: null, storageArea: localStorage }));
+    expect(s.inputs.get().rent).toBe(0);
+    expect(s.inputs.get().retYear).toBe(2049);
+    expect(s.results.get().resultsValid).toBe(true);
+    // The store is not wedged: a later write still notifies and recomputes.
+    const before = seen.length;
+    s.inputs.setKey('hasModifiedRetirement', true);
+    s.inputs.setKey('retHousing', 3000);
+    expect(seen.length).toBeGreaterThan(before);
+    expect(s.results.get().requiredPortfolio).toBeGreaterThan(0);
+    unsub();
+  });
+
+  it('a valid value from another tab is applied; an invalid one is ignored', async () => {
+    const s = await freshStore();
+    const send = (key: string, newValue: string | null) =>
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: `finplan:${key}`, newValue, storageArea: localStorage })
+      );
+    send('pension', '12000');
+    expect(s.inputs.get().pension).toBe(12000);
+    send('pension', 'garbage');
+    expect(s.inputs.get().pension).toBe(12000);
+    send('pension', null);
+    expect(s.inputs.get().pension).toBe(0);
+    send('mystery', '5');
+    expect((s.inputs.get() as unknown as Record<string, unknown>).mystery).toBeUndefined();
+  });
+});
+
+describe('writes', () => {
+  it('a storage write that throws keeps the in-memory update (QA-R-17)', async () => {
+    const s = await freshStore();
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    s.inputs.setKey('rent', 9999);
+    spy.mockRestore();
+    expect(s.inputs.get().rent).toBe(9999);
+    expect(s.storageHealthy()).toBe(false);
+  });
+
+  it('setRetirementSpend keeps the first change (flag before value, QA-R-02)', async () => {
+    const s = await freshStore();
+    s.inputs.setKey('rent', 1873);
+    expect(s.inputs.get().retHousing).toBe(1873);
+    s.setRetirementSpend('retHousing', 1900);
+    expect(s.inputs.get().retHousing).toBe(1900);
+    expect(s.inputs.get().hasModifiedRetirement).toBe(true);
+    s.inputs.setKey('rent', 2500); // later Step 1 edits no longer overwrite it
+    expect(s.inputs.get().retHousing).toBe(1900);
+    s.restoreSuggestedRetirementSpending();
+    expect(s.inputs.get().retHousing).toBe(2500);
+  });
+
+  it('setMonthlyContribution keeps the hand-entered value; restoreStep1Contribution undoes it', async () => {
+    const s = await freshStore();
+    s.inputs.setKey('k401', 700);
+    s.setMonthlyContribution(2500);
+    expect(s.inputs.get().monthlyContrib).toBe(2500);
+    s.inputs.setKey('k401', 800);
+    expect(s.inputs.get().monthlyContrib).toBe(2500);
+    s.restoreStep1Contribution();
+    expect(s.inputs.get().monthlyContrib).toBe(800);
+  });
+});
+
+describe('export, import, reset', () => {
+  it('export → reset → import round-trips the whole plan', async () => {
+    const s = await freshStore();
+    s.inputs.setKey('rent', 2100);
+    s.inputs.setKey('k401', 600);
+    s.setRetirementSpend('retDining', 333);
+    const before = s.inputs.get();
+    const text = s.exportPlan();
+    const parsed = JSON.parse(text);
+    expect(parsed.schemaVersion).toBe(1);
+    expect(typeof parsed.exportedAt).toBe('string');
+    expect(Object.keys(parsed.inputs)).toHaveLength(Object.keys(before).length);
+
+    s.resetPlan();
+    expect(s.inputs.get().rent).toBe(0);
+    expect(localStorage.getItem('finplan:rent')).toBe('0');
+
+    expect(s.importPlan(text)).toEqual({ ok: true });
+    expect(s.inputs.get()).toEqual(before);
+    expect(localStorage.getItem('finplan:retDining')).toBe('333');
+  });
+
+  it('reset removes unknown finplan keys too', async () => {
+    localStorage.setItem('finplan:legacyThing', '1');
+    localStorage.setItem('other:keep', '1');
+    const s = await freshStore();
+    s.resetPlan();
+    expect(localStorage.getItem('finplan:legacyThing')).toBeNull();
+    expect(localStorage.getItem('other:keep')).toBe('1');
+  });
+
+  it.each([
+    ['not JSON', 'hello'],
+    ['no version', JSON.stringify({ inputs: { rent: 1 } })],
+    ['newer version', JSON.stringify({ schemaVersion: 2, inputs: { rent: 1 } })],
+    ['inputs missing', JSON.stringify({ schemaVersion: 1 })],
+    ['a bad value', JSON.stringify({ schemaVersion: 1, inputs: { rent: 'abc' } })],
+    ['an out-of-range value', JSON.stringify({ schemaVersion: 1, inputs: { annualReturn: 50 } })],
+    ['a null', JSON.stringify({ schemaVersion: 1, inputs: { inflation: null } })],
+  ])('import rejects %s and changes nothing', async (_label, text) => {
+    const s = await freshStore();
+    s.inputs.setKey('rent', 1500);
+    const before = s.inputs.get();
+    const res = s.importPlan(text);
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.error).toMatch(/Nothing was changed\.$/);
+    expect(s.inputs.get()).toEqual(before);
+  });
+
+  it('import fills missing keys with defaults and ignores unknown keys', async () => {
+    const s = await freshStore();
+    s.inputs.setKey('pension', 9000);
+    const res = s.importPlan(
+      JSON.stringify({ schemaVersion: 1, inputs: { rent: 1200, extra: 5 } })
+    );
+    expect(res).toEqual({ ok: true });
+    const v = s.inputs.get() as unknown as Record<string, unknown>;
+    expect(v.rent).toBe(1200);
+    expect(v.pension).toBe(0);
+    expect(v.extra).toBeUndefined();
+  });
+});

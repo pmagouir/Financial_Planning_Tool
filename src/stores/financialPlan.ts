@@ -1,194 +1,134 @@
 import { computed } from 'nanostores';
-import { persistentMap } from '@nanostores/persistent';
+import {
+  DEFAULTS,
+  createPersistentInputs,
+  sanitizeInputs,
+  type FinancialInputs,
+  type InputKey,
+} from './storage';
 
-// 1. STATE: All Inputs
-export interface FinancialInputs {
-  takeHomePay: number;
-  // Fixed
-  rent: number;
-  propTax: number;
-  utilities: number;
-  internet: number;
-  phone: number;
-  carPayment: number;
-  carIns: number;
-  gas: number;
-  carMaint: number;
-  metro: number;
-  groceries: number;
-  household: number;
-  healthIns: number;
-  otherIns: number;
-  debtMin: number;
-  childcare: number;
-  banking: number;
-  // Investments
-  k401: number;
-  employerMatch: number;
-  ira: number;
-  hsa: number;
-  taxable: number;
-  emergency: number;
-  edu529: number;
-  lifeIns: number;
-  // Guilt-Free
-  dining: number;
-  ent: number;
-  travel: number;
-  hobbies: number;
-  personal: number;
-  clothes: number;
-  gifts: number;
-  dev: number;
-  tech: number;
-  homeImp: number;
-  subscriptions: number;
-  misc: number;
-  // Retirement Design (sliders)
-  retHousing: number;
-  retTransport: number;
-  retGroceries: number;
-  retHealth: number;
-  retChild: number;
-  retIns: number;
-  retDebt: number;
-  retEnt: number;
-  retDining: number;
-  retPersonal: number;
-  retMisc: number;
-  hasModifiedRetirement: boolean; // user customized retirement-spend sliders → stop seeding them
-  hasModifiedContrib: boolean; // user hand-entered monthlyContrib → stop syncing it to Step 1 (row 7)
-  // Assumptions
-  retYear: number;
-  retDuration: number;
-  inflation: number;
-  socialSecurity: number;
-  pension: number;
-  otherIncome: number;
-  currentPortfolio: number;
-  monthlyContrib: number;
-  contribIncrease: number;
-  annualReturn: number;
-  contribStopYear: number; // 0 = never stop (defaults to retirement year)
-  withdrawalRate: number; // 0 = auto-calculate from duration
+export type { FinancialInputs };
+
+// 1. STATE: All inputs, persisted to localStorage so a refresh never wipes progress (errors.md
+// row 3). Every stored value is decoded in try/catch and validated against the input schema at
+// load; a bad value falls back to its default and is listed by planData.lastLoadRepairs().
+export const inputs = createPersistentInputs();
+
+// ── Spending categories: ONE mapping from Step 1 fields to the 11 retirement categories ──────
+// The smart-default seed and the exported per-category breakdown both read this table, so Step 2
+// and Step 5 can never re-sum a category differently (errors.md rows 22/32). Every Step 1 spending
+// field (Fixed Costs + Guilt-Free Spending) lands in exactly one category. Banking fees join Misc
+// (2026-12-01): they continue in retirement and were previously counted in no category, so the
+// Step 2 "today" total did not reconcile with Step 1.
+type RetKey =
+  | 'retHousing'
+  | 'retTransport'
+  | 'retGroceries'
+  | 'retHealth'
+  | 'retChild'
+  | 'retIns'
+  | 'retDebt'
+  | 'retEnt'
+  | 'retDining'
+  | 'retPersonal'
+  | 'retMisc';
+
+interface SpendingCategory {
+  key: string;
+  label: string;
+  retKey: RetKey;
+  fields: readonly InputKey[];
+  seedRatio: number; // smart-default multiplier from today's spending (canonical §2 seeding)
 }
 
-const DEFAULTS: FinancialInputs = {
-  takeHomePay: 5000,
-  rent: 0,
-  propTax: 0,
-  utilities: 0,
-  internet: 0,
-  phone: 0,
-  carPayment: 0,
-  carIns: 0,
-  gas: 0,
-  carMaint: 0,
-  metro: 0,
-  groceries: 0,
-  household: 0,
-  healthIns: 0,
-  otherIns: 0,
-  debtMin: 0,
-  childcare: 0,
-  banking: 0,
-  k401: 0,
-  employerMatch: 0,
-  ira: 0,
-  hsa: 0,
-  taxable: 0,
-  emergency: 0,
-  edu529: 0,
-  lifeIns: 0,
-  dining: 0,
-  ent: 0,
-  travel: 0,
-  hobbies: 0,
-  personal: 0,
-  clothes: 0,
-  gifts: 0,
-  dev: 0,
-  tech: 0,
-  homeImp: 0,
-  subscriptions: 0,
-  misc: 0,
-  retHousing: 0,
-  retTransport: 0,
-  retGroceries: 0,
-  retHealth: 0,
-  retChild: 0,
-  retIns: 0,
-  retDebt: 0,
-  retEnt: 0,
-  retDining: 0,
-  retPersonal: 0,
-  retMisc: 0,
-  hasModifiedRetirement: false,
-  hasModifiedContrib: false,
-  retYear: 2049,
-  retDuration: 25,
-  inflation: 3.0,
-  socialSecurity: 18000,
-  pension: 0,
-  otherIncome: 0,
-  currentPortfolio: 0,
-  monthlyContrib: 0,
-  contribIncrease: 3.0,
-  annualReturn: 7.0,
-  contribStopYear: 0,
-  withdrawalRate: 0,
-};
+const SPENDING_CATEGORIES: readonly SpendingCategory[] = [
+  {
+    key: 'housing',
+    label: 'Housing',
+    retKey: 'retHousing',
+    fields: ['rent', 'propTax', 'utilities', 'internet', 'phone'],
+    seedRatio: 1,
+  },
+  {
+    key: 'transport',
+    label: 'Transport',
+    retKey: 'retTransport',
+    fields: ['carPayment', 'carIns', 'gas', 'carMaint', 'metro'],
+    seedRatio: 0.5,
+  },
+  {
+    key: 'food',
+    label: 'Groceries',
+    retKey: 'retGroceries',
+    fields: ['groceries', 'household'],
+    seedRatio: 1,
+  },
+  {
+    key: 'health',
+    label: 'Healthcare',
+    retKey: 'retHealth',
+    fields: ['healthIns'],
+    seedRatio: 1.3,
+  },
+  { key: 'child', label: 'Childcare', retKey: 'retChild', fields: ['childcare'], seedRatio: 0.1 },
+  { key: 'ins', label: 'Insurance', retKey: 'retIns', fields: ['otherIns'], seedRatio: 1.1 },
+  { key: 'debt', label: 'Debt Payments', retKey: 'retDebt', fields: ['debtMin'], seedRatio: 0.2 },
+  {
+    key: 'ent',
+    label: 'Entertainment',
+    retKey: 'retEnt',
+    fields: ['ent', 'travel', 'hobbies'],
+    seedRatio: 1.2,
+  },
+  { key: 'dining', label: 'Dining Out', retKey: 'retDining', fields: ['dining'], seedRatio: 0.7 },
+  {
+    key: 'personal',
+    label: 'Personal',
+    retKey: 'retPersonal',
+    fields: ['personal', 'clothes', 'gifts', 'dev'],
+    seedRatio: 1,
+  },
+  {
+    key: 'misc',
+    label: 'Misc',
+    retKey: 'retMisc',
+    fields: ['tech', 'homeImp', 'subscriptions', 'misc', 'banking'],
+    seedRatio: 0.8,
+  },
+];
 
-// Persist inputs to localStorage so a refresh never wipes progress (errors.md row 3).
-// Each value is JSON-encoded so numbers and the boolean round-trip with their types.
-export const inputs = persistentMap<FinancialInputs>('finplan:', DEFAULTS, {
-  encode: JSON.stringify,
-  decode: JSON.parse,
-});
+const sumFields = (i: FinancialInputs, fields: readonly InputKey[]): number =>
+  fields.reduce((acc, f) => acc + (i[f] as number), 0);
 
-// 2. LOGIC: Smart Defaults — seed retirement spending and contribution from Step 1,
-// unless the user has modified the retirement sliders (hasModifiedRetirement guard).
-inputs.subscribe((val) => {
-  if (val.hasModifiedRetirement) return;
+// Ratio-1 categories carry today's figure exactly; scaled ones round to whole dollars.
+const seedValue = (today: number, ratio: number): number =>
+  ratio === 1 ? today : Math.round(today * ratio);
 
-  const housing = val.rent + val.propTax + val.utilities + val.internet + val.phone;
-  const transport = val.carPayment + val.carIns + val.gas + val.carMaint + val.metro;
-  const food = val.groceries + val.household;
-  const health = val.healthIns;
-  const child = val.childcare;
-  const ins = val.otherIns;
-  const debt = val.debtMin;
-  const ent = val.ent + val.travel + val.hobbies;
-  const dining = val.dining;
-  const personal = val.personal + val.clothes + val.gifts + val.dev;
-  const misc = val.tech + val.homeImp + val.subscriptions + val.misc;
+// Contribution seed (canonical §3 note, 2026-12-01): retirement-directed accounts only.
+// Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 Investments
+// bucket but are not projected as retirement assets (ENG-V-08).
+const retirementContribution = (i: FinancialInputs): number =>
+  i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable;
 
-  inputs.setKey('retHousing', housing);
-  inputs.setKey('retTransport', Math.round(transport * 0.5));
-  inputs.setKey('retGroceries', food);
-  inputs.setKey('retHealth', Math.round(health * 1.3));
-  inputs.setKey('retChild', Math.round(child * 0.1));
-  inputs.setKey('retIns', Math.round(ins * 1.1));
-  inputs.setKey('retDebt', Math.round(debt * 0.2));
-  inputs.setKey('retEnt', Math.round(ent * 1.2));
-  inputs.setKey('retDining', Math.round(dining * 0.7));
-  inputs.setKey('retPersonal', personal);
-  inputs.setKey('retMisc', Math.round(misc * 0.8));
+// 2. LOGIC: Smart defaults. Two independent guards (ENG-V-09, QA-R-07):
+//   - retirement categories are seeded from Step 1 until hasModifiedRetirement;
+//   - monthlyContrib is seeded from retirement-directed accounts until hasModifiedContrib.
+// Touching a retirement slider never freezes the contribution seed.
+inputs.subscribe((raw) => {
+  const val = sanitizeInputs(raw, new Date().getFullYear());
 
-  // Seed monthly contribution from total investments (incl. employer match) — but ONLY until
-  // the user takes manual control. errors.md row 7: a value hand-entered in Step 4 sets
-  // hasModifiedContrib, after which this sync never clobbers it again. Defaults seed; intent wins.
-  const totalInvest =
-    val.k401 +
-    val.employerMatch +
-    val.ira +
-    val.hsa +
-    val.taxable +
-    val.emergency +
-    val.edu529 +
-    val.lifeIns;
-  if (totalInvest > 0 && !val.hasModifiedContrib) {
-    inputs.setKey('monthlyContrib', totalInvest);
+  if (!val.hasModifiedRetirement) {
+    for (const cat of SPENDING_CATEGORIES) {
+      inputs.setKey(cat.retKey, seedValue(sumFields(val, cat.fields), cat.seedRatio));
+    }
+  }
+
+  // Seed monthly contribution — but ONLY until the user takes manual control. errors.md row 7:
+  // a value hand-entered in Step 4 sets hasModifiedContrib, after which this sync never clobbers
+  // it again. Defaults seed; intent wins.
+  const retirementInvest = retirementContribution(val);
+  if (retirementInvest > 0 && !val.hasModifiedContrib) {
+    inputs.setKey('monthlyContrib', retirementInvest);
   }
 });
 
@@ -369,8 +309,12 @@ function runMonteCarlo(
 }
 
 // 3. ENGINE: Financial calculations
-export const results = computed(inputs, (i) => {
+export const results = computed(inputs, (raw) => {
   const currentYear = new Date().getFullYear();
+  // Defensive pass (ENG-40, QA-R-06): merge DEFAULTS under whatever the map holds, replace any
+  // non-finite or wrongly typed value with its default, and clamp numbers to the input schema.
+  // The engine can then never throw or emit NaN, even after a cross-tab clear.
+  const i = sanitizeInputs(raw ?? DEFAULTS, currentYear);
   const yearsToRet = Math.max(0, i.retYear - currentYear);
   const inflationMult = Math.pow(1 + i.inflation / 100, yearsToRet);
 
@@ -461,8 +405,10 @@ export const results = computed(inputs, (i) => {
     portfolioAtRetirement = netWorth;
   }
 
-  // F. Spending breakdown for the budget ribbon.
-  // employerMatch is shown in the investments total but excluded from budget allocation (not take-home pay).
+  // F. Step 1 buckets (Sethi: Fixed Costs / Investments / Guilt-Free Spending) and the
+  // per-category breakdown. Budget identity: totalAllocated = currentFixed +
+  // currentInvestFromTakeHome + currentGuiltFree. The employer match is invested for the user
+  // but is not part of take-home pay, so it is reported on its own (employerMatchMonthly).
   const currentFixed =
     i.rent +
     i.propTax +
@@ -483,8 +429,11 @@ export const results = computed(inputs, (i) => {
     i.banking;
   const currentInvest =
     i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
-  const currentInvestForBudget =
+  const currentInvestFromTakeHome =
     i.k401 + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
+  const employerMatchMonthly = i.employerMatch;
+  const retirementContribMonthly = retirementContribution(i);
+  const otherSavingsMonthly = i.emergency + i.edu529 + i.lifeIns;
   const currentGuiltFree =
     i.dining +
     i.ent +
@@ -498,7 +447,21 @@ export const results = computed(inputs, (i) => {
     i.homeImp +
     i.subscriptions +
     i.misc;
-  const totalAllocated = currentFixed + currentInvestForBudget + currentGuiltFree;
+  const totalAllocated = currentFixed + currentInvestFromTakeHome + currentGuiltFree;
+  const unallocated = i.takeHomePay - totalAllocated;
+
+  const categoryBreakdown = SPENDING_CATEGORIES.map((cat) => {
+    const todayMonthly = sumFields(i, cat.fields);
+    return {
+      key: cat.key,
+      label: cat.label,
+      retKey: cat.retKey,
+      todayMonthly,
+      suggestedMonthly: seedValue(todayMonthly, cat.seedRatio),
+      retirementMonthly: i[cat.retKey],
+    };
+  });
+  const currentMonthlySpend = categoryBreakdown.reduce((acc, c) => acc + c.todayMonthly, 0);
 
   // G. Monte Carlo (canonical §10) — the real probability layer. Seeded, so the same
   // plan always yields the same success rate and percentile cone. The deterministic
@@ -543,24 +506,66 @@ export const results = computed(inputs, (i) => {
     for (let k = 1; k <= contributingMonths; k++) factorSum += Math.pow(1 + m, monthsToRet - k);
     if (factorSum > 0) monthlyShortfall = Math.abs(medianGap) / factorSum;
   }
+  // ENG-V-06: with no contributing years left, no monthly amount can close a shortfall. False
+  // only when there is a shortfall and contributions have ended (the UI then names the levers
+  // that remain: a later retirement year or lower spending).
+  const gapClosableByContributions = !(medianGap < 0 && yearsContributing === 0);
+
+  const planReady = annualRetSpend > 0;
+  // ENG-V-01: a Required Portfolio of $0 can come from a flat pension that covers only the first
+  // years of retirement. When the simulation still fails the plan often, the UI must warn.
+  const incomeCoversOnlyEarlyYears =
+    requiredPortfolio === 0 && planReady && mc.successProbability < 0.75;
+
+  // ENG-40: every headline number must be finite before a screen shows it.
+  const resultsValid = [
+    inflationMult,
+    withdrawalRate,
+    annualRetSpend,
+    futureAnnualNeed,
+    requiredPortfolio,
+    projectedPortfolio,
+    monthlyShortfall,
+    mc.successProbability,
+    mc.medianPortfolio,
+    medianGap,
+    mc.p75AtRetirement,
+    starter100FV,
+    totalAllocated,
+    currentMonthlySpend,
+  ].every((x) => Number.isFinite(x));
 
   return {
     inflationMult,
     withdrawalRate,
     yearsToRet,
     annualRetSpend,
+    retirementMonthlySpend: annualRetSpend / 12,
     futureAnnualNeed,
+    futureIncome, // SS + pension + other at their retirement-year value (canonical §2)
+    netNeed, // max(0, futureAnnualNeed − futureIncome): what the portfolio funds in year 1
     // Has the user entered a retirement-spend target yet? The single source of the "is the plan
     // ready to summarize?" predicate, so Step 4 and Step 5 don't each recompute it (Pattern 1).
-    planReady: annualRetSpend > 0,
+    planReady,
     requiredPortfolio,
     projectedPortfolio,
     gap,
     monthlyShortfall,
+    gapClosableByContributions,
+    incomeCoversOnlyEarlyYears,
+    // Step 1 buckets (budget identity above)
     currentFixed,
-    currentInvest,
+    currentInvest, // all eight investment lines incl. employer match
+    currentInvestFromTakeHome, // investments paid from take-home pay (excludes the match)
+    employerMatchMonthly,
+    retirementContribMonthly, // 401(k) + match + IRA + HSA + taxable: the contribution seed
+    otherSavingsMonthly, // emergency + 529 + life insurance: in the budget, not projected
     currentGuiltFree,
     totalAllocated,
+    unallocated,
+    // The 11 retirement categories, today vs retirement (one mapping, read by Step 2 and Step 5)
+    categoryBreakdown,
+    currentMonthlySpend, // Fixed Costs + Guilt-Free Spending, monthly
     netWorthData,
     yearsContributing,
     starter100FV,
@@ -573,5 +578,6 @@ export const results = computed(inputs, (i) => {
     // §10.7 confidence-zone display quantities
     p75AtRetirement: mc.p75AtRetirement,
     p10DepletionYear: mc.p10DepletionYear,
+    resultsValid,
   };
 });

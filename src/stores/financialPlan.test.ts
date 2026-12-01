@@ -525,3 +525,758 @@ describe('§10.7 — p75AtRetirement + p10DepletionYear', () => {
     expect(r.p10DepletionYear).toBeNull();
   });
 });
+
+// ════════════════════════════════════════════════════════════════════════════════════════════
+// Perfect-app gap closure, Stage 1 (2026-12-01). Each block names the finding it guards.
+// Expected values are closed forms written out in the test, or engine-verification artifacts.
+// ════════════════════════════════════════════════════════════════════════════════════════════
+
+// Step 1 spending fields, listed here independently of the engine's category table.
+const FIXED_FIELDS = [
+  'rent',
+  'propTax',
+  'utilities',
+  'internet',
+  'phone',
+  'carPayment',
+  'carIns',
+  'gas',
+  'carMaint',
+  'metro',
+  'groceries',
+  'household',
+  'healthIns',
+  'otherIns',
+  'debtMin',
+  'childcare',
+  'banking',
+] as const;
+const GUILT_FREE_FIELDS = [
+  'dining',
+  'ent',
+  'travel',
+  'hobbies',
+  'personal',
+  'clothes',
+  'gifts',
+  'dev',
+  'tech',
+  'homeImp',
+  'subscriptions',
+  'misc',
+] as const;
+const INVEST_FIELDS = [
+  'k401',
+  'employerMatch',
+  'ira',
+  'hsa',
+  'taxable',
+  'emergency',
+  'edu529',
+  'lifeIns',
+] as const;
+const RET_KEYS = [
+  'retHousing',
+  'retTransport',
+  'retGroceries',
+  'retHealth',
+  'retChild',
+  'retIns',
+  'retDebt',
+  'retEnt',
+  'retDining',
+  'retPersonal',
+  'retMisc',
+] as const;
+
+// Applies a whole plan in one write with both guards on, like the audit's engine driver.
+function applyPlan(p: Partial<ReturnType<typeof inputs.get>>) {
+  inputs.set({ ...BASE, hasModifiedRetirement: true, hasModifiedContrib: true, ...p });
+}
+
+describe('ENG-V-08: the contribution seed counts retirement-directed accounts only', () => {
+  it('seeds 401(k) + match + IRA + HSA + taxable; emergency, 529 and life insurance stay out', () => {
+    // The audit household: retirement-directed $1,850/mo of $2,700/mo invested.
+    inputs.setKey('k401', 800);
+    inputs.setKey('employerMatch', 400);
+    inputs.setKey('ira', 300);
+    inputs.setKey('hsa', 150);
+    inputs.setKey('taxable', 200);
+    inputs.setKey('emergency', 400);
+    inputs.setKey('edu529', 300);
+    inputs.setKey('lifeIns', 150);
+    expect(inputs.get().monthlyContrib).toBe(1850);
+    const r = results.get();
+    expect(r.retirementContribMonthly).toBe(1850);
+    expect(r.otherSavingsMonthly).toBe(850);
+  });
+
+  it('each retirement account moves the seed and each non-retirement line does not', () => {
+    for (const f of INVEST_FIELDS) {
+      inputs.set({ ...BASE });
+      inputs.setKey(f, 100);
+      const expected = ['emergency', 'edu529', 'lifeIns'].includes(f) ? 0 : 100;
+      expect(inputs.get().monthlyContrib, f).toBe(expected);
+    }
+  });
+});
+
+describe('ENG-V-09 / QA-R-07: the two seed guards are independent', () => {
+  it('touching a retirement slider, then entering Step 1 investments, still seeds monthlyContrib', () => {
+    inputs.setKey('hasModifiedRetirement', true);
+    inputs.setKey('retHousing', 3000);
+    inputs.setKey('k401', 1000);
+    expect(inputs.get().monthlyContrib).toBe(1000);
+    inputs.setKey('ira', 500);
+    expect(inputs.get().monthlyContrib).toBe(1500);
+    expect(inputs.get().retHousing).toBe(3000); // the retirement guard still holds
+  });
+
+  it('a hand-entered contribution blocks only the contribution seed, never the spending seed', () => {
+    inputs.setKey('hasModifiedContrib', true);
+    inputs.setKey('monthlyContrib', 2500);
+    inputs.setKey('rent', 2000);
+    inputs.setKey('k401', 900);
+    expect(inputs.get().retHousing).toBe(2000);
+    expect(inputs.get().monthlyContrib).toBe(2500);
+  });
+});
+
+describe('row 22: one category mapping, read by every screen', () => {
+  it('every Step 1 spending field lands in exactly one category, at the seed ratio', () => {
+    for (const f of [...FIXED_FIELDS, ...GUILT_FREE_FIELDS]) {
+      inputs.set({ ...BASE });
+      inputs.setKey(f, 100);
+      const rows = results.get().categoryBreakdown;
+      const hit = rows.filter((c) => c.todayMonthly !== 0);
+      expect(hit.length, f).toBe(1);
+      expect(hit[0].todayMonthly, f).toBe(100);
+    }
+  });
+
+  it('breakdown totals reconcile with Step 1 and with annualRetSpend', () => {
+    [...FIXED_FIELDS, ...GUILT_FREE_FIELDS].forEach((f, n) => inputs.setKey(f, 10 * (n + 1)));
+    const r = results.get();
+    expect(r.categoryBreakdown).toHaveLength(11);
+    const today = r.categoryBreakdown.reduce((a, c) => a + c.todayMonthly, 0);
+    const ret = r.categoryBreakdown.reduce((a, c) => a + c.retirementMonthly, 0);
+    expect(today).toBe(r.currentFixed + r.currentGuiltFree);
+    expect(r.currentMonthlySpend).toBe(today);
+    expect(ret).toBeCloseTo(r.annualRetSpend / 12, 9);
+    expect(r.retirementMonthlySpend).toBeCloseTo(r.annualRetSpend / 12, 9);
+    // While unmodified, the suggestion is the seeded retirement value.
+    for (const c of r.categoryBreakdown)
+      expect(c.retirementMonthly, c.key).toBe(c.suggestedMonthly);
+  });
+
+  it('category sums match the documented Step 1 mapping (subscriptions in Misc, dev in Personal)', () => {
+    inputs.setKey('tech', 50);
+    inputs.setKey('subscriptions', 100);
+    inputs.setKey('personal', 200);
+    inputs.setKey('dev', 40);
+    const byKey = Object.fromEntries(results.get().categoryBreakdown.map((c) => [c.key, c]));
+    expect(byKey.misc.todayMonthly).toBe(150);
+    expect(byKey.personal.todayMonthly).toBe(240);
+    expect(byKey.misc.label).toBe('Misc');
+    expect(byKey.food.retKey).toBe('retGroceries');
+  });
+
+  it('retirementMonthly reads the ret* inputs once the user has taken over', () => {
+    inputs.setKey('hasModifiedRetirement', true);
+    RET_KEYS.forEach((k, n) => inputs.setKey(k, 100 * (n + 1)));
+    const r = results.get();
+    expect(r.categoryBreakdown.map((c) => c.retirementMonthly)).toEqual(
+      RET_KEYS.map((_, n) => 100 * (n + 1))
+    );
+    expect(r.annualRetSpend).toBe(12 * 100 * 66); // 100 × (1 + … + 11) × 12
+  });
+});
+
+describe('smart-default seed ratios (M41–M43)', () => {
+  it('seeds all eleven categories at their documented ratios', () => {
+    const set = (
+      k: (typeof FIXED_FIELDS)[number] | (typeof GUILT_FREE_FIELDS)[number],
+      v: number
+    ) => inputs.setKey(k, v);
+    set('rent', 1500);
+    set('banking', 20); // → Misc
+    set('carPayment', 300);
+    set('gas', 101); // transport 401 × 0.5 = 200.5 → 201
+    set('groceries', 500);
+    set('healthIns', 400); // × 1.3 = 520
+    set('childcare', 1000); // × 0.1 = 100
+    set('otherIns', 100); // × 1.1 = 110
+    set('debtMin', 500); // × 0.2 = 100
+    set('ent', 300);
+    set('travel', 200);
+    set('hobbies', 100); // 600 × 1.2 = 720
+    set('dining', 400); // × 0.7 = 280
+    set('personal', 100);
+    set('dev', 50); // 150 × 1
+    set('tech', 50);
+    set('homeImp', 100);
+    set('subscriptions', 100);
+    set('misc', 50); // (300 + 20 banking) × 0.8 = 256
+    const v = inputs.get();
+    expect([
+      v.retHousing,
+      v.retTransport,
+      v.retGroceries,
+      v.retHealth,
+      v.retChild,
+      v.retIns,
+      v.retDebt,
+      v.retEnt,
+      v.retDining,
+      v.retPersonal,
+      v.retMisc,
+    ]).toEqual([1500, 201, 500, 520, 100, 110, 100, 720, 280, 150, 256]);
+  });
+});
+
+describe('budget identity (Step 1 "Allocated")', () => {
+  it('allocated = fixed + investments from take-home + guilt-free; the match is reported apart', () => {
+    [...FIXED_FIELDS].forEach((f) => inputs.setKey(f, 10));
+    [...GUILT_FREE_FIELDS].forEach((f) => inputs.setKey(f, 20));
+    [...INVEST_FIELDS].forEach((f) => inputs.setKey(f, 30));
+    inputs.setKey('employerMatch', 400);
+    const r = results.get();
+    expect(r.currentFixed).toBe(170);
+    expect(r.currentGuiltFree).toBe(240);
+    expect(r.currentInvestFromTakeHome).toBe(7 * 30);
+    expect(r.employerMatchMonthly).toBe(400);
+    expect(r.currentInvest).toBe(r.currentInvestFromTakeHome + r.employerMatchMonthly);
+    expect(r.retirementContribMonthly + r.otherSavingsMonthly).toBe(r.currentInvest);
+    expect(r.totalAllocated).toBe(170 + 210 + 240);
+    expect(r.unallocated).toBe(5000 - 620);
+  });
+
+  it('an employer match alone allocates nothing from take-home pay (M45)', () => {
+    inputs.setKey('employerMatch', 400);
+    expect(results.get().totalAllocated).toBe(0);
+    expect(results.get().unallocated).toBe(5000);
+  });
+});
+
+describe('withdrawal-rate bracket edges and custom rate (M08, M10)', () => {
+  it.each([
+    [14, 0.05],
+    [15, 0.045],
+    [24, 0.045],
+    [25, 0.04],
+    [34, 0.04],
+    [35, 0.035],
+  ])('retDuration %i → %f', (duration, rate) => {
+    inputs.setKey('withdrawalRate', 0);
+    inputs.setKey('retDuration', duration);
+    expect(results.get().withdrawalRate).toBe(rate);
+  });
+
+  it('a custom 4.5% rate divides the net need: ($60k − $18k) / 0.045 = $933,333.33', () => {
+    applyPlan({
+      retHousing: 5000,
+      socialSecurity: 18000,
+      retYear: CURRENT_YEAR,
+      withdrawalRate: 4.5,
+    });
+    const r = results.get();
+    expect(r.withdrawalRate).toBeCloseTo(0.045, 12);
+    expect(r.requiredPortfolio).toBeCloseTo(933333.333333, 4);
+  });
+});
+
+describe('deterministic drawdown (canonical §4; M02, M03, M27, M33, M34)', () => {
+  it('grows first, then withdraws a CPI-grown draw: $1M, 5.95%, $30k at 3%', () => {
+    applyPlan({
+      currentPortfolio: 1_000_000,
+      monthlyContrib: 0,
+      retYear: CURRENT_YEAR,
+      retDuration: 30,
+      annualReturn: 7,
+      inflation: 3,
+      socialSecurity: 0,
+      retHousing: 2500,
+    });
+    const ret = results.get().netWorthData.filter((d) => d.phase === 'Retirement');
+    expect(ret[0].netWorth).toBeCloseTo(1_029_500, 6); // 1,000,000 × 1.0595 − 30,000
+    expect(ret[1].netWorth).toBeCloseTo(1_059_855.25, 6); // × 1.0595 − 30,900
+    // Closed form: B30 = P·a^30 − W·(a^30 − c^30)/(a − c), a = 1.0595, c = 1.03
+    const a = 1.0595;
+    const c = 1.03;
+    const b30 = 1_000_000 * a ** 30 - (30_000 * (a ** 30 - c ** 30)) / (a - c);
+    expect(ret[29].netWorth / b30).toBeCloseTo(1, 10);
+  });
+
+  it('the retirement return floor is 4% when 0.85 × return is lower (3% input)', () => {
+    applyPlan({
+      currentPortfolio: 1_000_000,
+      monthlyContrib: 0,
+      retYear: CURRENT_YEAR,
+      retDuration: 30,
+      annualReturn: 3,
+      inflation: 3,
+      socialSecurity: 0,
+      retHousing: 2500,
+    });
+    const ret = results.get().netWorthData.filter((d) => d.phase === 'Retirement');
+    expect(ret[0].netWorth).toBeCloseTo(1_010_000, 6); // 1,000,000 × 1.04 − 30,000
+    expect(ret[1].netWorth).toBeCloseTo(1_019_500, 6); // 1,010,000 × 1.04 − 30,900
+  });
+
+  it('a pension is indexed to the retirement year, then held flat in nominal dollars', () => {
+    applyPlan({
+      currentPortfolio: 1_000_000,
+      monthlyContrib: 0,
+      retYear: CURRENT_YEAR + 10,
+      retDuration: 25,
+      annualReturn: 7,
+      inflation: 3,
+      socialSecurity: 0,
+      pension: 12000,
+      retHousing: 5000,
+    });
+    const mult = 1.03 ** 10;
+    const atRet = 1_000_000 * 1.07 ** 10;
+    const b1 = atRet * 1.0595 - (60000 - 12000) * mult;
+    const b2 = b1 * 1.0595 - (60000 * mult * 1.03 - 12000 * mult);
+    const ret = results.get().netWorthData.filter((d) => d.phase === 'Retirement');
+    expect(ret[0].netWorth / b1).toBeCloseTo(1, 10);
+    expect(ret[1].netWorth / b2).toBeCloseTo(1, 10);
+    expect(ret[0].year).toBe(CURRENT_YEAR + 11);
+  });
+});
+
+describe('contribution stop year and past years (M30, M31, M32, QA-R-18)', () => {
+  // FV of $1,000/mo end-of-month for 10 years with a 3% annual step-up, then 15 years of growth:
+  // 1000 · s · (1.07^10 − 1.03^10)/(1.07 − 1.03) · 1.07^15, s = ((1+m)^12 − 1)/m = (0.07)/m.
+  it('contributions stop at contribStopYear: closed form', () => {
+    applyPlan({
+      currentPortfolio: 0,
+      monthlyContrib: 1000,
+      contribIncrease: 3,
+      annualReturn: 7,
+      retYear: CURRENT_YEAR + 25,
+      contribStopYear: CURRENT_YEAR + 10,
+    });
+    const m = 1.07 ** (1 / 12) - 1;
+    const s = 0.07 / m;
+    const expected = ((1000 * s * (1.07 ** 10 - 1.03 ** 10)) / 0.04) * 1.07 ** 15;
+    const r = results.get();
+    expect(r.yearsContributing).toBe(10);
+    expect(r.projectedPortfolio / expected).toBeCloseTo(1, 10);
+  });
+
+  it('a stop year after retirement contributes through retirement only', () => {
+    applyPlan({
+      retYear: CURRENT_YEAR + 25,
+      contribStopYear: CURRENT_YEAR + 30,
+      monthlyContrib: 500,
+    });
+    expect(results.get().yearsContributing).toBe(25);
+  });
+
+  it('a stop year in the past means no contributions', () => {
+    applyPlan({
+      currentPortfolio: 100000,
+      monthlyContrib: 1000,
+      annualReturn: 7,
+      retYear: CURRENT_YEAR + 25,
+      contribStopYear: CURRENT_YEAR - 5,
+    });
+    const r = results.get();
+    expect(r.yearsContributing).toBe(0);
+    expect(r.projectedPortfolio).toBeCloseTo(542743.26, 1); // canonical §5 lump sum
+  });
+
+  it('a retirement year in the past is treated as this year, with consistent calendars', () => {
+    applyPlan({ retYear: CURRENT_YEAR - 3, retDuration: 20, retHousing: 3000 });
+    const r = results.get();
+    expect(r.yearsToRet).toBe(0);
+    expect(r.inflationMult).toBe(1);
+    expect(r.netWorthData.map((d) => d.year)).toEqual(
+      Array.from({ length: 21 }, (_, n) => CURRENT_YEAR + n)
+    );
+    expect(r.mcNetWorthCone.map((d) => d.year)).toEqual(
+      Array.from({ length: 21 }, (_, n) => CURRENT_YEAR + n)
+    );
+  });
+});
+
+describe('gap solver closed form (M35, M36) and ENG-V-06', () => {
+  // Σ_{k=1..N} (1+m)^(M−k) = (1+m)^(M−N) · ((1+m)^N − 1)/m
+  const factor = (months: number, contributing: number) => {
+    const m = 1.07 ** (1 / 12) - 1;
+    return ((1 + m) ** (months - contributing) * ((1 + m) ** contributing - 1)) / m;
+  };
+
+  it('the top-up times the end-of-month factor equals the MEDIAN gap (contributing to retirement)', () => {
+    applyPlan({
+      currentPortfolio: 100000,
+      monthlyContrib: 1000,
+      retYear: CURRENT_YEAR + 23,
+      retDuration: 25,
+      retHousing: 4000,
+    });
+    const r = results.get();
+    expect(r.medianGap).toBeLessThan(0);
+    expect((r.monthlyShortfall * factor(276, 276)) / Math.abs(r.medianGap)).toBeCloseTo(1, 10);
+    expect(r.gapClosableByContributions).toBe(true);
+  });
+
+  it('with an earlier stop year the factor covers the contributing months only', () => {
+    applyPlan({
+      currentPortfolio: 50000,
+      monthlyContrib: 800,
+      retYear: CURRENT_YEAR + 25,
+      contribStopYear: CURRENT_YEAR + 15,
+      retDuration: 25,
+      retHousing: 5000,
+    });
+    const r = results.get();
+    expect(r.medianGap).toBeLessThan(0);
+    expect((r.monthlyShortfall * factor(300, 180)) / Math.abs(r.medianGap)).toBeCloseTo(1, 10);
+  });
+
+  it('a shortfall with no contributing years is not closable by contributions', () => {
+    applyPlan({
+      currentPortfolio: 0,
+      monthlyContrib: 1000,
+      retYear: CURRENT_YEAR,
+      retHousing: 4000,
+    });
+    const r = results.get();
+    expect(r.medianGap).toBeLessThan(0);
+    expect(r.monthlyShortfall).toBe(0);
+    expect(r.gapClosableByContributions).toBe(false);
+  });
+
+  it('a stop year at the current year also reports the gap as not closable', () => {
+    applyPlan({
+      monthlyContrib: 1000,
+      retYear: CURRENT_YEAR + 20,
+      contribStopYear: CURRENT_YEAR,
+      retHousing: 6000,
+    });
+    const r = results.get();
+    expect(r.yearsContributing).toBe(0);
+    expect(r.medianGap).toBeLessThan(0);
+    expect(r.gapClosableByContributions).toBe(false);
+  });
+
+  it('a surplus reports closable (nothing to close)', () => {
+    applyPlan({ currentPortfolio: 5_000_000, retYear: CURRENT_YEAR + 10, retHousing: 2000 });
+    expect(results.get().medianGap).toBeGreaterThan(0);
+    expect(results.get().gapClosableByContributions).toBe(true);
+  });
+});
+
+describe('ENG-V-01: Required $0 from a flat pension is flagged by the success rate', () => {
+  it('pension covers year 1 only: required $0, the simulation fails, the flag is on', () => {
+    applyPlan({
+      retHousing: 5000,
+      socialSecurity: 18000,
+      pension: 45000,
+      retYear: CURRENT_YEAR,
+      retDuration: 25,
+      currentPortfolio: 50000,
+      monthlyContrib: 0,
+    });
+    const r = results.get();
+    expect(r.requiredPortfolio).toBe(0);
+    expect(r.planReady).toBe(true);
+    expect(r.successProbability).toBeLessThan(0.75);
+    expect(r.incomeCoversOnlyEarlyYears).toBe(true);
+  });
+
+  it('the flag stays on across the whole sub-75% band (audit case: $200k saved, about 72%)', () => {
+    applyPlan({
+      retHousing: 5000,
+      socialSecurity: 18000,
+      pension: 45000,
+      retYear: CURRENT_YEAR,
+      retDuration: 25,
+      currentPortfolio: 200000,
+      monthlyContrib: 0,
+    });
+    const r = results.get();
+    expect(r.requiredPortfolio).toBe(0);
+    expect(r.successProbability).toBeGreaterThan(0.5);
+    expect(r.successProbability).toBeLessThan(0.75);
+    expect(r.incomeCoversOnlyEarlyYears).toBe(true);
+    applyPlan({
+      retHousing: 5000,
+      socialSecurity: 18000,
+      pension: 45000,
+      retYear: CURRENT_YEAR,
+      retDuration: 25,
+      currentPortfolio: 400000,
+      monthlyContrib: 0,
+    });
+    expect(results.get().successProbability).toBeGreaterThanOrEqual(0.75);
+    expect(results.get().incomeCoversOnlyEarlyYears).toBe(false);
+  });
+
+  it('Social Security (CPI-indexed) that covers spending does not raise the flag', () => {
+    applyPlan({
+      retHousing: 1000,
+      socialSecurity: 18000,
+      retYear: CURRENT_YEAR,
+      currentPortfolio: 10000,
+    });
+    const r = results.get();
+    expect(r.requiredPortfolio).toBe(0);
+    expect(r.successProbability).toBe(1);
+    expect(r.incomeCoversOnlyEarlyYears).toBe(false);
+  });
+
+  it('an empty plan (planReady false) does not raise the flag (M40)', () => {
+    const r = results.get();
+    expect(r.planReady).toBe(false);
+    expect(r.incomeCoversOnlyEarlyYears).toBe(false);
+    inputs.setKey('hasModifiedRetirement', true);
+    inputs.setKey('retMisc', 1);
+    expect(results.get().planReady).toBe(true);
+  });
+});
+
+describe('ENG-40: non-finite or malformed inputs never reach a headline number', () => {
+  const headline = (r: ReturnType<typeof results.get>) => [
+    r.requiredPortfolio,
+    r.medianPortfolio,
+    r.medianGap,
+    r.successProbability,
+    r.monthlyShortfall,
+    r.p75AtRetirement,
+    r.projectedPortfolio,
+    r.totalAllocated,
+  ];
+
+  it.each([
+    ['inflation', Number.NaN],
+    ['annualReturn', -150],
+    ['annualReturn', Number.POSITIVE_INFINITY],
+    ['retYear', 2049.5],
+    ['retYear', Number.NaN],
+    ['retDuration', 0],
+    ['rent', 'abc'],
+    ['currentPortfolio', null],
+    ['withdrawalRate', -3],
+    ['contribIncrease', 1000],
+  ] as const)('%s = %s', (key, value) => {
+    inputs.setKey('hasModifiedRetirement', true);
+    inputs.setKey('retHousing', 4000);
+    inputs.setKey('monthlyContrib', 1000);
+    expect(() => inputs.setKey(key, value as unknown as number)).not.toThrow();
+    const r = results.get();
+    expect(r.resultsValid).toBe(true);
+    for (const x of headline(r)) expect(Number.isFinite(x)).toBe(true);
+    for (const p of r.mcNetWorthCone) expect(Number.isFinite(p.p50)).toBe(true);
+  });
+
+  it('a map emptied of keys still computes from the defaults', () => {
+    inputs.set({} as ReturnType<typeof inputs.get>);
+    const r = results.get();
+    expect(r.resultsValid).toBe(true);
+    expect(r.yearsToRet).toBe(Math.max(0, 2049 - CURRENT_YEAR));
+  });
+});
+
+// ── Seeded Monte Carlo snapshot (M04, M15, M16, M18, M19, M20, M25, M27, M38 and the floor) ──
+// Values are the engine output recorded by the 2026-12-01 engine verification
+// (studio/audits/artifacts/engine-verification/engine_plans_mc.jsonl, engine year 2026), each
+// within sampling error of a 1,000,000-trial independent simulation (mc_summary.json). Years are
+// stored as offsets from the current year, so the snapshot does not age.
+describe('seeded Monte Carlo snapshot (canonical §10)', () => {
+  const plans = [
+    {
+      id: '02-defaults',
+      plan: {
+        retHousing: 4000,
+        retYear: 23,
+        retDuration: 25,
+        currentPortfolio: 100000,
+        monthlyContrib: 1000,
+      },
+      success: 0.514,
+      median: 1071323.3821133743,
+      p10: 579260.5511723417,
+      p90: 2076071.4881334,
+      p75: 1526997.178003299,
+      dep: 35,
+      shortfall: 618.0382797860863,
+      lastP50: 70330.29021798237,
+    },
+    {
+      id: '06-pension',
+      plan: {
+        retHousing: 5500,
+        retYear: 25,
+        retDuration: 25,
+        socialSecurity: 20000,
+        pension: 24000,
+        currentPortfolio: 150000,
+        monthlyContrib: 1000,
+      },
+      success: 0.71,
+      median: 1503116.7482253755,
+      p10: 785078.2616545531,
+      p90: 3170592.580243887,
+      p75: 2223902.374187833,
+      dep: 42,
+      shortfall: 0,
+      lastP50: 1543129.6379154178,
+    },
+    {
+      id: '07-textbook',
+      plan: {
+        retHousing: 40000 / 12,
+        retYear: 0,
+        retDuration: 30,
+        socialSecurity: 0,
+        currentPortfolio: 1_000_000,
+        monthlyContrib: 0,
+      },
+      success: 0.719,
+      median: 1_000_000,
+      p10: 1_000_000,
+      p90: 1_000_000,
+      p75: 1_000_000,
+      dep: 24,
+      shortfall: 0,
+      lastP50: 860487.1289202105,
+    },
+    {
+      id: '11-low-return-floor',
+      plan: {
+        retHousing: 3500,
+        retYear: 25,
+        retDuration: 25,
+        currentPortfolio: 250000,
+        monthlyContrib: 1500,
+        annualReturn: 4,
+      },
+      success: 0.636,
+      median: 1401562.0419198354,
+      p10: 773620.7310553745,
+      p90: 2897168.582069154,
+      p75: 2040078.859971276,
+      dep: 41,
+      shortfall: 0,
+      lastP50: 564738.7696536613,
+    },
+    {
+      id: '13-stop-early',
+      plan: {
+        retHousing: 4000,
+        retYear: 25,
+        retDuration: 25,
+        currentPortfolio: 200000,
+        monthlyContrib: 2000,
+        contribStopYear: 10,
+      },
+      success: 0.702,
+      median: 1668143.0364766233,
+      p10: 727683.6501345542,
+      p90: 3923902.5874190754,
+      p75: 2701446.3836226314,
+      dep: 38,
+      shortfall: 0,
+      lastP50: 1843259.0481707517,
+    },
+  ];
+
+  it.each(plans)('$id', (c) => {
+    const { retYear, contribStopYear, ...rest } = c.plan as typeof c.plan & {
+      contribStopYear?: number;
+    };
+    applyPlan({
+      inflation: 3,
+      contribIncrease: 3,
+      annualReturn: 7,
+      socialSecurity: 18000,
+      ...rest,
+      retYear: CURRENT_YEAR + retYear,
+      contribStopYear: contribStopYear ? CURRENT_YEAR + contribStopYear : 0,
+    });
+    const r = results.get();
+    const atRet = r.mcCone[r.mcCone.length - 1];
+    expect(r.successProbability).toBe(c.success);
+    expect(r.medianPortfolio / c.median).toBeCloseTo(1, 9);
+    expect(atRet.p10 / c.p10).toBeCloseTo(1, 9);
+    expect(atRet.p90 / c.p90).toBeCloseTo(1, 9);
+    expect(r.p75AtRetirement / c.p75).toBeCloseTo(1, 9);
+    expect(r.p10DepletionYear).toBe(CURRENT_YEAR + c.dep);
+    expect(r.monthlyShortfall).toBeCloseTo(c.shortfall, 6);
+    expect(r.mcNetWorthCone[r.mcNetWorthCone.length - 1].p50 / c.lastP50).toBeCloseTo(1, 9);
+  });
+
+  // Independent check: the same plans against a 1,000,000-trial simulation that shares no code
+  // with the app (mc_summary.json). Bounds are 3.5 standard errors of a 1,000-trial estimate.
+  it.each([
+    [
+      '01-reference',
+      {
+        retHousing: 3500,
+        retYear: 25,
+        retDuration: 30,
+        currentPortfolio: 100000,
+        monthlyContrib: 1000,
+      },
+      0.643405,
+      0.015147,
+      [1306322.0, 27225.9],
+      [687753.1, 17383.0],
+      [2662586.0, 84893.5],
+    ],
+    [
+      '02-defaults',
+      {
+        retHousing: 4000,
+        retYear: 23,
+        retDuration: 25,
+        currentPortfolio: 100000,
+        monthlyContrib: 1000,
+      },
+      0.521499,
+      0.015797,
+      [1117578.2, 21785.8],
+      [604073.7, 14765.6],
+      [2214441.6, 65766.5],
+    ],
+  ] as const)(
+    '%s sits within sampling error of the 1M-trial truth',
+    (_id, p, succ, se, med, p10, p90) => {
+      applyPlan({
+        inflation: 3,
+        contribIncrease: 3,
+        annualReturn: 7,
+        socialSecurity: 18000,
+        ...p,
+        retYear: CURRENT_YEAR + p.retYear,
+      });
+      const r = results.get();
+      const atRet = r.mcCone[r.mcCone.length - 1];
+      expect(Math.abs(r.successProbability - succ) / se).toBeLessThan(3.5);
+      expect(Math.abs(r.medianPortfolio - med[0]) / med[1]).toBeLessThan(3.5);
+      expect(Math.abs(atRet.p10 - p10[0]) / p10[1]).toBeLessThan(3.5);
+      expect(Math.abs(atRet.p90 - p90[0]) / p90[1]).toBeLessThan(3.5);
+    }
+  );
+
+  it('income above spending is never credited to the portfolio (M22)', () => {
+    // A pension far above spending makes every net draw zero, so the drawdown paths must equal a
+    // plan with no spending at all (same seed, same draws). Crediting a negative draw would differ.
+    const base = {
+      currentPortfolio: 300000,
+      monthlyContrib: 0,
+      retYear: CURRENT_YEAR + 5,
+      retDuration: 30,
+      socialSecurity: 0,
+    };
+    applyPlan({ ...base, retHousing: 3000, pension: 1_000_000 });
+    const withPension = results.get().mcNetWorthCone.map((p) => [p.p10, p.p50, p.p90]);
+    applyPlan({ ...base, retHousing: 0, pension: 0 });
+    const noSpending = results.get().mcNetWorthCone.map((p) => [p.p10, p.p50, p.p90]);
+    expect(withPension).toEqual(noSpending);
+  });
+});

@@ -1,0 +1,454 @@
+import { map } from 'nanostores';
+import type { MapStore } from 'nanostores';
+
+// ── Input schema, defaults, validation and browser persistence ────────────────────────────────
+// One schema serves three readers: the load from localStorage, plan import, and the engine's
+// defensive pass. A stored value that fails to parse or validate can never stop the app from
+// loading (QA-R-03, QA-R-06, QA-R-12, ENG-27). Internal to src/stores: components import only
+// `inputs` and `results` from financialPlan.ts, plus the helpers in planData.ts.
+
+export interface FinancialInputs {
+  takeHomePay: number;
+  // Fixed
+  rent: number;
+  propTax: number;
+  utilities: number;
+  internet: number;
+  phone: number;
+  carPayment: number;
+  carIns: number;
+  gas: number;
+  carMaint: number;
+  metro: number;
+  groceries: number;
+  household: number;
+  healthIns: number;
+  otherIns: number;
+  debtMin: number;
+  childcare: number;
+  banking: number;
+  // Investments
+  k401: number;
+  employerMatch: number;
+  ira: number;
+  hsa: number;
+  taxable: number;
+  emergency: number;
+  edu529: number;
+  lifeIns: number;
+  // Guilt-Free
+  dining: number;
+  ent: number;
+  travel: number;
+  hobbies: number;
+  personal: number;
+  clothes: number;
+  gifts: number;
+  dev: number;
+  tech: number;
+  homeImp: number;
+  subscriptions: number;
+  misc: number;
+  // Retirement Design (sliders)
+  retHousing: number;
+  retTransport: number;
+  retGroceries: number;
+  retHealth: number;
+  retChild: number;
+  retIns: number;
+  retDebt: number;
+  retEnt: number;
+  retDining: number;
+  retPersonal: number;
+  retMisc: number;
+  hasModifiedRetirement: boolean; // user customized retirement-spend sliders → stop seeding them
+  hasModifiedContrib: boolean; // user hand-entered monthlyContrib → stop syncing it to Step 1 (row 7)
+  // Assumptions
+  retYear: number;
+  retDuration: number;
+  inflation: number;
+  socialSecurity: number;
+  pension: number;
+  otherIncome: number;
+  currentPortfolio: number;
+  monthlyContrib: number;
+  contribIncrease: number;
+  annualReturn: number;
+  contribStopYear: number; // 0 = never stop (defaults to retirement year)
+  withdrawalRate: number; // 0 = auto-calculate from duration
+}
+
+export type InputKey = keyof FinancialInputs;
+
+export const DEFAULTS: FinancialInputs = {
+  takeHomePay: 5000,
+  rent: 0,
+  propTax: 0,
+  utilities: 0,
+  internet: 0,
+  phone: 0,
+  carPayment: 0,
+  carIns: 0,
+  gas: 0,
+  carMaint: 0,
+  metro: 0,
+  groceries: 0,
+  household: 0,
+  healthIns: 0,
+  otherIns: 0,
+  debtMin: 0,
+  childcare: 0,
+  banking: 0,
+  k401: 0,
+  employerMatch: 0,
+  ira: 0,
+  hsa: 0,
+  taxable: 0,
+  emergency: 0,
+  edu529: 0,
+  lifeIns: 0,
+  dining: 0,
+  ent: 0,
+  travel: 0,
+  hobbies: 0,
+  personal: 0,
+  clothes: 0,
+  gifts: 0,
+  dev: 0,
+  tech: 0,
+  homeImp: 0,
+  subscriptions: 0,
+  misc: 0,
+  retHousing: 0,
+  retTransport: 0,
+  retGroceries: 0,
+  retHealth: 0,
+  retChild: 0,
+  retIns: 0,
+  retDebt: 0,
+  retEnt: 0,
+  retDining: 0,
+  retPersonal: 0,
+  retMisc: 0,
+  hasModifiedRetirement: false,
+  hasModifiedContrib: false,
+  retYear: 2049,
+  retDuration: 25,
+  inflation: 3.0,
+  socialSecurity: 18000,
+  pension: 0,
+  otherIncome: 0,
+  currentPortfolio: 0,
+  monthlyContrib: 0,
+  contribIncrease: 3.0,
+  annualReturn: 7.0,
+  contribStopYear: 0,
+  withdrawalRate: 0,
+};
+
+export const INPUT_KEYS = Object.keys(DEFAULTS) as InputKey[];
+
+export const STORAGE_PREFIX = 'finplan:';
+export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
+
+// ── Bounds ──
+// Money: monthly amounts up to $10M/month; annual income up to $120M/year ($10M/month);
+// a balance up to $10B. Retirement categories allow 2× the monthly cap because the seed can scale
+// a Step 1 amount by up to 1.3. Rates use the slider ranges. Years use plausible calendar ranges.
+const MONTHLY_MAX = 10_000_000;
+const ANNUAL_MAX = 120_000_000;
+const BALANCE_MAX = 10_000_000_000;
+
+interface NumberSpec {
+  kind: 'number';
+  range: (currentYear: number) => readonly [number, number];
+  integer?: boolean;
+  zeroAllowed?: boolean; // 0 is a valid sentinel outside the range ("auto", "never stop")
+}
+interface BoolSpec {
+  kind: 'bool';
+}
+type FieldSpec = NumberSpec | BoolSpec;
+
+const money = (max: number): NumberSpec => ({ kind: 'number', range: () => [0, max] });
+const rate = (lo: number, hi: number, zeroAllowed = false): NumberSpec => ({
+  kind: 'number',
+  range: () => [lo, hi],
+  zeroAllowed,
+});
+
+const BOOL: BoolSpec = { kind: 'bool' };
+const MONTHLY = money(MONTHLY_MAX);
+const RET_MONTHLY = money(2 * MONTHLY_MAX);
+
+export const SCHEMA: Record<InputKey, FieldSpec> = {
+  takeHomePay: MONTHLY,
+  rent: MONTHLY,
+  propTax: MONTHLY,
+  utilities: MONTHLY,
+  internet: MONTHLY,
+  phone: MONTHLY,
+  carPayment: MONTHLY,
+  carIns: MONTHLY,
+  gas: MONTHLY,
+  carMaint: MONTHLY,
+  metro: MONTHLY,
+  groceries: MONTHLY,
+  household: MONTHLY,
+  healthIns: MONTHLY,
+  otherIns: MONTHLY,
+  debtMin: MONTHLY,
+  childcare: MONTHLY,
+  banking: MONTHLY,
+  k401: MONTHLY,
+  employerMatch: MONTHLY,
+  ira: MONTHLY,
+  hsa: MONTHLY,
+  taxable: MONTHLY,
+  emergency: MONTHLY,
+  edu529: MONTHLY,
+  lifeIns: MONTHLY,
+  dining: MONTHLY,
+  ent: MONTHLY,
+  travel: MONTHLY,
+  hobbies: MONTHLY,
+  personal: MONTHLY,
+  clothes: MONTHLY,
+  gifts: MONTHLY,
+  dev: MONTHLY,
+  tech: MONTHLY,
+  homeImp: MONTHLY,
+  subscriptions: MONTHLY,
+  misc: MONTHLY,
+  retHousing: RET_MONTHLY,
+  retTransport: RET_MONTHLY,
+  retGroceries: RET_MONTHLY,
+  retHealth: RET_MONTHLY,
+  retChild: RET_MONTHLY,
+  retIns: RET_MONTHLY,
+  retDebt: RET_MONTHLY,
+  retEnt: RET_MONTHLY,
+  retDining: RET_MONTHLY,
+  retPersonal: RET_MONTHLY,
+  retMisc: RET_MONTHLY,
+  hasModifiedRetirement: BOOL,
+  hasModifiedContrib: BOOL,
+  retYear: { kind: 'number', range: (cy) => [cy, cy + 100], integer: true },
+  retDuration: { kind: 'number', range: () => [1, 80], integer: true },
+  inflation: rate(0, 8),
+  socialSecurity: money(ANNUAL_MAX),
+  pension: money(ANNUAL_MAX),
+  otherIncome: money(ANNUAL_MAX),
+  currentPortfolio: money(BALANCE_MAX),
+  monthlyContrib: MONTHLY,
+  contribIncrease: rate(0, 10),
+  annualReturn: rate(3, 12),
+  contribStopYear: {
+    kind: 'number',
+    range: (cy) => [1900, cy + 100],
+    integer: true,
+    zeroAllowed: true,
+  },
+  withdrawalRate: rate(2.5, 6, true),
+};
+
+export type CheckResult =
+  | { status: 'ok'; value: number | boolean }
+  | { status: 'repaired'; value: number | boolean } // usable after a safe correction
+  | { status: 'invalid' };
+
+// Strict check used by the storage load and plan import. Wrong type, non-finite, a fractional year,
+// or an out-of-range number is invalid. One correction is allowed: a retirement year that has
+// passed (a plan saved last year) moves to the current year instead of being thrown away.
+export function checkValue(key: InputKey, raw: unknown, currentYear: number): CheckResult {
+  const spec = SCHEMA[key];
+  if (spec.kind === 'bool') {
+    return typeof raw === 'boolean' ? { status: 'ok', value: raw } : { status: 'invalid' };
+  }
+  if (typeof raw !== 'number' || !Number.isFinite(raw)) return { status: 'invalid' };
+  if (spec.integer && !Number.isInteger(raw)) return { status: 'invalid' };
+  if (spec.zeroAllowed && raw === 0) return { status: 'ok', value: 0 };
+  const [lo, hi] = spec.range(currentYear);
+  if (key === 'retYear' && raw < lo && raw >= 1900) return { status: 'repaired', value: lo };
+  if (raw < lo || raw > hi) return { status: 'invalid' };
+  return { status: 'ok', value: raw };
+}
+
+// Lenient pass used by the engine on every recompute, so NaN, a string, a missing key or an
+// out-of-range number can never reach the math (ENG-40). Wrong type or non-finite → default;
+// a finite number is rounded (years) and clamped to its range.
+export function sanitizeInputs(raw: Partial<Record<InputKey, unknown>>, currentYear: number) {
+  const out = { ...DEFAULTS };
+  const target = out as unknown as Record<InputKey, number | boolean>;
+  for (const key of INPUT_KEYS) {
+    const spec = SCHEMA[key];
+    const v = raw[key];
+    if (spec.kind === 'bool') {
+      if (typeof v === 'boolean') target[key] = v;
+      continue;
+    }
+    if (typeof v !== 'number' || !Number.isFinite(v)) continue;
+    let n = spec.integer ? Math.round(v) : v;
+    if (!(spec.zeroAllowed && n === 0)) {
+      const [lo, hi] = spec.range(currentYear);
+      n = Math.min(hi, Math.max(lo, n));
+    }
+    target[key] = n;
+  }
+  return out;
+}
+
+// ── Browser storage ──
+
+function getStorage(): Storage | null {
+  // Server render (Astro build): no window, no storage. Checking first also avoids touching
+  // Node's own experimental localStorage global, which warns when no file is configured.
+  if (typeof window === 'undefined') return null;
+  try {
+    const s = (globalThis as { localStorage?: Storage }).localStorage;
+    return s && typeof s.getItem === 'function' ? s : null;
+  } catch {
+    return null; // privacy modes can throw on access
+  }
+}
+
+let loadRepairs: string[] = [];
+let writeFailed = false;
+
+/** Keys whose stored value was unreadable or invalid at load and fell back (or was corrected). */
+export function getLoadRepairs(): string[] {
+  return [...loadRepairs];
+}
+
+/** False when this browser cannot save the plan (storage blocked, full, or a write failed). */
+export function isStorageHealthy(): boolean {
+  return getStorage() !== null && !writeFailed;
+}
+
+function writeKey(key: InputKey, value: unknown): void {
+  const storage = getStorage();
+  if (!storage) return;
+  try {
+    storage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
+  } catch {
+    writeFailed = true; // keep the in-memory update; the UI can say the plan is not being saved
+  }
+}
+
+function writeVersion(): void {
+  const storage = getStorage();
+  if (!storage) return;
+  try {
+    storage.setItem(SCHEMA_VERSION_KEY, JSON.stringify(SCHEMA_VERSION));
+  } catch {
+    writeFailed = true;
+  }
+}
+
+/** Remove every `finplan:` key, including unknown ones. */
+export function clearStoredPlan(): void {
+  const storage = getStorage();
+  if (!storage) return;
+  try {
+    const keys: string[] = [];
+    for (let n = 0; n < storage.length; n++) {
+      const k = storage.key(n);
+      if (k && k.startsWith(STORAGE_PREFIX)) keys.push(k);
+    }
+    keys.forEach((k) => storage.removeItem(k));
+  } catch {
+    writeFailed = true;
+  }
+}
+
+function readStoredPlan(currentYear: number): FinancialInputs {
+  const data = { ...DEFAULTS };
+  const target = data as unknown as Record<InputKey, number | boolean>;
+  const repairs: InputKey[] = [];
+  const storage = getStorage();
+  if (storage) {
+    for (const key of INPUT_KEYS) {
+      let text: string | null;
+      try {
+        text = storage.getItem(STORAGE_PREFIX + key);
+      } catch {
+        text = null;
+      }
+      if (text === null) continue; // missing → default, not a repair
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        repairs.push(key);
+        continue;
+      }
+      const check = checkValue(key, parsed, currentYear);
+      if (check.status === 'invalid') {
+        repairs.push(key);
+        continue;
+      }
+      target[key] = check.value;
+      if (check.status === 'repaired') repairs.push(key);
+    }
+  }
+  loadRepairs = repairs;
+  // Write corrected values back so a bad value is repaired once, not on every visit.
+  repairs.forEach((key) => writeKey(key, data[key]));
+  writeVersion();
+  return data;
+}
+
+/**
+ * The persisted inputs map. Memory is updated first, then storage (a failed write never blocks
+ * the update — QA-R-17). Unchanged values are not rewritten. Storage events from another tab are
+ * validated before they are applied; a cross-tab clear (null key) resets this tab to the defaults
+ * instead of emptying the map (QA-R-06).
+ */
+export function createPersistentInputs(): MapStore<FinancialInputs> {
+  const store = map<FinancialInputs>(readStoredPlan(new Date().getFullYear()));
+  const baseSetKey = store.setKey.bind(store);
+  const baseSet = store.set.bind(store);
+
+  store.setKey = <K extends InputKey>(key: K, value: FinancialInputs[K]) => {
+    const prev = store.get()[key];
+    baseSetKey(key, value);
+    if (!Object.is(prev, value) && key in SCHEMA) writeKey(key, value);
+  };
+
+  store.set = (next: FinancialInputs) => {
+    baseSet(next);
+    for (const key of INPUT_KEYS) if (key in next) writeKey(key, next[key]);
+    writeVersion();
+  };
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', (e: StorageEvent) => {
+      const storage = getStorage();
+      if (e.storageArea && storage && e.storageArea !== storage) return;
+      if (e.key === null) {
+        baseSet({ ...DEFAULTS });
+        return;
+      }
+      if (!e.key.startsWith(STORAGE_PREFIX)) return;
+      const key = e.key.slice(STORAGE_PREFIX.length) as InputKey;
+      if (!(key in SCHEMA)) return; // unknown keys (and schemaVersion) are ignored
+      if (e.newValue === null) {
+        baseSetKey(key, DEFAULTS[key]);
+        return;
+      }
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(e.newValue);
+      } catch {
+        return;
+      }
+      const check = checkValue(key, parsed, new Date().getFullYear());
+      if (check.status !== 'invalid') {
+        baseSetKey(key, check.value as FinancialInputs[typeof key]);
+      }
+    });
+  }
+
+  return store;
+}

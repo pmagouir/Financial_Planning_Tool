@@ -66,6 +66,8 @@ projectedPortfolio = fvPortfolio + fvContrib
 ```
 Both terms compound at the same effective monthly rate `m`, so the engine is one month-by-month simulation. **RATIFIED 2026-06-06 (finplan-cfp):** the stated return is an effective annual rate (so `(1+m)^12 = 1+r` and "7%" means a true 7% annual), contributions post end-of-month, raises step up once per year. The lump-sum term is unchanged and stays locked at $542,743.26. Standard return rate chips: Conservative 5% / Moderate 7% / Aggressive 9% (`Step4_InvestmentPath.tsx`). Source for the simple-index-fund return premise: Collins, *The Simple Path to Wealth*; Bogleheads. **Confidence: high** as an educational assumption; these are nominal long-run equity-heavy estimates, not guarantees.
 
+**Contribution seed composition, 2026-12-01 (finplan-cfp, classification fix; no formula or LOCKED value changes).** Until the user types a monthly contribution, `monthlyContrib` is seeded from the retirement-directed Step 1 lines only: 401(k) + employer match + IRA + HSA + taxable brokerage. Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 Investments bucket and the budget, but they are not projected as retirement assets: an emergency fund is meant to be spent, a 529 pays for education, and a premium buys cover. Counting them inflated the audit household's median by about 40% and flipped its verdict (engine verification ENG-V-08). The seed is guarded only by `hasModifiedContrib`; touching a retirement-spending slider no longer freezes it (ENG-V-09). In the same change, Step 1 "Banking Fees" joins the Misc retirement category (seed ratio 0.8), so every Step 1 spending field maps to exactly one of the 11 categories and the Step 2 "today" totals reconcile with Step 1.
+
 ## 4. Post-retirement drawdown
 
 ```
@@ -181,8 +183,8 @@ Exact moment-matching: E[G] = exp(ν + s²/2) = M and Var[G] = (e^{s²} − 1)·
 These miss fat tails, regime changes, and serial correlation — disclose, never imply otherwise.
 
 ### 10.3 Algorithm
-- **Seeded** PRNG (mulberry32) seeded deterministically from the inputs → identical inputs give identical bands and success rate (reproducible, testable, no render flicker). Reproducibility is correctness for a sampled claim.
-- **N = 1,000 trials** (stable percentiles; MC standard error on a 50–95% rate at N=1000 ≈ ±1.5pp).
+- **Seeded** PRNG (mulberry32) with a fixed constant seed (`MC_SEED`), the same for every plan. Identical inputs give identical bands and success rate (reproducible, testable, no render flicker), and every plan is simulated on the same random stream (common random numbers), so a change to a dollar or rate input is compared on the same draws. A change to the years to retirement or the retirement length shifts which draw lands in which year, so those comparisons are not on matched paths (ENG-V-16). Reproducibility is correctness for a sampled claim. (Wording corrected 2026-12-01: earlier text said the seed came from the inputs; it never did.)
+- **N = 1,000 trials** (stable percentiles). ±1.5pp is one standard error of the success rate at 50% (√(p(1−p)/N)); it is about 1.4pp at 75% and 0.9pp at 90%, and a 95% interval is roughly twice that.
 - **Accumulation:** each year grow the balance by a sampled `G`, then add that year's contributions (stepped up by `contribIncrease`, stopping at `contribStopYear`).
 - **Drawdown:** each retirement year **first** apply a sampled `G`, **then** subtract the inflation-adjusted withdrawal — in that order, so a bad early sequence permanently impairs the portfolio (**sequence-of-returns risk**).
 - **Success** = balance > 0 through the entire `retDuration`. **Success probability** = fraction of the N trials that succeed.

@@ -2,9 +2,11 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { inputs, results } from './financialPlan';
 
 // jsdom localStorage starts empty, so inputs initializes to its defaults at import.
-// Capture that baseline and reset to it before every test for isolation.
+// Capture that baseline and reset to it before every test for isolation. The canonical §5
+// reference values are before fees, so the baseline sets the yearly cost to 0; the fee is
+// tested on its own below (S2.3).
 const CURRENT_YEAR = new Date().getFullYear();
-const BASE = { ...inputs.get() };
+const BASE = { ...inputs.get(), annualFee: 0 };
 
 beforeEach(() => {
   localStorage.clear();
@@ -19,20 +21,32 @@ describe('canonical reference values', () => {
     expect(results.get().inflationMult).toBeCloseTo(2.093778, 5);
   });
 
-  it('withdrawal-rate brackets, including the 34→35 cliff (Trinity)', () => {
+  it('withdrawal-rate curve hits its sourced anchors (canonical §1, S2.1)', () => {
     inputs.setKey('withdrawalRate', 0); // auto
-    inputs.setKey('retDuration', 40);
-    expect(results.get().withdrawalRate).toBe(0.035);
-    inputs.setKey('retDuration', 30);
-    expect(results.get().withdrawalRate).toBe(0.04);
-    inputs.setKey('retDuration', 20);
-    expect(results.get().withdrawalRate).toBe(0.045);
-    inputs.setKey('retDuration', 10);
-    expect(results.get().withdrawalRate).toBe(0.05);
-    inputs.setKey('retDuration', 34);
-    expect(results.get().withdrawalRate).toBe(0.04);
-    inputs.setKey('retDuration', 35);
-    expect(results.get().withdrawalRate).toBe(0.035);
+    const at = (years: number) => {
+      inputs.setKey('retDuration', years);
+      return results.get().withdrawalRate;
+    };
+    expect(at(20)).toBeCloseTo(0.05, 10);
+    expect(at(30)).toBeCloseTo(0.04, 10);
+    expect(at(35)).toBeCloseTo(0.035, 10);
+    expect(at(40)).toBeCloseTo(0.033, 10);
+    expect(at(10)).toBeCloseTo(0.06, 10); // flat below 15 years
+    expect(at(60)).toBeCloseTo(0.03, 10); // flat beyond 50 years
+    expect(at(32)).toBeCloseTo(0.038, 10); // interpolated between 30 and 35
+  });
+
+  it('RET-01: the curve is non-increasing with no one-year cliff', () => {
+    inputs.setKey('withdrawalRate', 0);
+    let prev = Infinity;
+    for (let years = 10; years <= 60; years++) {
+      inputs.setKey('retDuration', years);
+      const rate = results.get().withdrawalRate * 100;
+      expect(rate).toBeLessThanOrEqual(prev + 1e-12);
+      // the steepest sourced segment (15→20 years) falls 0.2 points a year; no step is larger
+      if (prev !== Infinity) expect(prev - rate).toBeLessThanOrEqual(0.2 + 1e-9);
+      prev = rate;
+    }
   });
 
   it('the Number: $60k/yr spend, $18k SS, 3% inflation, 25y, 4% WR = $2,198,466.83', () => {
@@ -55,9 +69,9 @@ describe('canonical reference values', () => {
     inputs.setKey('retHousing', 5000); // $60k/yr
     inputs.setKey('socialSecurity', 18000);
     inputs.setKey('inflation', 3);
-    inputs.setKey('retDuration', 25); // → 4% WR
+    inputs.setKey('retDuration', 25);
     inputs.setKey('retYear', CURRENT_YEAR + 25);
-    inputs.setKey('withdrawalRate', 0);
+    inputs.setKey('withdrawalRate', 4); // the locked value is defined at a 4% rate
     expect(results.get().requiredPortfolio).toBeCloseTo(2198466.83, 1);
   });
 
@@ -437,7 +451,7 @@ describe('feedback round 1 — phone / metro / household + starter100FV', () => 
     expect(r.totalAllocated).toBe(80 + 120 + 150);
   });
 
-  it('the new keys join their category seeds (phone→housing, metro→transport ×0.5, household→groceries)', () => {
+  it('the new keys join their category seeds (phone→housing, metro→transport ×0.7, household→groceries)', () => {
     inputs.setKey('rent', 2000);
     inputs.setKey('phone', 80);
     inputs.setKey('carPayment', 400);
@@ -446,7 +460,7 @@ describe('feedback round 1 — phone / metro / household + starter100FV', () => 
     inputs.setKey('household', 150);
     const v = inputs.get();
     expect(v.retHousing).toBe(2080); // rent + phone, full ratio
-    expect(v.retTransport).toBe(Math.round(520 * 0.5)); // (carPayment + metro) × 0.5
+    expect(v.retTransport).toBe(Math.round(520 * 0.7)); // (carPayment + metro) × 0.7 (BLS 0.70)
     expect(v.retGroceries).toBe(650); // groceries + household, full ratio
   });
 
@@ -701,7 +715,7 @@ describe('smart-default seed ratios (M41–M43)', () => {
     set('rent', 1500);
     set('banking', 20); // → Misc
     set('carPayment', 300);
-    set('gas', 101); // transport 401 × 0.5 = 200.5 → 201
+    set('gas', 101); // transport 401 × 0.7 = 280.7 → 281
     set('groceries', 500);
     set('healthIns', 400); // × 1.3 = 520
     set('childcare', 1000); // × 0.1 = 100
@@ -709,7 +723,7 @@ describe('smart-default seed ratios (M41–M43)', () => {
     set('debtMin', 500); // × 0.2 = 100
     set('ent', 300);
     set('travel', 200);
-    set('hobbies', 100); // 600 × 1.2 = 720
+    set('hobbies', 100); // 600 × 0.86 = 516
     set('dining', 400); // × 0.7 = 280
     set('personal', 100);
     set('dev', 50); // 150 × 1
@@ -730,7 +744,7 @@ describe('smart-default seed ratios (M41–M43)', () => {
       v.retDining,
       v.retPersonal,
       v.retMisc,
-    ]).toEqual([1500, 201, 500, 520, 100, 110, 100, 720, 280, 150, 256]);
+    ]).toEqual([1500, 281, 500, 520, 100, 110, 100, 516, 280, 150, 256]);
   });
 });
 
@@ -758,18 +772,19 @@ describe('budget identity (Step 1 "Allocated")', () => {
   });
 });
 
-describe('withdrawal-rate bracket edges and custom rate (M08, M10)', () => {
+describe('withdrawal-rate curve edges and custom rate (M08, M10)', () => {
   it.each([
-    [14, 0.05],
-    [15, 0.045],
-    [24, 0.045],
-    [25, 0.04],
-    [34, 0.04],
+    [14, 0.06],
+    [15, 0.06],
+    [24, 0.0452],
+    [25, 0.044],
+    [34, 0.036],
     [35, 0.035],
+    [50, 0.03],
   ])('retDuration %i → %f', (duration, rate) => {
     inputs.setKey('withdrawalRate', 0);
     inputs.setKey('retDuration', duration);
-    expect(results.get().withdrawalRate).toBe(rate);
+    expect(results.get().withdrawalRate).toBeCloseTo(rate, 12);
   });
 
   it('a custom 4.5% rate divides the net need: ($60k − $18k) / 0.045 = $933,333.33', () => {
@@ -1185,6 +1200,10 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
     },
   ];
 
+  // The snapshot was recorded under the pre-2026-12 bracket table, so each plan pins the rate it
+  // had then; the Monte Carlo itself does not depend on the withdrawal rate.
+  const bracketRate = (d: number) => (d >= 35 ? 3.5 : d >= 25 ? 4 : d >= 15 ? 4.5 : 5);
+
   it.each(plans)('$id', (c) => {
     const { retYear, contribStopYear, ...rest } = c.plan as typeof c.plan & {
       contribStopYear?: number;
@@ -1194,6 +1213,7 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
       contribIncrease: 3,
       annualReturn: 7,
       socialSecurity: 18000,
+      withdrawalRate: bracketRate(c.plan.retDuration),
       ...rest,
       retYear: CURRENT_YEAR + retYear,
       contribStopYear: contribStopYear ? CURRENT_YEAR + contribStopYear : 0,
@@ -1278,5 +1298,172 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
     applyPlan({ ...base, retHousing: 0, pension: 0 });
     const noSpending = results.get().mcNetWorthCone.map((p) => [p.p10, p.p50, p.p90]);
     expect(withPension).toEqual(noSpending);
+  });
+});
+
+// ── Stage 3 model upgrades, ratified 2026-12-01 (canonical §1, §2, §11) ──
+describe('S2.3 fees: returns net of the yearly cost, and the safe rate lowered', () => {
+  it('a 1% fee lowers the 30-year rate by 0.45 points: 4.0% → 3.55%', () => {
+    applyPlan({ retDuration: 30, withdrawalRate: 0, annualFee: 1 });
+    expect(results.get().withdrawalRate).toBeCloseTo(0.0355, 12);
+  });
+
+  it('the default 0.2% fee gives 3.91% at 30 years', () => {
+    applyPlan({ retDuration: 30, withdrawalRate: 0, annualFee: 0.2 });
+    expect(results.get().withdrawalRate).toBeCloseTo(0.0391, 12);
+  });
+
+  it('a custom rate ignores the fee adjustment', () => {
+    applyPlan({ retDuration: 30, withdrawalRate: 4.5, annualFee: 1 });
+    expect(results.get().withdrawalRate).toBeCloseTo(0.045, 12);
+  });
+
+  it('FV lump sum at 7% with a 1% fee equals 1.06^25 × $100k = $429,187.07', () => {
+    applyPlan({
+      currentPortfolio: 100_000,
+      monthlyContrib: 0,
+      annualReturn: 7,
+      annualFee: 1,
+      retYear: CURRENT_YEAR + 25,
+    });
+    expect(results.get().projectedPortfolio).toBeCloseTo(100_000 * Math.pow(1.06, 25), 4);
+    expect(100_000 * Math.pow(1.06, 25)).toBeCloseTo(429_187.07, 1);
+  });
+
+  it('the retirement return is 0.85 × return minus the fee: $1M, 7%, 1% fee → 4.95%', () => {
+    applyPlan({
+      currentPortfolio: 1_000_000,
+      monthlyContrib: 0,
+      retYear: CURRENT_YEAR,
+      retDuration: 30,
+      annualReturn: 7,
+      annualFee: 1,
+      inflation: 3,
+      socialSecurity: 0,
+      retHousing: 2500,
+    });
+    const ret = results.get().netWorthData.filter((d) => d.phase === 'Retirement');
+    expect(ret[0].netWorth).toBeCloseTo(1_000_000 * 1.0495 - 30_000, 6);
+  });
+
+  it('a higher fee never raises the success rate or lowers the required portfolio', () => {
+    const plan = {
+      retHousing: 4000,
+      retYear: CURRENT_YEAR + 25,
+      retDuration: 30,
+      currentPortfolio: 100_000,
+      monthlyContrib: 1000,
+      withdrawalRate: 0,
+    };
+    applyPlan({ ...plan, annualFee: 0 });
+    const lo = results.get();
+    applyPlan({ ...plan, annualFee: 1 });
+    const hi = results.get();
+    expect(hi.successProbability).toBeLessThanOrEqual(lo.successProbability);
+    expect(hi.requiredPortfolio).toBeGreaterThan(lo.requiredPortfolio);
+  });
+});
+
+describe('S2.5 horizon: from current age to the plan-to age', () => {
+  it('age 40, retiring in 25 years at 65, plan to 95 → 30 years', () => {
+    applyPlan({ currentAge: 40, planToAge: 95, retYear: CURRENT_YEAR + 25, retDuration: 12 });
+    const r = results.get();
+    expect(r.retirementAge).toBe(65);
+    expect(r.retDuration).toBe(30);
+    expect(r.usingFallbackHorizon).toBe(false);
+    expect(r.netWorthData.filter((d) => d.phase === 'Retirement')).toHaveLength(30);
+  });
+
+  it('RET-22: a 65-year-old retiring now is planned for at least 25 years by default', () => {
+    applyPlan({ currentAge: 65, retYear: CURRENT_YEAR });
+    expect(results.get().retDuration).toBeGreaterThanOrEqual(25);
+  });
+
+  it('with no age entered, the stored horizon applies (default 30 years)', () => {
+    expect(BASE.retDuration).toBe(30);
+    applyPlan({ currentAge: 0, retDuration: 22 });
+    const r = results.get();
+    expect(r.retDuration).toBe(22);
+    expect(r.retirementAge).toBeNull();
+    expect(r.usingFallbackHorizon).toBe(true);
+  });
+
+  it('a plan-to age at or below the retirement age still plans one year and flags it', () => {
+    applyPlan({ currentAge: 70, planToAge: 75, retYear: CURRENT_YEAR + 10 });
+    const r = results.get();
+    expect(r.retDuration).toBe(1);
+    expect(r.planToAgeTooLow).toBe(true);
+    expect(r.resultsValid).toBe(true);
+  });
+});
+
+describe('S2.7 health: Medicare floor and pre-65 gap', () => {
+  it('the seeded health line is at least the Part B premium once the plan has spending', () => {
+    inputs.setKey('rent', 1500);
+    expect(inputs.get().retHealth).toBe(203); // $202.90, 2026
+  });
+
+  it('a blank plan stays blank: no health floor without spending', () => {
+    expect(inputs.get().retHealth).toBe(0);
+    expect(results.get().planReady).toBe(false);
+  });
+
+  it('flags a health line set below the floor', () => {
+    applyPlan({ retHousing: 3000, retHealth: 50 });
+    expect(results.get().healthBelowMedicareFloor).toBe(true);
+    applyPlan({ retHousing: 3000, retHealth: 400 });
+    expect(results.get().healthBelowMedicareFloor).toBe(false);
+  });
+
+  it('retiring at 60 leaves 5 years before Medicare', () => {
+    applyPlan({ currentAge: 45, retYear: CURRENT_YEAR + 15 });
+    expect(results.get().yearsBeforeMedicare).toBe(5);
+    applyPlan({ currentAge: 45, retYear: CURRENT_YEAR + 22 });
+    expect(results.get().yearsBeforeMedicare).toBe(0);
+  });
+});
+
+describe('S2.8 Social Security reduced-benefit scenario', () => {
+  const plan = {
+    retHousing: 5000,
+    socialSecurity: 18_000,
+    retYear: CURRENT_YEAR + 25,
+    retDuration: 30,
+    inflation: 3,
+    withdrawalRate: 4,
+  };
+
+  it('after the 2034 depletion year, 83% of the benefit is counted', () => {
+    applyPlan({ ...plan, ssReduced: false });
+    const full = results.get();
+    applyPlan({ ...plan, ssReduced: true });
+    const cut = results.get();
+    const ssAtRet = 18_000 * cut.inflationMult;
+    expect(cut.ssReducedShare).toBe(0.83);
+    expect(cut.futureIncome).toBeCloseTo(ssAtRet * 0.83, 6);
+    expect(cut.requiredPortfolio - full.requiredPortfolio).toBeCloseTo((ssAtRet * 0.17) / 0.04, 4);
+    expect(cut.successProbability).toBeLessThanOrEqual(full.successProbability);
+  });
+
+  it('off by default', () => {
+    expect(BASE.ssReduced).toBe(false);
+  });
+});
+
+describe('S2.11 sequence risk: success split by the first five retirement years', () => {
+  it('reports shares in [0, 1] and early losses fail more often than early gains', () => {
+    applyPlan({
+      retHousing: 4000,
+      retYear: CURRENT_YEAR + 25,
+      retDuration: 30,
+      currentPortfolio: 100_000,
+      monthlyContrib: 1000,
+    });
+    const r = results.get();
+    expect(r.earlyLossShare).toBeGreaterThan(0);
+    expect(r.earlyLossShare).toBeLessThan(1);
+    expect(r.earlyLossSuccess).not.toBeNull();
+    expect(r.earlyGainSuccess).not.toBeNull();
+    expect(r.earlyLossSuccess as number).toBeLessThan(r.earlyGainSuccess as number);
   });
 });

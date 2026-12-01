@@ -74,6 +74,13 @@ Each item gets one commit, and each commit carries its class-wide test, written 
     - Methodology gets a version, a reviewed-on date, a change log, a contact route and a responsible party.
 
 ### Stage 3: Model upgrades (each needs owner ratification, then canonical first)
+**Owner ratification, 2026-12-01:**
+- **S2.1:** continuous withdrawal-rate curve. Approved.
+- **S2.3:** yearly fee input with a sourced low default. Approved.
+- **S2.4:** keep 3% inflation, labeled "cautious, above current forecasts" with source and vintage. Approved.
+- **S2.5:** current-age input, plan-to age default 95. Approved.
+- **S2.12:** deferred. Stage 1 made the copy match the engine; a per-stream cost-of-living toggle can come later.
+- **S2.6–S2.11:** Must-level standards with no ratify tag. Built as specified.
 15. Continuous withdrawal-rate curve (S2.1).
 16. Fee input or before-fees statement (S2.3).
 17. Inflation default 2.5% with a source, or keep 3% labeled "cautious" (S2.4).

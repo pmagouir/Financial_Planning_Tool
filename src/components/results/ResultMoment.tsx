@@ -6,6 +6,7 @@ import { CountUp } from '../ui/CountUp';
 import { RangeSlider } from '../ui/RangeSlider';
 import { LifetimeTimeline } from './LifetimeTimeline';
 import { formatCurrency, formatLarge, formatPercent } from './format';
+import { SimulationLimits } from './SimulationLimits';
 import { confidenceZone, downsideStatement, successPhrase } from './confidence';
 
 // The flagship "result moment": one calm, confident screen that answers the three questions a
@@ -30,8 +31,8 @@ export function ResultMoment() {
   const zone = confidenceZone(res.successProbability * 100);
   const phrase = successPhrase(res.successProbability);
   const oddsSentence = phrase.odds.charAt(0).toUpperCase() + phrase.odds.slice(1);
-  const lastYear = i.retYear + i.retDuration;
-  const downside = downsideStatement(res.p10DepletionYear, i.retDuration, lastYear);
+  const lastYear = i.retYear + res.retDuration;
+  const downside = downsideStatement(res.p10DepletionYear, res.retDuration, lastYear);
 
   // Confidence/timeline are only meaningful once there's a savings trajectory to simulate.
   const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
@@ -155,8 +156,14 @@ export function ResultMoment() {
             </span>
           </div>
           <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '6px' }}>
-            {phrase.pct} of 1,000 market simulations fund all {i.retDuration} years. {zone.message}
+            {phrase.pct} of 1,000 market simulations fund all {res.retDuration} years.{' '}
+            {zone.message}
           </div>
+          <SimulationLimits
+            earlyLossShare={res.earlyLossShare}
+            earlyLossSuccess={res.earlyLossSuccess}
+            earlyGainSuccess={res.earlyGainSuccess}
+          />
 
           <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div
@@ -306,9 +313,10 @@ export function ResultMoment() {
           Your number is your Step 2 retirement spending, grown for {formatPercent(i.inflation)}{' '}
           inflation to {i.retYear}, minus your guaranteed income (Social Security, pension and other
           income at their {i.retYear} value), divided by a {formatPercent(res.withdrawalRate * 100)}{' '}
-          safe withdrawal rate based on the Trinity Study (Bengen, 1994). The odds and the band come
-          from 1,000 simulations that vary market returns year by year, including the order they
-          arrive in (sequence-of-returns risk). These are estimates, so revisit them each year.
+          safe withdrawal rate set by the length of your retirement (Bengen, 1994; Morningstar,
+          2025). The odds and the band come from 1,000 simulations that vary market returns year by
+          year, including the order they arrive in (sequence-of-returns risk). These are estimates,
+          so revisit them each year.
         </p>
       </details>
     </section>

@@ -12,7 +12,10 @@ interface ChartDataTableProps {
 export function ChartDataTable({ caption, columns, rows }: ChartDataTableProps) {
   return (
     <details className="mt-4">
-      <summary className="inline-flex min-h-6 cursor-pointer items-center text-sm" style={{ color: '#60a5fa' }}>
+      <summary
+        className="inline-flex min-h-6 cursor-pointer items-center text-sm"
+        style={{ color: '#60a5fa' }}
+      >
         Show as table
       </summary>
       <div className="mt-3 overflow-x-auto">

@@ -18,6 +18,8 @@ interface MoneyInputProps extends Omit<
   currency?: boolean;
   /** Hide the visible label (the input keeps it as its accessible name). */
   hideLabel?: boolean;
+  /** An empty field stays 0 ("not entered") instead of being raised to `min` on blur. */
+  emptyAllowed?: boolean;
 }
 
 // Display text for a stored amount: thousands separators, cents only when the amount has them.
@@ -60,6 +62,7 @@ export function MoneyInput({
   max,
   currency = true,
   hideLabel = false,
+  emptyAllowed = false,
   className,
   onFocus,
   onBlur,
@@ -124,7 +127,7 @@ export function MoneyInput({
       if (typed > hi) {
         next = hi;
         setMessage(`Changed to ${amount(hi)}, the most this field accepts.`);
-      } else if (typed < lo && !(parsed.kind === 'empty' && lo === 0)) {
+      } else if (typed < lo && !(parsed.kind === 'empty' && (lo === 0 || emptyAllowed))) {
         next = lo;
         setMessage(`Changed to ${amount(lo)}, the least this field accepts.`);
       } else {

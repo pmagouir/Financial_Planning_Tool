@@ -65,8 +65,12 @@ export interface FinancialInputs {
   hasModifiedContrib: boolean; // user hand-entered monthlyContrib → stop syncing it to Step 1 (row 7)
   // Assumptions
   retYear: number;
-  retDuration: number;
+  retDuration: number; // used only while currentAge is 0 (age not entered)
+  currentAge: number; // 0 = not entered
+  planToAge: number;
   inflation: number;
+  annualFee: number; // all-in yearly investment cost, percent
+  ssReduced: boolean; // Trustees reduced-benefit scenario
   socialSecurity: number;
   pension: number;
   otherIncome: number;
@@ -133,8 +137,12 @@ export const DEFAULTS: FinancialInputs = {
   hasModifiedRetirement: false,
   hasModifiedContrib: false,
   retYear: 2049,
-  retDuration: 25,
+  retDuration: 30,
+  currentAge: 0,
+  planToAge: 95,
   inflation: 3.0,
+  annualFee: 0.2,
+  ssReduced: false,
   socialSecurity: 18000,
   pension: 0,
   otherIncome: 0,
@@ -149,7 +157,7 @@ export const DEFAULTS: FinancialInputs = {
 export const INPUT_KEYS = Object.keys(DEFAULTS) as InputKey[];
 
 export const STORAGE_PREFIX = 'finplan:';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2; // 2: currentAge, planToAge, annualFee, ssReduced
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -236,7 +244,11 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   hasModifiedContrib: BOOL,
   retYear: { kind: 'number', range: (cy) => [cy, cy + 100], integer: true },
   retDuration: { kind: 'number', range: () => [1, 80], integer: true },
+  currentAge: { kind: 'number', range: () => [18, 100], integer: true, zeroAllowed: true },
+  planToAge: { kind: 'number', range: () => [60, 110], integer: true },
   inflation: rate(0, 8),
+  annualFee: rate(0, 3),
+  ssReduced: BOOL,
   socialSecurity: money(ANNUAL_MAX),
   pension: money(ANNUAL_MAX),
   otherIncome: money(ANNUAL_MAX),

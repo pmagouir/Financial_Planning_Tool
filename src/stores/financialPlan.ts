@@ -6,6 +6,13 @@ import {
   type FinancialInputs,
   type InputKey,
 } from './storage';
+import {
+  FEE_DRAG_PER_POINT,
+  MEDICARE,
+  MULTIPLIER_SOURCES,
+  SOCIAL_SECURITY,
+  curveRatePct,
+} from './parameters';
 
 export type { FinancialInputs };
 
@@ -38,64 +45,61 @@ interface SpendingCategory {
   label: string;
   retKey: RetKey;
   fields: readonly InputKey[];
-  seedRatio: number; // smart-default multiplier from today's spending (canonical §2 seeding)
+  seedRatio: number; // smart-default multiplier, sourced in parameters.ts MULTIPLIER_SOURCES (S2.6)
 }
 
-const SPENDING_CATEGORIES: readonly SpendingCategory[] = [
+const CATEGORY_FIELDS: readonly Omit<SpendingCategory, 'seedRatio'>[] = [
   {
     key: 'housing',
     label: 'Housing',
     retKey: 'retHousing',
     fields: ['rent', 'propTax', 'utilities', 'internet', 'phone'],
-    seedRatio: 1,
   },
   {
     key: 'transport',
     label: 'Transport',
     retKey: 'retTransport',
     fields: ['carPayment', 'carIns', 'gas', 'carMaint', 'metro'],
-    seedRatio: 0.5,
   },
   {
     key: 'food',
     label: 'Groceries',
     retKey: 'retGroceries',
     fields: ['groceries', 'household'],
-    seedRatio: 1,
   },
   {
     key: 'health',
     label: 'Healthcare',
     retKey: 'retHealth',
     fields: ['healthIns'],
-    seedRatio: 1.3,
   },
-  { key: 'child', label: 'Childcare', retKey: 'retChild', fields: ['childcare'], seedRatio: 0.1 },
-  { key: 'ins', label: 'Insurance', retKey: 'retIns', fields: ['otherIns'], seedRatio: 1.1 },
-  { key: 'debt', label: 'Debt Payments', retKey: 'retDebt', fields: ['debtMin'], seedRatio: 0.2 },
+  { key: 'child', label: 'Childcare', retKey: 'retChild', fields: ['childcare'] },
+  { key: 'ins', label: 'Insurance', retKey: 'retIns', fields: ['otherIns'] },
+  { key: 'debt', label: 'Debt Payments', retKey: 'retDebt', fields: ['debtMin'] },
   {
     key: 'ent',
     label: 'Entertainment',
     retKey: 'retEnt',
     fields: ['ent', 'travel', 'hobbies'],
-    seedRatio: 1.2,
   },
-  { key: 'dining', label: 'Dining Out', retKey: 'retDining', fields: ['dining'], seedRatio: 0.7 },
+  { key: 'dining', label: 'Dining Out', retKey: 'retDining', fields: ['dining'] },
   {
     key: 'personal',
     label: 'Personal',
     retKey: 'retPersonal',
     fields: ['personal', 'clothes', 'gifts', 'dev'],
-    seedRatio: 1,
   },
   {
     key: 'misc',
     label: 'Misc',
     retKey: 'retMisc',
     fields: ['tech', 'homeImp', 'subscriptions', 'misc', 'banking'],
-    seedRatio: 0.8,
   },
 ];
+const SPENDING_CATEGORIES: readonly SpendingCategory[] = CATEGORY_FIELDS.map((cat) => ({
+  ...cat,
+  seedRatio: MULTIPLIER_SOURCES[cat.key].ratio, // sourced in parameters.ts (S2.6)
+}));
 
 const sumFields = (i: FinancialInputs, fields: readonly InputKey[]): number =>
   fields.reduce((acc, f) => acc + (i[f] as number), 0);
@@ -103,6 +107,17 @@ const sumFields = (i: FinancialInputs, fields: readonly InputKey[]): number =>
 // Ratio-1 categories carry today's figure exactly; scaled ones round to whole dollars.
 const seedValue = (today: number, ratio: number): number =>
   ratio === 1 ? today : Math.round(today * ratio);
+
+// The suggested retirement amount for one category. The Medicare Part B premium is the health
+// floor (S2.7), applied only once the plan has spending, so a blank plan stays blank (row 16).
+const suggestedFor = (cat: SpendingCategory, i: FinancialInputs, anySpending: boolean): number => {
+  const seeded = seedValue(sumFields(i, cat.fields), cat.seedRatio);
+  return cat.retKey === 'retHealth' && anySpending
+    ? Math.max(seeded, Math.round(MEDICARE.partBMonthly))
+    : seeded;
+};
+const hasSpending = (i: FinancialInputs): boolean =>
+  SPENDING_CATEGORIES.some((cat) => sumFields(i, cat.fields) > 0);
 
 // Contribution seed (canonical §3 note, 2026-12-01): retirement-directed accounts only.
 // Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 Investments
@@ -118,8 +133,9 @@ inputs.subscribe((raw) => {
   const val = sanitizeInputs(raw, new Date().getFullYear());
 
   if (!val.hasModifiedRetirement) {
+    const anySpending = hasSpending(val);
     for (const cat of SPENDING_CATEGORIES) {
-      inputs.setKey(cat.retKey, seedValue(sumFields(val, cat.fields), cat.seedRatio));
+      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending));
     }
   }
 
@@ -223,6 +239,11 @@ interface MonteCarloResult {
   netWorthCone: PercentilePoint[]; // FULL lifecycle bands incl. drawdown (Step 5 — shows depletion)
   p75AtRetirement: number; // upside cue: "1 in 4 outcomes reach retirement above this" (§10.7)
   p10DepletionYear: number | null; // first retirement year the p10 path hits $0; null = downside funds the whole plan (§10.7)
+  // Sequence risk (S2.11, RET-25): success split by whether markets lost value over the first
+  // five years of retirement (product of the sampled growth factors < 1).
+  earlyLossShare: number; // fraction of trials with a market loss over the first five years
+  earlyLossSuccess: number | null; // success rate within those trials (null if none)
+  earlyGainSuccess: number | null; // success rate within the rest (null if none)
 }
 
 // One seeded Monte Carlo over the full lifecycle: stochastic accumulation, then
@@ -236,12 +257,10 @@ function runMonteCarlo(
   yearsToRet: number,
   yearsContributing: number,
   retReturn: number,
-  retDuration: number,
-  inflatingNet: number,
-  flatIncome: number,
-  inflation: number,
+  withdrawals: readonly number[], // nominal portfolio draw for retirement years 1..n (index 0 unused)
   currentYear: number
 ): MonteCarloResult {
+  const retDuration = withdrawals.length - 1;
   const rand = mulberry32(MC_SEED);
   const normal = makeNormal(rand);
   const accumP = lognormalParams(annualReturn, SIGMA_ACCUM);
@@ -251,6 +270,9 @@ function runMonteCarlo(
   const accumByYear: number[][] = Array.from({ length: yearsToRet + 1 }, () => []);
   const retByYear: number[][] = Array.from({ length: retDuration + 1 }, () => []); // index 1..retDuration
   let successes = 0;
+  let earlyLoss = 0;
+  let earlyLossSurvived = 0;
+  let earlyGainSurvived = 0;
 
   for (let t = 0; t < MC_TRIALS; t++) {
     let bal = currentPortfolio;
@@ -266,10 +288,11 @@ function runMonteCarlo(
     // paths honestly; once a path hits 0 it stays at 0.
     let rbal = bal;
     let survived = true;
+    let earlyGrowth = 1;
     for (let y = 1; y <= retDuration; y++) {
-      // SS-adjusted spending grows with CPI; the flat (non-COLA) pension/other is then netted off.
-      const withdrawal = Math.max(0, inflatingNet * Math.pow(1 + inflation, y - 1) - flatIncome);
-      rbal = rbal * Math.exp(retP.nu + retP.s * normal()) - withdrawal;
+      const growth = Math.exp(retP.nu + retP.s * normal());
+      if (y <= 5) earlyGrowth *= growth;
+      rbal = rbal * growth - withdrawals[y];
       if (rbal <= 0) {
         rbal = 0;
         survived = false;
@@ -277,6 +300,12 @@ function runMonteCarlo(
       retByYear[y].push(rbal);
     }
     if (survived) successes++;
+    if (earlyGrowth < 1) {
+      earlyLoss++;
+      if (survived) earlyLossSurvived++;
+    } else if (survived) {
+      earlyGainSurvived++;
+    }
   }
 
   const pct = (sorted: number[], p: number) =>
@@ -305,6 +334,9 @@ function runMonteCarlo(
     netWorthCone: [...cone, ...retCone],
     p75AtRetirement,
     p10DepletionYear,
+    earlyLossShare: earlyLoss / MC_TRIALS,
+    earlyLossSuccess: earlyLoss > 0 ? earlyLossSurvived / earlyLoss : null,
+    earlyGainSuccess: earlyLoss < MC_TRIALS ? earlyGainSurvived / (MC_TRIALS - earlyLoss) : null,
   };
 }
 
@@ -318,20 +350,25 @@ export const results = computed(inputs, (raw) => {
   const yearsToRet = Math.max(0, i.retYear - currentYear);
   const inflationMult = Math.pow(1 + i.inflation / 100, yearsToRet);
 
-  // A. Withdrawal rate (Trinity Study — canonical §1). Every branch below (incl. the final
-  // else) assigns, so no dead initial value — the bracket fully determines the rate.
-  let withdrawalRate: number;
-  if (i.withdrawalRate > 0) {
-    withdrawalRate = i.withdrawalRate / 100;
-  } else if (i.retDuration >= 35) {
-    withdrawalRate = 0.035;
-  } else if (i.retDuration >= 25) {
-    withdrawalRate = 0.04;
-  } else if (i.retDuration >= 15) {
-    withdrawalRate = 0.045;
-  } else {
-    withdrawalRate = 0.05;
-  }
+  // A0. Plan horizon (canonical §1, ratified 2026-12-01, S2.5). With an age entered, retirement
+  // lasts from the retirement age to the plan-to age (default 95), never to median life
+  // expectancy. Without an age, the stored retDuration applies (default 30 years).
+  const ageEntered = i.currentAge > 0;
+  const retirementAge = ageEntered ? i.currentAge + yearsToRet : null;
+  const retDuration =
+    retirementAge !== null ? Math.max(1, i.planToAge - retirementAge) : i.retDuration;
+  const planToAgeTooLow = retirementAge !== null && i.planToAge <= retirementAge;
+  // Retiring before Medicare eligibility leaves a coverage gap to pay for (S2.7, RET-19).
+  const yearsBeforeMedicare =
+    retirementAge !== null ? Math.max(0, MEDICARE.eligibilityAge - retirementAge) : 0;
+
+  // A. Withdrawal rate (canonical §1, ratified 2026-12-01, S2.1, S2.3): a continuous curve of
+  // retirement length, lowered by 0.45 points per 1% of yearly fees. A custom rate is used as is.
+  const fee = i.annualFee / 100;
+  const withdrawalRate =
+    i.withdrawalRate > 0
+      ? i.withdrawalRate / 100
+      : (curveRatePct(retDuration) - FEE_DRAG_PER_POINT * i.annualFee) / 100;
 
   // B. The Number (canonical §2)
   const annualRetSpend =
@@ -348,20 +385,49 @@ export const results = computed(inputs, (raw) => {
       i.retMisc) *
     12;
   const futureAnnualNeed = annualRetSpend * inflationMult;
-  const futureIncome = (i.socialSecurity + i.pension + i.otherIncome) * inflationMult;
-  const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
-  const requiredPortfolio = withdrawalRate > 0 ? netNeed / withdrawalRate : 0;
 
   // Row 9 (canonical §2): SS keeps pace with CPI (COLA); pension + other are FIXED NOMINAL
   // (no COLA — a deliberately conservative default). So during retirement the portfolio's draw
-  // grows faster than CPI as the pension's real value erodes. `inflatingNet` (spending − SS)
-  // grows with CPI; `flatIncome` (pension + other) is held flat. At t=1 the draw equals netNeed.
-  const ssRet = i.socialSecurity * inflationMult; // COLA'd
+  // grows faster than CPI as the pension's real value erodes.
+  // S2.8: with the reduced-benefit scenario on, Social Security paid in or after the Trustees
+  // depletion year is cut to the payable share. Retirement year t is paid in calendar year
+  // retYear + t − 1.
+  const ssShare = (t: number): number =>
+    i.ssReduced && i.retYear + t - 1 >= SOCIAL_SECURITY.depletionYear
+      ? SOCIAL_SECURITY.payableShare
+      : 1;
+  const ssRet = i.socialSecurity * inflationMult; // scheduled, at its retirement-year value
   const flatIncome = (i.pension + i.otherIncome) * inflationMult; // fixed nominal in retirement
-  const inflatingNet = Math.max(0, futureAnnualNeed - ssRet);
+  const futureIncome = ssRet * ssShare(1) + flatIncome;
+  const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
+  // Per-source guaranteed income at its retirement-year value, for the Step 5 table. Social
+  // Security carries the reduced-benefit share, so the rows sum to futureIncome (Pattern 1).
+  const incomeRows = [
+    { label: 'Social Security', today: i.socialSecurity, atRetirement: ssRet * ssShare(1) },
+    { label: 'Pension', today: i.pension, atRetirement: i.pension * inflationMult },
+    { label: 'Other Income', today: i.otherIncome, atRetirement: i.otherIncome * inflationMult },
+  ];
+  const requiredPortfolio = withdrawalRate > 0 ? netNeed / withdrawalRate : 0;
+  const incomeBreakdown = incomeRows.map((row) => ({
+    ...row,
+    // The portfolio this income replaces at the withdrawal rate (a retirement-year snapshot).
+    portfolioOffset: withdrawalRate > 0 ? row.atRetirement / withdrawalRate : 0,
+  }));
+
+  // The portfolio's draw for each retirement year, shared by the deterministic path and the
+  // Monte Carlo: spending minus Social Security grows with CPI; flat income is netted off.
+  // At t = 1 the draw equals netNeed.
+  const withdrawals: number[] = [0];
+  for (let t = 1; t <= retDuration; t++) {
+    const inflatingNet = Math.max(0, futureAnnualNeed - ssRet * ssShare(t));
+    withdrawals.push(
+      Math.max(0, inflatingNet * Math.pow(1 + i.inflation / 100, t - 1) - flatIncome)
+    );
+  }
 
   // C. Projection — single canonical engine (canonical §3)
-  const r = i.annualReturn / 100;
+  // Returns are net of the yearly investment cost (S2.3): the stated return is before fees.
+  const r = i.annualReturn / 100 - fee;
   const g = i.contribIncrease / 100;
   const contribStopYear = i.contribStopYear > 0 ? i.contribStopYear : i.retYear;
   const yearsContributing = Math.max(0, Math.min(yearsToRet, contribStopYear - currentYear));
@@ -391,16 +457,13 @@ export const results = computed(inputs, (raw) => {
     })
   );
 
-  const retirementReturnRate = Math.max(0.04, r * 0.85); // realistic ~60/40 retirement return (canonical §4, ratified 2026-06-07)
+  // Realistic ~60/40 retirement return (canonical §4, ratified 2026-06-07), before fees, then
+  // net of the yearly cost.
+  const retirementReturnRate = Math.max(0.04, (i.annualReturn / 100) * 0.85) - fee;
   let portfolioAtRetirement = projectedPortfolio;
-  for (let yearOffset = 1; yearOffset <= i.retDuration; yearOffset++) {
+  for (let yearOffset = 1; yearOffset <= retDuration; yearOffset++) {
     let netWorth = portfolioAtRetirement * (1 + retirementReturnRate);
-    // Per-year net draw: SS-adjusted spending grows with CPI, flat (non-COLA) income netted off (§2, row 9).
-    const annualWithdrawalInflated = Math.max(
-      0,
-      inflatingNet * Math.pow(1 + i.inflation / 100, yearOffset - 1) - flatIncome
-    );
-    netWorth = Math.max(0, netWorth - annualWithdrawalInflated);
+    netWorth = Math.max(0, netWorth - withdrawals[yearOffset]);
     netWorthData.push({ year: i.retYear + yearOffset, netWorth, phase: 'Retirement' });
     portfolioAtRetirement = netWorth;
   }
@@ -450,6 +513,7 @@ export const results = computed(inputs, (raw) => {
   const totalAllocated = currentFixed + currentInvestFromTakeHome + currentGuiltFree;
   const unallocated = i.takeHomePay - totalAllocated;
 
+  const anySpending = hasSpending(i);
   const categoryBreakdown = SPENDING_CATEGORIES.map((cat) => {
     const todayMonthly = sumFields(i, cat.fields);
     return {
@@ -457,7 +521,7 @@ export const results = computed(inputs, (raw) => {
       label: cat.label,
       retKey: cat.retKey,
       todayMonthly,
-      suggestedMonthly: seedValue(todayMonthly, cat.seedRatio),
+      suggestedMonthly: suggestedFor(cat, i, anySpending),
       retirementMonthly: i[cat.retKey],
     };
   });
@@ -475,10 +539,7 @@ export const results = computed(inputs, (raw) => {
     yearsToRet,
     yearsContributing,
     retirementReturnRate,
-    i.retDuration,
-    inflatingNet,
-    flatIncome,
-    i.inflation / 100,
+    withdrawals,
     currentYear
   );
 
@@ -541,9 +602,18 @@ export const results = computed(inputs, (raw) => {
     yearsToRet,
     annualRetSpend,
     retirementMonthlySpend: annualRetSpend / 12,
+    // Horizon (S2.5) and model settings the screens describe
+    retDuration,
+    retirementAge, // null until the user enters an age
+    planToAgeTooLow,
+    yearsBeforeMedicare,
+    usingFallbackHorizon: !ageEntered,
+    ssReducedShare: i.ssReduced ? ssShare(1) : 1,
+    healthBelowMedicareFloor: annualRetSpend > 0 && i.retHealth < MEDICARE.partBMonthly,
     futureAnnualNeed,
     futureIncome, // SS + pension + other at their retirement-year value (canonical §2)
     netNeed, // max(0, futureAnnualNeed − futureIncome): what the portfolio funds in year 1
+    incomeBreakdown, // per source: today, retirement-year value, portfolio offset
     // Has the user entered a retirement-spend target yet? The single source of the "is the plan
     // ready to summarize?" predicate, so Step 4 and Step 5 don't each recompute it (Pattern 1).
     planReady,
@@ -578,6 +648,9 @@ export const results = computed(inputs, (raw) => {
     // §10.7 confidence-zone display quantities
     p75AtRetirement: mc.p75AtRetirement,
     p10DepletionYear: mc.p10DepletionYear,
+    earlyLossShare: mc.earlyLossShare,
+    earlyLossSuccess: mc.earlyLossSuccess,
+    earlyGainSuccess: mc.earlyGainSuccess,
     resultsValid,
   };
 });

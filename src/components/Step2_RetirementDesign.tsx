@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
 import { setRetirementSpend, restoreSuggestedRetirementSpending } from '../stores/planData';
+import { MEDICARE } from '../stores/parameters';
 import { FintechCard } from './ui/FintechCard';
 import { RangeSlider } from './ui/RangeSlider';
 import { Button } from './ui/Button';
@@ -24,11 +25,14 @@ const COPY: Record<string, { fixed: boolean; why: string }> = {
   housing: { fixed: true, why: 'Often steady; drops if you retire mortgage-free' },
   transport: { fixed: true, why: 'Usually lower without a daily commute' },
   food: { fixed: true, why: 'Roughly the same as today' },
-  health: { fixed: true, why: 'Tends to rise with age' },
+  health: {
+    fixed: true,
+    why: `Tends to rise with age. Medicare Part B alone is ${formatCurrency(MEDICARE.partBMonthly)} a month (${MEDICARE.partBYear}), so the suggestion never starts below it`,
+  },
   child: { fixed: true, why: 'Usually near zero once kids are grown' },
   ins: { fixed: true, why: 'Often slightly higher in retirement' },
   debt: { fixed: true, why: 'Most debt is paid off by retirement' },
-  ent: { fixed: false, why: 'More free time often means a bit more' },
+  ent: { fixed: false, why: 'People 65–74 spend a little less on this than people 55–64' },
   dining: { fixed: false, why: 'Often a little lower than today' },
   personal: { fixed: false, why: 'Roughly the same as today' },
   misc: { fixed: false, why: 'Usually trends down a little' },
@@ -137,16 +141,22 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
             Design Your Retirement Lifestyle
           </h2>
           <p className="text-sm text-text-secondary leading-relaxed">
-            Spending shifts in retirement. Some costs drop (no commute, no childcare). Others rise
-            (healthcare, travel, hobbies you finally have time for). Each slider starts from your
-            current spending. Move it, or type an amount, to match the life you want.
+            Spending shifts in retirement. Some costs drop (no commute, no childcare). Health care
+            rises. Each slider starts from your current spending, adjusted by how spending changes
+            for people aged 65–74 compared with 55–64 in government survey data. Move it, or type an
+            amount, to match the life you want; the travel you have planned may be worth more.
           </p>
           <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm text-text-secondary space-y-1">
             <p className="font-medium text-text-primary mb-2">Starting suggestions applied:</p>
-            <p>• Healthcare: +30% (medical costs rise with age)</p>
-            <p>• Transportation: −50% (no daily commute)</p>
-            <p>• Entertainment: +20% (more time for the things you love)</p>
-            <p>• Debt: −80% (most debt paid off by retirement)</p>
+            <p>• Healthcare: +30%, never below the Medicare Part B premium</p>
+            <p>• Transportation: −30%</p>
+            <p>• Entertainment, travel and hobbies: −14%</p>
+            <p>• Dining out: −30% · Misc: −20%</p>
+            <p>• Debt: −80% (an app assumption: most debt is paid off by retirement)</p>
+            <p className="pt-1 text-xs">
+              Source: US Bureau of Labor Statistics Consumer Expenditure Survey, 2022, ages 65–74 vs
+              55–64. Housing and groceries stay at 100%, a cautious choice above the data.
+            </p>
           </div>
           {i.hasModifiedRetirement && (
             <Button variant="ghost" onClick={restoreSuggestedRetirementSpending}>
@@ -155,6 +165,14 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
           )}
         </div>
       </FintechCard>
+
+      {res.healthBelowMedicareFloor && (
+        <p className="text-sm text-accent-warning" role="status">
+          Your retirement health line is below the Medicare Part B premium of{' '}
+          {formatCurrency(MEDICARE.partBMonthly)} a month ({MEDICARE.partBYear}). Most retirees pay
+          at least that, plus Part D and out-of-pocket costs.
+        </p>
+      )}
 
       {/* ── Category comparison chart ───────────────────────────────────────── */}
       <FintechCard variant="primary">

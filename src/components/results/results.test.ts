@@ -170,10 +170,11 @@ describe('ENG-V-02: the Step 3 chain shows every term', () => {
     expect(text).toMatch(new RegExp(`costs in ${CURRENT_YEAR + 25}`));
   });
 
-  it('bracket copy says 25–34 years and never "Aggressive"', () => {
+  it('rate copy names the retirement length on the curve, never brackets or "Aggressive"', () => {
     setPlan({ retHousing: 4000, retDuration: 30 });
     const text = renderText(Step3_YourNumber as ComponentType);
-    expect(text).toContain('25–34 years');
+    expect(text).toContain('Set for a 30-year retirement');
+    expect(text).not.toMatch(/bracket/i);
     setPlan({ retHousing: 4000, retDuration: 20 });
     expect(renderText(Step3_YourNumber as ComponentType)).not.toMatch(/Aggressive/);
   });
@@ -345,5 +346,24 @@ describe('Trust copy (spec item 6) on Resources, Methodology and README', () => 
     expect(readme).not.toMatch(/\.npmrc/);
     expect(readme).not.toMatch(BANNED);
     expect(readme).toMatch(/25–34 years/);
+  });
+});
+
+describe('Stage 3 screens (S2.3, S2.5, S2.7, S2.8, S2.11)', () => {
+  it('Step 3 shows the retirement age from the age input and the reduced-benefit option', () => {
+    setPlan({ retHousing: 4000, currentAge: 40, retYear: CURRENT_YEAR + 20 });
+    const text = renderText(Step3_YourNumber as ComponentType);
+    expect(text).toContain('You retire at 60');
+    expect(text).toContain('Plan for reduced Social Security');
+    expect(text).toContain('You retire 5 years before Medicare starts at 65');
+    expect(text).toContain('a cautious choice above current forecasts');
+  });
+
+  it('Step 4 shows the yearly cost and the limits beside the success rate', () => {
+    setPlan({ retHousing: 4000, currentPortfolio: 100_000, monthlyContrib: 1000 });
+    const text = renderText(Step4_InvestmentPath as ComponentType);
+    expect(text).toContain('Yearly investment cost');
+    expect(text).toContain('The first five years of retirement matter most');
+    expect(text).toContain('How far to trust this');
   });
 });

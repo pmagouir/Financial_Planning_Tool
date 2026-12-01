@@ -45,8 +45,14 @@ export const formatLarge = (value: number): string => {
 };
 
 /** A value already in percent: 73.04 → "73.0%". */
-export const formatPercent = (value: number): string => {
+export const formatPercent = (value: number, maxDigits = 1): string => {
   if (!Number.isFinite(value)) return NOT_AVAILABLE;
+  if (maxDigits > 1) {
+    // Fees: "0.2%", "0.05%", "1%"; trailing zeros past one decimal dropped.
+    const scale = 10 ** maxDigits;
+    const n = Math.round(value * scale) / scale;
+    return `${n === 0 ? '0' : n.toFixed(maxDigits).replace(/0+$/, '').replace(/\.$/, '')}%`;
+  }
   const tenths = Math.round(value * 10) / 10;
   return `${tenths === 0 ? '0.0' : tenths.toFixed(1)}%`;
 };

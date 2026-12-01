@@ -7,6 +7,13 @@ import { RangeSlider } from '../ui/RangeSlider';
 import { CountUp } from '../ui/CountUp';
 import { useMemo } from 'react';
 import { formatCurrency, formatLarge, formatPercent } from '../results/format';
+import {
+  HORIZON,
+  INFLATION,
+  MEDICARE,
+  PRE_MEDICARE_MONTHLY,
+  SOCIAL_SECURITY,
+} from '../../stores/parameters';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -23,14 +30,14 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
   // Don't re-sum them here — Step 4 and Step 5 read this same store value, so they can't drift.
   const monthlyNeedToday = res.retirementMonthlySpend;
 
-  // Bracket copy matches the engine's brackets exactly (canonical §1): 35+, 25–34, 15–24, under 15.
+  // Copy follows the engine's curve (canonical §1): longer retirements get a lower rate, and
+  // yearly fees lower it further.
   const withdrawalRateExplanation = useMemo(() => {
     if (i.withdrawalRate > 0) return 'Your custom withdrawal rate';
-    if (i.retDuration >= 35) return 'A lower rate for retirements of 35 years or more';
-    if (i.retDuration >= 25) return 'The 4% rule, for retirements of 25–34 years (Trinity Study)';
-    if (i.retDuration >= 15) return 'A higher rate for shorter retirements of 15–24 years';
-    return 'The highest rate, for retirements under 15 years';
-  }, [i.retDuration, i.withdrawalRate]);
+    const fee =
+      i.annualFee > 0 ? `, lowered for your ${formatPercent(i.annualFee)} yearly cost` : '';
+    return `Set for a ${res.retDuration}-year retirement${fee}. About 4% fits 30 years; longer retirements use less.`;
+  }, [res.retDuration, i.withdrawalRate, i.annualFee]);
 
   // Chain terms (ENG-V-02). Guaranteed income is shown at its {retYear} value: the inputs are in
   // today's dollars and the engine grows all three by the same inflation factor to the retirement
@@ -272,7 +279,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               How to read this number
             </h2>
             <p className="text-sm text-text-secondary leading-relaxed">
-              A first look at your number is usually startling. It funds {i.retDuration} years of
+              A first look at your number is usually startling. It funds {res.retDuration} years of
               living, so it will always dwarf a monthly budget. A big result here is normal, and it
               says nothing about how you&apos;re doing today.
             </p>
@@ -305,8 +312,8 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                   </span>{' '}
                   in today&apos;s dollars by {i.retYear} (about{' '}
                   <span className="font-mono">{formatLarge(res.starter100FV)}</span> in {i.retYear}{' '}
-                  dollars), if it earned a steady {formatPercent(i.annualReturn)} every year.
-                  You&apos;d put in{' '}
+                  dollars), if it earned a steady {formatPercent(i.annualReturn - i.annualFee)}{' '}
+                  every year after fees. You&apos;d put in{' '}
                   <span className="font-mono">{formatCurrency(starterContrib)}</span> over{' '}
                   {res.yearsToRet} years, and growth supplies the rest. Real returns vary, so Step 4
                   shows a range. Early dollars get the most time to work, so the habit matters more
@@ -340,7 +347,8 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
 
             <p className="text-xs text-text-secondary italic mt-4">
               Every figure here is an estimate built on the assumptions below. The withdrawal rate
-              is based on the Trinity Study (Bengen, 1994; Cooley et al., 1998).
+              follows published research on how long portfolios last (Bengen, 1994; Cooley et al.,
+              1998; Morningstar, 2025).
             </p>
           </FintechCard>
 
@@ -532,22 +540,56 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 formatValue={(val) => Math.round(val).toString()}
                 helperText="The year you plan to retire"
               />
+              <MoneyInput
+                label="Your age today"
+                currency={false}
+                emptyAllowed
+                min={18}
+                max={100}
+                placeholder="e.g. 40"
+                helperText={
+                  res.retirementAge !== null
+                    ? `You retire at ${res.retirementAge} in ${i.retYear}.`
+                    : `Sets how long your plan runs. Until you enter it, the plan assumes ${res.retDuration} years of retirement.`
+                }
+                value={i.currentAge}
+                onChange={(value) => inputs.setKey('currentAge', Math.round(value))}
+              />
               <RangeSlider
-                label="Retirement Duration (Years)"
-                value={i.retDuration}
-                onChange={(value) => inputs.setKey('retDuration', Math.round(value))}
-                min={10}
-                max={50}
+                label="Plan to age"
+                value={i.planToAge}
+                onChange={(value) => inputs.setKey('planToAge', Math.round(value))}
+                min={80}
+                max={110}
                 step={1}
-                formatValue={(val) => `${Math.round(val)} years`}
-                helperText="How long you expect retirement to last"
+                typedEntry
+                formatValue={(val) => `age ${Math.round(val)}`}
+                typedEntryCurrency={false}
+                helperText={`Default ${HORIZON.defaultPlanToAge}, well past average life expectancy: about 1 in 5 couples at 65 has a partner who reaches ${HORIZON.defaultPlanToAge}. Couples should use the younger partner's age.`}
               />
               <MoneyInput
                 label="Annual Social Security"
-                helperText="Today's dollars, before tax. It grows with inflation before and during retirement (cost-of-living adjustment)."
+                helperText={`Today's dollars, before tax. Use the estimate on your Social Security Statement (ssa.gov/myaccount); the $18,000 starting figure is only a rough placeholder. It grows with inflation before and during retirement.`}
                 value={i.socialSecurity}
                 onChange={(value) => inputs.setKey('socialSecurity', value)}
               />
+              <div className="w-full min-w-0">
+                <label className="flex min-h-6 items-start gap-3 text-sm text-text-primary">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+                    checked={i.ssReduced}
+                    onChange={(e) => inputs.setKey('ssReduced', e.target.checked)}
+                  />
+                  <span>Plan for reduced Social Security</span>
+                </label>
+                <p className="mt-1.5 text-sm text-text-secondary">
+                  The {SOCIAL_SECURITY.trusteesReportYear} Trustees Report projects that, without a
+                  change in law, about {Math.round(SOCIAL_SECURITY.payableShare * 100)}% of
+                  scheduled benefits can be paid from {SOCIAL_SECURITY.depletionYear}. Turn this on
+                  to count only that share from then.
+                </p>
+              </div>
               <MoneyInput
                 label="Annual Pension"
                 helperText={`Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise, as most private pensions do.`}
@@ -568,9 +610,26 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 max={8}
                 step={0.1}
                 formatValue={(val) => formatPercent(val)}
-                helperText="Average annual inflation rate (default: 3%)"
+                helperText={`Default 3%, a cautious choice above current forecasts: ${formatPercent(INFLATION.spf10YearPct)} a year over the next decade (Survey of Professional Forecasters, ${INFLATION.asOf}) and ${formatPercent(INFLATION.trusteesPct)} (Social Security Trustees, ${INFLATION.asOf}).`}
               />
             </div>
+
+            {res.planToAgeTooLow && (
+              <p className="mt-4 text-sm text-accent-warning" role="status">
+                Your plan-to age is at or below your retirement age, so the plan covers only one
+                year of retirement. Raise the plan-to age or retire earlier.
+              </p>
+            )}
+            {res.yearsBeforeMedicare > 0 && (
+              <p className="mt-4 text-sm text-text-secondary">
+                You retire {res.yearsBeforeMedicare}{' '}
+                {res.yearsBeforeMedicare === 1 ? 'year' : 'years'} before Medicare starts at{' '}
+                {MEDICARE.eligibilityAge}. Marketplace health coverage at ages 62–65 averaged{' '}
+                {formatCurrency(PRE_MEDICARE_MONTHLY.low)}–
+                {formatCurrency(PRE_MEDICARE_MONTHLY.high)} a month in {PRE_MEDICARE_MONTHLY.year}.
+                Make sure your Step 2 health line covers it.
+              </p>
+            )}
 
             {/* Withdrawal Rate */}
             <div className="mt-6 pt-6 border-t border-white/10">
@@ -589,10 +648,11 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 }
               />
               {i.withdrawalRate === 0 && (
-                <p className="mt-2 text-xs text-text-secondary italic">
-                  Auto-set from your retirement duration: longer retirements use a lower, safer rate
-                  (3.5% at 35+ years, up to 5% under 15). Crossing a bracket, like 34 to 35 years,
-                  steps the rate and can move your number. Drag the slider to override.
+                <p className="mt-2 text-xs text-text-secondary">
+                  Set from the length of your retirement on a smooth curve: about 5% for 20 years,
+                  4% for 30, 3.5% for 35 and 3.3% for 40 (Morningstar 2025; Bengen 1994), minus 0.45
+                  points for each 1% of yearly fees. These rates come mostly from US market history;
+                  studies of other countries find lower safe rates. Drag the slider to override.
                 </p>
               )}
             </div>

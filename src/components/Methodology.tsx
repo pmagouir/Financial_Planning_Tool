@@ -1,4 +1,14 @@
 import { FintechCard } from './ui/FintechCard';
+import { formatCurrency, formatPercent } from './results/format';
+import {
+  HORIZON,
+  INFLATION,
+  LONG_TERM_CARE,
+  MEDICARE,
+  PARAMS_REVIEWED,
+  SOCIAL_SECURITY,
+  WITHDRAWAL_CURVE,
+} from '../stores/parameters';
 import type { ReactNode } from 'react';
 
 // ── Public methodology page (Wave 4) ────────────────────────────────────────────
@@ -109,54 +119,52 @@ export function Methodology() {
       </FintechCard>
 
       {/* §1 Withdrawal rate */}
-      <Section tag="01" title="The safe withdrawal rate (Trinity Study)">
+      <Section tag="01" title="The safe withdrawal rate and how long your plan runs">
         <p>
           Your <span className="text-text-primary font-medium">safe withdrawal rate</span> is the
           share of your portfolio you can draw in the first year of retirement and adjust for
           inflation each year afterward, with a high historical chance of never running out. The
-          tool auto-selects it from how long your retirement lasts; you can override it.
+          tool sets it from how long your retirement lasts, on a smooth curve, and lowers it for
+          your yearly investment cost. You can override it.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr style={{ borderBottom: '1px solid #1d2a44' }}>
                 <th className="text-left py-2 pr-4 text-xs font-semibold text-text-secondary uppercase tracking-wider">
-                  Retirement duration
+                  Years of retirement
                 </th>
                 <th className="text-left py-2 text-xs font-semibold text-text-secondary uppercase tracking-wider">
-                  Safe withdrawal rate
+                  Rate before fees
                 </th>
               </tr>
             </thead>
             <tbody className="font-mono text-text-primary">
-              <tr style={{ borderBottom: '1px solid #101828' }}>
-                <td className="py-2 pr-4">≥ 35 years</td>
-                <td className="py-2">3.5%</td>
-              </tr>
-              <tr style={{ borderBottom: '1px solid #101828' }}>
-                <td className="py-2 pr-4">25–34 years</td>
-                <td className="py-2">4.0% — the "4% rule"</td>
-              </tr>
-              <tr style={{ borderBottom: '1px solid #101828' }}>
-                <td className="py-2 pr-4">15–24 years</td>
-                <td className="py-2">4.5%</td>
-              </tr>
-              <tr>
-                <td className="py-2 pr-4">&lt; 15 years</td>
-                <td className="py-2">5.0%</td>
-              </tr>
+              {WITHDRAWAL_CURVE.map(([years, rate]) => (
+                <tr key={years} style={{ borderBottom: '1px solid #101828' }}>
+                  <td className="py-2 pr-4">{years}</td>
+                  <td className="py-2">{formatPercent(rate)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
+        <Formula>{`withdrawalRate = curve(years of retirement) − 0.45 × yearly cost
+years of retirement = plan-to age − retirement age   (age entered)
+                    = 30                             (no age entered)`}</Formula>
         <p>
-          The brackets are a step function, so a one-year change in duration can move the rate (34
-          vs. 35 years steps 4.0% → 3.5%) and with it your number. The 4% / 30-year anchor comes
-          from the studies below. The longer and shorter brackets are this tool&apos;s own
-          interpolation.
+          Between the points above the rate changes in a straight line, so one more year of
+          retirement never jumps your number. The 15- and 50-year points rest on the least evidence.
+          The plan runs to age {HORIZON.defaultPlanToAge} by default, well past average life
+          expectancy: about {HORIZON.survivalTo95Pct.eitherOfCouple}% of 65-year-old couples have a
+          partner who reaches {HORIZON.defaultPlanToAge}. These rates come mainly from US market
+          history; studies of other developed countries find lower safe rates (3.66% for a US 50/50
+          portfolio over 1900–2008 in a 17-country study).
         </p>
         <Source>
-          Bengen (1994); Cooley, Hubbard &amp; Walz (1998), the Trinity Study. Full references in
-          section 07.
+          Morningstar (2025); Bengen (1994, 1996); Blanchett (2007); Pfau (2010, 2012); Cooley,
+          Hubbard &amp; Walz (1998), the Trinity Study. Fee effect: Kitces (2010); Pye (2001). Life
+          table: Social Security Administration (2026). Parameters reviewed {PARAMS_REVIEWED}.
         </Source>
       </Section>
 
@@ -168,7 +176,7 @@ export function Methodology() {
           Step 3 shows each term of this chain with your own figures.
         </p>
         <Formula>{`futureAnnualNeed  = annual retirement spend × (1 + inflation)^years
-futureIncome      = (Social Security + pension + other) × (1 + inflation)^years
+futureIncome      = (Social Security × payable share + pension + other) × (1 + inflation)^years
 netNeed           = max(0, futureAnnualNeed − futureIncome)
 requiredPortfolio = netNeed ÷ withdrawalRate
 
@@ -193,10 +201,34 @@ withdrawal_t = max(0, (futureAnnualNeed − Social Security at retirement) × (1
           future-dollar amount beside them) so your number does not shrink just because you retire
           sooner. <span className="text-text-primary font-medium">All figures are pre-tax.</span>
         </p>
+        <p>
+          <span className="text-text-primary font-medium">Social Security.</span> Enter the estimate
+          on your own Social Security Statement; the $18,000 starting figure is a rough placeholder.
+          An optional scenario counts only {Math.round(SOCIAL_SECURITY.payableShare * 100)}% of the
+          benefit from {SOCIAL_SECURITY.depletionYear}, when the{' '}
+          {SOCIAL_SECURITY.trusteesReportYear} Trustees Report projects the trust funds run out.
+        </p>
+        <p>
+          <span className="text-text-primary font-medium">Inflation.</span> The 3% default is
+          cautious: forecasters expect about {formatPercent(INFLATION.spf10YearPct)} a year over the
+          next decade, and the Social Security Trustees assume{' '}
+          {formatPercent(INFLATION.trusteesPct)}. Long-run US history is about 3%.
+        </p>
+        <p>
+          <span className="text-text-primary font-medium">Health care.</span> The suggested health
+          line is never below the Medicare Part B premium ({formatCurrency(MEDICARE.partBMonthly)} a
+          month in {MEDICARE.partBYear}; {formatCurrency(MEDICARE.partBMonthlyNext)} in{' '}
+          {MEDICARE.partBYearNext}). Retiring before {MEDICARE.eligibilityAge} shows a coverage-gap
+          note. <span className="text-text-primary font-medium">Not modeled:</span> long-term care,
+          which about {LONG_TERM_CARE.incidencePct}% of today&apos;s retirees will need, at an
+          average cost of {formatCurrency(LONG_TERM_CARE.averageCost)}.
+        </p>
         <Source>
           The 25× rule restates the 4% rule (Bengen, 1994). Social Security cost-of-living
-          adjustment: Social Security Administration (n.d.). Pre-tax caveat: Internal Revenue
-          Service (n.d.).
+          adjustment: Social Security Administration (n.d.). Trustees Report (2026). Inflation:
+          Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters (2026). Medicare:
+          Centers for Medicare &amp; Medicaid Services (2025, 2026). Long-term care: Morningstar
+          (2025). Pre-tax caveat: Internal Revenue Service (n.d.).
         </Source>
       </Section>
 
@@ -417,7 +449,7 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
           <div>
             <dt className="text-xs uppercase tracking-wider">Version</dt>
-            <dd className="font-mono text-text-primary">Version 2.0</dd>
+            <dd className="font-mono text-text-primary">Version 2.1</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-wider">Last reviewed</dt>
@@ -450,6 +482,25 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
         </p>
         <div>
           <div className="text-text-primary font-medium mb-1">Change log</div>
+          <p className="mb-1">Version 2.1 (2026-12-01) changed the model:</p>
+          <ul className="space-y-1 list-disc pl-5 mb-3">
+            <li>
+              The withdrawal rate follows a smooth curve of retirement length instead of four
+              brackets, and your age sets that length, planning to {HORIZON.defaultPlanToAge}.
+            </li>
+            <li>A yearly investment cost (default 0.2%) comes off returns and the safe rate.</li>
+            <li>
+              Social Security asks for your own estimate and offers a reduced-benefit scenario.
+            </li>
+            <li>
+              Health care never starts below the Medicare premium; transport and entertainment
+              suggestions now follow government spending data.
+            </li>
+            <li>
+              The success rate sits beside what drives it (the first five years) and what the
+              simulation leaves out. The 3% inflation default is labeled cautious.
+            </li>
+          </ul>
           <p className="mb-1">Version 2.0 (2026-12-01) corrected:</p>
           <ul className="space-y-1 list-disc pl-5">
             <li>

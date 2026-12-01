@@ -1,5 +1,7 @@
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
+import { DEFAULT_FEE_PCT } from '../stores/parameters';
+import { SimulationLimits } from './results/SimulationLimits';
 import { setMonthlyContribution } from '../stores/planData';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
@@ -215,7 +217,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           max={12}
           step={0.1}
           formatValue={(val) => formatPercent(val)}
-          helperText="Conservative: 5%, Moderate: 7%, Aggressive: 9%"
+          helperText="Average yearly return before fees and inflation. Conservative 5%, Moderate 7%, Aggressive 9%; 9% is above current long-run forecasts."
         />
         <div className="mt-4 flex gap-4 flex-wrap">
           {[
@@ -249,6 +251,20 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
               {btn.label}
             </button>
           ))}
+        </div>
+        <div className="mt-6 pt-6 border-t border-white/10">
+          <RangeSlider
+            label="Yearly investment cost"
+            value={i.annualFee}
+            onChange={(value) => inputs.setKey('annualFee', Math.round(value * 100) / 100)}
+            min={0}
+            max={2}
+            step={0.05}
+            typedEntry
+            formatValue={(val) => formatPercent(val, 2)}
+            typedEntryCurrency={false}
+            helperText={`Fund expense ratios plus any advisory fee. Default ${formatPercent(DEFAULT_FEE_PCT, 2)}, a low-cost index fund level. It comes off your return every year (${formatPercent(i.annualReturn)} becomes ${formatPercent(i.annualReturn - i.annualFee, 2)}) and lowers your safe withdrawal rate by about 0.45 points per 1%.`}
+          />
         </div>
       </FintechCard>
 
@@ -370,7 +386,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           {res.successProbability < 0.75 && (
             <p className="text-sm text-slate-400 mt-3">
               Your balance clears your number at retirement, yet {phrase.pct} of simulations fund
-              all {i.retDuration} years, below the 75–90% healthy zone. Your number uses a rule of
+              all {res.retDuration} years, below the 75–90% healthy zone. Your number uses a rule of
               thumb withdrawal rate. The simulations test your own return and inflation assumptions
               year by year, so the two measures can disagree. More savings, lower spending or a
               later retirement would raise the odds.
@@ -441,17 +457,24 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 {phrase.pct}
               </span>
               <span className="text-sm text-text-secondary" style={{ flex: '1 1 240px' }}>
-                of 1,000 simulations fund your full {i.retDuration}-year retirement ({phrase.odds}
+                of 1,000 simulations fund your full {res.retDuration}-year retirement ({phrase.odds}
                 ). {zoneMsg}
                 {planReady && (
                   <span style={{ display: 'block', marginTop: '6px' }}>
                     {res.p10DepletionYear === null
-                      ? `Even a 1-in-10 rough market keeps it funded through all ${i.retDuration} years.`
+                      ? `Even a 1-in-10 rough market keeps it funded through all ${res.retDuration} years.`
                       : `A 1-in-10 rough market runs short around ${res.p10DepletionYear}. About 9 in 10 outcomes stay funded through ${res.p10DepletionYear - 1}.`}
                   </span>
                 )}
               </span>
             </div>
+          )}
+          {planReady && (
+            <SimulationLimits
+              earlyLossShare={res.earlyLossShare}
+              earlyLossSuccess={res.earlyLossSuccess}
+              earlyGainSuccess={res.earlyGainSuccess}
+            />
           )}
 
           <p id="step4-chart-finding" className="text-sm text-text-primary mb-4">

@@ -220,7 +220,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
 
   const netWorthFinding = `The typical (median) path reaches about ${formatLarge(res.medianPortfolio)} at retirement in ${retirementYear} and about ${formatLarge(lastBand?.p50 ?? 0)} by ${lastBand?.year ?? retirementYear}, in future dollars. ${
     res.p10DepletionYear === null
-      ? `Even a 1-in-10 rough market stays funded through all ${i.retDuration} retirement years.`
+      ? `Even a 1-in-10 rough market stays funded through all ${res.retDuration} retirement years.`
       : `A 1-in-10 rough market runs short around ${res.p10DepletionYear}.`
   }`;
   const spendingFinding =
@@ -285,7 +285,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   Your guaranteed income covers your {formatMonthly(retMonthlySpend)} spending in
                   the first years only. Pension and other income stay flat after you retire and lose
                   buying power, so savings must fill a growing gap. Only {phrase.pct} of simulations
-                  fund all {i.retDuration} years.
+                  fund all {res.retDuration} years.
                 </span>
               ) : (
                 <>
@@ -296,7 +296,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             ) : (
               <>
                 In today&apos;s dollars. About {formatLarge(res.requiredPortfolio)} in{' '}
-                {retirementYear}. Funds {formatMonthly(retMonthlySpend)} for {i.retDuration} years
+                {retirementYear}. Funds {formatMonthly(retMonthlySpend)} for {res.retDuration} years
                 at {formatPercent(res.withdrawalRate * 100)}. Lower spending in Step 2 lowers this.
               </>
             )}
@@ -349,7 +349,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             <CountUp value={res.withdrawalRate * 100} format={formatPercent} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
-            Based on the Trinity Study ({i.retDuration}-year retirement)
+            Set for a {res.retDuration}-year retirement on a sourced curve
           </div>
         </MetricCard>
       </div>
@@ -456,8 +456,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           </span>
         </div>
         <p className="mt-3 text-xs text-text-secondary leading-relaxed">
-          Your odds: {phrase.pct} of simulations fund all {i.retDuration} years ({phrase.odds}). The
-          two figures measure different things. Target reached compares your typical balance at
+          Your odds: {phrase.pct} of simulations fund all {res.retDuration} years ({phrase.odds}).
+          The two figures measure different things. Target reached compares your typical balance at
           retirement with your number. The odds test whether the money lasts through every year of
           retirement across 1,000 simulated markets.
         </p>
@@ -766,8 +766,13 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             {[
               { label: 'Retirement Year', value: String(retirementYear) },
               { label: 'Years Away', value: `${yearsAway} yrs` },
-              { label: 'Ret. Duration', value: `${i.retDuration} yrs` },
+              { label: 'Ret. Duration', value: `${res.retDuration} yrs` },
               { label: 'Return Rate', value: formatPercent(i.annualReturn) },
+              { label: 'Yearly Cost', value: formatPercent(i.annualFee, 2) },
+              {
+                label: 'Plan To',
+                value: res.retirementAge !== null ? `age ${i.planToAge}` : 'age not set',
+              },
               { label: 'Withdrawal Rate', value: formatPercent(res.withdrawalRate * 100) },
               { label: 'Inflation', value: formatPercent(i.inflation) },
               { label: 'Contrib. Increase', value: formatPercent(i.contribIncrease) },
@@ -821,13 +826,9 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  { label: 'Social Security', today: i.socialSecurity },
-                  { label: 'Pension', today: i.pension },
-                  { label: 'Other Income', today: i.otherIncome },
-                ].map((row, idx) => {
-                  const future = row.today * res.inflationMult;
-                  const offset = future / res.withdrawalRate;
+                {res.incomeBreakdown.map((row, idx) => {
+                  const future = row.atRetirement;
+                  const offset = row.portfolioOffset;
                   return (
                     <tr
                       key={row.label}
@@ -873,17 +874,14 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 >
                   <td className="py-3 px-4 font-bold text-text-primary">Total</td>
                   <td className="py-3 px-4 text-right font-bold text-text-primary">
-                    {formatCurrency(i.socialSecurity + i.pension + i.otherIncome)}
+                    {formatCurrency(res.incomeBreakdown.reduce((acc, r) => acc + r.today, 0))}
                   </td>
                   <td className="py-3 px-4 text-right font-bold text-text-primary">
-                    {formatCurrency(
-                      (i.socialSecurity + i.pension + i.otherIncome) * res.inflationMult
-                    )}
+                    {formatCurrency(res.futureIncome)}
                   </td>
                   <td className="py-3 px-4 text-right font-bold" style={{ color: '#10b981' }}>
                     {formatLarge(
-                      ((i.socialSecurity + i.pension + i.otherIncome) * res.inflationMult) /
-                        res.withdrawalRate
+                      res.incomeBreakdown.reduce((acc, r) => acc + r.portfolioOffset, 0)
                     )}
                   </td>
                 </tr>
@@ -896,6 +894,9 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             inflation until retirement and are shown at their {retirementYear} value. After that
             they stay flat, because most pensions have no cost-of-living raise, so their buying
             power erodes through retirement. The success odds above already reflect that erosion.
+            {i.ssReduced
+              ? ` Social Security is counted at ${Math.round(res.ssReducedShare * 100)}% of scheduled, the reduced-benefit scenario you chose.`
+              : ''}{' '}
             The offset is a simplified, retirement-year snapshot. All figures are pre-tax.
           </p>
         </FintechCard>

@@ -2,6 +2,7 @@ import { FintechCard } from './ui/FintechCard';
 import { Reveal } from './ui/Reveal';
 import { CountUp } from './ui/CountUp';
 import { TryItDemo } from './TryItDemo';
+import { QuickStart } from './QuickStart';
 
 interface WelcomeProps {
   onStart?: () => void;
@@ -168,6 +169,11 @@ export function Welcome({ onStart }: WelcomeProps) {
           </div>
         </Reveal>
       </div>
+
+      {/* ── Quick start — three questions, a first estimate (Stage 4.1) ────────── */}
+      <Reveal>
+        <QuickStart onStart={onStart} />
+      </Reveal>
 
       {/* ── Try It — live interactive demo ───────────────────────────────────── */}
       <Reveal>

@@ -110,3 +110,6 @@ export const MULTIPLIER_SOURCES: Record<string, { ratio: number; basis: string }
   personal: { ratio: 1.0, basis: 'App assumption: no comparable BLS row' },
   misc: { ratio: 0.8, basis: 'BLS 0.80' },
 };
+
+/** Spending that declines with age (option, off by default): Blanchett (2014), −0.96%/yr real. */
+export const SPENDING_DECLINE_PER_YEAR = 0.01;

@@ -53,6 +53,20 @@ Source for `requiredPortfolio = annualNeed / withdrawalRate`: the 4% rule restat
 - **`requiredPortfolio` is unchanged** — still the year-1 net need (`netNeed`, with all income at its retirement-year value) ÷ withdrawal rate, the standard 25× heuristic. The COLA differentiation lives in the **drawdown**, where the portfolio's annual draw grows *faster* than CPI as the pension erodes (so the Monte Carlo success rate, not `requiredPortfolio`, carries the honest consequence).
 - **Drawdown (per year t of retirement):** `withdrawal_t = max(0, inflatingNet × (1+inflation)^(t−1) − flatIncome)`, where `inflatingNet = futureAnnualNeed − ssRet` (spending minus COLA'd SS, both grow with CPI) and `flatIncome = (pension + other) × inflationMult` (held flat). Applies to BOTH the deterministic net-worth path and the §10 Monte Carlo. At t=1 this equals `netNeed` (consistent with `requiredPortfolio`).
 
+**Pension cost-of-living option — RATIFIED 2026-12-01 (S2.12).** Optional, off by default. When on, the pension grows with CPI through retirement like Social Security; "other income" stays flat. Off keeps the conservative flat treatment above (most private pensions have no COLA; many public pensions do).
+
+**Spending that declines with age — RATIFIED 2026-12-01 (option, never the default).** When on, retirement spending falls **1% a year in real terms** (Blanchett 2014, RAND HRS/CAMS: average −0.96% a year from 60 to 90). Default is constant real spending, which is conservative. Year-1 spending, and so `requiredPortfolio`, is unchanged; the option changes the drawdown and the success rate.
+
+```
+spend_t     = futureAnnualNeed × ((1 + inflation) × (1 − decline))^(t−1)      [decline = 0 or 0.01]
+indexed_t   = (SS × ssShare_t + [pension if COLA]) at retirement × (1 + inflation)^(t−1)
+flat        = ([pension if no COLA] + other) at retirement
+withdrawal_t = max(0, spend_t − indexed_t − flat)
+```
+With both options off this equals the 2026-06-07 formula.
+
+**Return label (S2.2/RET-11, 2026-12-01; no formula change).** The return input is an **average yearly (arithmetic) return before fees**. The deterministic projection compounds the net return as the mean path (E[G] = 1 + r exactly under §10.1). The Monte Carlo median compounds at the lognormal median growth `exp(ν) − 1 = (1 + r) / sqrt(1 + σ²/(1 + r)²) − 1` (§10.1), σ = 16%: 7% → **5.82%**, 6.8% (after a 0.2% fee) → **5.62%**, 9% → 7.84%, 5% → 3.80%. These sit within 0.02 points of Horizon Actuarial's general conversion `sqrt((1 + r)² − σ²) − 1` (5.80% at 7%). Both views come from one assumption; the label states both.
+
 **Social Security reduced-benefit scenario — RATIFIED 2026-12-01 (S2.8).** Optional, off by default. When on, Social Security paid in calendar year ≥ 2034 (retirement year t is paid in `retYear + t − 1`) counts at **83%** of scheduled: the 2026 Trustees Report projects the combined trust funds depleted in 2034 with about 83% payable after. The input asks for the user's own estimate from the SSA Statement first; the $18,000 default is labeled rough.
 
 **Inflation default — RATIFIED 2026-12-01 (S2.4).** Stays **3%**, labeled "cautious, above current forecasts": Philadelphia Fed SPF 10-year CPI 2.49% (2026–2035); Trustees intermediate CPI-W 2.40% (2026). 3% matches long-run history (about 3% 1926–1992, Bengen).

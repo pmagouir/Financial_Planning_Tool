@@ -890,10 +890,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           </div>
           <p className="mt-4 text-xs text-text-secondary leading-relaxed">
             How this is treated: Social Security keeps pace with inflation through its
-            cost-of-living adjustment, so it holds its value. Pension and other income grow with
-            inflation until retirement and are shown at their {retirementYear} value. After that
-            they stay flat, because most pensions have no cost-of-living raise, so their buying
-            power erodes through retirement. The success odds above already reflect that erosion.
+            cost-of-living adjustment, so it holds its value.{' '}
+            {i.pensionCola
+              ? `Your pension does too, because you said it has a cost-of-living raise. Other income grows with inflation until retirement, is shown at its ${retirementYear} value, then stays flat, so its buying power erodes.`
+              : `Pension and other income grow with inflation until retirement and are shown at their ${retirementYear} value. After that they stay flat, because most pensions have no cost-of-living raise, so their buying power erodes through retirement.`}{' '}
+            The success odds above already reflect that erosion.
             {i.ssReduced
               ? ` Social Security is counted at ${Math.round(res.ssReducedShare * 100)}% of scheduled, the reduced-benefit scenario you chose.`
               : ''}{' '}

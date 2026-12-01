@@ -217,7 +217,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           max={12}
           step={0.1}
           formatValue={(val) => formatPercent(val)}
-          helperText="Average yearly return before fees and inflation. Conservative 5%, Moderate 7%, Aggressive 9%; 9% is above current long-run forecasts."
+          helperText={`An average year, before fees and inflation. After your ${formatPercent(i.annualFee, 2)} yearly cost, the typical (median) path grows about ${formatPercent(res.typicalCompoundReturn * 100)} a year, because ups and downs pull compound growth below the average year. Conservative 5%, Moderate 7%, Aggressive 9%; 9% is above current long-run forecasts.`}
         />
         <div className="mt-4 flex gap-4 flex-wrap">
           {[

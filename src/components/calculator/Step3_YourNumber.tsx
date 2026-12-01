@@ -592,10 +592,30 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               </div>
               <MoneyInput
                 label="Annual Pension"
-                helperText={`Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise, as most private pensions do.`}
+                helperText={
+                  i.pensionCola
+                    ? `Today's dollars. It grows with inflation before and during retirement, like Social Security.`
+                    : `Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise, as most private pensions do.`
+                }
                 value={i.pension}
                 onChange={(value) => inputs.setKey('pension', value)}
               />
+              {i.pension > 0 && (
+                <label className="flex min-h-6 items-start gap-3 text-sm text-text-primary">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+                    checked={i.pensionCola}
+                    onChange={(e) => inputs.setKey('pensionCola', e.target.checked)}
+                  />
+                  <span>
+                    My pension has a cost-of-living raise
+                    <span className="block text-text-secondary">
+                      Many public pensions do; most private ones do not. Check your plan documents.
+                    </span>
+                  </span>
+                </label>
+              )}
               <MoneyInput
                 label="Other Annual Income"
                 helperText={`Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise.`}

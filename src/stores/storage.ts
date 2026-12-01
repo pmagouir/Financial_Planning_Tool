@@ -71,6 +71,8 @@ export interface FinancialInputs {
   inflation: number;
   annualFee: number; // all-in yearly investment cost, percent
   ssReduced: boolean; // Trustees reduced-benefit scenario
+  pensionCola: boolean; // pension grows with CPI in retirement
+  spendingDecline: boolean; // retirement spending falls 1% a year in real terms
   socialSecurity: number;
   pension: number;
   otherIncome: number;
@@ -143,6 +145,8 @@ export const DEFAULTS: FinancialInputs = {
   inflation: 3.0,
   annualFee: 0.2,
   ssReduced: false,
+  pensionCola: false,
+  spendingDecline: false,
   socialSecurity: 18000,
   pension: 0,
   otherIncome: 0,
@@ -157,7 +161,7 @@ export const DEFAULTS: FinancialInputs = {
 export const INPUT_KEYS = Object.keys(DEFAULTS) as InputKey[];
 
 export const STORAGE_PREFIX = 'finplan:';
-export const SCHEMA_VERSION = 2; // 2: currentAge, planToAge, annualFee, ssReduced
+export const SCHEMA_VERSION = 2; // 2: currentAge, planToAge, annualFee, ssReduced, pensionCola, spendingDecline
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -249,6 +253,8 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   inflation: rate(0, 8),
   annualFee: rate(0, 3),
   ssReduced: BOOL,
+  pensionCola: BOOL,
+  spendingDecline: BOOL,
   socialSecurity: money(ANNUAL_MAX),
   pension: money(ANNUAL_MAX),
   otherIncome: money(ANNUAL_MAX),

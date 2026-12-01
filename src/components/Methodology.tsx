@@ -189,7 +189,9 @@ withdrawal_t = max(0, (futureAnnualNeed − Social Security at retirement) × (1
           and during retirement, because it has a cost-of-living adjustment. Pension and other
           income are counted at their retirement-year value: each grows with inflation until
           retirement, then stays flat in dollars with no cost-of-living raise, as most private
-          pensions do. Their buying power therefore erodes through retirement. Your number uses the
+          pensions do (you can mark a pension that has a cost-of-living raise). Their buying power
+          therefore erodes through retirement. An option lets spending ease off 1% a year after
+          inflation, the average pattern among retirees (Blanchett, 2014). Your number uses the
           first retirement year, when all income is at full value. The simulations draw a little
           more from savings each year as that income erodes, so the success odds carry the effect.
           When income covers the first years but the odds fall below 75%, the app shows a warning
@@ -489,6 +491,14 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
               brackets, and your age sets that length, planning to {HORIZON.defaultPlanToAge}.
             </li>
             <li>A yearly investment cost (default 0.2%) comes off returns and the safe rate.</li>
+            <li>
+              Two options: a pension with a cost-of-living raise, and spending that eases off 1% a
+              year (Blanchett, 2014). Both are off by default.
+            </li>
+            <li>
+              The return input is labeled as an average year, with the slower compound growth of the
+              typical path beside it.
+            </li>
             <li>
               Social Security asks for your own estimate and offers a reduced-benefit scenario.
             </li>

@@ -163,6 +163,23 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
               Go back to the suggested amounts
             </Button>
           )}
+          <label className="flex min-h-6 items-start gap-3 pt-2 text-sm text-text-primary">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+              checked={i.spendingDecline}
+              onChange={(e) => inputs.setKey('spendingDecline', e.target.checked)}
+            />
+            <span>
+              Let spending ease off as I age
+              <span className="block text-text-secondary">
+                On average, retirees spend about 1% less each year after inflation (Blanchett,
+                2014). Off by default, which assumes your spending keeps pace with inflation for the
+                whole retirement, the cautious choice. Your number stays the same; your odds
+                improve.
+              </span>
+            </span>
+          </label>
         </div>
       </FintechCard>
 

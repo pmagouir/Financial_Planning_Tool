@@ -11,6 +11,7 @@ import {
   MEDICARE,
   MULTIPLIER_SOURCES,
   SOCIAL_SECURITY,
+  SPENDING_DECLINE_PER_YEAR,
   curveRatePct,
 } from './parameters';
 
@@ -397,8 +398,7 @@ export const results = computed(inputs, (raw) => {
       ? SOCIAL_SECURITY.payableShare
       : 1;
   const ssRet = i.socialSecurity * inflationMult; // scheduled, at its retirement-year value
-  const flatIncome = (i.pension + i.otherIncome) * inflationMult; // fixed nominal in retirement
-  const futureIncome = ssRet * ssShare(1) + flatIncome;
+  const futureIncome = ssRet * ssShare(1) + (i.pension + i.otherIncome) * inflationMult;
   const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
   // Per-source guaranteed income at its retirement-year value, for the Step 5 table. Social
   // Security carries the reduced-benefit share, so the rows sum to futureIncome (Pattern 1).
@@ -417,12 +417,19 @@ export const results = computed(inputs, (raw) => {
   // The portfolio's draw for each retirement year, shared by the deterministic path and the
   // Monte Carlo: spending minus Social Security grows with CPI; flat income is netted off.
   // At t = 1 the draw equals netNeed.
+  // Options (canonical §2, 2026-12-01): a pension with a cost-of-living raise grows with CPI
+  // like Social Security; spending that declines with age falls 1% a year in real terms. With both
+  // off this is the 2026-06-07 formula.
+  const pensionRet = i.pension * inflationMult;
+  const otherRet = i.otherIncome * inflationMult;
+  const decline = i.spendingDecline ? SPENDING_DECLINE_PER_YEAR : 0;
+  const cpi = 1 + i.inflation / 100;
   const withdrawals: number[] = [0];
   for (let t = 1; t <= retDuration; t++) {
-    const inflatingNet = Math.max(0, futureAnnualNeed - ssRet * ssShare(t));
-    withdrawals.push(
-      Math.max(0, inflatingNet * Math.pow(1 + i.inflation / 100, t - 1) - flatIncome)
-    );
+    const spend = futureAnnualNeed * Math.pow(cpi * (1 - decline), t - 1);
+    const indexed = (ssRet * ssShare(t) + (i.pensionCola ? pensionRet : 0)) * Math.pow(cpi, t - 1);
+    const flat = (i.pensionCola ? 0 : pensionRet) + otherRet;
+    withdrawals.push(Math.max(0, spend - indexed - flat));
   }
 
   // C. Projection — single canonical engine (canonical §3)
@@ -602,6 +609,11 @@ export const results = computed(inputs, (raw) => {
     yearsToRet,
     annualRetSpend,
     retirementMonthlySpend: annualRetSpend / 12,
+    // Return label (canonical §2 note): the input is an average year; after fees, the typical
+    // (median) simulated path compounds at the lognormal median growth below.
+    netAverageReturn: r,
+    typicalCompoundReturn:
+      (1 + r) / Math.sqrt(1 + (SIGMA_ACCUM * SIGMA_ACCUM) / ((1 + r) * (1 + r))) - 1,
     // Horizon (S2.5) and model settings the screens describe
     retDuration,
     retirementAge, // null until the user enters an age

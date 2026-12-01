@@ -1467,3 +1467,82 @@ describe('S2.11 sequence risk: success split by the first five retirement years'
     expect(r.earlyLossSuccess as number).toBeLessThan(r.earlyGainSuccess as number);
   });
 });
+
+describe('pension cost-of-living and declining-spending options (canonical §2, 2026-12-01)', () => {
+  // Retire now so inflationMult = 1 and every draw is checkable by hand.
+  const base = {
+    currentPortfolio: 2_000_000,
+    monthlyContrib: 0,
+    retYear: CURRENT_YEAR,
+    retDuration: 30,
+    annualReturn: 7,
+    inflation: 3,
+    socialSecurity: 0,
+    otherIncome: 0,
+    retHousing: 5000, // $60k a year
+    pension: 24_000,
+  };
+  const draw = (year: number) => {
+    const r = results.get();
+    const ret = r.netWorthData.filter((d) => d.phase === 'Retirement');
+    const prev = year === 1 ? r.projectedPortfolio : ret[year - 2].netWorth;
+    return prev * 1.0595 - ret[year - 1].netWorth;
+  };
+
+  it('off: year-3 draw = 60,000 × 1.03² − 24,000 (flat pension)', () => {
+    applyPlan({ ...base, pensionCola: false, spendingDecline: false });
+    expect(draw(3)).toBeCloseTo(60_000 * 1.03 ** 2 - 24_000, 4);
+  });
+
+  it('pension COLA: year-3 draw = (60,000 − 24,000) × 1.03²', () => {
+    applyPlan({ ...base, pensionCola: true });
+    expect(draw(3)).toBeCloseTo(36_000 * 1.03 ** 2, 4);
+  });
+
+  it('spending decline: year-3 draw = 60,000 × (1.03 × 0.99)² − 24,000', () => {
+    applyPlan({ ...base, spendingDecline: true });
+    expect(draw(3)).toBeCloseTo(60_000 * (1.03 * 0.99) ** 2 - 24_000, 4);
+  });
+
+  it('neither option changes year 1 or the required portfolio', () => {
+    applyPlan({ ...base, withdrawalRate: 4 });
+    const plain = results.get().requiredPortfolio;
+    applyPlan({ ...base, withdrawalRate: 4, pensionCola: true, spendingDecline: true });
+    expect(results.get().requiredPortfolio).toBe(plain);
+    expect(draw(1)).toBeCloseTo(36_000, 4);
+  });
+
+  it('both options can only raise the success rate', () => {
+    const plan = { ...base, currentPortfolio: 600_000 };
+    applyPlan(plan);
+    const off = results.get().successProbability;
+    applyPlan({ ...plan, pensionCola: true, spendingDecline: true });
+    expect(results.get().successProbability).toBeGreaterThanOrEqual(off);
+  });
+});
+
+describe('return label: average year vs typical compound (canonical §2 note)', () => {
+  it.each([
+    [7, 0, 0.058234],
+    [7, 0.2, 0.056213],
+    [9, 0, 0.078443],
+    [5, 0, 0.038018],
+  ])('%f%% average, %f%% fee → %f compound', (ret, fee, expected) => {
+    applyPlan({ annualReturn: ret, annualFee: fee });
+    expect(results.get().typicalCompoundReturn).toBeCloseTo(expected, 5);
+  });
+
+  it('matches the simulated median: $100k, no contributions, 25 years', () => {
+    applyPlan({
+      annualReturn: 7,
+      annualFee: 0,
+      currentPortfolio: 100_000,
+      monthlyContrib: 0,
+      retYear: CURRENT_YEAR + 25,
+      retHousing: 1000,
+    });
+    const r = results.get();
+    const implied = Math.pow(r.medianPortfolio / 100_000, 1 / 25) - 1;
+    expect(Math.abs(implied - r.typicalCompoundReturn)).toBeLessThan(0.006); // sampling error of 1,000 trials
+  });
+});

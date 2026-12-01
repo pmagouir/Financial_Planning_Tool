@@ -33,6 +33,11 @@ const NAVIGATION_HOSTS = new Set([
   'www.morganhousel.com', // Morgan Housel
   'www.amazon.com', // Resources page book links
   'github.com',
+  // Insurance and estate checklist source links (Stage 4.5, canonical §12)
+  'www.ssa.gov', // SSA Actuarial Note 2025.6 (disability risk)
+  'www.iii.org', // Insurance Information Institute (life insurance need, umbrella liability)
+  'www.pewresearch.org', // Pew 2025 estate-planning survey (will prevalence)
+  'www.irs.gov', // IRS estate tax page (2026 filing threshold)
 ]);
 
 // Strings that appear in bundles but are never requested.

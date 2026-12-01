@@ -85,7 +85,7 @@ describe('load: corrupted values never stop the store from loading', () => {
 
   it('writes the schema version', async () => {
     await freshStore();
-    expect(localStorage.getItem('finplan:schemaVersion')).toBe('2');
+    expect(localStorage.getItem('finplan:schemaVersion')).toBe('3');
   });
 });
 
@@ -173,7 +173,7 @@ describe('export, import, reset', () => {
     const before = s.inputs.get();
     const text = s.exportPlan();
     const parsed = JSON.parse(text);
-    expect(parsed.schemaVersion).toBe(2);
+    expect(parsed.schemaVersion).toBe(3);
     expect(typeof parsed.exportedAt).toBe('string');
     expect(Object.keys(parsed.inputs)).toHaveLength(Object.keys(before).length);
 
@@ -184,6 +184,49 @@ describe('export, import, reset', () => {
     expect(s.importPlan(text)).toEqual({ ok: true });
     expect(s.inputs.get()).toEqual(before);
     expect(localStorage.getItem('finplan:retDining')).toBe('333');
+  });
+
+  it('the insurance and estate checklist persists, exports, imports and deletes with the plan', async () => {
+    let s = await freshStore();
+    s.inputs.setKey('depChildren', true);
+    s.inputs.setKey('hasDisabilityCover', true);
+    s.inputs.setKey('hasGuardian', true);
+    expect(localStorage.getItem('finplan:depChildren')).toBe('true');
+
+    // A reload reads the ticks back.
+    s = await freshStore();
+    expect(s.inputs.get().depChildren).toBe(true);
+    expect(s.inputs.get().hasGuardian).toBe(true);
+    expect(s.lastLoadRepairs()).toEqual([]);
+
+    const text = s.exportPlan();
+    expect(JSON.parse(text).inputs.hasDisabilityCover).toBe(true);
+    s.resetPlan();
+    expect(s.inputs.get().hasGuardian).toBe(false);
+    expect(localStorage.getItem('finplan:hasGuardian')).toBe('false');
+    expect(s.importPlan(text)).toEqual({ ok: true });
+    expect(s.inputs.get().depChildren).toBe(true);
+    expect(s.inputs.get().hasDisabilityCover).toBe(true);
+  });
+
+  it('a version-2 file with no checklist keys imports with every item unticked', async () => {
+    const s = await freshStore();
+    s.inputs.setKey('hasWill', true);
+    expect(s.importPlan(JSON.stringify({ schemaVersion: 2, inputs: { rent: 900 } }))).toEqual({
+      ok: true,
+    });
+    expect(s.inputs.get().hasWill).toBe(false);
+    expect(s.inputs.get().rent).toBe(900);
+  });
+
+  it('a non-boolean checklist value is rejected on import and repaired on load', async () => {
+    let s = await freshStore();
+    const res = s.importPlan(JSON.stringify({ schemaVersion: 3, inputs: { hasWill: 'yes' } }));
+    expect(res.ok).toBe(false);
+    localStorage.setItem('finplan:depAdult', '1');
+    s = await freshStore();
+    expect(s.inputs.get().depAdult).toBe(false);
+    expect(s.lastLoadRepairs()).toEqual(['depAdult']);
   });
 
   it('reset removes unknown finplan keys too', async () => {
@@ -198,7 +241,7 @@ describe('export, import, reset', () => {
   it.each([
     ['not JSON', 'hello'],
     ['no version', JSON.stringify({ inputs: { rent: 1 } })],
-    ['newer version', JSON.stringify({ schemaVersion: 3, inputs: { rent: 1 } })],
+    ['newer version', JSON.stringify({ schemaVersion: 4, inputs: { rent: 1 } })],
     ['inputs missing', JSON.stringify({ schemaVersion: 1 })],
     ['a bad value', JSON.stringify({ schemaVersion: 1, inputs: { rent: 'abc' } })],
     ['an out-of-range value', JSON.stringify({ schemaVersion: 1, inputs: { annualReturn: 50 } })],

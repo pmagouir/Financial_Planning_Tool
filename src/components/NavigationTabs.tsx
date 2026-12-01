@@ -10,6 +10,7 @@ import {
   Target,
   TrendingUp,
   ClipboardList,
+  ShieldCheck,
   Calculator,
   BookOpen,
   Ruler,
@@ -20,6 +21,7 @@ import { Step1_CurrentReality } from './Step1_CurrentReality';
 import { Step3_YourNumber } from './calculator/Step3_YourNumber';
 import { Resources } from './bonus/Resources';
 import { Methodology } from './Methodology';
+import { ProtectionChecklist } from './ProtectionChecklist';
 import { Welcome } from './Welcome';
 import { inputs, results } from '../stores/financialPlan';
 import { resetPlan } from '../stores/planData';
@@ -65,6 +67,7 @@ type TabId =
   | 'step3'
   | 'step4'
   | 'summary'
+  | 'checklist'
   | 'compound'
   | 'resources'
   | 'methodology'
@@ -86,6 +89,7 @@ const tabs: Tab[] = [
   { id: 'step3', label: 'Step 3: Your Number', shortLabel: 'Number', icon: Target },
   { id: 'step4', label: 'Step 4: Investment Path', shortLabel: 'Invest', icon: TrendingUp },
   { id: 'summary', label: 'Summary', shortLabel: 'Summary', icon: ClipboardList },
+  { id: 'checklist', label: 'Insurance & Estate', shortLabel: 'Protect', icon: ShieldCheck },
   { id: 'divider', label: '', shortLabel: '', icon: null, isDivider: true },
   {
     id: 'compound',
@@ -111,7 +115,7 @@ const mobileNavTabs = tabs.filter((t) => !t.isDivider && !t.isBonus);
 const bonusTabs = tabs.filter((t) => t.isBonus);
 
 // Navigation order for "Next Step" flow
-const navOrder: TabId[] = ['welcome', 'step1', 'step2', 'step3', 'step4', 'summary'];
+const navOrder: TabId[] = ['welcome', 'step1', 'step2', 'step3', 'step4', 'summary', 'checklist'];
 
 const getPageTitle = (tabId: TabId): string => {
   const tab = tabs.find((t) => t.id === tabId);
@@ -123,7 +127,7 @@ export function NavigationTabs() {
   const [activeTab, setActiveTab] = useState<TabId>('welcome');
   // Bumped by the error boundary's "Try again" so the failed view mounts fresh.
   const [attempt, setAttempt] = useState(0);
-  // Mobile-only overflow menu: the bottom nav holds the 6 core steps, so the bonus pages
+  // Mobile-only overflow menu: the bottom nav holds the core steps, so the bonus pages
   // (which the desktop sidebar lists) reach the phone through this header menu instead.
   const [menuOpen, setMenuOpen] = useState(false);
   const i = useStore(inputs);
@@ -229,6 +233,8 @@ export function NavigationTabs() {
         return <Step4_InvestmentPath onNext={handleNext} />;
       case 'summary':
         return <Step5_Summary onEditPlan={() => goTo('step1')} />;
+      case 'checklist':
+        return <ProtectionChecklist />;
       case 'compound':
         return <CompoundCalculator />;
       case 'resources':

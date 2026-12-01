@@ -252,6 +252,18 @@ The i.i.d. lognormal draw has no memory, so it misses mean reversion and oversta
 
 Every statutory, indexed or research-derived figure (curve points, fee drag, inflation forecasts, Medicare premiums, Trustees depletion year and payable share, life-table survival, spending multipliers) lives in `src/stores/parameters.ts` with its source and `PARAMS_REVIEWED` date. Review each November when CMS, SSA and the Trustees publish. Spending multipliers there are BLS CE 2022 ratios (65–74 vs 55–64): transport **0.7** (was 0.5) and entertainment **0.86** (was 1.2) moved to the data; housing and groceries stay at 1.0 as cautious choices; childcare, other insurance, debt and personal are labeled app assumptions.
 
+## 12. Insurance and estate checklist (Stage 4.5) — 2026-12-01
+
+A checklist, never a calculator: no prices, coverage amounts or products (CFP Board treats tailored product recommendations as advice; research 03 F1). Tailoring (`src/stores/checklist.ts`, FAM-26): any dependent (children under 18, a partner who relies on the user's income, another adult the user supports) adds **life insurance**; children add **a guardian named in the will**. Disability, health, property and umbrella items and the will, beneficiaries, financial power of attorney and health-care directive always show. Ticks persist as booleans in the plan (schema v3). Figures, all in `src/stores/parameters.ts`:
+
+| Figure | Value | Source (date) | Standard |
+|---|---|---|---|
+| Disability before normal retirement age, insured worker aged 20 in 2025 | **24%** (dying before it: 13%) | SSA Office of the Chief Actuary, Actuarial Note 2025.6, 2025 Trustees intermediate (E50b) | FAM-17 |
+| No dependents + final expenses covered → usually no life insurance needed | rule | Insurance Information Institute, "How much life insurance do I need?" (fetched 2026-12-01, E46a) | FAM-16 |
+| Umbrella: typical underlying liability insurers want | **$250,000** auto, **$300,000** home | Insurance Information Institute (fetched 2026-12-01, E48b) | F17 |
+| Adults with a will ("a will that describes what to do with their assets and belongings after they die") | **32%** (living will or advance directive: 31%) | Pew Research Center, 8,750 U.S. adults, Sept 2–8 2025 (E51a, E51d) | FAM-18 |
+| Federal estate-tax filing threshold | **$15,000,000** for 2026 ($13,990,000 for 2025) | IRS "Estate tax" page (E47a, E47b); reassurance line only, never computed | F18 |
+
 ## Update protocol
 
 1. Update this file FIRST when any formula, reference value, or token changes.

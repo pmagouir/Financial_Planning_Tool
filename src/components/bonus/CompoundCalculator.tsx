@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { compoundSchedule } from '../../stores/compound';
 import { FintechCard } from '../ui/FintechCard';
 import { MoneyInput } from '../ui/MoneyInput';
 import { RangeSlider } from '../ui/RangeSlider';
@@ -27,49 +28,12 @@ export function CompoundCalculator() {
   };
 
   // Calculate compound interest projection
-  const projectionData = useMemo(() => {
-    const data = [];
-    // Effective monthly rate, so a stated "7%" is a true 7% annual ((1+m)^12 = 1+rate), and
-    // contributions post at the END of each month: the same conventions as the main plan engine
-    // and the Welcome demo (canonical §3, ENG-V-24). This tab is a simplified, standalone
-    // illustration; the authoritative projection of your plan is Step 4.
-    const monthlyRate = Math.pow(1 + rate, 1 / 12) - 1;
-
-    let currentBalance = initial;
-    let totalPrincipal = initial;
-    let totalInterest = 0;
-
-    // Add starting point
-    data.push({
-      year: 0,
-      principal: initial,
-      interest: 0,
-      total: initial,
-    });
-
-    // Calculate for each year
-    for (let year = 1; year <= years; year++) {
-      // Calculate for the 12 months in this year
-      for (let month = 1; month <= 12; month++) {
-        // Grow the balance for the month, then add the end-of-month contribution.
-        const interestEarned = currentBalance * monthlyRate;
-        totalInterest += interestEarned;
-        currentBalance += interestEarned;
-
-        totalPrincipal += monthly;
-        currentBalance += monthly;
-      }
-
-      data.push({
-        year,
-        principal: totalPrincipal,
-        interest: totalInterest,
-        total: currentBalance,
-      });
-    }
-
-    return data;
-  }, [initial, monthly, rate, years]);
+  // The same engine as the plan (canonical §3): effective monthly rate, end-of-month
+  // contributions. This tab is a simplified, standalone illustration; Step 4 is your plan.
+  const projectionData = useMemo(
+    () => compoundSchedule(initial, monthly, rate, years),
+    [initial, monthly, rate, years]
+  );
 
   // Rate is stored as a decimal (0.07); the shared formatter takes a percent value.
   const ratePct = (value: number): string => formatPercent(value * 100);

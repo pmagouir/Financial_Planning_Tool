@@ -1546,3 +1546,30 @@ describe('return label: average year vs typical compound (canonical §2 note)', 
     expect(Math.abs(implied - r.typicalCompoundReturn)).toBeLessThan(0.006); // sampling error of 1,000 trials
   });
 });
+
+describe('a $0 portfolio whose income covers every year has not run out', () => {
+  it('success is 100% and no depletion year is reported', () => {
+    applyPlan({
+      currentPortfolio: 0,
+      monthlyContrib: 0,
+      retHousing: 1000, // $12k a year
+      socialSecurity: 18_000, // grows with CPI, so it always covers spending
+      pension: 0,
+      otherIncome: 0,
+    });
+    const r = results.get();
+    expect(r.requiredPortfolio).toBe(0);
+    expect(r.successProbability).toBe(1);
+    expect(r.p10DepletionYear).toBeNull();
+  });
+
+  it('a $0 portfolio that must pay withdrawals still fails', () => {
+    applyPlan({
+      currentPortfolio: 0,
+      monthlyContrib: 0,
+      retHousing: 3000,
+      socialSecurity: 0,
+    });
+    expect(results.get().successProbability).toBe(0);
+  });
+});

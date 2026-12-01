@@ -20,7 +20,7 @@ export function confidenceZone(successPct: number): ConfidenceZone {
       color: '#10b981',
       textColor: '#34d399',
       message:
-        'Above the 75–90% zone planners target — sturdy, and possibly room to enjoy a little more today.',
+        'Above the 75–90% zone planners target. Sturdy, with possibly room to enjoy a little more today.',
     };
   }
   if (successPct >= 75) {
@@ -40,15 +40,15 @@ export function confidenceZone(successPct: number): ConfidenceZone {
       color: '#f59e0b',
       textColor: '#fbbf24',
       message:
-        'Slightly below the 75–90% zone — more contributions or a later retirement would lift it.',
+        'Slightly below the 75–90% zone. More contributions or a later retirement would lift it.',
     };
   }
   return {
     tone: 'fragile',
     label: 'Needs attention',
     color: '#ef4444',
-      textColor: '#f87171',
-    message: 'Fragile — more contributions or a later retirement would help.',
+    textColor: '#f87171',
+    message: 'Fragile. More contributions or a later retirement would help.',
   };
 }
 
@@ -89,6 +89,6 @@ export function downsideStatement(
   lastYear: number
 ): string {
   return p10DepletionYear === null
-    ? `Even in a 1-in-10 rough market, your money lasts all ${retDuration} years — through ${lastYear}.`
-    : `A 1-in-10 rough market runs short around ${p10DepletionYear}; 9 in 10 futures stay funded through ${p10DepletionYear - 1}.`;
+    ? `Even in a 1-in-10 rough market, your money lasts all ${retDuration} years, through ${lastYear}.`
+    : `A 1-in-10 rough market runs short around ${p10DepletionYear}; about 9 in 10 futures stay funded through ${p10DepletionYear - 1}.`;
 }

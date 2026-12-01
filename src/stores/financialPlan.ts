@@ -14,6 +14,7 @@ import {
   SPENDING_DECLINE_PER_YEAR,
   curveRatePct,
 } from './parameters';
+import { projectAccumulation } from './compound';
 
 export type { FinancialInputs };
 
@@ -149,46 +150,8 @@ inputs.subscribe((raw) => {
   }
 });
 
-// ── Canonical projection engine (canonical §3, ratified 2026-06-06) ──────────────
-// THE single projection in the app. Every screen reads from this — no component
-// recomputes a projection (errors.md row 2).
-//
-// Month-by-month simulation at the EFFECTIVE monthly rate m = (1+annualRate)^(1/12) − 1,
-// so (1+m)^12 = 1+annualRate exactly and the displayed annual return stays honest.
-// Contributions post end-of-month, step up by contribGrowth once per year, and stop
-// after `yearsContributing` years. Returns end-of-year balances; index 0 = today,
-// length = yearsToRet + 1.
-//
-// Validated in WolframAlpha 2026-06-06: PV $100k, $1,000/mo, g 3%, r 7%, 25 yr →
-// lump $542,743.26, contributions $1,031,790.90, total $1,574,534.16 (canonical §5).
-function projectAccumulation(
-  annualRate: number, // decimal, e.g. 0.07
-  currentPortfolio: number,
-  monthlyContrib: number,
-  contribGrowth: number, // decimal, e.g. 0.03
-  yearsToRet: number,
-  yearsContributing: number
-): number[] {
-  const m = Math.pow(1 + annualRate, 1 / 12) - 1;
-  const contributingMonths = yearsContributing * 12;
-  const series: number[] = [currentPortfolio];
-  let balance = currentPortfolio;
-  let globalMonth = 0;
-
-  for (let year = 1; year <= yearsToRet; year++) {
-    for (let monthInYear = 0; monthInYear < 12; monthInYear++) {
-      globalMonth += 1;
-      balance *= 1 + m; // grow one month
-      if (globalMonth <= contributingMonths) {
-        // end-of-month contribution
-        const stepUps = Math.floor((globalMonth - 1) / 12);
-        balance += monthlyContrib * Math.pow(1 + contribGrowth, stepUps);
-      }
-    }
-    series.push(balance);
-  }
-  return series;
-}
+// The canonical projection engine (canonical §3) lives in ./compound so the bonus calculator
+// and the Welcome demo share it.
 
 // ── Monte Carlo stochastic layer (canonical §10) ────────────────────────────────
 // Seeded so identical inputs always produce identical bands and success rate
@@ -271,6 +234,7 @@ function runMonteCarlo(
   const accumByYear: number[][] = Array.from({ length: yearsToRet + 1 }, () => []);
   const retByYear: number[][] = Array.from({ length: retDuration + 1 }, () => []); // index 1..retDuration
   let successes = 0;
+  const failedInYear: number[] = Array.from({ length: retDuration + 1 }, () => 0);
   let earlyLoss = 0;
   let earlyLossSurvived = 0;
   let earlyGainSurvived = 0;
@@ -293,10 +257,15 @@ function runMonteCarlo(
     for (let y = 1; y <= retDuration; y++) {
       const growth = Math.exp(retP.nu + retP.s * normal());
       if (y <= 5) earlyGrowth *= growth;
-      rbal = rbal * growth - withdrawals[y];
-      if (rbal <= 0) {
+      // A plan fails only when a withdrawal cannot be paid. A $0 portfolio that is asked for
+      // nothing (income covers spending) has not run out (ENG-V-01 follow-up).
+      const next = rbal * growth - withdrawals[y];
+      if (next < 0) {
         rbal = 0;
+        if (survived) failedInYear[y]++;
         survived = false;
+      } else {
+        rbal = next;
       }
       retByYear[y].push(rbal);
     }
@@ -326,7 +295,18 @@ function runMonteCarlo(
   // run out by then, so "9 in 10 stay funded through {year − 1}" is exact.
   const finalAccumSorted = accumByYear[yearsToRet].slice().sort((a, b) => a - b);
   const p75AtRetirement = pct(finalAccumSorted, 0.75);
-  const p10DepletionYear = retCone.find((p) => p.p10 <= 0)?.year ?? null;
+  // First retirement year by which more than 10% of trials have run out (the same threshold as
+  // the 10th percentile reaching $0, counted from failures so a $0 plan that needs nothing is
+  // never reported as depleted).
+  let failedSoFar = 0;
+  let p10DepletionYear: number | null = null;
+  for (let y = 1; y <= retDuration; y++) {
+    failedSoFar += failedInYear[y];
+    if (failedSoFar > Math.floor(0.1 * MC_TRIALS)) {
+      p10DepletionYear = retYearAbs + y;
+      break;
+    }
+  }
 
   return {
     successProbability: successes / MC_TRIALS,

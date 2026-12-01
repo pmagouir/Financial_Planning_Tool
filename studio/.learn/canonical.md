@@ -210,7 +210,7 @@ These miss fat tails, regime changes, and serial correlation — disclose, never
 - **N = 1,000 trials** (stable percentiles). ±1.5pp is one standard error of the success rate at 50% (√(p(1−p)/N)); it is about 1.4pp at 75% and 0.9pp at 90%, and a 95% interval is roughly twice that.
 - **Accumulation:** each year grow the balance by a sampled `G`, then add that year's contributions (stepped up by `contribIncrease`, stopping at `contribStopYear`).
 - **Drawdown:** each retirement year **first** apply a sampled `G`, **then** subtract the inflation-adjusted withdrawal — in that order, so a bad early sequence permanently impairs the portfolio (**sequence-of-returns risk**).
-- **Success** = balance > 0 through the entire `retDuration`. **Success probability** = fraction of the N trials that succeed.
+- **Success** = every year's withdrawal is paid in full through the entire `retDuration` (corrected 2026-12-01: a trial fails when `balance × G − withdrawal < 0`; a $0 balance asked for $0, because income covers spending, does not fail). **Success probability** = fraction of the N trials that succeed. The p10 depletion year (§10.7) is the first year by which more than 10% of trials have failed.
 - **Percentile cone** = 10th / 50th / 90th percentile of balance across trials at each year. The median (p50) **sits below** the deterministic mean path (§3) due to lognormal skew — show both; do not reconcile them.
 
 ### 10.4 Reference values

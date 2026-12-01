@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { RangeSlider } from './ui/RangeSlider';
 import { CountUp } from './ui/CountUp';
 import { formatCurrency, formatLarge } from './results/format';
+import { compoundSchedule } from '../stores/compound';
 
 // An interactive "taste" of the tool, right on the landing page: drag the sliders and watch a
 // small monthly habit compound. It uses the same effective-monthly convention as the real
@@ -19,11 +20,10 @@ export function TryItDemo() {
   const [years, setYears] = useState(30);
 
   const { future, contributed, growth, growthPct } = useMemo(() => {
-    const m = Math.pow(1 + ANNUAL_RETURN, 1 / 12) - 1; // effective monthly rate
-    const n = years * 12;
-    const fv = monthly * ((Math.pow(1 + m, n) - 1) / m); // FV of end-of-month contributions
-    const put = monthly * n;
-    const grown = fv - put;
+    const last = compoundSchedule(0, monthly, ANNUAL_RETURN, years)[years];
+    const fv = last.total;
+    const put = last.principal;
+    const grown = last.interest;
     return {
       future: fv,
       contributed: put,
@@ -67,7 +67,7 @@ export function TryItDemo() {
         Watch a small habit compound
       </h2>
       <p className="text-center text-sm text-text-secondary mb-6">
-        Drag the sliders — the result updates live.
+        Drag the sliders and the result updates live.
       </p>
 
       {/* Sliders */}

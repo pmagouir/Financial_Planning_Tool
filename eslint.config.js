@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import prettier from 'eslint-config-prettier';
+import reactHooks from 'eslint-plugin-react-hooks';
 
 // Flat config (ESLint 10). The accessibility gate (errors.md rows 5/6) is the point:
 // eslint-plugin-jsx-a11y runs as `error` so a regression fails CI, not the eye.
@@ -14,6 +15,15 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,
+  {
+    // Hooks must run in the same order every render; a violation is a real bug, so it errors.
+    files: ['**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+    },
+  },
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {

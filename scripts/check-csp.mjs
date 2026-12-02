@@ -72,9 +72,15 @@ if (print) {
 
 const vercel = JSON.parse(readFileSync(vercelPath, 'utf8'));
 const headers = (vercel.headers ?? []).flatMap((h) => h.headers ?? []);
-const policy = headers.find((h) => h.key.toLowerCase() === 'content-security-policy-report-only')?.value;
+// The policy is enforced (2026-12-02): a missed inline-script hash now breaks the page, so this
+// check is a release gate. A leftover report-only header would hide a second, weaker policy.
+const policy = headers.find((h) => h.key.toLowerCase() === 'content-security-policy')?.value;
 if (!policy) {
-  console.error(`check-csp: no Content-Security-Policy-Report-Only header in ${vercelPath}.`);
+  console.error(`check-csp: no Content-Security-Policy header in ${vercelPath}.`);
+  process.exit(1);
+}
+if (headers.some((h) => h.key.toLowerCase() === 'content-security-policy-report-only')) {
+  console.error('check-csp: a Content-Security-Policy-Report-Only header is still present; remove it.');
   process.exit(1);
 }
 const directives = Object.fromEntries(
@@ -114,4 +120,4 @@ if (problems.length) {
   console.error('\nRun `node scripts/check-csp.mjs --print` and update script-src in vercel.json.');
   process.exit(1);
 }
-console.log('check-csp: PASS — the report-only policy allows every inline script in the build.');
+console.log('check-csp: PASS: the enforced policy allows every inline script in the build.');

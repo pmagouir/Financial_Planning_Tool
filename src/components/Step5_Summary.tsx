@@ -771,7 +771,12 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               { label: 'Yearly Cost', value: formatPercent(i.annualFee, 2) },
               {
                 label: 'Plan To',
-                value: res.retirementAge !== null ? `age ${i.planToAge}` : 'age not set',
+                value:
+                  res.retirementAge === null
+                    ? 'age not set'
+                    : res.household.active
+                      ? `age ${i.planToAge}, younger partner`
+                      : `age ${i.planToAge}`,
               },
               { label: 'Withdrawal Rate', value: formatPercent(res.withdrawalRate * 100) },
               { label: 'Inflation', value: formatPercent(i.inflation) },
@@ -779,6 +784,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               { label: 'Monthly Contrib.', value: formatCurrency(i.monthlyContrib) },
               { label: 'Current Portfolio', value: formatLarge(i.currentPortfolio) },
               { label: 'Inflation Mult.', value: `${res.inflationMult.toFixed(2)}x` },
+              { label: 'Household', value: res.household.active ? 'two people' : 'one person' },
+              {
+                label: 'First Death',
+                value: res.household.active ? String(res.household.survivorYear) : 'n/a',
+              },
             ].map((item, idx) => (
               <div
                 key={item.label}
@@ -900,6 +910,20 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               : ''}{' '}
             The offset is a simplified, retirement-year snapshot. All figures are pre-tax.
           </p>
+          {res.household.active && (
+            <p className="mt-3 text-xs text-text-secondary leading-relaxed">
+              Two lives: each Social Security benefit is counted from its own start
+              {res.household.partnerStartsLater
+                ? `, so your partner's starts in ${res.household.partnerStartYear} and is not in the ${retirementYear} column`
+                : ''}
+              .{' '}
+              {res.household.survivorAfterPlan
+                ? `A first death in ${res.household.survivorYear} comes after the plan ends, so both benefits run throughout.`
+                : res.household.survivorAtOrBeforeRetirement
+                  ? `With the first death in ${res.household.survivorYear}, at or before retirement, only the larger benefit is counted.`
+                  : `From ${res.household.survivorYear}, the year of the first death, the household keeps the larger benefit and the smaller one (${formatCurrency(res.household.incomeDropToday)} a year in today's dollars) stops. The success odds above include that drop.`}
+            </p>
+          )}
         </FintechCard>
       </Reveal>
 

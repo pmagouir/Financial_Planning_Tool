@@ -94,6 +94,23 @@ export const HORIZON = {
 } as const;
 
 /**
+ * Two-person household (canonical §14, FAM-14, FAM-15). The default survivor year is the year the
+ * older partner turns 85: an app assumption for illustration, not a life expectancy. Context from
+ * the SSA 2023 period table (research 01, F20): life expectancy at 65 is 18.1 years (men) and 20.7
+ * (women); either partner of a 65-year-old couple reaches 90 with 50.6% probability. The spousal
+ * benefit (up to 50% of the worker's full-retirement-age benefit, 32.5% if claimed at 62; SSA,
+ * research 03, F12) is noted in copy and not computed. Programs disagree on a survivor's spending
+ * (62.5% vs 80% of the couple's; research 04, F5), so spending is held constant.
+ */
+export const HOUSEHOLD = {
+  defaultSurvivorAge: 85,
+  lifeExpectancyAt65: { men: 18.1, women: 20.7 },
+  survivalTo90EitherOfCouplePct: 50.6,
+  spousalMaxPct: 50,
+  spousalAt62Pct: 32.5,
+} as const;
+
+/**
  * Retirement-spending multipliers (canonical §2 seeding, S2.6). Ratios of BLS Consumer Expenditure
  * 2022 means, ages 65–74 vs 55–64 (Table 1300). Where the app departs from the data it says why.
  */

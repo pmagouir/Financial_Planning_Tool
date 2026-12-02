@@ -84,6 +84,12 @@ export interface FinancialInputs {
   pensionCola: boolean; // pension grows with CPI in retirement
   spendingDecline: boolean; // retirement spending falls 1% a year in real terms
   socialSecurity: number;
+  // Two-person household (canonical §14): modeled only when hasPartner is on and both ages are set
+  hasPartner: boolean;
+  partnerAge: number; // 0 = not entered
+  partnerRetYear: number; // 0 = the same year as yours
+  partnerSocialSecurity: number;
+  survivorYear: number; // 0 = the year the older partner turns 85
   pension: number;
   otherIncome: number;
   currentPortfolio: number;
@@ -164,6 +170,11 @@ export const DEFAULTS: FinancialInputs = {
   pensionCola: false,
   spendingDecline: false,
   socialSecurity: 18000,
+  hasPartner: false,
+  partnerAge: 0,
+  partnerRetYear: 0,
+  partnerSocialSecurity: 0,
+  survivorYear: 0,
   pension: 0,
   otherIncome: 0,
   currentPortfolio: 0,
@@ -180,7 +191,8 @@ export const STORAGE_PREFIX = 'finplan:';
 // 2: currentAge, planToAge, annualFee, ssReduced, pensionCola, spendingDecline
 // 3: shortTermGoals, cashSavings, incomeVaries, cardDebt, cardApr (Stage 4.2)
 // 4: debts, debtExtra, debtSnowball (Stage 4.3); cardDebt and cardApr retired into the debt list
-export const SCHEMA_VERSION = 4;
+// 5: hasPartner, partnerAge, partnerRetYear, partnerSocialSecurity, survivorYear (Stage 4.4)
+export const SCHEMA_VERSION = 5;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -285,6 +297,16 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   pensionCola: BOOL,
   spendingDecline: BOOL,
   socialSecurity: money(ANNUAL_MAX),
+  hasPartner: BOOL,
+  partnerAge: { kind: 'number', range: () => [18, 100], integer: true, zeroAllowed: true },
+  partnerRetYear: {
+    kind: 'number',
+    range: (cy) => [1900, cy + 100],
+    integer: true,
+    zeroAllowed: true,
+  },
+  partnerSocialSecurity: money(ANNUAL_MAX),
+  survivorYear: { kind: 'number', range: (cy) => [cy, cy + 100], integer: true, zeroAllowed: true },
   pension: money(ANNUAL_MAX),
   otherIncome: money(ANNUAL_MAX),
   currentPortfolio: money(BALANCE_MAX),
@@ -343,7 +365,8 @@ function checkDebts(raw: unknown): CheckResult {
 
 // Strict check used by the storage load and plan import. Wrong type, non-finite, a fractional year,
 // or an out-of-range number is invalid. One correction is allowed: a retirement year that has
-// passed (a plan saved last year) moves to the current year instead of being thrown away.
+// passed (a plan saved last year) moves to the current year instead of being thrown away; so does
+// a chosen survivor year.
 export function checkValue(key: InputKey, raw: unknown, currentYear: number): CheckResult {
   const spec = SCHEMA[key];
   if (spec.kind === 'debts') return checkDebts(raw);
@@ -354,7 +377,9 @@ export function checkValue(key: InputKey, raw: unknown, currentYear: number): Ch
   if (spec.integer && !Number.isInteger(raw)) return { status: 'invalid' };
   if (spec.zeroAllowed && raw === 0) return { status: 'ok', value: 0 };
   const [lo, hi] = spec.range(currentYear);
-  if (key === 'retYear' && raw < lo && raw >= 1900) return { status: 'repaired', value: lo };
+  if ((key === 'retYear' || key === 'survivorYear') && raw < lo && raw >= 1900) {
+    return { status: 'repaired', value: lo };
+  }
   if (raw < lo || raw > hi) return { status: 'invalid' };
   return { status: 'ok', value: raw };
 }

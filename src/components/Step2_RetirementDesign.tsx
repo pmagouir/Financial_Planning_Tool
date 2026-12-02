@@ -38,18 +38,18 @@ const COPY: Record<string, { fixed: boolean; why: string }> = {
   misc: { fixed: false, why: 'Usually trends down a little' },
 };
 
-// Chart series. Today is solid blue (#3b82f6, 4.83:1 on Paper); Retirement is violet (#8b5cf6,
+// Chart series. Today is solid blue (var(--c-interactive), 4.83:1 on Paper); Retirement is violet (var(--c-violet),
 // 4.19:1, chart-only) drawn with diagonal stripes, so the two differ without hue (WCAG 1.4.1).
-const TODAY_COLOR = '#3b82f6';
-const RET_COLOR = '#8b5cf6';
+const TODAY_COLOR = 'var(--c-interactive)';
+const RET_COLOR = 'var(--c-violet)';
 const RET_PATTERN = 'step2-retirement-stripes';
 
 function changeLabel(today: number, retirement: number): { text: string; color: string } | null {
   if (today <= 0) return null;
   const p = Math.round((retirement / today) * 100);
-  if (p > 100) return { text: `+${p - 100}% vs today`, color: '#f59e0b' };
-  if (p < 100) return { text: `−${100 - p}% vs today`, color: '#10b981' };
-  return { text: 'same as today', color: '#94a3b8' };
+  if (p > 100) return { text: `+${p - 100}% vs today`, color: 'var(--c-warn)' };
+  if (p < 100) return { text: `−${100 - p}% vs today`, color: 'var(--c-money)' };
+  return { text: 'same as today', color: 'var(--c-muted)' };
 }
 
 function CategorySlider({ cat }: { cat: Breakdown }) {
@@ -146,7 +146,7 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
             for people aged 65–74 compared with 55–64 in government survey data. Move it, or type an
             amount, to match the life you want; the travel you have planned may be worth more.
           </p>
-          <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm text-text-secondary space-y-1">
+          <div className="rounded-lg border border-overlay/10 bg-overlay/5 p-4 text-sm text-text-secondary space-y-1">
             <p className="font-medium text-text-primary mb-2">Starting suggestions applied:</p>
             <p>• Healthcare: +30%, never below the Medicare Part B premium</p>
             <p>• Transportation: −30%</p>
@@ -166,7 +166,7 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
           <label className="flex min-h-6 items-start gap-3 pt-2 text-sm text-text-primary">
             <input
               type="checkbox"
-              className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--c-interactive-fill)]"
               checked={i.spendingDecline}
               onChange={(e) => inputs.setKey('spendingDecline', e.target.checked)}
             />
@@ -222,7 +222,7 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
                         patternTransform="rotate(45)"
                       >
                         <rect width="4" height="4" fill={RET_COLOR} />
-                        <rect width="1.5" height="4" fill="#101828" />
+                        <rect width="1.5" height="4" fill="var(--c-paper)" />
                       </pattern>
                     </defs>
                     <rect width="14" height="10" rx="2" fill={`url(#${RET_PATTERN}-key)`} />
@@ -254,23 +254,27 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
                         patternTransform="rotate(45)"
                       >
                         <rect width="4" height="4" fill={RET_COLOR} />
-                        <rect width="1.5" height="4" fill="#101828" />
+                        <rect width="1.5" height="4" fill="var(--c-paper)" />
                       </pattern>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" horizontal={false} />
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="var(--c-line)"
+                      horizontal={false}
+                    />
                     <XAxis
                       type="number"
                       allowDecimals={false}
                       tickCount={5}
                       tickFormatter={(v: number) => formatAxis(v)}
-                      tick={{ fill: '#94a3b8', fontSize: 11 }}
+                      tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
                       tickLine={false}
-                      axisLine={{ stroke: '#5b6b82' }}
+                      axisLine={{ stroke: 'var(--c-control)' }}
                     />
                     <YAxis
                       type="category"
                       dataKey="name"
-                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      tick={{ fill: 'var(--c-ink2)', fontSize: 11 }}
                       tickLine={false}
                       axisLine={false}
                       width={104}
@@ -278,10 +282,10 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
                     <Tooltip
                       formatter={(value, name) => [formatMonthly(Number(value)), String(name)]}
                       contentStyle={{
-                        backgroundColor: '#0a0f1e',
-                        border: '1px solid #1d2a44',
+                        backgroundColor: 'var(--c-bg)',
+                        border: '1px solid var(--c-line)',
                         borderRadius: '8px',
-                        color: '#f8fafc',
+                        color: 'var(--c-ink)',
                         fontSize: '12px',
                       }}
                     />
@@ -328,7 +332,7 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
                     </thead>
                     <tbody>
                       {chartData.map((d) => (
-                        <tr key={d.name} className="border-t border-white/5">
+                        <tr key={d.name} className="border-t border-overlay/5">
                           <th
                             scope="row"
                             className="py-1.5 pr-4 text-left font-normal text-text-primary"
@@ -349,11 +353,11 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
               </details>
 
               {/* Summary strip: spending compared to spending (investing is not part of either). */}
-              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-[10px] border border-white/10">
+              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-[10px] border border-overlay/10">
                 {summary.map((stat, idx) => (
                   <div
                     key={stat.key}
-                    className={`px-4 py-3.5 text-center bg-white/[0.02] ${idx < 2 ? 'border-b sm:border-b-0 sm:border-r border-white/10' : ''}`}
+                    className={`px-4 py-3.5 text-center bg-overlay/[0.02] ${idx < 2 ? 'border-b sm:border-b-0 sm:border-r border-overlay/10' : ''}`}
                   >
                     <dt className="text-[0.7rem] uppercase tracking-wider text-text-secondary mb-1">
                       {stat.label}
@@ -364,12 +368,12 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
                       style={{
                         color:
                           stat.key === 'retirement'
-                            ? '#a78bfa'
+                            ? 'var(--c-violet-text)'
                             : stat.key === 'change'
                               ? delta > 0
-                                ? '#f59e0b'
-                                : '#10b981'
-                              : '#60a5fa',
+                                ? 'var(--c-warn)'
+                                : 'var(--c-money)'
+                              : 'var(--c-interactive-text)',
                       }}
                     >
                       {stat.value}
@@ -379,7 +383,7 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
               </dl>
             </>
           ) : (
-            <p className="mt-3 flex h-[120px] items-center justify-center rounded-lg border border-dashed border-white/10 text-sm text-text-secondary">
+            <p className="mt-3 flex h-[120px] items-center justify-center rounded-lg border border-dashed border-overlay/10 text-sm text-text-secondary">
               Enter your spending in Step 1 to see a live comparison here.
             </p>
           )}

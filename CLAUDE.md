@@ -133,17 +133,22 @@ Claude automatically adopts the right expert perspective based on the task. Thes
 - Responsive design (375px mobile minimum, 1280px desktop)
 - All copy: labels, tooltips, helper text, microcopy, empty states
 
-**Design System (Aesthetic 2.0, ratified 2026-06-12):**
+**Design System (Aesthetic 3.0 "Paper and forest", ratified 2026-12-02; app name: Enough Plan):**
+Every color is a `--c-*` token in `src/styles/global.css`: light is the default (`:root`), dark keeps the
+Aesthetic 2.0 palette under `:root[data-theme='dark']` (sidebar toggle). Never hard-code a hex in a
+component; `src/design-system.test.ts` recomputes contrast for every pair in both themes.
 ```
-Background default:  #0a0f1e  (Ink — main bg, owned blue-black)
-Background paper:    #101828  (Paper — cards)
-Background subtle:   #1d2a44  (Subtle — borders, inputs)
-Accent primary:      #3b82f6  (Blue — INTERACTIVE only: CTAs, tabs, links)
-Accent success:      #10b981  (Emerald — SIGNATURE accent: money, positive, on track)
-Accent warning:      #f59e0b  (Amber — semantic only: approaching limits)
-Accent danger:       #ef4444  (Red — semantic only: over budget, shortfall)
-Chart retirement:    #8b5cf6  (Violet — chart-only retirement series, Wave 3)
-Numerals:            Geist Mono (tabular) — every financial figure; Inter for UI text
+                     Light (default)  Dark
+Page (--c-bg):       #faf7f0          #0a0f1e
+Cards (--c-paper):   #ffffff          #101828
+Hairline (--c-line): #e6e0d4          #1d2a44
+Text (--c-ink):      #1f2a24          #f8fafc
+Interactive:         #1f5f7a teal     #3b82f6 blue  (CTAs, tabs, links, sliders ONLY)
+Money (--c-money):   #256b42 forest   #10b981       (signature: money, positive, on track)
+Warning:             #8a5a0b ochre    #f59e0b       (semantic only)
+Danger:              #a33a2a brick    #ef4444       (semantic only: shortfall)
+Retirement series:   #5e3f99          #8b5cf6       (chart violet)
+Type: Source Serif 4 (wordmark, h1/h2) · Inter (UI) · Geist Mono tabular (every financial figure)
 ```
 Aesthetic register: flat solid surfaces, hairline borders, no glow/glass/orbs/text-shadow,
 color encodes meaning (never sequence), charts tween ~400ms ease-out on input change.

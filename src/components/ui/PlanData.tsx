@@ -115,7 +115,7 @@ export function usePlanData(): PlanDataControls {
     <div
       className={
         notice
-          ? 'mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-white/10 bg-background-paper px-4 py-3 text-sm text-text-primary'
+          ? 'mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-overlay/10 bg-background-paper px-4 py-3 text-sm text-text-primary'
           : undefined
       }
     >
@@ -155,7 +155,7 @@ export function usePlanData(): PlanDataControls {
 /** The three plan-data actions as a plain button list (desktop sidebar footer). */
 export function PlanDataList({ controls }: { controls: PlanDataControls }) {
   const item =
-    'w-full text-left rounded-md px-3 py-2 text-sm text-text-secondary hover:bg-white/5 hover:text-text-primary transition-colors';
+    'w-full text-left rounded-md px-3 py-2 text-sm text-text-secondary hover:bg-overlay/5 hover:text-text-primary transition-colors';
   return (
     <div>
       <p className="px-3 pb-2 text-xs font-medium uppercase tracking-widest text-text-secondary">

@@ -1,50 +1,106 @@
 @import 'tailwindcss';
 
-/* ── Design tokens (canonical §6) ──────────────────────────────────────────
-   Tailwind v4 derives the theme from this @theme block, not tailwind.config.mjs
-   (the JS config is not loaded by @tailwindcss/vite). This merges with — does
-   not replace — the default palette, so slate-*, white, blue-* still resolve.
-   Every value traces to studio/.learn/canonical.md §6. */
+/* ── Design tokens (canonical §6, Aesthetic 3.0 "Paper and forest", ratified 2026-12-02) ───────
+   Every color in the app is one of these --c-* tokens, so the whole theme flips by redefining
+   them. Light ("Paper and forest") is the default; dark keeps the Aesthetic 2.0 ink palette and
+   is opted into with data-theme="dark" on <html> (the theme toggle). Contrast for every text and
+   control pair, in both modes, is recomputed from these blocks by src/design-system.test.ts.
+   Color encodes meaning, never sequence: money/positive = green, interactive = teal (light) or
+   blue (dark), warning = ochre, shortfall = brick red, retirement series = violet. */
+:root {
+  color-scheme: light;
+  --c-bg: #faf7f0; /* Paper: page */
+  --c-paper: #ffffff; /* cards */
+  --c-subtle: #f2ede3; /* quiet fills */
+  --c-line: #e6e0d4; /* hairlines, gridlines */
+  --c-field: #ffffff; /* input fill */
+  --c-ink: #1f2a24; /* body and headings: 14.84:1 on paper */
+  --c-ink2: #3a453f; /* strong secondary: 9.99:1 */
+  --c-muted: #5a635d; /* secondary text: 6.22:1 paper, 5.33:1 subtle */
+  --c-control: #8c8577; /* input border, slider track: 3.66:1 paper (WCAG 1.4.11) */
+  --c-interactive: #1f5f7a; /* deep teal: links, tabs, slider, focus: 7.06:1 */
+  --c-interactive-fill: #1f5f7a; /* filled buttons: white text 7.06:1 */
+  --c-interactive-hover: #174a5f; /* white text 9.63:1 */
+  --c-interactive-text: #1f5f7a; /* teal as text: 5.97:1 on its tint */
+  --c-interactive-tint: #e3eef2; /* active tab fill */
+  --c-money: #256b42; /* forest: money, positive, on track: 6.44:1 */
+  --c-money-text: #256b42;
+  --c-warn: #8a5a0b; /* ochre: approaching a limit: 5.92:1 */
+  --c-warn-text: #8a5a0b;
+  --c-danger: #a33a2a; /* brick: shortfall, over budget: 6.57:1 */
+  --c-danger-text: #a33a2a;
+  --c-violet: #5e3f99; /* retirement series: 7.93:1 */
+  --c-violet-text: #5e3f99;
+  --c-overlay: #1f2a24; /* hairline and hover washes (used at 2–12%) */
+  --c-shadow: rgb(31 42 36 / 0.12);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bg: #0a0f1e;
+  --c-paper: #101828;
+  --c-subtle: #1b2436;
+  --c-line: #1d2a44;
+  --c-field: #1b2436;
+  --c-ink: #f8fafc;
+  --c-ink2: #cbd5e1;
+  --c-muted: #94a3b8;
+  --c-control: #63748b; /* 3.26:1 on the field fill (was #5b6b82, 2.86:1) */
+  --c-interactive: #3b82f6;
+  --c-interactive-fill: #2563eb;
+  --c-interactive-hover: #1d4ed8;
+  --c-interactive-text: #60a5fa;
+  --c-interactive-tint: #15284c;
+  --c-money: #10b981;
+  --c-money-text: #34d399;
+  --c-warn: #f59e0b;
+  --c-warn-text: #fbbf24;
+  --c-danger: #ef4444;
+  --c-danger-text: #f87171;
+  --c-violet: #8b5cf6;
+  --c-violet-text: #a78bfa;
+  --c-overlay: #ffffff;
+  --c-shadow: rgb(0 0 0 / 0.5);
+}
+
+/* Tailwind v4 reads utilities from @theme; each points at a --c-* token so classes flip too. */
 @theme {
-  /* Backgrounds — Aesthetic 2.0 (ratified 2026-06-12): owned blue-black ink, one step deeper
-     than the stock slate scale it replaces. Same hue family, so the AA-checked text colors
-     below only gain contrast. */
-  --color-background: #0a0f1e; /* Ink — main background */
-  --color-background-paper: #101828; /* Paper — cards */
-  --color-background-subtle: #1d2a44; /* Subtle — borders, input backgrounds */
-  /* Text */
-  --color-text-primary: #f8fafc; /* Slate 50 — body and headings */
-  --color-text-secondary: #94a3b8; /* Slate 400 — secondary text (smallest AA-safe body) */
-  --color-text-muted: #64748b; /* Slate 500 — large/decorative text ONLY (see §7) */
-  /* Accents — hierarchy (Aesthetic 2.0): emerald is the signature/brand accent (money, status),
-     blue is interactive chrome (tabs, buttons, links), amber/red are semantic-only. Violet
-     #8b5cf6 stays the chart-only retirement-series accent (§6, Wave 3). */
-  --color-accent-primary: #3b82f6; /* Electric blue — interactive: CTAs, tabs, links */
-  --color-accent-success: #10b981; /* Emerald — signature: money, positive, on track */
-  --color-accent-warning: #f59e0b; /* Amber — approaching limits */
-  --color-accent-danger: #ef4444; /* Red — over budget, shortfall */
-  /* Contrast-corrected companions (gap-closure Stage 2 item 9, audit A1–A5). Ratios computed with
-     WCAG 2.x relative luminance against the composited surface; the design-system test recomputes
-     them from this block. Same blue/slate/violet families, so Aesthetic 2.0 holds. */
-  --color-accent-primary-strong: #2563eb; /* Filled-button fill: white text 5.17:1 (was #3b82f6, 3.68:1) */
-  --color-accent-primary-hover: #1d4ed8; /* Filled-button hover, one step darker: white text 6.70:1 */
-  --color-accent-primary-text: #60a5fa; /* Blue as text on blue tints: active tab 5.74:1 on its #15284c tab fill */
-  --color-border-control: #5b6b82; /* Input border + slider unfilled track: 3.27:1 on Paper, 3.52:1 on Ink */
-  --color-accent-retirement-text: #a78bfa; /* Violet as text: 6.52:1 on Paper (#8b5cf6 is 4.19:1, chart-only) */
-  /* Type & elevation */
+  --color-background: var(--c-bg);
+  --color-background-paper: var(--c-paper);
+  --color-background-subtle: var(--c-line);
+  --color-text-primary: var(--c-ink);
+  --color-text-strong: var(--c-ink2);
+  --color-text-secondary: var(--c-muted);
+  --color-text-muted: var(--c-muted);
+  --color-overlay: var(--c-overlay);
+  --color-accent-primary: var(--c-interactive);
+  --color-accent-success: var(--c-money);
+  --color-accent-warning: var(--c-warn);
+  --color-accent-danger: var(--c-danger);
+  --color-accent-primary-strong: var(--c-interactive-fill);
+  --color-accent-primary-hover: var(--c-interactive-hover);
+  --color-accent-primary-text: var(--c-interactive-text);
+  --color-border-control: var(--c-control);
+  --color-accent-retirement-text: var(--c-violet-text);
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; /* wordmark and headings */
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; /* every financial figure */
-  --shadow-card: 0 8px 32px 0 rgb(0 0 0 / 0.3);
+  --shadow-card: 0 1px 3px 0 var(--c-shadow);
 }
 
 @layer base {
   body {
-    background-color: #0a0f1e;
-    color: #f8fafc;
+    background-color: var(--c-bg);
+    color: var(--c-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* One faint signature-accent wash at the top — flatter than the old two-corner mesh */
-    background-image: radial-gradient(at 50% 0%, rgba(16, 185, 129, 0.04) 0px, transparent 55%);
+  }
+
+  /* Aesthetic 3.0: the wordmark and the page and section headings set in the serif. */
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
   }
 
   /* Financial figures are always tabular so columns and counters never shimmy. */
@@ -53,11 +109,11 @@
   }
 
   /* Unified keyboard focus ring (WCAG 2.4.11) — one accent indicator across every button, link,
-     tab, and menu item, so focus reads as "designed by one hand." #3b82f6 on #0f172a is 4.85:1
+     tab, and menu item, so focus reads as "designed by one hand." var(--c-interactive) on var(--c-subtle) is 4.85:1
      (canonical §7) > the 3:1 floor for non-text indicators. Form fields are excluded: they keep
      their own border-based focus affordance (.fintech-input / RangeSlider ring) — no double-ring. */
   :focus-visible {
-    outline: 2px solid #3b82f6;
+    outline: 2px solid var(--c-interactive);
     outline-offset: 2px;
   }
   input:focus-visible,
@@ -71,44 +127,44 @@
   /* Card — Aesthetic 2.0: flat solid paper with a hairline border. The 2021 glass-blur,
      hover lift, and glow are retired; hover is a quiet border brighten only. */
   .fintech-card {
-    background-color: #101828;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: var(--c-paper);
+    border: 1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent);
     border-radius: 0.75rem;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 2px 0 var(--c-shadow);
     transition: border-color 0.2s;
   }
   .fintech-card:hover {
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: color-mix(in srgb, var(--c-overlay) 12%, transparent);
   }
 
   /* The "Terminal" Input Style */
-  /* Border #5b6b82 = --color-border-control (3.27:1 on Paper, WCAG 1.4.11; the old white/10%
-     hairline was 1.32:1). Placeholder #94a3b8 is 6.06:1 on the composited field fill #1b2436. */
+  /* Border var(--c-control) = --color-border-control (3.27:1 on Paper, WCAG 1.4.11; the old white/10%
+     hairline was 1.32:1). Placeholder var(--c-muted) is 6.06:1 on the composited field fill var(--c-subtle). */
   .fintech-input {
-    background-color: rgba(51, 65, 85, 0.3);
-    border: 1px solid #5b6b82;
+    background-color: var(--c-field);
+    border: 1px solid var(--c-control);
     border-radius: 0.5rem;
     padding: 0.5rem 1rem;
-    color: #f8fafc;
+    color: var(--c-ink);
     transition: all 0.2s;
     outline: none;
   }
   .fintech-input::placeholder {
-    color: #94a3b8;
+    color: var(--c-muted);
   }
   .fintech-input[aria-invalid='true'] {
-    border-color: #f87171; /* 6.42:1 on Paper */
+    border-color: var(--c-danger-text); /* 6.42:1 on Paper */
   }
   .fintech-input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
-    background-color: rgba(51, 65, 85, 0.5);
+    border-color: var(--c-interactive);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-interactive) 50%, transparent);
+    background-color: var(--c-field);
   }
 
-  /* Button — solid interactive blue, no halo (Aesthetic 2.0). #2563eb carries white text at
-     5.17:1; hover darkens to #1d4ed8 (6.70:1). */
+  /* Button — solid interactive blue, no halo (Aesthetic 2.0). var(--c-interactive-fill) carries white text at
+     5.17:1; hover darkens to var(--c-interactive-hover) (6.70:1). */
   .fintech-btn {
-    background-color: #2563eb;
+    background-color: var(--c-interactive-fill);
     color: white;
     font-weight: 600;
     border-radius: 0.5rem;
@@ -116,7 +172,7 @@
     transition: background-color 0.2s;
   }
   .fintech-btn:hover {
-    background-color: #1d4ed8;
+    background-color: var(--c-interactive-hover);
   }
   .fintech-btn:active {
     transform: scale(0.97);
@@ -125,7 +181,7 @@
 
 /* Range slider (audit A6, S6.2, S7.2). The input box is 24px tall so the pointer target meets
    WCAG 2.5.8; the visible track stays a 6px hairline-weight bar drawn inside it. Unfilled track
-   #5b6b82 is 3.27:1 on Paper; the fill and the 20px thumb are #3b82f6 at 4.83:1 on Paper (WCAG
+   var(--c-control) is 3.27:1 on Paper; the fill and the 20px thumb are var(--c-interactive) at 4.83:1 on Paper (WCAG
    1.4.11). --fill is set inline by RangeSlider to the thumb position. */
 @layer components {
   .range-slider {
@@ -143,10 +199,10 @@
     border-radius: 9999px;
     background: linear-gradient(
       to right,
-      #3b82f6 0%,
-      #3b82f6 var(--fill, 0%),
-      #5b6b82 var(--fill, 0%),
-      #5b6b82 100%
+      var(--c-interactive) 0%,
+      var(--c-interactive) var(--fill, 0%),
+      var(--c-control) var(--fill, 0%),
+      var(--c-control) 100%
     );
   }
   .range-slider::-webkit-slider-thumb {
@@ -157,43 +213,43 @@
     margin-top: -7px;
     border-radius: 9999px;
     border: 0;
-    background: #3b82f6;
+    background: var(--c-interactive);
     transition: background-color 0.15s;
   }
   .range-slider::-moz-range-track {
     height: 6px;
     border-radius: 9999px;
-    background: #5b6b82;
+    background: var(--c-control);
   }
   .range-slider::-moz-range-progress {
     height: 6px;
     border-radius: 9999px;
-    background: #3b82f6;
+    background: var(--c-interactive);
   }
   .range-slider::-moz-range-thumb {
     width: 20px;
     height: 20px;
     border-radius: 9999px;
     border: 0;
-    background: #3b82f6;
+    background: var(--c-interactive);
     transition: background-color 0.15s;
   }
   .range-slider:hover::-webkit-slider-thumb {
-    background: #60a5fa;
+    background: var(--c-interactive-text);
   }
   .range-slider:hover::-moz-range-thumb {
-    background: #60a5fa;
+    background: var(--c-interactive-text);
   }
   /* Keyboard focus: a ring on the thumb (the global input outline is suppressed for fields). */
   .range-slider:focus-visible::-webkit-slider-thumb {
     box-shadow:
-      0 0 0 2px #0a0f1e,
-      0 0 0 4px #60a5fa;
+      0 0 0 2px var(--c-bg),
+      0 0 0 4px var(--c-interactive-text);
   }
   .range-slider:focus-visible::-moz-range-thumb {
     box-shadow:
-      0 0 0 2px #0a0f1e,
-      0 0 0 4px #60a5fa;
+      0 0 0 2px var(--c-bg),
+      0 0 0 4px var(--c-interactive-text);
   }
 }
 
@@ -251,7 +307,7 @@
   [class*='shadow'],
   [class*='border'] {
     box-shadow: none !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid var(--c-ink2) !important;
   }
 
   /* Ensure charts are visible */

@@ -65,17 +65,17 @@ function TimelineTooltip({ active, label, payload, retYear }: TimelineTooltipPro
   return (
     <div
       style={{
-        backgroundColor: '#0a0f1e',
-        border: '1px solid #1d2a44',
+        backgroundColor: 'var(--c-bg)',
+        border: '1px solid var(--c-line)',
         borderRadius: '10px',
         padding: '12px 14px',
         minWidth: '210px',
-        boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
+        boxShadow: '0 4px 24px var(--c-shadow)',
       }}
     >
       <div
         style={{
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           fontSize: '11px',
           letterSpacing: '0.07em',
           textTransform: 'uppercase',
@@ -86,7 +86,7 @@ function TimelineTooltip({ active, label, payload, retYear }: TimelineTooltipPro
       </div>
       <div
         style={{
-          color: '#f8fafc',
+          color: 'var(--c-ink)',
           fontSize: '17px',
           fontWeight: 600,
           fontFamily: 'var(--font-mono)',
@@ -94,18 +94,18 @@ function TimelineTooltip({ active, label, payload, retYear }: TimelineTooltipPro
       >
         {formatCurrency(d.p50)}
       </div>
-      <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '8px' }}>
+      <div style={{ fontSize: '11px', color: 'var(--c-muted)', marginBottom: '8px' }}>
         median · today&apos;s dollars
       </div>
       <div
         style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', fontSize: '12px' }}
       >
-        <span style={{ color: '#94a3b8' }}>likely range</span>
-        <span style={{ fontFamily: 'var(--font-mono)', color: '#cbd5e1' }}>
+        <span style={{ color: 'var(--c-muted)' }}>likely range</span>
+        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--c-ink2)' }}>
           {formatCurrency(d.p10)} – {formatCurrency(d.p90)}
         </span>
       </div>
-      <div style={{ marginTop: '6px', fontSize: '11px', color: '#94a3b8' }}>
+      <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--c-muted)' }}>
         ≈ {formatCurrency(d.p50Nominal)} in {d.year} dollars
       </div>
     </div>
@@ -179,14 +179,17 @@ export function LifetimeTimeline({
           flexWrap: 'wrap',
         }}
       >
-        <h3 id={titleId} style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 400 }}>
+        <h3 id={titleId} style={{ fontSize: '0.82rem', color: 'var(--c-muted)', fontWeight: 400 }}>
           Your money over a lifetime, in today&apos;s dollars
         </h3>
-        <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+        <span style={{ fontSize: '0.72rem', color: 'var(--c-muted)' }}>
           shaded band = likely range (10th–90th pct)
         </span>
       </div>
-      <p id={findingId} style={{ fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '10px' }}>
+      <p
+        id={findingId}
+        style={{ fontSize: '0.85rem', color: 'var(--c-ink2)', marginBottom: '10px' }}
+      >
         {finding}
       </p>
       <div style={{ height: '300px' }}>
@@ -194,27 +197,27 @@ export function LifetimeTimeline({
           <ComposedChart data={data} margin={{ top: 10, right: 78, left: 6, bottom: 6 }}>
             <defs>
               <linearGradient id="ltBand" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#10b981" stopOpacity={0.22} />
-                <stop offset="100%" stopColor="#10b981" stopOpacity={0.06} />
+                <stop offset="0%" stopColor="var(--c-money)" stopOpacity={0.22} />
+                <stop offset="100%" stopColor="var(--c-money)" stopOpacity={0.06} />
               </linearGradient>
             </defs>
 
-            <CartesianGrid strokeDasharray="3 3" stroke="#101828" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--c-paper)" vertical={false} />
 
             <XAxis
               dataKey="year"
               type="number"
               domain={['dataMin', 'dataMax']}
               allowDuplicatedCategory={false}
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
               tickLine={false}
-              axisLine={{ stroke: '#1d2a44' }}
+              axisLine={{ stroke: 'var(--c-line)' }}
             />
             <YAxis
               domain={[0, yMax]}
               allowDataOverflow
               tickFormatter={formatAxis}
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
               tickLine={false}
               axisLine={false}
               width={64}
@@ -249,13 +252,13 @@ export function LifetimeTimeline({
             {retYear > currentYear && (
               <ReferenceLine
                 x={retYear}
-                stroke="#94a3b8"
+                stroke="var(--c-muted)"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
                 label={{
                   value: `retire ${retYear}`,
                   position: 'insideTopRight',
-                  fill: '#94a3b8',
+                  fill: 'var(--c-muted)',
                   fontSize: 11,
                 }}
               />
@@ -263,10 +266,15 @@ export function LifetimeTimeline({
             {targetToday > 0 && (
               <ReferenceLine
                 y={targetToday}
-                stroke="#f87171"
+                stroke="var(--c-danger-text)"
                 strokeDasharray="6 4"
                 strokeWidth={1.5}
-                label={{ value: 'your number', position: 'right', fill: '#f87171', fontSize: 11 }}
+                label={{
+                  value: 'your number',
+                  position: 'right',
+                  fill: 'var(--c-danger-text)',
+                  fontSize: 11,
+                }}
               />
             )}
 
@@ -274,7 +282,7 @@ export function LifetimeTimeline({
             <Line
               type="monotone"
               dataKey="p10"
-              stroke="#94a3b8"
+              stroke="var(--c-muted)"
               strokeWidth={1.5}
               strokeDasharray="5 4"
               dot={false}
@@ -286,7 +294,7 @@ export function LifetimeTimeline({
             <Line
               type="monotone"
               dataKey="p50"
-              stroke="#10b981"
+              stroke="var(--c-money)"
               strokeWidth={2.5}
               dot={false}
               isAnimationActive={tween && !reduceMotion}

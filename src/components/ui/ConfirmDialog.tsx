@@ -69,7 +69,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={bodyId}
-        className="relative w-full max-w-md rounded-xl border border-white/10 bg-background-paper p-6 shadow-card"
+        className="relative w-full max-w-md rounded-xl border border-overlay/10 bg-background-paper p-6 shadow-card"
       >
         <h2 id={titleId} className="text-lg font-semibold text-text-primary">
           {title}

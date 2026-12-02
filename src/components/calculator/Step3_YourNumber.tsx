@@ -70,10 +70,10 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               Your number isn&apos;t ready yet
             </h2>
             <p className="text-base text-text-secondary">
-              Map your spending in <span className="font-semibold text-white">Step 1</span>, then
-              design your retirement lifestyle in{' '}
-              <span className="font-semibold text-white">Step 2</span>. Your retirement number — the
-              portfolio you&apos;ll need — appears here automatically.
+              Map your spending in <span className="font-semibold text-text-primary">Step 1</span>,
+              then design your retirement lifestyle in{' '}
+              <span className="font-semibold text-text-primary">Step 2</span>. Your retirement
+              number — the portfolio you&apos;ll need — appears here automatically.
             </p>
             {onEditPlan && (
               <Button onClick={onEditPlan} className="group">
@@ -100,8 +100,8 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               overflow: 'hidden',
               padding: 'clamp(40px, 8vw, 64px) clamp(20px, 5vw, 40px) clamp(36px, 7vw, 56px)',
               textAlign: 'center',
-              border: '1px solid rgba(255,255,255,0.08)',
-              background: 'rgba(255,255,255,0.02)',
+              border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
+              background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
             }}
           >
             {/* Label */}
@@ -110,11 +110,11 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 display: 'inline-block',
                 padding: '4px 14px',
                 borderRadius: '999px',
-                border: '1px solid rgba(16,185,129,0.35)',
-                background: 'rgba(16,185,129,0.08)',
+                border: '1px solid color-mix(in srgb, var(--c-money) 35%, transparent)',
+                background: 'color-mix(in srgb, var(--c-money) 8%, transparent)',
                 fontSize: '0.7rem',
                 letterSpacing: '0.1em',
-                color: '#6ee7b7',
+                color: 'var(--c-money-text)',
                 fontWeight: 600,
                 textTransform: 'uppercase',
                 marginBottom: '28px',
@@ -134,7 +134,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 fontWeight: 600,
                 letterSpacing: '-0.03em',
                 lineHeight: 1,
-                color: '#10b981',
+                color: 'var(--c-money)',
                 marginBottom: '16px',
               }}
             >
@@ -146,7 +146,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               style={{
                 position: 'relative',
                 fontSize: '0.95rem',
-                color: '#94a3b8',
+                color: 'var(--c-muted)',
                 marginBottom: '6px',
               }}
             >
@@ -156,7 +156,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               style={{
                 position: 'relative',
                 fontSize: '0.8rem',
-                color: '#94a3b8',
+                color: 'var(--c-muted)',
                 marginBottom: res.requiredPortfolio === 0 ? '16px' : '32px',
                 fontVariantNumeric: 'tabular-nums',
               }}
@@ -176,13 +176,13 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                   padding: '12px 16px',
                   borderRadius: '10px',
                   textAlign: 'left',
-                  color: res.incomeCoversOnlyEarlyYears ? '#fbbf24' : '#cbd5e1',
+                  color: res.incomeCoversOnlyEarlyYears ? 'var(--c-warn-text)' : 'var(--c-ink2)',
                   background: res.incomeCoversOnlyEarlyYears
-                    ? 'rgba(245,158,11,0.08)'
-                    : 'rgba(255,255,255,0.03)',
+                    ? 'color-mix(in srgb, var(--c-warn) 8%, transparent)'
+                    : 'color-mix(in srgb, var(--c-overlay) 3%, transparent)',
                   border: res.incomeCoversOnlyEarlyYears
-                    ? '1px solid rgba(245,158,11,0.3)'
-                    : '1px solid rgba(255,255,255,0.08)',
+                    ? '1px solid color-mix(in srgb, var(--c-warn) 30%, transparent)'
+                    : '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
                 }}
               >
                 {res.incomeCoversOnlyEarlyYears ? (
@@ -214,10 +214,10 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             <style>{`
               .ret-number-trio { display: flex; flex-direction: column; width: 100%; max-width: 360px; margin-left: auto; margin-right: auto; }
               .ret-number-trio > div { min-width: 0 !important; border-right: none !important; }
-              .ret-number-trio > div + div { border-top: 1px solid rgba(255,255,255,0.08); }
+              .ret-number-trio > div + div { border-top: 1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent); }
               @media (min-width: 860px) {
                 .ret-number-trio { display: inline-flex; flex-direction: row; width: auto; max-width: none; }
-                .ret-number-trio > div { border-right: 1px solid rgba(255,255,255,0.08) !important; }
+                .ret-number-trio > div { border-right: 1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent) !important; }
                 .ret-number-trio > div:last-child { border-right: none !important; }
                 .ret-number-trio > div + div { border-top: none; }
               }
@@ -228,7 +228,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 position: 'relative',
                 gap: '0',
                 borderRadius: '12px',
-                border: '1px solid rgba(255,255,255,0.08)',
+                border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
                 overflow: 'hidden',
               }}
             >
@@ -242,8 +242,11 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                   style={{
                     padding: '14px 24px',
                     textAlign: 'center',
-                    borderRight: idx < 2 ? '1px solid rgba(255,255,255,0.08)' : 'none',
-                    background: 'rgba(255,255,255,0.03)',
+                    borderRight:
+                      idx < 2
+                        ? '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)'
+                        : 'none',
+                    background: 'color-mix(in srgb, var(--c-overlay) 3%, transparent)',
                     minWidth: '140px',
                   }}
                 >
@@ -251,7 +254,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                     style={{
                       fontSize: '1.15rem',
                       fontWeight: 700,
-                      color: '#f8fafc',
+                      color: 'var(--c-ink)',
                       letterSpacing: '-0.02em',
                       fontVariantNumeric: 'tabular-nums',
                     }}
@@ -261,7 +264,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                   <div
                     style={{
                       fontSize: '0.68rem',
-                      color: '#94a3b8',
+                      color: 'var(--c-muted)',
                       marginTop: '3px',
                       letterSpacing: '0.04em',
                       textTransform: 'uppercase',
@@ -296,19 +299,19 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               <div
                 className="mt-4 rounded-lg px-4 py-3"
                 style={{
-                  background: 'rgba(16,185,129,0.07)',
-                  border: '1px solid rgba(16,185,129,0.2)',
+                  background: 'color-mix(in srgb, var(--c-money) 7%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--c-money) 20%, transparent)',
                 }}
               >
                 <div
                   className="text-xs uppercase tracking-widest mb-1.5"
-                  style={{ color: '#6ee7b7' }}
+                  style={{ color: 'var(--c-money-text)' }}
                 >
                   Starting small still compounds
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: '#94a3b8' }}>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--c-muted)' }}>
                   $100 a month, started now, grows to about{' '}
-                  <span className="font-mono font-bold" style={{ color: '#34d399' }}>
+                  <span className="font-mono font-bold" style={{ color: 'var(--c-money-text)' }}>
                     {formatLarge(starterToday)}
                   </span>{' '}
                   in today&apos;s dollars by {i.retYear} (about{' '}
@@ -356,8 +359,8 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
           {/* ── How We Got Here — Math Chain ──────────────────────────────────── */}
           <div>
             <div className="text-center mb-4">
-              <h2 className="text-xl font-semibold text-white">How we calculated this</h2>
-              <p style={{ fontSize: '0.875rem', color: '#94a3b8' }}>
+              <h2 className="text-xl font-semibold text-text-primary">How we calculated this</h2>
+              <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)' }}>
                 Every number is traceable. Here is the chain, rounded to whole dollars.
               </p>
             </div>
@@ -418,7 +421,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                         top: '52px',
                         bottom: '-1px',
                         width: '2px',
-                        background: 'rgba(255,255,255,0.06)',
+                        background: 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
                         zIndex: 0,
                       }}
                     />
@@ -431,16 +434,23 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                       alignItems: 'flex-start',
                       gap: '16px',
                       padding: '20px 24px',
-                      background: row.isResult ? 'rgba(16,185,129,0.06)' : 'rgba(255,255,255,0.02)',
+                      background: row.isResult
+                        ? 'color-mix(in srgb, var(--c-money) 6%, transparent)'
+                        : 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
                       border: '1px solid',
-                      borderColor: row.isResult ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.06)',
+                      borderColor: row.isResult
+                        ? 'color-mix(in srgb, var(--c-money) 20%, transparent)'
+                        : 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
                       borderRadius:
                         idx === 0
                           ? '12px 12px 0 0'
                           : idx === arr.length - 1
                             ? '0 0 12px 12px'
                             : '0',
-                      borderTop: idx > 0 ? '1px solid rgba(255,255,255,0.04)' : undefined,
+                      borderTop:
+                        idx > 0
+                          ? '1px solid color-mix(in srgb, var(--c-overlay) 4%, transparent)'
+                          : undefined,
                     }}
                   >
                     {/* Step bubble — neutral; only the result row carries the accent (Aesthetic 2.0) */}
@@ -451,17 +461,17 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                         height: '32px',
                         borderRadius: '50%',
                         background: row.isResult
-                          ? 'rgba(16,185,129,0.1)'
-                          : 'rgba(255,255,255,0.04)',
+                          ? 'color-mix(in srgb, var(--c-money) 10%, transparent)'
+                          : 'color-mix(in srgb, var(--c-overlay) 4%, transparent)',
                         border: row.isResult
-                          ? '1px solid rgba(16,185,129,0.4)'
-                          : '1px solid rgba(255,255,255,0.12)',
+                          ? '1px solid color-mix(in srgb, var(--c-money) 40%, transparent)'
+                          : '1px solid color-mix(in srgb, var(--c-overlay) 12%, transparent)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontSize: '0.6rem',
                         fontWeight: 600,
-                        color: row.isResult ? '#10b981' : '#94a3b8',
+                        color: row.isResult ? 'var(--c-money)' : 'var(--c-muted)',
                         letterSpacing: '0.05em',
                         fontFamily: 'var(--font-mono)',
                         marginTop: '1px',
@@ -475,7 +485,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                       <div
                         style={{
                           fontSize: '0.875rem',
-                          color: '#cbd5e1',
+                          color: 'var(--c-ink2)',
                           lineHeight: 1.4,
                         }}
                       >
@@ -485,7 +495,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                         <div
                           style={{
                             fontSize: '0.72rem',
-                            color: '#94a3b8',
+                            color: 'var(--c-muted)',
                             marginTop: '4px',
                             fontStyle: 'italic',
                           }}
@@ -501,7 +511,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                         flexShrink: 0,
                         fontSize: row.isResult ? '1.4rem' : '1rem',
                         fontWeight: row.isResult ? 600 : 500,
-                        color: row.isResult ? '#10b981' : '#f8fafc',
+                        color: row.isResult ? 'var(--c-money)' : 'var(--c-ink)',
                         fontFamily: 'var(--font-mono)',
                         fontVariantNumeric: 'tabular-nums',
                         letterSpacing: row.isResult ? '-0.02em' : '0',
@@ -520,7 +530,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               style={{ fontVariantNumeric: 'tabular-nums' }}
             >
               In today&apos;s buying power, that {i.retYear} target equals{' '}
-              <span className="font-mono font-semibold" style={{ color: '#10b981' }}>
+              <span className="font-mono font-semibold" style={{ color: 'var(--c-money)' }}>
                 {formatLarge(requiredToday)}
               </span>{' '}
               — the headline figure above.
@@ -582,7 +592,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 <label className="flex min-h-6 items-start gap-3 text-sm text-text-primary">
                   <input
                     type="checkbox"
-                    className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--c-interactive-fill)]"
                     checked={i.ssReduced}
                     onChange={(e) => inputs.setKey('ssReduced', e.target.checked)}
                   />
@@ -610,7 +620,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 <label className="flex min-h-6 items-start gap-3 text-sm text-text-primary">
                   <input
                     type="checkbox"
-                    className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--c-interactive-fill)]"
                     checked={i.pensionCola}
                     onChange={(e) => inputs.setKey('pensionCola', e.target.checked)}
                   />
@@ -658,7 +668,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             )}
 
             {/* Withdrawal Rate */}
-            <div className="mt-6 pt-6 border-t border-white/10">
+            <div className="mt-6 pt-6 border-t border-overlay/10">
               <RangeSlider
                 label="Withdrawal Rate"
                 value={i.withdrawalRate > 0 ? i.withdrawalRate : res.withdrawalRate * 100}

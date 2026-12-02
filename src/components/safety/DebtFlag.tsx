@@ -15,15 +15,15 @@ export function DebtFlag() {
       data-flag="high-rate-debt"
       className="rounded-xl px-4 py-3 sm:px-5 sm:py-4"
       style={{
-        border: '1px solid rgba(245,158,11,0.3)',
-        background: 'rgba(245,158,11,0.08)',
+        border: '1px solid color-mix(in srgb, var(--c-warn) 30%, transparent)',
+        background: 'color-mix(in srgb, var(--c-warn) 8%, transparent)',
       }}
     >
-      <p className="text-sm font-semibold" style={{ color: '#fbbf24' }}>
+      <p className="text-sm font-semibold" style={{ color: 'var(--c-warn-text)' }}>
         <span aria-hidden="true">⚠ </span>
         Debt at {formatPercent(d.highRateTopApr, 2)} APR comes before investing
       </p>
-      <p className="mt-1.5 text-sm text-slate-300">
+      <p className="mt-1.5 text-sm text-text-strong">
         You listed <span className="font-mono">{formatCurrency(d.highRateBalance)}</span> of debt at{' '}
         {HIGH_RATE_DEBT_PCT}% or more on the Safety Net step. Paying it down earns a guaranteed
         return equal to its APR, about{' '}

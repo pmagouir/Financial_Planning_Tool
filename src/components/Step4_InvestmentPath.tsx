@@ -63,7 +63,7 @@ function TooltipRow({ label, color, value }: { label: string; color: string; val
       }}
     >
       <span style={{ color }}>{label}</span>
-      <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#f8fafc' }}>
+      <span style={{ fontWeight: 700, fontFamily: 'var(--font-mono)', color: 'var(--c-ink)' }}>
         {formatCurrency(value)}
       </span>
     </div>
@@ -82,18 +82,18 @@ function ConeTooltip({ active, label, payload }: ConeTooltipProps) {
   return (
     <div
       style={{
-        backgroundColor: '#0a0f1e',
-        border: '1px solid #1d2a44',
+        backgroundColor: 'var(--c-bg)',
+        border: '1px solid var(--c-line)',
         borderRadius: '10px',
         padding: '12px 16px',
         minWidth: '220px',
         fontSize: '12px',
-        boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
+        boxShadow: '0 4px 24px var(--c-shadow)',
       }}
     >
       <div
         style={{
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           fontSize: '11px',
           marginBottom: '8px',
           letterSpacing: '0.07em',
@@ -103,17 +103,17 @@ function ConeTooltip({ active, label, payload }: ConeTooltipProps) {
         Year {label} · future dollars
       </div>
       {optimistic !== undefined && (
-        <TooltipRow label="Strong market (90th pct)" color="#10b981" value={optimistic} />
+        <TooltipRow label="Strong market (90th pct)" color="var(--c-money)" value={optimistic} />
       )}
       {median !== undefined && (
-        <TooltipRow label="Median (typical)" color="#60a5fa" value={median} />
+        <TooltipRow label="Median (typical)" color="var(--c-interactive-text)" value={median} />
       )}
       {pessimistic !== undefined && (
-        <TooltipRow label="Rough market (10th pct)" color="#f59e0b" value={pessimistic} />
+        <TooltipRow label="Rough market (10th pct)" color="var(--c-warn)" value={pessimistic} />
       )}
       {target !== undefined && (
-        <div style={{ borderTop: '1px solid #1d2a44', marginTop: '8px', paddingTop: '8px' }}>
-          <TooltipRow label="Your number" color="#f87171" value={target} />
+        <div style={{ borderTop: '1px solid var(--c-line)', marginTop: '8px', paddingTop: '8px' }}>
+          <TooltipRow label="Your number" color="var(--c-danger-text)" value={target} />
         </div>
       )}
     </div>
@@ -256,7 +256,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             </button>
           ))}
         </div>
-        <div className="mt-6 pt-6 border-t border-white/10">
+        <div className="mt-6 pt-6 border-t border-overlay/10">
           <RangeSlider
             label="Yearly investment cost"
             value={i.annualFee}
@@ -301,32 +301,33 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
         <div
           style={{
             borderRadius: '16px',
-            border: '1px solid rgba(245,158,11,0.3)',
-            background: 'rgba(245,158,11,0.08)',
+            border: '1px solid color-mix(in srgb, var(--c-warn) 30%, transparent)',
+            background: 'color-mix(in srgb, var(--c-warn) 8%, transparent)',
             padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
           }}
         >
-          <h2 className="text-2xl font-bold text-white mb-3">Gap to close</h2>
-          <p className="text-lg text-slate-300 mb-4">
+          <h2 className="text-2xl font-bold text-text-primary mb-3">Gap to close</h2>
+          <p className="text-lg text-text-strong mb-4">
             In the typical (median) outcome, your savings reach about{' '}
-            <span className="font-bold" style={{ color: '#fbbf24' }}>
+            <span className="font-bold" style={{ color: 'var(--c-warn-text)' }}>
               {formatLarge(Math.abs(medianGapToday))}
             </span>{' '}
             less than your number by {i.retYear}, in today&apos;s dollars. Any of these levers
             narrows the gap:
           </p>
-          <ul className="space-y-3 text-sm text-slate-300">
+          <ul className="space-y-3 text-sm text-text-strong">
             <li
               style={{
-                background: 'rgba(255,255,255,0.06)',
+                background: 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
                 borderRadius: '10px',
                 padding: '14px 18px',
               }}
             >
               {res.gapClosableByContributions ? (
                 <>
-                  <span className="font-semibold text-white">Invest more each month.</span> About{' '}
-                  <span className="font-mono font-bold text-white">
+                  <span className="font-semibold text-text-primary">Invest more each month.</span>{' '}
+                  About{' '}
+                  <span className="font-mono font-bold text-text-primary">
                     {formatMonthly(res.monthlyShortfall)}
                   </span>{' '}
                   more would lift the typical outcome to your number. This is a starting estimate,
@@ -334,31 +335,32 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 </>
               ) : (
                 <>
-                  <span className="font-semibold text-white">Contributions have ended.</span> No
-                  investing months remain before {i.retYear}, so a monthly amount cannot close this
-                  gap. Spend less in retirement or retire later, using the levers below.
+                  <span className="font-semibold text-text-primary">Contributions have ended.</span>{' '}
+                  No investing months remain before {i.retYear}, so a monthly amount cannot close
+                  this gap. Spend less in retirement or retire later, using the levers below.
                 </>
               )}
             </li>
             <li
               style={{
-                background: 'rgba(255,255,255,0.06)',
+                background: 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
                 borderRadius: '10px',
                 padding: '14px 18px',
               }}
             >
-              <span className="font-semibold text-white">Spend less in retirement.</span> Lowering
-              your Step 2 spending lowers your number directly.
+              <span className="font-semibold text-text-primary">Spend less in retirement.</span>{' '}
+              Lowering your Step 2 spending lowers your number directly.
             </li>
             <li
               style={{
-                background: 'rgba(255,255,255,0.06)',
+                background: 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
                 borderRadius: '10px',
                 padding: '14px 18px',
               }}
             >
-              <span className="font-semibold text-white">Retire later.</span> Each extra working
-              year adds growth and contributions and shortens the retirement your savings fund.
+              <span className="font-semibold text-text-primary">Retire later.</span> Each extra
+              working year adds growth and contributions and shortens the retirement your savings
+              fund.
             </li>
           </ul>
         </div>
@@ -368,27 +370,27 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
         <div
           style={{
             borderRadius: '16px',
-            border: '1px solid rgba(16,185,129,0.3)',
-            background: 'rgba(16,185,129,0.07)',
+            border: '1px solid color-mix(in srgb, var(--c-money) 30%, transparent)',
+            background: 'color-mix(in srgb, var(--c-money) 7%, transparent)',
             padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
           }}
         >
-          <h2 className="text-2xl font-bold text-white mb-2">On track</h2>
-          <p className="text-lg text-slate-300">
-            Your <span style={{ color: '#10b981', fontWeight: 700 }}>median projection</span> is
-            about{' '}
-            <span className="font-bold" style={{ color: '#34d399' }}>
+          <h2 className="text-2xl font-bold text-text-primary mb-2">On track</h2>
+          <p className="text-lg text-text-strong">
+            Your <span style={{ color: 'var(--c-money)', fontWeight: 700 }}>median projection</span>{' '}
+            is about{' '}
+            <span className="font-bold" style={{ color: 'var(--c-money-text)' }}>
               {formatLarge(medianGapToday)}
             </span>{' '}
             above your number, in today&apos;s dollars.
             {onTrackP10 && (
-              <span className="text-slate-400 text-base ml-2">
+              <span className="text-text-secondary text-base ml-2">
                 Even a 1-in-10 rough market clears your number at retirement.
               </span>
             )}
           </p>
           {res.successProbability < 0.75 && (
-            <p className="text-sm text-slate-400 mt-3">
+            <p className="text-sm text-text-secondary mt-3">
               Your balance clears your number at retirement, yet {phrase.pct} of simulations fund
               all {res.retDuration} years, below the 75–90% healthy zone. Your number uses a rule of
               thumb withdrawal rate. The simulations test your own return and inflation assumptions
@@ -396,7 +398,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
               later retirement would raise the odds.
             </p>
           )}
-          <p className="text-sm text-slate-400 mt-3">
+          <p className="text-sm text-text-secondary mt-3">
             The plan assumes you revisit it about once a year and adjust as life changes.
           </p>
         </div>
@@ -407,17 +409,17 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
         <div
           style={{
             borderRadius: '16px',
-            border: '1px solid rgba(59,130,246,0.3)',
-            background: 'rgba(59,130,246,0.07)',
+            border: '1px solid color-mix(in srgb, var(--c-interactive) 30%, transparent)',
+            background: 'color-mix(in srgb, var(--c-interactive) 7%, transparent)',
             padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
           }}
         >
-          <h2 className="text-2xl font-bold text-white mb-2">No target set yet</h2>
-          <p className="text-lg text-slate-300">
+          <h2 className="text-2xl font-bold text-text-primary mb-2">No target set yet</h2>
+          <p className="text-lg text-text-strong">
             You&apos;ve entered your savings, but you haven&apos;t set what you&apos;ll spend in
             retirement. Design your retirement spending in{' '}
-            <span style={{ color: '#60a5fa', fontWeight: 700 }}>Step 2</span> to see whether
-            you&apos;re on track.
+            <span style={{ color: 'var(--c-interactive-text)', fontWeight: 700 }}>Step 2</span> to
+            see whether you&apos;re on track.
           </p>
         </div>
       )}
@@ -445,8 +447,8 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 marginBottom: '18px',
                 padding: '16px 20px',
                 borderRadius: '10px',
-                background: 'rgba(59,130,246,0.08)',
-                border: '1px solid rgba(59,130,246,0.2)',
+                background: 'color-mix(in srgb, var(--c-interactive) 8%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--c-interactive) 20%, transparent)',
               }}
             >
               <span
@@ -494,15 +496,15 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
               marginBottom: '20px',
               padding: '12px 16px',
               borderRadius: '8px',
-              background: 'rgba(255,255,255,0.02)',
-              border: '1px solid rgba(255,255,255,0.06)',
+              background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent)',
             }}
           >
             {[
-              { label: '1-in-10 strong market (90th pct)', color: '#10b981', dashed: true },
-              { label: 'Median (typical)', color: '#3b82f6', dashed: false },
-              { label: '1-in-10 rough market (10th pct)', color: '#f59e0b', dashed: true },
-              { label: 'Your number', color: '#ef4444', dashed: true },
+              { label: '1-in-10 strong market (90th pct)', color: 'var(--c-money)', dashed: true },
+              { label: 'Median (typical)', color: 'var(--c-interactive)', dashed: false },
+              { label: '1-in-10 rough market (10th pct)', color: 'var(--c-warn)', dashed: true },
+              { label: 'Your number', color: 'var(--c-danger)', dashed: true },
             ].map((item) => (
               <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <svg width="20" height="3" aria-hidden="true" style={{ flexShrink: 0 }}>
@@ -516,7 +518,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                     strokeDasharray={item.dashed ? '4 3' : undefined}
                   />
                 </svg>
-                <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{item.label}</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--c-muted)' }}>{item.label}</span>
               </div>
             ))}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -526,12 +528,12 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                   width: '20px',
                   height: '12px',
                   borderRadius: '3px',
-                  background: 'rgba(59,130,246,0.12)',
-                  border: '1px solid #3b82f6',
+                  background: 'color-mix(in srgb, var(--c-interactive) 12%, transparent)',
+                  border: '1px solid var(--c-interactive)',
                   flexShrink: 0,
                 }}
               />
-              <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--c-muted)' }}>
                 Likely range (10th–90th pct)
               </span>
             </div>
@@ -543,22 +545,22 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 <defs>
                   {/* Cone fill — layered approach using stacked areas */}
                   <linearGradient id="coneGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.18} />
-                    <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.04} />
+                    <stop offset="0%" stopColor="var(--c-interactive)" stopOpacity={0.18} />
+                    <stop offset="100%" stopColor="var(--c-interactive)" stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
 
-                <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--c-line)" vertical={false} />
 
                 <XAxis
                   dataKey="year"
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
                   tickLine={false}
-                  axisLine={{ stroke: '#1d2a44' }}
+                  axisLine={{ stroke: 'var(--c-line)' }}
                 />
                 <YAxis
                   tickFormatter={formatAxis}
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
+                  tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
                   tickLine={false}
                   axisLine={false}
                   width={72}
@@ -592,7 +594,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 <Line
                   type="monotone"
                   dataKey="P90"
-                  stroke="#10b981"
+                  stroke="var(--c-money)"
                   strokeWidth={1.5}
                   strokeDasharray="5 3"
                   dot={false}
@@ -601,7 +603,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 <Line
                   type="monotone"
                   dataKey="Median"
-                  stroke="#3b82f6"
+                  stroke="var(--c-interactive)"
                   strokeWidth={3}
                   dot={false}
                   name="Median"
@@ -609,7 +611,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 <Line
                   type="monotone"
                   dataKey="P10"
-                  stroke="#f59e0b"
+                  stroke="var(--c-warn)"
                   strokeWidth={1.5}
                   strokeDasharray="5 3"
                   dot={false}
@@ -620,7 +622,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 <Line
                   type="monotone"
                   dataKey="Target"
-                  stroke="#ef4444"
+                  stroke="var(--c-danger)"
                   strokeWidth={2}
                   strokeDasharray="10 5"
                   dot={false}
@@ -631,13 +633,13 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 {i.retYear > CURRENT_YEAR && (
                   <ReferenceLine
                     x={i.retYear}
-                    stroke="#f59e0b"
+                    stroke="var(--c-warn)"
                     strokeWidth={2}
                     strokeDasharray="6 4"
                     label={{
                       value: 'Retirement',
                       position: 'insideTopRight',
-                      fill: '#f59e0b',
+                      fill: 'var(--c-warn)',
                       fontSize: 11,
                       fontWeight: 600,
                     }}
@@ -667,7 +669,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
               gap: '0',
               marginTop: '20px',
               borderRadius: '10px',
-              border: '1px solid rgba(255,255,255,0.07)',
+              border: '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
               overflow: 'hidden',
             }}
           >
@@ -685,14 +687,17 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                     minWidth: 0,
                     padding: '14px 12px',
                     textAlign: 'center',
-                    borderRight: idx < 2 ? '1px solid rgba(255,255,255,0.07)' : 'none',
-                    background: 'rgba(255,255,255,0.02)',
+                    borderRight:
+                      idx < 2
+                        ? '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)'
+                        : 'none',
+                    background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
                   }}
                 >
                   <div
                     style={{
                       fontSize: '0.65rem',
-                      color: '#94a3b8',
+                      color: 'var(--c-muted)',
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                       marginBottom: '5px',
@@ -705,21 +710,25 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                       fontSize: '1rem',
                       fontWeight: 700,
                       fontFamily: 'var(--font-mono)',
-                      color: !planReady ? '#cbd5e1' : onTrack ? '#10b981' : '#f59e0b',
+                      color: !planReady
+                        ? 'var(--c-ink2)'
+                        : onTrack
+                          ? 'var(--c-money)'
+                          : 'var(--c-warn)',
                       fontVariantNumeric: 'tabular-nums',
                       marginBottom: '3px',
                     }}
                   >
                     {formatLarge(item.value)}
                   </div>
-                  <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>{item.rate}</div>
+                  <div style={{ fontSize: '0.65rem', color: 'var(--c-muted)' }}>{item.rate}</div>
                   {planReady && (
                     <div
                       style={{
                         marginTop: '4px',
                         fontSize: '0.65rem',
                         fontWeight: 600,
-                        color: onTrack ? '#10b981' : '#f59e0b',
+                        color: onTrack ? 'var(--c-money)' : 'var(--c-warn)',
                       }}
                     >
                       {onTrack ? '✓ clears your number' : 'short of target'}

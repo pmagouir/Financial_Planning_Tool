@@ -35,9 +35,9 @@ function Target({
   testId: string;
 }) {
   return (
-    <div className="min-w-0 rounded-lg border border-white/10 p-4">
+    <div className="min-w-0 rounded-lg border border-overlay/10 p-4">
       <p className="text-xs font-medium uppercase tracking-widest text-text-secondary">{label}</p>
-      <p data-target={testId} className="mt-1 font-mono text-2xl font-semibold text-white">
+      <p data-target={testId} className="mt-1 font-mono text-2xl font-semibold text-text-primary">
         {amount}
       </p>
       <p className="mt-1 text-sm text-text-primary">{when}</p>
@@ -89,7 +89,7 @@ export function SafetyNet({ onNext }: SafetyNetProps) {
             <label className="flex min-h-6 items-start gap-3 pt-1 text-text-primary">
               <input
                 type="checkbox"
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--c-interactive-fill)]"
                 checked={i.incomeVaries}
                 onChange={(e) => inputs.setKey('incomeVaries', e.target.checked)}
               />
@@ -137,11 +137,15 @@ export function SafetyNet({ onNext }: SafetyNetProps) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={pct}
-            className="mt-2 h-2.5 overflow-hidden rounded-full border border-white/10 bg-background"
+            className="mt-2 h-2.5 overflow-hidden rounded-full border border-overlay/10 bg-background"
           >
             <div
               className="h-full rounded-full"
-              style={{ width: `${pct}%`, background: '#10b981', transition: 'width 0.4s ease' }}
+              style={{
+                width: `${pct}%`,
+                background: 'var(--c-money)',
+                transition: 'width 0.4s ease',
+              }}
             />
           </div>
         </div>

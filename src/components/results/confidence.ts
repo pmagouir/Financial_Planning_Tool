@@ -17,8 +17,8 @@ export function confidenceZone(successPct: number): ConfidenceZone {
     return {
       tone: 'above',
       label: 'Above the zone',
-      color: '#10b981',
-      textColor: '#34d399',
+      color: 'var(--c-money)',
+      textColor: 'var(--c-money-text)',
       message:
         'Above the 75–90% zone planners target. Sturdy, with possibly room to enjoy a little more today.',
     };
@@ -27,8 +27,8 @@ export function confidenceZone(successPct: number): ConfidenceZone {
     return {
       tone: 'healthy',
       label: 'Healthy zone',
-      color: '#10b981',
-      textColor: '#34d399',
+      color: 'var(--c-money)',
+      textColor: 'var(--c-money-text)',
       message:
         'Inside the 75–90% healthy zone professional planners target, if you revisit and adjust the plan as life changes.',
     };
@@ -37,8 +37,8 @@ export function confidenceZone(successPct: number): ConfidenceZone {
     return {
       tone: 'below',
       label: 'Just below',
-      color: '#f59e0b',
-      textColor: '#fbbf24',
+      color: 'var(--c-warn)',
+      textColor: 'var(--c-warn-text)',
       message:
         'Slightly below the 75–90% zone. More contributions or a later retirement would lift it.',
     };
@@ -46,8 +46,8 @@ export function confidenceZone(successPct: number): ConfidenceZone {
   return {
     tone: 'fragile',
     label: 'Needs attention',
-    color: '#ef4444',
-    textColor: '#f87171',
+    color: 'var(--c-danger)',
+    textColor: 'var(--c-danger-text)',
     message: 'Fragile. More contributions or a later retirement would help.',
   };
 }

@@ -14,7 +14,7 @@ export function ChartDataTable({ caption, columns, rows }: ChartDataTableProps) 
     <details className="mt-4">
       <summary
         className="inline-flex min-h-6 cursor-pointer items-center text-sm"
-        style={{ color: '#60a5fa' }}
+        style={{ color: 'var(--c-interactive-text)' }}
       >
         Show as table
       </summary>
@@ -22,7 +22,7 @@ export function ChartDataTable({ caption, columns, rows }: ChartDataTableProps) 
         <table className="w-full text-xs">
           <caption className="text-left pb-2 text-text-secondary">{caption}</caption>
           <thead>
-            <tr style={{ borderBottom: '1px solid #1d2a44' }}>
+            <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
               {columns.map((c, idx) => (
                 <th
                   key={c}
@@ -36,7 +36,7 @@ export function ChartDataTable({ caption, columns, rows }: ChartDataTableProps) 
           </thead>
           <tbody className="font-mono" style={{ fontVariantNumeric: 'tabular-nums' }}>
             {rows.map((row) => (
-              <tr key={row[0]} style={{ borderBottom: '1px solid #1d2a44' }}>
+              <tr key={row[0]} style={{ borderBottom: '1px solid var(--c-line)' }}>
                 {row.map((cell, idx) =>
                   idx === 0 ? (
                     <th

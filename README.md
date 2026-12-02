@@ -1,8 +1,8 @@
-# Retirement Planning Navigator
+# Enough Plan
 
 [![CI](https://github.com/pmagouir/Financial_Planning_Tool/actions/workflows/ci.yml/badge.svg)](https://github.com/pmagouir/Financial_Planning_Tool/actions/workflows/ci.yml)
 
-A dark-themed, all-in-one personal finance web app that brings ideas from three widely read personal finance authors into a single, guided experience that works like a coach.
+A free, all-in-one household finance web app (light "Paper and forest" theme with a dark mode) that brings ideas from three widely read personal finance authors into a single, guided experience that works like a coach.
 
 Built with Astro + React + TypeScript. No accounts. Your plan is calculated and saved in your browser, the fonts are self-hosted, and an automated check of every build (`npm run check:dist`) fails if the site would request anything from another server. Every figure traces to a formula and a source on the in-app **Methodology** page.
 

@@ -22,7 +22,7 @@ import { formatCurrency } from './results/format';
 // Insurance and estate checklist (Stage 4.5). Copy rules: no prices, no coverage amounts, no
 // products (research 03, F1). Every figure comes from parameters.ts with its source and year.
 
-const CHECKBOX = 'mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]';
+const CHECKBOX = 'mt-0.5 h-5 w-5 shrink-0 accent-[var(--c-interactive-fill)]';
 
 const DEPENDENTS: { key: DependentKey; label: string }[] = [
   { key: 'depChildren', label: 'Children under 18' },
@@ -223,7 +223,7 @@ export function ProtectionChecklist() {
         <fieldset>
           <legend className="text-lg font-semibold text-text-primary">Insurance</legend>
           <p className="mt-1 text-sm text-text-secondary">Tick each one you already have.</p>
-          <ul className="mt-2 divide-y divide-white/5">
+          <ul className="mt-2 divide-y divide-overlay/5">
             {view.insurance.map((k) => (
               <CheckItem key={k} id={k} />
             ))}
@@ -252,7 +252,7 @@ export function ProtectionChecklist() {
             will that describes what to do with their assets and belongings after they die, and{' '}
             {ESTATE_DOCS_PREVALENCE.directivePct}% a living will or advance directive.
           </p>
-          <ul className="mt-2 divide-y divide-white/5">
+          <ul className="mt-2 divide-y divide-overlay/5">
             {view.estate.map((k) => (
               <CheckItem key={k} id={k} />
             ))}

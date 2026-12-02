@@ -22,9 +22,9 @@ function Formula({ children }: { children: ReactNode }) {
     <pre
       className="font-mono text-sm overflow-x-auto rounded-lg"
       style={{
-        background: 'rgba(10,15,30,0.6)',
-        border: '1px solid rgba(255,255,255,0.08)',
-        color: '#f8fafc',
+        background: 'color-mix(in srgb, var(--c-bg) 60%, transparent)',
+        border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
+        color: 'var(--c-ink)',
         padding: '14px 16px',
         lineHeight: 1.6,
         whiteSpace: 'pre-wrap',
@@ -50,7 +50,7 @@ function Section({ tag, title, children }: { tag: string; title: string; childre
       <div className="flex items-baseline gap-3 mb-4">
         <span
           className="font-mono text-xs font-bold"
-          style={{ color: '#3b82f6', letterSpacing: '0.08em' }}
+          style={{ color: 'var(--c-interactive)', letterSpacing: '0.08em' }}
         >
           {tag}
         </span>
@@ -73,11 +73,11 @@ export function Methodology() {
             display: 'inline-block',
             padding: '4px 14px',
             borderRadius: '999px',
-            border: '1px solid rgba(59,130,246,0.35)',
-            background: 'rgba(59,130,246,0.08)',
+            border: '1px solid color-mix(in srgb, var(--c-interactive) 35%, transparent)',
+            background: 'color-mix(in srgb, var(--c-interactive) 8%, transparent)',
             fontSize: '0.7rem',
             letterSpacing: '0.1em',
-            color: '#93c5fd',
+            color: 'var(--c-interactive-text)',
             fontWeight: 600,
             textTransform: 'uppercase',
           }}
@@ -130,7 +130,7 @@ export function Methodology() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr style={{ borderBottom: '1px solid #1d2a44' }}>
+              <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
                 <th className="text-left py-2 pr-4 text-xs font-semibold text-text-secondary uppercase tracking-wider">
                   Years of retirement
                 </th>
@@ -141,7 +141,7 @@ export function Methodology() {
             </thead>
             <tbody className="font-mono text-text-primary">
               {WITHDRAWAL_CURVE.map(([years, rate]) => (
-                <tr key={years} style={{ borderBottom: '1px solid #101828' }}>
+                <tr key={years} style={{ borderBottom: '1px solid var(--c-paper)' }}>
                   <td className="py-2 pr-4">{years}</td>
                   <td className="py-2">{formatPercent(rate)}</td>
                 </tr>
@@ -354,7 +354,7 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr style={{ borderBottom: '1px solid #1d2a44' }}>
+              <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
                 <th className="text-left py-2 pr-4 text-xs font-semibold text-text-secondary uppercase tracking-wider">
                   Quantity
                 </th>
@@ -364,19 +364,19 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
               </tr>
             </thead>
             <tbody className="font-mono text-text-primary">
-              <tr style={{ borderBottom: '1px solid #101828' }}>
+              <tr style={{ borderBottom: '1px solid var(--c-paper)' }}>
                 <td className="py-2 pr-4">25× rule — $40k/yr spend</td>
                 <td className="py-2">$1,000,000</td>
               </tr>
-              <tr style={{ borderBottom: '1px solid #101828' }}>
+              <tr style={{ borderBottom: '1px solid var(--c-paper)' }}>
                 <td className="py-2 pr-4">FV of $100k at 7%, 25 yr</td>
                 <td className="py-2">$542,743.26</td>
               </tr>
-              <tr style={{ borderBottom: '1px solid #101828' }}>
+              <tr style={{ borderBottom: '1px solid var(--c-paper)' }}>
                 <td className="py-2 pr-4">$1,000/mo, +3%/yr, 7%, 25 yr</td>
                 <td className="py-2">$1,031,790.90</td>
               </tr>
-              <tr style={{ borderBottom: '1px solid #101828' }}>
+              <tr style={{ borderBottom: '1px solid var(--c-paper)' }}>
                 <td className="py-2 pr-4">Projected (the two above)</td>
                 <td className="py-2">$1,574,534.16</td>
               </tr>
@@ -464,7 +464,7 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
           <a
             href="https://github.com/pmagouir/Financial_Planning_Tool"
             className="underline"
-            style={{ color: '#60a5fa' }}
+            style={{ color: 'var(--c-interactive-text)' }}
           >
             github.com/pmagouir/Financial_Planning_Tool
           </a>
@@ -476,7 +476,7 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
           <a
             href="https://github.com/pmagouir/Financial_Planning_Tool/issues"
             className="underline"
-            style={{ color: '#60a5fa' }}
+            style={{ color: 'var(--c-interactive-text)' }}
           >
             project&apos;s issues page
           </a>
@@ -545,10 +545,10 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
       <div
         className="rounded-lg text-sm text-center"
         style={{
-          border: '1px solid rgba(16,185,129,0.2)',
-          background: 'rgba(16,185,129,0.05)',
+          border: '1px solid color-mix(in srgb, var(--c-money) 20%, transparent)',
+          background: 'color-mix(in srgb, var(--c-money) 5%, transparent)',
           padding: '20px',
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           lineHeight: 1.7,
         }}
       >
@@ -557,7 +557,7 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
         <a
           href="https://github.com/pmagouir/Financial_Planning_Tool"
           className="underline"
-          style={{ color: '#60a5fa' }}
+          style={{ color: 'var(--c-interactive-text)' }}
         >
           open source
         </a>

@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = "Retirement Planning Navigator",
-  description = "Find your retirement number in five guided steps. No accounts, no data leaving your browser — built on battle-tested financial research.",
+  title = "Enough Plan",
+  description = "Find your number, build a safety net, and see the moves that matter. A free household money plan: no accounts, and nothing leaves your browser.",
   image = "/og-image.png",
 } = Astro.props;
 
@@ -28,12 +28,12 @@ const ogImageURL = new URL(image, Astro.site).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
-    <meta name="theme-color" content="#0a0f1e" />
+    <meta name="theme-color" content="#faf7f0" />
 
     <!-- Open Graph (Facebook, LinkedIn, iMessage, Slack, Discord) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Retirement Planning Navigator" />
+    <meta property="og:site_name" content="Enough Plan" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -41,20 +41,22 @@ const ogImageURL = new URL(image, Astro.site).href;
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Find Your Retirement Number — a five-step planner built on Spending, Investing, and Behavior frameworks." />
+    <meta property="og:image:alt" content="Enough Plan: a free household money plan that finds your number and the moves that matter." />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
-    <meta name="twitter:image:alt" content="Find Your Retirement Number — a five-step planner built on Spending, Investing, and Behavior frameworks." />
+    <meta name="twitter:image:alt" content="Enough Plan: a free household money plan that finds your number and the moves that matter." />
 
     <title>{title}</title>
+    <!-- Apply a saved dark theme before first paint (ThemeToggle). Its hash is in vercel.json's CSP. -->
+    <script is:inline>try{if(localStorage.getItem('enoughplan-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
   </head>
   <body class="min-h-screen font-sans antialiased" style="font-family: 'Inter', system-ui, -apple-system, sans-serif;">
     <noscript>
-      <p style="padding: 16px; color: #f8fafc;">This planner runs in your browser and needs JavaScript. Turn JavaScript on to see your numbers.</p>
+      <p style="padding: 16px; color: var(--c-ink);">This planner runs in your browser and needs JavaScript. Turn JavaScript on to see your numbers.</p>
     </noscript>
     <slot />
   </body>

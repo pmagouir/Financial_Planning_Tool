@@ -54,11 +54,15 @@ function BudgetStatus() {
   const res = useStore(results);
   const takeHome = i.takeHomePay;
   const over = res.unallocated < 0;
-  const remainingColor = over ? '#f87171' : res.unallocated > 0 ? '#10b981' : '#94a3b8';
+  const remainingColor = over
+    ? 'var(--c-danger-text)'
+    : res.unallocated > 0
+      ? 'var(--c-money)'
+      : 'var(--c-muted)';
 
   return (
     <div className="fintech-card p-4">
-      <p className="mb-3 border-b border-white/10 pb-2 text-xs font-medium uppercase tracking-widest text-text-secondary">
+      <p className="mb-3 border-b border-overlay/10 pb-2 text-xs font-medium uppercase tracking-widest text-text-secondary">
         Budget status
       </p>
       <dl className="space-y-2 text-sm">
@@ -72,7 +76,7 @@ function BudgetStatus() {
             {formatCurrency(res.totalAllocated)}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
+        <div className="flex items-center justify-between gap-3 border-t border-overlay/10 pt-2">
           <dt className="text-text-secondary">{over ? 'Over by' : 'Remaining'}</dt>
           <dd className="font-mono text-base font-bold" style={{ color: remainingColor }}>
             {formatCurrency(Math.abs(res.unallocated))}
@@ -285,7 +289,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
     {
       key: 'fixed',
       label: 'Fixed Costs',
-      swatch: '#3b82f6',
+      swatch: 'var(--c-interactive)',
       value: res.currentFixed,
       share: fixedShare,
       range: 'Sethi’s reference range: 50–60%',
@@ -293,7 +297,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
     {
       key: 'invest',
       label: 'Investments',
-      swatch: '#10b981',
+      swatch: 'var(--c-money)',
       value: res.currentInvestFromTakeHome,
       share: investShare,
       range: 'Sethi’s reference range: about 10%',
@@ -301,7 +305,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
     {
       key: 'savings',
       label: 'Savings',
-      swatch: '#5eead4',
+      swatch: 'var(--c-money-text)',
       value: res.currentSavings,
       share: savingsShare,
       range: 'Sethi’s reference range: 5–10%',
@@ -309,7 +313,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
     {
       key: 'guiltFree',
       label: 'Guilt-Free Spending',
-      swatch: '#8b5cf6',
+      swatch: 'var(--c-violet)',
       value: res.currentGuiltFree,
       share: guiltShare,
       range: 'Sethi’s reference range: 20–35%',
@@ -330,7 +334,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
             <p className="text-xs uppercase tracking-widest text-text-secondary font-medium">
               Budget allocation
             </p>
-            <h2 className="text-lg font-semibold text-white mt-0.5">
+            <h2 className="text-lg font-semibold text-text-primary mt-0.5">
               Monthly budget
               {takeHome > 0 && (
                 <span className="font-mono ml-2 text-text-secondary">
@@ -355,8 +359,8 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
             height: '20px',
             borderRadius: '9999px',
             overflow: 'hidden',
-            backgroundColor: '#0a0f1e',
-            border: '1px solid rgba(255,255,255,0.1)',
+            backgroundColor: 'var(--c-bg)',
+            border: '1px solid color-mix(in srgb, var(--c-overlay) 10%, transparent)',
           }}
         >
           {buckets.map((b, idx) => {
@@ -394,7 +398,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
                   {b.label}
                 </span>
               </div>
-              <div className="font-mono text-2xl font-semibold text-white">
+              <div className="font-mono text-2xl font-semibold text-text-primary">
                 <span data-bucket-total={b.key}>{formatCurrency(b.value)}</span>
                 <span className="text-sm font-normal text-text-secondary ml-1">/mo</span>
               </div>
@@ -412,19 +416,19 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
           ))}
         </div>
 
-        {/* Over-allocation: red tint with #f87171 text (5.92:1 on the tint). */}
+        {/* Over-allocation: red tint with var(--c-danger-text) text (5.92:1 on the tint). */}
         {res.unallocated < 0 && takeHome > 0 && (
           <div
             className="mt-4 flex items-center gap-2 rounded-lg px-4 py-2.5"
             style={{
-              background: 'rgba(239,68,68,0.1)',
-              border: '1px solid rgba(239,68,68,0.3)',
+              background: 'color-mix(in srgb, var(--c-danger) 10%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--c-danger) 30%, transparent)',
             }}
           >
-            <span aria-hidden="true" style={{ color: '#f87171', fontSize: '15px' }}>
+            <span aria-hidden="true" style={{ color: 'var(--c-danger-text)', fontSize: '15px' }}>
               ⚠
             </span>
-            <span className="text-sm font-medium" style={{ color: '#f87171' }}>
+            <span className="text-sm font-medium" style={{ color: 'var(--c-danger-text)' }}>
               You have allocated {formatCurrency(-res.unallocated)} more than your take-home pay.
             </span>
           </div>
@@ -436,7 +440,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
           </p>
         )}
 
-        <p className="mt-4 pt-3 text-xs text-text-secondary border-t border-white/5">
+        <p className="mt-4 pt-3 text-xs text-text-secondary border-t border-overlay/5">
           Reference ranges are from {SOURCE}, as shares of take-home pay. Sethi calls the
           percentages flexible; for example, fixed costs can run 65–70% in high-cost areas.
         </p>

@@ -16,12 +16,12 @@ const base =
   'transition duration-200 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none';
 
 const variants: Record<'primary' | 'ghost', string> = {
-  // #2563eb fill: white text 5.17:1; hover #1d4ed8: 6.70:1 (global.css @theme, audit A1).
+  // var(--c-interactive-fill) fill: white text 5.17:1; hover var(--c-interactive-hover): 6.70:1 (global.css @theme, audit A1).
   primary:
     'bg-accent-primary-strong text-white px-5 py-2.5 shadow-card hover:bg-accent-primary-hover',
   ghost:
-    'border border-white/10 bg-white/5 text-text-secondary px-4 py-2.5 ' +
-    'hover:bg-white/10 hover:text-text-primary',
+    'border border-overlay/10 bg-overlay/5 text-text-secondary px-4 py-2.5 ' +
+    'hover:bg-overlay/10 hover:text-text-primary',
 };
 
 export function Button({ variant = 'primary', className, children, ...props }: ButtonProps) {

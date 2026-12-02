@@ -37,9 +37,9 @@ export function TryItDemo() {
       style={{
         position: 'relative',
         borderRadius: '16px',
-        border: '1px solid rgba(16,185,129,0.25)',
+        border: '1px solid color-mix(in srgb, var(--c-money) 25%, transparent)',
         background:
-          'radial-gradient(ellipse 80% 90% at 50% 0%, rgba(16,185,129,0.08) 0%, transparent 70%), rgba(255,255,255,0.02)',
+          'radial-gradient(ellipse 80% 90% at 50% 0%, color-mix(in srgb, var(--c-money) 8%, transparent) 0%, transparent 70%), color-mix(in srgb, var(--c-overlay) 2%, transparent)',
         padding: '28px 28px 24px',
         overflow: 'hidden',
       }}
@@ -51,11 +51,11 @@ export function TryItDemo() {
             display: 'inline-block',
             padding: '3px 12px',
             borderRadius: '999px',
-            border: '1px solid rgba(16,185,129,0.35)',
-            background: 'rgba(16,185,129,0.08)',
+            border: '1px solid color-mix(in srgb, var(--c-money) 35%, transparent)',
+            background: 'color-mix(in srgb, var(--c-money) 8%, transparent)',
             fontSize: '0.65rem',
             letterSpacing: '0.1em',
-            color: '#6ee7b7',
+            color: 'var(--c-money-text)',
             fontWeight: 700,
             textTransform: 'uppercase',
           }}
@@ -63,7 +63,7 @@ export function TryItDemo() {
           Try it
         </span>
       </div>
-      <h2 className="text-center text-xl font-semibold text-white mb-1">
+      <h2 className="text-center text-xl font-semibold text-text-primary mb-1">
         Watch a small habit compound
       </h2>
       <p className="text-center text-sm text-text-secondary mb-6">
@@ -100,7 +100,7 @@ export function TryItDemo() {
             fontSize: 'clamp(2.5rem, 7vw, 3.75rem)',
             fontWeight: 800,
             lineHeight: 1,
-            color: '#10b981',
+            color: 'var(--c-money)',
             fontFamily: 'var(--font-mono)',
             letterSpacing: '-0.03em',
           }}
@@ -120,8 +120,8 @@ export function TryItDemo() {
             height: '14px',
             borderRadius: '9999px',
             overflow: 'hidden',
-            border: '1px solid rgba(255,255,255,0.1)',
-            background: '#0a0f1e',
+            border: '1px solid color-mix(in srgb, var(--c-overlay) 10%, transparent)',
+            background: 'var(--c-bg)',
           }}
           role="img"
           aria-label={`Of ${full(future)}, you invest ${full(contributed)} and growth adds ${full(growth)}.`}
@@ -129,19 +129,23 @@ export function TryItDemo() {
           <div
             style={{
               width: `${100 - growthPct}%`,
-              background: '#3b82f6',
+              background: 'var(--c-interactive)',
               transition: 'width 0.3s ease',
             }}
           />
           <div
-            style={{ width: `${growthPct}%`, background: '#10b981', transition: 'width 0.3s ease' }}
+            style={{
+              width: `${growthPct}%`,
+              background: 'var(--c-money)',
+              transition: 'width 0.3s ease',
+            }}
           />
         </div>
         <div className="flex justify-between mt-2 text-xs">
-          <span style={{ color: '#60a5fa' }}>
+          <span style={{ color: 'var(--c-interactive-text)' }}>
             You invest <span className="font-mono font-semibold">{full(contributed)}</span>
           </span>
-          <span style={{ color: '#34d399' }}>
+          <span style={{ color: 'var(--c-money-text)' }}>
             Growth adds <span className="font-mono font-semibold">{full(growth)}</span>
           </span>
         </div>
@@ -149,9 +153,8 @@ export function TryItDemo() {
 
       {/* Caveat + nudge */}
       <p className="text-center text-xs text-text-secondary mt-6 max-w-xl mx-auto leading-relaxed">
-        This glimpse uses a constant 7% return. Your full plan in the five steps adds inflation,
-        your own spending, Social Security and 1,000 market simulations. All figures are before
-        taxes.
+        This glimpse uses a constant 7% return. Your full plan adds inflation, your own spending,
+        Social Security and 1,000 market simulations. All figures are before taxes.
       </p>
     </div>
   );

@@ -167,6 +167,7 @@ export function NavigationTabs() {
   }, [activeTab]);
 
   const goTo = (id: TabId) => {
+    setMenuOpen(false);
     focusHeadingNext.current = true;
     setActiveTab(id);
     if (id === activeTab) {
@@ -382,7 +383,7 @@ export function NavigationTabs() {
 
         {/* ── Main Content ──────────────────────────────────────────────────── */}
         <main className="flex-1 min-w-0">
-          <header className="main-top-header sticky top-0 z-10 border-b border-overlay/5 bg-background/50 backdrop-blur-sm print:hidden">
+          <header className="main-top-header sticky top-0 z-10 border-b border-overlay/10 bg-background print:hidden">
             <div className="px-8 py-4 max-w-6xl mx-auto flex items-center justify-between gap-3">
               <h1
                 ref={headingRef}

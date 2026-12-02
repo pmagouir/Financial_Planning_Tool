@@ -9,12 +9,15 @@ import { CountUp } from '../ui/CountUp';
 import { useMemo } from 'react';
 import { formatCurrency, formatLarge, formatPercent } from '../results/format';
 import {
+  DEFAULT_RETIREMENT_AGE,
   HORIZON,
   INFLATION,
   MEDICARE,
   PRE_MEDICARE_MONTHLY,
   SOCIAL_SECURITY,
+  SS_CLAIM,
 } from '../../stores/parameters';
+import { setPreMedicareHealth, setRetirementYear } from '../../stores/planData';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -46,6 +49,24 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
   // so the last two rows follow arithmetically from the rows above them.
   const guaranteedIncomeAtRetirement = res.futureIncome;
   const netAnnualNeed = res.netNeed;
+  // R3: the steady part of the number, before the bridge for income that starts later.
+  const steadyPortfolio = res.requiredPortfolio - res.bridge;
+  const laterIncome = res.incomeBreakdown.filter(
+    (r) => r.atRetirement > 0 && r.startYear > i.retYear
+  );
+  const incomeStartNote =
+    laterIncome.length > 0
+      ? `${laterIncome.map((r) => `${r.label} starts in ${r.startYear}`).join('; ')}.`
+      : 'All of it starts the year you retire.';
+  const healthGap = res.preMedicare.you.gapYears > 0 || res.preMedicare.partner.gapYears > 0;
+  const bridgeNote = [
+    laterIncome.length > 0 ? 'the income you will not have yet in the years before it starts' : '',
+    healthGap ? 'health cover until Medicare at 65' : '',
+  ]
+    .filter(Boolean)
+    .join(', plus ')
+    .replace(/^./, (c) => c.toUpperCase())
+    .concat(`. Set aside on top, in ${i.retYear} dollars.`);
 
   const hasRetirementData = res.planReady; // single engine predicate (Pattern 1), = annualRetSpend > 0
 
@@ -235,7 +256,10 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               {[
                 { label: 'Monthly in retirement', value: formatCurrency(monthlyNeedToday) },
                 { label: 'Withdrawal rate', value: formatPercent(res.withdrawalRate * 100) },
-                { label: 'Years to grow', value: `${res.yearsToRet} yrs` },
+                {
+                  label: 'Years to grow',
+                  value: `${res.yearsToRet} ${res.yearsToRet === 1 ? 'year' : 'years'}`,
+                },
               ].map((stat, idx) => (
                 <div
                   key={stat.label}
@@ -388,28 +412,39 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 },
                 {
                   step: '03',
-                  label: `× Inflation adjustment (${res.yearsToRet} yrs at ${formatPercent(i.inflation)} = ${res.inflationMult.toFixed(2)}×)`,
+                  label: `× Inflation adjustment (${res.yearsToRet} ${res.yearsToRet === 1 ? 'year' : 'years'} at ${formatPercent(i.inflation)} = ${res.inflationMult.toFixed(2)}×)`,
                   value: formatCurrency(res.futureAnnualNeed),
                   note: `What ${formatCurrency(res.annualRetSpend)} a year of today's spending costs in ${i.retYear}`,
                 },
                 {
                   step: '04',
-                  label: `− Guaranteed income in ${i.retYear} (Social Security, pension, other): ${formatCurrency(guaranteedIncomeAtRetirement)} a year`,
+                  label: `− Guaranteed income once it has all started (Social Security, pension, other): ${formatCurrency(guaranteedIncomeAtRetirement)} a year`,
                   value: formatCurrency(netAnnualNeed),
                   note:
                     res.futureIncome === 0
                       ? 'No guaranteed income entered below, so your portfolio supplies all of it'
                       : netAnnualNeed === 0
-                        ? `Your income covers ${i.retYear} spending, so your portfolio supplies $0 in the first year`
-                        : `What your portfolio supplies in the first year of retirement. Income is entered in today's dollars and grown to ${i.retYear}.`,
+                        ? `Your income covers your spending once it has all started, so your portfolio's yearly draw is $0`
+                        : `In ${i.retYear} dollars. ${incomeStartNote}`,
                 },
                 {
                   step: '05',
                   label: `÷ ${formatPercent(res.withdrawalRate * 100)} withdrawal rate = ${multiplierLabel}× multiplier`,
-                  value: formatLarge(res.requiredPortfolio),
+                  value: formatLarge(steadyPortfolio),
                   note: withdrawalRateExplanation,
-                  isResult: true,
+                  isResult: res.bridge === 0,
                 },
+                ...(res.bridge > 0
+                  ? [
+                      {
+                        step: '06',
+                        label: `+ Bridge until your income starts: ${formatLarge(res.bridge)}`,
+                        value: formatLarge(res.requiredPortfolio),
+                        note: bridgeNote,
+                        isResult: true,
+                      },
+                    ]
+                  : []),
               ].map((row, idx, arr) => (
                 <div key={row.step} style={{ position: 'relative' }}>
                   {/* Connector line between steps */}
@@ -541,16 +576,37 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
           <FintechCard variant="info">
             <h2 className="text-lg font-semibold text-text-primary mb-6">Retirement Parameters</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <RangeSlider
-                label="Retirement Year"
-                value={i.retYear}
-                onChange={(value) => inputs.setKey('retYear', Math.round(value))}
-                min={CURRENT_YEAR}
-                max={CURRENT_YEAR + 50}
-                step={1}
-                formatValue={(val) => Math.round(val).toString()}
-                helperText="The year you plan to retire"
-              />
+              {i.currentAge > 0 ? (
+                <RangeSlider
+                  label="Retire at age"
+                  value={i.currentAge + (i.retYear - CURRENT_YEAR)}
+                  onChange={(value) =>
+                    setRetirementYear(CURRENT_YEAR + Math.round(value) - i.currentAge)
+                  }
+                  min={i.currentAge}
+                  max={Math.max(i.currentAge, 80)}
+                  step={1}
+                  formatValue={(val) =>
+                    `${Math.round(val)} (in ${CURRENT_YEAR + Math.round(val) - i.currentAge})`
+                  }
+                  helperText={
+                    i.hasSetRetYear
+                      ? 'The age you plan to stop working.'
+                      : `Starts at ${DEFAULT_RETIREMENT_AGE}. Move it to the age you have in mind.`
+                  }
+                />
+              ) : (
+                <RangeSlider
+                  label="Retirement Year"
+                  value={i.retYear}
+                  onChange={(value) => setRetirementYear(value)}
+                  min={CURRENT_YEAR}
+                  max={CURRENT_YEAR + 50}
+                  step={1}
+                  formatValue={(val) => Math.round(val).toString()}
+                  helperText="The year you plan to retire. Enter your age to set this as an age instead."
+                />
+              )}
               <MoneyInput
                 label="Your age today"
                 currency={false}
@@ -584,9 +640,23 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               />
               <MoneyInput
                 label={i.hasPartner ? 'Your annual Social Security' : 'Annual Social Security'}
-                helperText={`Today's dollars, before tax. Use the estimate on your Social Security Statement (ssa.gov/myaccount); the $18,000 starting figure is only a rough placeholder. It grows with inflation before and during retirement.${i.hasPartner ? ' Enter your own benefit only; your partner has their own below.' : ''}`}
+                helperText={`Your benefit at full retirement age (67), in today's dollars, before tax, from your Social Security Statement (ssa.gov/myaccount). The $18,000 starting figure is only a rough placeholder.${i.hasPartner ? ' Enter your own benefit only; your partner has their own below.' : ''}`}
                 value={i.socialSecurity}
                 onChange={(value) => inputs.setKey('socialSecurity', value)}
+              />
+              <RangeSlider
+                label={i.hasPartner ? 'You claim Social Security at' : 'Claim Social Security at'}
+                value={i.ssClaimAge}
+                onChange={(value) => inputs.setKey('ssClaimAge', Math.round(value))}
+                min={SS_CLAIM.earliest}
+                max={SS_CLAIM.latest}
+                step={1}
+                formatValue={(val) => `age ${Math.round(val)}`}
+                helperText={
+                  res.claimAgePlaced
+                    ? `Pays ${Math.round(res.ssClaimFactor.you * 100)}% of your full benefit, from ${res.ssStart.you}. Claiming at 62 pays 70%; waiting to 70 pays 124% (SSA). Until it starts, your savings cover the gap.`
+                    : 'Enter your age above to place this. Until then, Social Security is counted from the year you retire.'
+                }
               />
               <div className="w-full min-w-0">
                 <label className="flex min-h-6 items-start gap-3 text-sm text-text-primary">
@@ -610,12 +680,25 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 label="Annual Pension"
                 helperText={
                   i.pensionCola
-                    ? `Today's dollars. It grows with inflation before and during retirement, like Social Security.`
-                    : `Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise, as most private pensions do.`
+                    ? 'The yearly amount your plan statement quotes when payments begin. It then grows with inflation.'
+                    : 'The yearly amount your plan statement quotes when payments begin. It stays at that amount, with no cost-of-living raise, as most private pensions do.'
                 }
                 value={i.pension}
                 onChange={(value) => inputs.setKey('pension', value)}
               />
+              {i.pension > 0 && i.currentAge > 0 && (
+                <MoneyInput
+                  label="Pension starts at age"
+                  currency={false}
+                  emptyAllowed
+                  min={40}
+                  max={90}
+                  placeholder={`${(res.yourRetirementAge ?? DEFAULT_RETIREMENT_AGE).toString()}`}
+                  helperText={`Leave empty if it starts when you retire. Paid from ${res.pensionStartYear}.`}
+                  value={i.pensionStartAge}
+                  onChange={(value) => inputs.setKey('pensionStartAge', Math.round(value))}
+                />
+              )}
               {i.pension > 0 && (
                 <label className="flex min-h-6 items-start gap-3 text-sm text-text-primary">
                   <input
@@ -634,7 +717,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               )}
               <MoneyInput
                 label="Other Annual Income"
-                helperText={`Today's dollars. Counted at its ${i.retYear} value: it grows with inflation until retirement, then stays flat with no cost-of-living raise.`}
+                helperText={`Today's dollars, paid from the year you retire. It grows with inflation until then, then stays flat.`}
                 value={i.otherIncome}
                 onChange={(value) => inputs.setKey('otherIncome', value)}
               />
@@ -656,15 +739,38 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 year of retirement. Raise the plan-to age or retire earlier.
               </p>
             )}
-            {res.yearsBeforeMedicare > 0 && (
-              <p className="mt-4 text-sm text-text-secondary">
-                {res.household.active ? 'When you retire, the younger of you is' : 'You retire'}{' '}
-                {res.yearsBeforeMedicare} {res.yearsBeforeMedicare === 1 ? 'year' : 'years'} before
-                Medicare starts at {MEDICARE.eligibilityAge}. Marketplace health coverage at ages
-                62–65 averaged {formatCurrency(PRE_MEDICARE_MONTHLY.low)}–
-                {formatCurrency(PRE_MEDICARE_MONTHLY.high)} a month in {PRE_MEDICARE_MONTHLY.year}.
-                Make sure your Step 2 health line covers it.
-              </p>
+            {healthGap && (
+              <div className="mt-6 pt-6 border-t border-overlay/10">
+                <h3 className="text-base font-semibold text-text-primary">
+                  Health cover before Medicare
+                </h3>
+                <p className="mt-1 text-sm text-text-secondary">
+                  Medicare starts at {MEDICARE.eligibilityAge}. Before then you pay for your own
+                  cover. Marketplace plans at ages 62–65 averaged{' '}
+                  {formatCurrency(PRE_MEDICARE_MONTHLY.low)}–
+                  {formatCurrency(PRE_MEDICARE_MONTHLY.high)} a month per person in{' '}
+                  {PRE_MEDICARE_MONTHLY.year}; we start from the low end. It stops at 65, when your
+                  Step 2 health line (Medicare) takes over.
+                </p>
+                <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {res.preMedicare.you.gapYears > 0 && (
+                    <MoneyInput
+                      label={res.household.active ? 'Yours, per month' : 'Per month'}
+                      helperText={`${res.preMedicare.you.gapYears} ${res.preMedicare.you.gapYears === 1 ? 'year' : 'years'} until you reach 65. Today's dollars, premium plus out-of-pocket.${res.preMedicare.you.suggested ? ' Suggested figure; type your own.' : ''}`}
+                      value={res.preMedicare.you.monthly}
+                      onChange={(value) => setPreMedicareHealth('you', value)}
+                    />
+                  )}
+                  {res.household.active && res.preMedicare.partner.gapYears > 0 && (
+                    <MoneyInput
+                      label="Your partner's, per month"
+                      helperText={`${res.preMedicare.partner.gapYears} ${res.preMedicare.partner.gapYears === 1 ? 'year' : 'years'} until your partner reaches 65.${res.preMedicare.partner.suggested ? ' Suggested figure; type your own.' : ''}`}
+                      value={res.preMedicare.partner.monthly}
+                      onChange={(value) => setPreMedicareHealth('partner', value)}
+                    />
+                  )}
+                </div>
+              </div>
             )}
 
             {/* Withdrawal Rate */}
@@ -683,6 +789,15 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                     : withdrawalRateExplanation
                 }
               />
+              {i.withdrawalRate > 0 && (
+                <button
+                  type="button"
+                  onClick={() => inputs.setKey('withdrawalRate', 0)}
+                  className="mt-2 inline-flex min-h-6 items-center text-sm text-accent-primary-text underline underline-offset-2"
+                >
+                  Use the automatic rate ({res.retDuration}-year retirement)
+                </button>
+              )}
               {i.withdrawalRate === 0 && (
                 <p className="mt-2 text-xs text-text-secondary">
                   Set from the length of your retirement on a smooth curve: about 5% for 20 years,

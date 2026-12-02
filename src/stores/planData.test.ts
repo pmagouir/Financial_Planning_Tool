@@ -107,7 +107,7 @@ describe('load: corrupted values never stop the store from loading', () => {
 
   it('writes the schema version', async () => {
     await freshStore();
-    expect(localStorage.getItem('finplan:schemaVersion')).toBe('6');
+    expect(localStorage.getItem('finplan:schemaVersion')).toBe('7');
   });
 });
 
@@ -195,7 +195,7 @@ describe('export, import, reset', () => {
     const before = s.inputs.get();
     const text = s.exportPlan();
     const parsed = JSON.parse(text);
-    expect(parsed.schemaVersion).toBe(6);
+    expect(parsed.schemaVersion).toBe(7);
     expect(typeof parsed.exportedAt).toBe('string');
     expect(Object.keys(parsed.inputs)).toHaveLength(Object.keys(before).length);
 
@@ -263,7 +263,7 @@ describe('export, import, reset', () => {
   it.each([
     ['not JSON', 'hello'],
     ['no version', JSON.stringify({ inputs: { rent: 1 } })],
-    ['newer version', JSON.stringify({ schemaVersion: 7, inputs: { rent: 1 } })],
+    ['newer version', JSON.stringify({ schemaVersion: 8, inputs: { rent: 1 } })],
     ['inputs missing', JSON.stringify({ schemaVersion: 1 })],
     ['a bad value', JSON.stringify({ schemaVersion: 1, inputs: { rent: 'abc' } })],
     ['an out-of-range value', JSON.stringify({ schemaVersion: 1, inputs: { annualReturn: 50 } })],

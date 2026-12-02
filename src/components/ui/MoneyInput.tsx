@@ -120,7 +120,11 @@ export function MoneyInput({
       // Restore the last good value and say what happened.
       setDisplayValue(formatAmount(numericValue));
       setInvalid(false);
-      setMessage(`That entry was not a number, so this stays at ${amount(numericValue)}.`);
+      setMessage(
+        /^\s*[-−]/.test(displayValue)
+          ? `This can't be negative, so it stays at ${amount(numericValue)}.`
+          : `That entry was not a number, so this stays at ${amount(numericValue)}.`
+      );
     } else {
       const typed = parsed.kind === 'empty' ? 0 : parsed.value;
       let next = typed;

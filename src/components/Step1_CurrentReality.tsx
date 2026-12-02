@@ -83,9 +83,10 @@ function BudgetStatus() {
           </dd>
         </div>
       </dl>
-      {res.employerMatchMonthly > 0 && (
+      {res.outsideTakeHomeMonthly > 0 && (
         <p className="mt-3 text-xs text-text-secondary">
-          Plus {formatMonthly(res.employerMatchMonthly)} employer match, outside take-home.
+          Plus {formatMonthly(res.outsideTakeHomeMonthly)} invested from your paycheck and match,
+          outside take-home.
         </p>
       )}
     </div>
@@ -157,7 +158,11 @@ function BucketHeader({
 
 const HOUSING: Field[] = [
   { key: 'rent', label: 'Rent/Mortgage' },
-  { key: 'propTax', label: 'Property Tax', helper: 'Monthly: your annual bill ÷ 12' },
+  {
+    key: 'propTax',
+    label: 'Property tax & home insurance',
+    helper: 'Monthly: your yearly bills ÷ 12. Renters insurance goes under Other Insurance.',
+  },
   { key: 'utilities', label: 'Utilities' },
   { key: 'internet', label: 'Internet' },
   { key: 'phone', label: 'Phone', helper: 'Cell plan plus any device payment, monthly' },
@@ -197,15 +202,22 @@ const OTHER_FIXED: Field[] = [
 ];
 const INVESTMENTS: Field[] = [
   {
-    key: 'k401',
-    label: '401(k) Contribution',
+    key: 'k401Payroll',
+    label: '401(k) from your paycheck',
     helper:
-      'Enter it here only if you pay it from your take-home pay. A payroll 401(k) can be added to your monthly investing in Step 4.',
+      'Taken out before take-home pay, so it is not part of this budget. It still counts as money you invest for retirement.',
+  },
+  {
+    key: 'k401',
+    label: '401(k) from take-home',
+    helper:
+      'Only if you pay into a 401(k) or 403(b) from take-home pay. Most people leave this at $0.',
   },
   {
     key: 'employerMatch',
     label: 'Employer 401(k) Match',
-    helper: 'Your employer’s monthly match. It is invested for you and is outside take-home pay.',
+    helper:
+      'Your employer’s monthly match, outside take-home pay. A 4% match on $60,000 a year is $200 a month.',
   },
   { key: 'ira', label: 'IRA', helper: 'Monthly into a Roth or traditional IRA' },
   {
@@ -272,7 +284,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
   const takeHome = i.takeHomePay;
   // Shares of take-home pay for display. The invested bucket counts only money paid from
   // take-home; the employer match sits outside it.
-  const fixedShare = share(res.currentFixed, takeHome);
+  const fixedShare = share(res.currentFixed + res.debt.extra, takeHome);
   const investShare = share(res.currentInvestFromTakeHome, takeHome);
   const savingsShare = share(res.currentSavings, takeHome);
   const guiltShare = share(res.currentGuiltFree, takeHome);
@@ -290,7 +302,8 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
       key: 'fixed',
       label: 'Fixed Costs',
       swatch: 'var(--c-interactive)',
-      value: res.currentFixed,
+      // Includes the Safety Net's extra debt payment, which also comes out of take-home pay.
+      value: res.currentFixed + res.debt.extra,
       share: fixedShare,
       range: 'Sethi’s reference range: 50–60%',
     },
@@ -406,10 +419,10 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
                 {pct(b.share)} of take-home pay
               </div>
               <div className="text-xs mt-1 text-text-secondary">{b.range}</div>
-              {b.key === 'invest' && res.employerMatchMonthly > 0 && (
+              {b.key === 'invest' && res.outsideTakeHomeMonthly > 0 && (
                 <div className="text-xs mt-1 text-text-secondary">
-                  Plus {formatMonthly(res.employerMatchMonthly)} employer match, outside take-home
-                  pay.
+                  Plus {formatMonthly(res.outsideTakeHomeMonthly)} from your paycheck and match,
+                  outside take-home pay.
                 </div>
               )}
             </div>
@@ -481,8 +494,8 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
                 description="Money you invest each month for the long run. Planning as a couple? Add both partners’ accounts."
                 total={res.currentInvestFromTakeHome}
                 note={
-                  res.employerMatchMonthly > 0
-                    ? `+ ${formatMonthly(res.employerMatchMonthly)} match`
+                  res.outsideTakeHomeMonthly > 0
+                    ? `+ ${formatMonthly(res.outsideTakeHomeMonthly)} from paycheck and match`
                     : undefined
                 }
               />

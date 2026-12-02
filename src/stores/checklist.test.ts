@@ -3,7 +3,7 @@ import { checklistFor } from './checklist';
 import { DEFAULTS } from './storage';
 
 // Tailoring (FAM-26): the dependents answers decide which items appear.
-const base = { ...DEFAULTS };
+const base = { ...DEFAULTS, drives: false };
 
 describe('checklistFor: tailoring by dependents', () => {
   it('no dependents: no life insurance item and no guardian item', () => {
@@ -58,5 +58,13 @@ describe('checklistFor: tailoring by dependents', () => {
     const ticked = { ...base, hasLifeCover: true, hasGuardian: true, hasWill: true };
     expect(checklistFor(ticked).done).toBe(1);
     expect(checklistFor({ ...ticked, depChildren: true }).done).toBe(3);
+  });
+});
+
+describe('checklistFor: auto insurance only for a household with a car', () => {
+  it('shows auto cover when the household drives, after home or renters cover', () => {
+    expect(checklistFor(base).insurance).not.toContain('hasAutoCover');
+    const v = checklistFor({ ...base, drives: true });
+    expect(v.insurance.indexOf('hasAutoCover')).toBe(v.insurance.indexOf('hasPropertyCover') + 1);
   });
 });

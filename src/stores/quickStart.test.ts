@@ -51,7 +51,10 @@ const headline = () => {
 };
 
 describe('4.1 quick start: reference value (canonical §2, hand-checked)', () => {
-  it('age 35, $5,000/mo take-home, $500/mo saved, $20,000 saved, 23 years out → $1,081,081.08 today', () => {
+  // Retiring at 58: Social Security starts at 67 and Medicare at 65, so the number adds a bridge
+  // (proxy-fixes R1, R3, R5) of 9 × $18,000 + 7 × 12 × $800 = $229,200 in today's dollars.
+  it('age 35, $5,000/mo take-home, $500/mo saved, $20,000 saved, retire at 58 → $1,310,281.08 today', () => {
+    inputs.setKey('hasSetRetYear', true);
     inputs.setKey('retYear', CURRENT_YEAR + 23);
     quickStart(35, 5000, 20000, 500);
     const r = results.get();
@@ -60,7 +63,8 @@ describe('4.1 quick start: reference value (canonical §2, hand-checked)', () =>
     expect(inputs.get().monthlyContrib).toBe(500); // the projection credits the saving
     expect(inputs.get().hasModifiedContrib).toBe(false);
     expect(r.withdrawalRate).toBeCloseTo(0.0333, 10);
-    expect(r.requiredPortfolio / r.inflationMult).toBeCloseTo(1_081_081.08, 1);
+    expect(r.bridge / r.inflationMult).toBeCloseTo(229_200, 6);
+    expect(r.requiredPortfolio / r.inflationMult).toBeCloseTo(1_081_081.08 + 229_200, 1);
     expect(r.resultsValid).toBe(true);
   });
 
@@ -71,7 +75,8 @@ describe('4.1 quick start: reference value (canonical §2, hand-checked)', () =>
     expect(results.get().projectedPortfolio).toBeGreaterThan(none);
   });
 
-  it('with no monthly saving, spending is all of take-home → $1,261,261.26 today', () => {
+  it('with no monthly saving, spending is all of take-home → $1,490,461.26 today', () => {
+    inputs.setKey('hasSetRetYear', true);
     inputs.setKey('retYear', CURRENT_YEAR + 23);
     quickStart(35, 5000, 20000);
     const r = results.get();
@@ -81,7 +86,7 @@ describe('4.1 quick start: reference value (canonical §2, hand-checked)', () =>
     expect(r.retirementAge).toBe(58);
     expect(r.retDuration).toBe(37);
     expect(r.withdrawalRate).toBeCloseTo(0.0333, 10); // 3.42% curve − 0.45 × 0.2% fee
-    expect(r.requiredPortfolio / r.inflationMult).toBeCloseTo(1_261_261.26, 1);
+    expect(r.requiredPortfolio / r.inflationMult).toBeCloseTo(1_261_261.26 + 229_200, 1);
     expect(r.resultsValid).toBe(true);
   });
 

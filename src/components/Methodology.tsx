@@ -326,8 +326,9 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
             income, so real spendable income is lower than shown.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Investment fees.</span> Returns are
-            before fees. A fund costing 0.5% a year lowers every projection.
+            <span className="text-text-primary font-medium">Investment fees.</span> Your yearly cost
+            setting (default 0.2%) comes off every year&apos;s return and lowers the withdrawal
+            rate. Higher costs, such as a pricier fund or an advisor, count only if you raise it.
           </li>
           <li>
             <span className="text-text-primary font-medium">Fat tails and crashes.</span> The

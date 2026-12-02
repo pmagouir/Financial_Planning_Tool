@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useStore } from '@nanostores/react';
-import { inputs } from '../stores/financialPlan';
+import { inputs, results } from '../stores/financialPlan';
+import { MoneyInput } from './ui/MoneyInput';
 import {
   checklistFor,
   type ChecklistKey,
@@ -36,13 +37,13 @@ const ITEMS: Record<ChecklistKey, { title: string; body: ReactNode }> = {
     body: (
       <>
         Replaces part of your pay if illness or injury keeps you from working. It belongs on the
-        list for every earner in the household. Social Security estimates that a worker who was{' '}
-        {DISABILITY_RISK.workerAge} in {DISABILITY_RISK.cohortYear} has a{' '}
-        {DISABILITY_RISK.disabledBeforeNraPct}% chance of becoming disabled before full retirement
-        age, and a {DISABILITY_RISK.diesBeforeNraPct}% chance of dying before it (
-        {DISABILITY_RISK.source}). Social Security's own disability benefit uses a strict test: you
-        must be unable to do any substantial work for at least a year. Coverage through work usually
-        ends when the job does.
+        list for every earner in the household. Over a full working life, about{' '}
+        {DISABILITY_RISK.disabledBeforeNraPct}% of workers become disabled before full retirement
+        age ({DISABILITY_RISK.source}, for workers who were {DISABILITY_RISK.workerAge} in{' '}
+        {DISABILITY_RISK.cohortYear}). The closer you are to retirement, the fewer working years are
+        at risk. Social Security's own disability benefit uses a strict test: you must be unable to
+        do any substantial work for at least a year. Coverage through work usually ends when the job
+        does.
       </>
     ),
   },
@@ -68,12 +69,21 @@ const ITEMS: Record<ChecklistKey, { title: string; body: ReactNode }> = {
     ),
   },
   hasPropertyCover: {
-    title: 'Home or renters insurance, and auto if you drive',
+    title: 'Home or renters insurance',
     body: (
       <>
-        Pays to repair or replace your home, car or belongings after a fire, theft, storm or crash,
-        and covers you if someone is hurt and holds you responsible. A landlord's policy covers the
+        Pays to repair or replace your home or belongings after a fire, theft or storm, and covers
+        you if someone is hurt at home and holds you responsible. A landlord's policy covers the
         building only; renters insurance covers your things.
+      </>
+    ),
+  },
+  hasAutoCover: {
+    title: 'Auto insurance',
+    body: (
+      <>
+        Required in nearly every state if you drive. Liability cover pays for harm you cause to
+        others; collision and comprehensive pay for your own car.
       </>
     ),
   },
@@ -154,6 +164,72 @@ function CheckItem({ id }: { id: InsuranceKey | EstateKey }) {
   );
 }
 
+// Life insurance estimate (proxy-fixes R8): the needs approach the Insurance Information Institute
+// describes (what dependents would need, less savings), simplified to debts, years of income, the
+// mortgage and education. Every figure comes from results.lifeInsurance.
+function LifeEstimate() {
+  const i = useStore(inputs);
+  const li = useStore(results).lifeInsurance;
+  const rows = [
+    { label: 'Debts on the Safety Net step', value: li.debts },
+    { label: `${i.lifeIncomeYears} years of take-home pay`, value: li.income },
+    { label: 'Mortgage to pay off', value: li.mortgage },
+    { label: 'Education to fund', value: li.education },
+    { label: 'Less savings and investments', value: -li.saved },
+  ].filter((r) => r.value !== 0);
+  return (
+    <div className="mt-4 rounded-xl border border-overlay/10 p-4">
+      <h3 className="text-base font-semibold text-text-primary">How much life insurance?</h3>
+      <p className="mt-1 text-sm text-text-secondary" style={{ lineHeight: 1.6 }}>
+        A rough estimate of need: what the people who rely on you would need, less what you have
+        saved. Existing cover through work and Social Security survivor benefits would lower it.
+      </p>
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <MoneyInput
+          label="Years of income to replace"
+          currency={false}
+          min={0}
+          max={40}
+          helperText="Often until your youngest is grown. Default 10."
+          value={i.lifeIncomeYears}
+          onChange={(v) => inputs.setKey('lifeIncomeYears', Math.round(v))}
+        />
+        <MoneyInput
+          label="Mortgage balance"
+          helperText="To pay off, if you would want it gone."
+          value={i.lifeMortgage}
+          onChange={(v) => inputs.setKey('lifeMortgage', v)}
+        />
+        <MoneyInput
+          label="Education to fund"
+          helperText="College or school costs, today's dollars."
+          value={i.lifeEducation}
+          onChange={(v) => inputs.setKey('lifeEducation', v)}
+        />
+      </div>
+      <dl className="mt-4 space-y-1 text-sm">
+        {rows.map((r) => (
+          <div key={r.label} className="flex justify-between gap-4">
+            <dt className="text-text-secondary">{r.label}</dt>
+            <dd className="m-0 font-mono text-text-primary">
+              {r.value < 0 ? `−${formatCurrency(-r.value)}` : formatCurrency(r.value)}
+            </dd>
+          </div>
+        ))}
+        <div className="flex justify-between gap-4 border-t border-overlay/10 pt-2">
+          <dt className="font-semibold text-text-primary">About this much cover</dt>
+          <dd className="m-0 font-mono text-lg font-semibold text-text-primary">
+            {formatCurrency(Math.round(li.need / 1000) * 1000)}
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-2 text-xs text-text-secondary">
+        An educational estimate. A licensed agent can size your cover with you.
+      </p>
+    </div>
+  );
+}
+
 function SourceLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -169,7 +245,8 @@ function SourceLink({ href, children }: { href: string; children: ReactNode }) {
 
 export function ProtectionChecklist() {
   const i = useStore(inputs);
-  const view = checklistFor(i);
+  // Auto insurance shows when Step 1 has any car cost.
+  const view = checklistFor({ ...i, drives: i.carPayment + i.carIns + i.gas + i.carMaint > 0 });
 
   return (
     <div className="space-y-6">
@@ -191,6 +268,9 @@ export function ProtectionChecklist() {
           <p id="dependents-help" className="mt-1 text-sm text-text-secondary">
             Tick all that apply. Your answers change the list below. Leave them blank if no one
             relies on your income or care.
+            {i.hasPartner &&
+              !i.depPartner &&
+              ' You planned for two people in Step 3: tick the partner box if they rely on your income.'}
           </p>
           <div className="mt-3 space-y-2">
             {DEPENDENTS.map((d) => (
@@ -228,6 +308,7 @@ export function ProtectionChecklist() {
               <CheckItem key={k} id={k} />
             ))}
           </ul>
+          {view.hasDependents && <LifeEstimate />}
           {!view.hasDependents && (
             <p className="mt-2 text-sm text-text-secondary" style={{ lineHeight: 1.6 }}>
               <span className="font-medium text-text-primary">

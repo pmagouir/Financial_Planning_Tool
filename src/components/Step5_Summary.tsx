@@ -193,7 +193,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
     return (
       <div className="space-y-8">
         <div className="text-center space-y-2">
-          <h2 className="text-4xl font-bold text-text-primary">Executive Summary</h2>
+          <h2 className="text-4xl font-bold text-text-primary">Your plan</h2>
         </div>
         <FintechCard variant="info">
           <div className="mx-auto max-w-xl px-6 py-12 text-center space-y-4" role="status">
@@ -260,7 +260,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
 
       {/* ── Header (h2: the app shell owns the view's one h1) ── */}
       <div className="text-center space-y-2">
-        <h2 className="text-4xl font-bold text-text-primary">Executive Summary</h2>
+        <h2 className="text-4xl font-bold text-text-primary">Your plan</h2>
         <p className="text-base text-text-secondary">
           Your complete retirement planning overview, as of {currentYear}
         </p>
@@ -387,7 +387,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               {res.inflationMult.toFixed(2)}x
             </div>
             <div className="text-xs text-text-secondary mt-1">
-              {formatPercent(i.inflation)} avg. annual over {yearsAway} yrs
+              {formatPercent(i.inflation)} avg. annual over {yearsAway}{' '}
+              {yearsAway === 1 ? 'year' : 'years'}
             </div>
           </div>
         </div>
@@ -799,8 +800,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           <div className="grid grid-cols-2 gap-0">
             {[
               { label: 'Retirement Year', value: String(retirementYear) },
-              { label: 'Years Away', value: `${yearsAway} yrs` },
-              { label: 'Ret. Duration', value: `${res.retDuration} yrs` },
+              { label: 'Years Away', value: `${yearsAway} ${yearsAway === 1 ? 'year' : 'years'}` },
+              {
+                label: 'Ret. Duration',
+                value: `${res.retDuration} ${res.retDuration === 1 ? 'year' : 'years'}`,
+              },
               { label: 'Return Rate', value: formatPercent(i.annualReturn) },
               { label: 'Yearly Cost', value: formatPercent(i.annualFee, 2) },
               {
@@ -984,9 +988,10 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
       >
         These projections are estimates. The success odds and ranges come from 1,000 simulations
         that vary market returns each year and account for sequence-of-returns risk, so they are
-        probabilities rather than promises. All figures are pre-tax and do not model taxes or fees.
-        This tool is educational, not personalized financial advice. Consider reviewing your plan
-        each year, and a Certified Financial Planner (CFP) can help.
+        probabilities rather than promises. Investment fees are included through your yearly cost
+        setting; income taxes are not modeled, so spendable income will be lower. This tool is
+        educational, not personalized financial advice. Consider reviewing your plan each year, and
+        a Certified Financial Planner (CFP) can help.
       </div>
     </div>
   );

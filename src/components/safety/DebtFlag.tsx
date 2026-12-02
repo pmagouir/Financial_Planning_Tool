@@ -6,7 +6,7 @@ import { formatCurrency, formatPercent } from '../results/format';
 // FAM-09 (canonical §12, §13): whenever a listed debt is at or above the threshold, say before any
 // investment projection that paying it down earns a guaranteed return equal to its APR. Shared by
 // the Safety Net step and Step 4. Reads the debt list; renders nothing otherwise.
-export function DebtFlag() {
+export function DebtFlag({ here = false }: { here?: boolean }) {
   const i = useStore(inputs);
   const { debt: d } = useStore(results);
   if (!d.highRateDebt) return null;
@@ -25,8 +25,8 @@ export function DebtFlag() {
       </p>
       <p className="mt-1.5 text-sm text-text-strong">
         You listed <span className="font-mono">{formatCurrency(d.highRateBalance)}</span> of debt at{' '}
-        {HIGH_RATE_DEBT_PCT}% or more on the Safety Net step. Paying it down earns a guaranteed
-        return equal to its APR, about{' '}
+        {HIGH_RATE_DEBT_PCT}% or more{here ? ' below' : ' on the Safety Net step'}. Paying it down
+        earns a guaranteed return equal to its APR, about{' '}
         <span className="font-mono">{formatCurrency(d.highRateYearlyInterest)}</span> a year in
         interest at these balances. The {formatPercent(i.annualReturn, 2)} investment return this
         plan assumes is an average, and any year can fall short of it. Debt at about{' '}

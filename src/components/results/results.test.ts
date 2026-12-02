@@ -50,6 +50,7 @@ function setPlan(plan: Partial<FinancialInputs>): void {
     ...inputs.get(),
     hasModifiedRetirement: true,
     hasModifiedContrib: true,
+    hasSetRetYear: true,
     ...plan,
   });
 }
@@ -187,11 +188,12 @@ describe('ENG-V-02: the Step 3 chain shows every term', () => {
     expect(text).toContain(formatLarge(res.starter100FV));
   });
 
-  it('pension helper copy matches the engine (indexed to the retirement year, then flat)', () => {
+  it('pension helper copy matches the engine (the quoted amount, flat without a raise; R2)', () => {
     setPlan({ retHousing: 4000 });
     const text = renderText(Step3_YourNumber as ComponentType);
     expect(text).not.toMatch(/do NOT inflation-adjust/);
-    expect(text).toMatch(/grows with inflation until retirement/);
+    expect(text).toMatch(/quotes when payments begin/);
+    expect(text).toMatch(/no cost-of-living raise/);
   });
 
   it('has exactly one polite role="status" summary once the plan is ready', () => {
@@ -231,9 +233,11 @@ describe('ENG-V-06 / QA-R-08: no "$0/mo" beside a shortfall when contributions h
     setPlan(CORPUS['small top-up (sub-$1,000 shortfall)']);
     const text = renderText(Step4_InvestmentPath as ComponentType);
     expect(text).not.toMatch(/Action Required/);
-    expect(text).toContain('Gap to close');
+    expect(text).toMatch(/Your next (?:move|\d moves)/);
+    expect(text).toContain('Not there yet');
+    // The contribution ask fits the unallocated budget, so it leads the retirement levers.
+    expect(results.get().contributionFits).toBe(true);
     expect(text).toContain(formatCurrency(results.get().monthlyShortfall));
-    expect(text).toMatch(/retire later|later retirement/i);
   });
 });
 
@@ -353,9 +357,12 @@ describe('Stage 3 screens (S2.3, S2.5, S2.7, S2.8, S2.11)', () => {
   it('Step 3 shows the retirement age from the age input and the reduced-benefit option', () => {
     setPlan({ retHousing: 4000, currentAge: 40, retYear: CURRENT_YEAR + 20 });
     const text = renderText(Step3_YourNumber as ComponentType);
-    expect(text).toContain('You retire at 60');
+    expect(text).toContain('Retire at age');
+    expect(text).toContain(`60 (in ${CURRENT_YEAR + 20})`);
     expect(text).toContain('Plan for reduced Social Security');
-    expect(text).toContain('You retire 5 years before Medicare starts at 65');
+    expect(text).toContain('Health cover before Medicare');
+    expect(text).toContain('5 years until you reach 65');
+    expect(text).toContain('Claim Social Security at');
     expect(text).toContain('a cautious choice above current forecasts');
   });
 

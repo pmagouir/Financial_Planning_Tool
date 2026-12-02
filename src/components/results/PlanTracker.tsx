@@ -1,7 +1,7 @@
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../../stores/financialPlan';
 import { formatLarge } from './format';
-import { successPhrase } from './confidence';
+import { confidenceZone, successPhrase } from './confidence';
 
 // A compact, always-visible readout that rides in the sticky page header, so the three numbers
 // that matter stay in view while the user scrolls and edits: what they need, where their path
@@ -15,7 +15,8 @@ export function PlanTracker() {
 
   const inflMult = res.inflationMult || 1;
   const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
-  const onTrack = res.medianGap >= 0;
+  // Color follows the one verdict (the odds zone), not the median-vs-number gap (R7).
+  const zone = confidenceZone(res.successProbability * 100);
   const odds = successPhrase(res.successProbability).pct;
 
   const items = [
@@ -27,12 +28,12 @@ export function PlanTracker() {
     {
       label: 'Projection',
       value: hasData ? formatLarge(res.medianPortfolio / inflMult) : '—',
-      color: !hasData ? 'var(--c-muted)' : onTrack ? 'var(--c-money-text)' : 'var(--c-danger-text)',
+      color: 'var(--c-ink)',
     },
     {
       label: 'Odds it lasts',
       value: hasData ? odds : '—',
-      color: 'var(--c-ink)',
+      color: hasData ? zone.textColor : 'var(--c-muted)',
     },
   ];
 
@@ -46,9 +47,7 @@ export function PlanTracker() {
       <dl className="grid grid-cols-3 gap-3 sm:flex sm:gap-8">
         {items.map((it) => (
           <div key={it.label} className="min-w-0">
-            <dt className="text-[0.7rem] uppercase tracking-wider text-text-secondary truncate">
-              {it.label}
-            </dt>
+            <dt className="text-xs font-medium text-text-secondary truncate">{it.label}</dt>
             <dd
               className="m-0 text-base sm:text-lg font-semibold"
               style={{

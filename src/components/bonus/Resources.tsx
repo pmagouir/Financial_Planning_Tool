@@ -106,8 +106,8 @@ export function Resources() {
             </li>
           </ul>
           <p className="text-sm text-text-secondary leading-relaxed">
-            The withdrawal math is based on the Trinity Study (Bengen, 1994; Cooley, Hubbard &amp;
-            Walz, 1998).
+            The withdrawal math builds on Bengen (1994) and the Trinity Study (Cooley, Hubbard &amp;
+            Walz, 1998), updated with Morningstar&apos;s 2025 safe withdrawal research.
           </p>
           <div className="rounded-lg border border-overlay/10 bg-overlay/5 p-3 text-sm text-text-secondary">
             Your plan&apos;s odds and ranges come from 1,000 simulations in which returns vary each

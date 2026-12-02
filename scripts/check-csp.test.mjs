@@ -19,7 +19,7 @@ function run({ html, css = '', policy }) {
   writeFileSync(join(dir, 'dist', 'index.html'), html);
   writeFileSync(join(dir, 'dist', '_astro', 'a.css'), css);
   const vj = join(dir, 'vercel.json');
-  const headers = policy === null ? [] : [{ key: 'Content-Security-Policy-Report-Only', value: policy }];
+  const headers = policy === null ? [] : [{ key: 'Content-Security-Policy', value: policy }];
   writeFileSync(vj, JSON.stringify({ headers: [{ source: '/(.*)', headers }] }));
   const r = spawnSync(process.execPath, [script, join(dir, 'dist')], {
     encoding: 'utf8',
@@ -43,8 +43,29 @@ test('fails when an inline script hash is missing (drift after a dependency bump
   assert.match(r.stderr, /not in script-src/);
 });
 
-test('fails when there is no report-only policy at all', () => {
+test('fails when there is no enforced policy at all', () => {
   assert.equal(run({ html, policy: null }).status, 1);
+});
+
+test('fails when a report-only policy is still present beside the enforced one', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'csp-'));
+  mkdirSync(join(dir, 'dist', '_astro'), { recursive: true });
+  writeFileSync(join(dir, 'dist', 'index.html'), html);
+  writeFileSync(join(dir, 'dist', '_astro', 'a.css'), '');
+  const vj = join(dir, 'vercel.json');
+  const policy = `script-src 'self' ${sha(inline)}`;
+  const headers = [
+    { key: 'Content-Security-Policy', value: policy },
+    { key: 'Content-Security-Policy-Report-Only', value: policy },
+  ];
+  writeFileSync(vj, JSON.stringify({ headers: [{ source: '/(.*)', headers }] }));
+  const r = spawnSync(process.execPath, [script, join(dir, 'dist')], {
+    encoding: 'utf8',
+    env: { ...process.env, CSP_VERCEL_JSON: vj },
+  });
+  rmSync(dir, { recursive: true, force: true });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /Report-Only header is still present/);
 });
 
 test("fails on 'unsafe-inline' in script-src", () => {
@@ -81,8 +102,8 @@ test('vercel.json ships the required security headers on every route', () => {
   for (const f of ['camera', 'microphone', 'geolocation', 'payment', 'usb', 'browsing-topics']) {
     assert.match(h['permissions-policy'], new RegExp(`(^|, )${f}=\\(\\)`), `${f} denied`);
   }
-  assert.equal(h['content-security-policy'], "frame-ancestors 'none'");
-  const ro = h['content-security-policy-report-only'];
+  assert.equal(h['content-security-policy-report-only'], undefined, 'no report-only policy left');
+  const ro = h['content-security-policy'];
   for (const d of [
     "default-src 'self'",
     "object-src 'none'",
@@ -93,7 +114,7 @@ test('vercel.json ships the required security headers on every route', () => {
     "img-src 'self' data:",
     "form-action 'self'",
   ]) {
-    assert.ok(ro.includes(d), `report-only CSP has ${d}`);
+    assert.ok(ro.includes(d), `enforced CSP has ${d}`);
   }
   assert.doesNotMatch(ro.match(/script-src[^;]*/)[0], /unsafe-inline|unsafe-eval/);
   assert.ok(vercel.headers.some((b) => b.source === '/_astro/(.*)'), 'immutable cache block for /_astro/*');

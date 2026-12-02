@@ -111,5 +111,18 @@ export const MULTIPLIER_SOURCES: Record<string, { ratio: number; basis: string }
   misc: { ratio: 0.8, basis: 'BLS 0.80' },
 };
 
+/**
+ * Quick-start spending seed (canonical §2, RATIFIED 2026-12-01 by the owner, Stage 4.1). Before
+ * Step 1 is itemized, today's spending is take-home pay less the monthly amount saved or invested
+ * from it (the quick start's fourth answer, stored as monthlyContrib; the Step 1 budget identity),
+ * and it carries into retirement unchanged. Ratio 1.0, not a replacement ratio: seeding from actual
+ * spending beats a flat ratio and default cuts should be modest (research 01, F17: Blanchett 2014
+ * citing Ameriks, Caplin and Leahy; expected drop 11.3%, recalled drop 4.6%).
+ */
+export const TAKE_HOME_SEED = {
+  ratio: 1.0,
+  basis: 'Spending continuity (research 01, F17); budget identity: take-home less monthly saving',
+} as const;
+
 /** Spending that declines with age (option, off by default): Blanchett (2014), −0.96%/yr real. */
 export const SPENDING_DECLINE_PER_YEAR = 0.01;

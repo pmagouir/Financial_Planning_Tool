@@ -10,10 +10,12 @@ interface QuickStartProps {
   onStart?: () => void;
 }
 
-// Stage 4.1 quick start (spec studio/specs/stage4-household.md §4.1). Three questions write three
+// Stage 4.1 quick start (spec studio/specs/stage4-household.md §4.1). Four questions write four
 // existing plan inputs; the estimate is the main engine's `results`, so the full five steps show
 // the same number for the same answers. Until Step 1 is itemized the engine treats take-home pay
-// as today's spending (canonical §2, "Quick-start spending seed").
+// less monthly saving as today's spending (canonical §2, "Quick-start spending seed"). The saving
+// answer is written to monthlyContrib without the hasModifiedContrib flag, so itemized Step 1
+// investments later replace it.
 
 const figureStyle = {
   fontFamily: 'var(--font-mono)',
@@ -61,7 +63,11 @@ export function QuickStart({ onStart }: QuickStartProps) {
   if (!ageEntered) prompt = 'Enter your age to see your estimate.';
   else if (res.planToAgeTooLow)
     prompt = `With the default retirement year of ${i.retYear} you would retire at ${res.retirementAge}, past the plan's age-${i.planToAge} horizon. Set your retirement year in the full plan.`;
-  else if (!res.planReady) prompt = 'Enter your monthly take-home pay to see your estimate.';
+  else if (!res.planReady)
+    prompt =
+      i.takeHomePay > 0 && i.monthlyContrib >= i.takeHomePay
+        ? 'Monthly saving is all of your take-home pay, which leaves nothing to spend. Check both amounts.'
+        : 'Enter your monthly take-home pay to see your estimate.';
 
   return (
     <section
@@ -79,11 +85,11 @@ export function QuickStart({ onStart }: QuickStartProps) {
           A first estimate in under a minute
         </h2>
         <p className="text-sm text-text-secondary">
-          Three questions. The estimate updates as you type.
+          Four questions. The estimate updates as you type.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
         <MoneyInput
           label="Your age"
           currency={false}
@@ -102,6 +108,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
           max={10_000_000}
           value={mounted ? i.takeHomePay : 0}
           onChange={(value) => inputs.setKey('takeHomePay', value)}
+        />
+        <MoneyInput
+          label="Saved or invested each month"
+          placeholder="e.g. 500"
+          helperText="About how much of that take-home pay you save or invest. $0 is fine."
+          max={10_000_000}
+          value={mounted ? i.monthlyContrib : 0}
+          onChange={(value) => inputs.setKey('monthlyContrib', value)}
         />
         <MoneyInput
           label="Savings and investments today"
@@ -152,14 +166,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
 
             <p className="text-xs text-text-secondary leading-relaxed">
               {res.spendingFromTakeHome
-                ? `Assumes you spend all ${formatMonthly(i.takeHomePay)} of your take-home pay and keep that lifestyle in retirement, `
+                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} a month (take-home pay less what you save) and keep that lifestyle in retirement, `
                 : `Uses the spending in your plan (${formatMonthly(res.retirementMonthlySpend)} in retirement, today's dollars), `}
               {i.monthlyContrib > 0
-                ? `invest ${formatMonthly(i.monthlyContrib)} more, `
+                ? `keep saving ${formatMonthly(i.monthlyContrib)}, `
                 : 'add nothing more to savings, '}
               retire in {i.retYear} at {res.retirementAge}, and receive about{' '}
               {formatCurrency(i.socialSecurity)} a year from Social Security. Before tax, with a{' '}
-              {i.annualReturn}% average yearly return. An estimate, not a promise.
+              {i.annualReturn}% average yearly return. Treat it as an estimate.
             </p>
           </div>
         )}
@@ -174,8 +188,8 @@ export function QuickStart({ onStart }: QuickStartProps) {
             <p className="text-sm text-text-secondary">Open Step 1 to build the full plan.</p>
           )}
           <p className="text-xs text-text-secondary max-w-md">
-            The five steps replace each assumption with your own numbers: your spending, what you
-            save each month, your retirement year and your Social Security estimate.
+            The five steps replace each assumption with your own numbers: spending by category,
+            where your saving goes, your retirement year and your Social Security estimate.
           </p>
         </div>
       </div>

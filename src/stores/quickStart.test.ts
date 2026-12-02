@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { inputs, results } from './financialPlan';
 
 // Stage 4.1 quick start (canonical §2, "Quick-start spending seed"). The Welcome quick start writes
-// three existing inputs — currentAge, takeHomePay, currentPortfolio — and reads `results`. These
+// four existing inputs (currentAge, takeHomePay, monthlyContrib, currentPortfolio) and reads `results`. These
 // tests prove it is the main engine, not a second one: the same inputs entered through the full
 // flow give the same number.
 const CURRENT_YEAR = new Date().getFullYear();
@@ -28,9 +28,10 @@ const RET_KEYS = [
 ] as const;
 
 // Exactly what the Welcome quick start does.
-function quickStart(age: number, takeHome: number, savings: number) {
+function quickStart(age: number, takeHome: number, savings: number, saving = 0) {
   inputs.setKey('currentAge', age);
   inputs.setKey('takeHomePay', takeHome);
+  inputs.setKey('monthlyContrib', saving);
   inputs.setKey('currentPortfolio', savings);
 }
 
@@ -44,12 +45,33 @@ const headline = () => {
     medianPortfolio: r.medianPortfolio,
     successProbability: r.successProbability,
     monthlyShortfall: r.monthlyShortfall,
+    projectedPortfolio: r.projectedPortfolio,
     retirementAge: r.retirementAge,
   };
 };
 
 describe('4.1 quick start: reference value (canonical §2, hand-checked)', () => {
-  it('age 35, $5,000/mo take-home, $20,000 saved, 23 years out → $1,261,261.26 today', () => {
+  it('age 35, $5,000/mo take-home, $500/mo saved, $20,000 saved, 23 years out → $1,081,081.08 today', () => {
+    inputs.setKey('retYear', CURRENT_YEAR + 23);
+    quickStart(35, 5000, 20000, 500);
+    const r = results.get();
+    expect(r.spendingFromTakeHome).toBe(true);
+    expect(r.annualRetSpend).toBe(54000); // (5,000 − 500) × 12
+    expect(inputs.get().monthlyContrib).toBe(500); // the projection credits the saving
+    expect(inputs.get().hasModifiedContrib).toBe(false);
+    expect(r.withdrawalRate).toBeCloseTo(0.0333, 10);
+    expect(r.requiredPortfolio / r.inflationMult).toBeCloseTo(1_081_081.08, 1);
+    expect(r.resultsValid).toBe(true);
+  });
+
+  it('saving raises the projection: $500/mo beats $0/mo for the same person', () => {
+    quickStart(35, 5000, 20000, 0);
+    const none = results.get().projectedPortfolio;
+    quickStart(35, 5000, 20000, 500);
+    expect(results.get().projectedPortfolio).toBeGreaterThan(none);
+  });
+
+  it('with no monthly saving, spending is all of take-home → $1,261,261.26 today', () => {
     inputs.setKey('retYear', CURRENT_YEAR + 23);
     quickStart(35, 5000, 20000);
     const r = results.get();
@@ -75,28 +97,45 @@ describe('4.1 quick start: reference value (canonical §2, hand-checked)', () =>
 });
 
 describe('4.1 quick start: same inputs in the full flow give the same number', () => {
-  it('entering the three values in full-flow order (Step 1 → Step 3 → Step 4) matches', () => {
-    quickStart(35, 6200, 48000);
+  it('entering the four values in full-flow order (Step 1 → Step 3 → Step 4) matches', () => {
+    quickStart(35, 6200, 48000, 700);
     const fromQuickStart = headline();
 
     inputs.set({ ...BASE });
     inputs.setKey('takeHomePay', 6200); // Step 1
     inputs.setKey('currentAge', 35); // Step 3
     inputs.setKey('currentPortfolio', 48000); // Step 4
+    inputs.setKey('hasModifiedContrib', true); // Step 4's setMonthlyContribution writes the flag...
+    inputs.setKey('monthlyContrib', 700); // ...then the value
     expect(headline()).toEqual(fromQuickStart);
   });
 
-  it('typing the same retirement spending into Step 2 by hand gives the same number', () => {
-    quickStart(42, 5500, 75000);
+  it('typing the same spending into Step 2 and saving into Step 4 by hand gives the same number', () => {
+    quickStart(42, 5500, 75000, 400);
     const fromQuickStart = headline();
 
     inputs.set({ ...BASE });
     inputs.setKey('currentAge', 42);
     inputs.setKey('currentPortfolio', 75000);
+    inputs.setKey('hasModifiedContrib', true);
+    inputs.setKey('monthlyContrib', 400);
     inputs.setKey('hasModifiedRetirement', true); // a Step 2 slider edit stops all seeding
     for (const k of RET_KEYS) inputs.setKey(k, 0);
     inputs.setKey('retHealth', 203);
-    inputs.setKey('retMisc', 5500 - 203);
+    inputs.setKey('retMisc', 5500 - 400 - 203);
+    expect(headline()).toEqual(fromQuickStart);
+  });
+
+  it('itemizing the same saving in Step 1 (IRA) gives the same number', () => {
+    quickStart(38, 5000, 30000, 600);
+    const fromQuickStart = headline();
+
+    inputs.set({ ...BASE });
+    inputs.setKey('takeHomePay', 5000);
+    inputs.setKey('ira', 600); // Step 1 investment line seeds monthlyContrib = 600
+    inputs.setKey('currentAge', 38);
+    inputs.setKey('currentPortfolio', 30000);
+    expect(inputs.get().monthlyContrib).toBe(600);
     expect(headline()).toEqual(fromQuickStart);
   });
 });
@@ -132,6 +171,20 @@ describe('4.1 quick start: guards', () => {
     inputs.setKey('takeHomePay', 9000);
     expect(results.get().annualRetSpend).toBe(60000);
     expect(results.get().spendingFromTakeHome).toBe(false);
+  });
+
+  it('itemizing a Step 1 investment line replaces the quick-start saving', () => {
+    quickStart(35, 5000, 0, 900);
+    inputs.setKey('ira', 300);
+    expect(inputs.get().monthlyContrib).toBe(300);
+    expect(results.get().annualRetSpend).toBe(4700 * 12);
+  });
+
+  it('saving all of take-home leaves no spending and no plan, not a $0 "success"', () => {
+    quickStart(35, 5000, 0, 5000);
+    expect(results.get().planReady).toBe(false);
+    quickStart(35, 5000, 0, 6000);
+    expect(results.get().annualRetSpend).toBe(0);
   });
 
   it('$0 take-home with an age gives no plan, not a $0 "success"', () => {

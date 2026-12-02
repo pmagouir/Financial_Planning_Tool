@@ -118,11 +118,16 @@ const hasSpending = (i: FinancialInputs): boolean =>
 const investFromTakeHome = (i: FinancialInputs): number =>
   i.k401 + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
 
-// Quick-start seed (canonical §2, Stage 4.1). Before any Step 1 spending is itemized, a plan with
-// an age treats take-home pay less money invested from it as today's spending (the Step 1 budget
-// identity). No age → 0, so a blank plan stays blank (errors.md row 16).
+// Money saved from take-home pay. Once any Step 1 investment line is itemized, those lines; before
+// that, the monthly contribution (the quick start's fourth answer, or a Step 4 entry).
+const savedFromTakeHome = (i: FinancialInputs): number =>
+  investFromTakeHome(i) + i.employerMatch > 0 ? investFromTakeHome(i) : i.monthlyContrib;
+
+// Quick-start seed (canonical §2, Stage 4.1, ratified 2026-12-01). Before any Step 1 spending is
+// itemized, a plan with an age treats take-home pay less money saved from it as today's spending
+// (the Step 1 budget identity). No age → 0, so a blank plan stays blank (errors.md row 16).
 const unitemizedSpending = (i: FinancialInputs): number =>
-  i.currentAge > 0 && !hasSpending(i) ? Math.max(0, i.takeHomePay - investFromTakeHome(i)) : 0;
+  i.currentAge > 0 && !hasSpending(i) ? Math.max(0, i.takeHomePay - savedFromTakeHome(i)) : 0;
 
 // The suggested retirement amount for one category. The Medicare Part B premium is the health
 // floor (S2.7), applied only once the plan has spending, so a blank plan stays blank (row 16).

@@ -1,0 +1,198 @@
+import { useEffect, useState } from 'react';
+import { useStore } from '@nanostores/react';
+import { inputs, results } from '../stores/financialPlan';
+import { MoneyInput } from './ui/MoneyInput';
+import { Button } from './ui/Button';
+import { formatCurrency, formatLarge, formatMonthly } from './results/format';
+import { confidenceZone, successPhrase } from './results/confidence';
+
+interface QuickStartProps {
+  onStart?: () => void;
+}
+
+// Stage 4.1 quick start (spec studio/specs/stage4-household.md §4.1). Four questions write four
+// existing plan inputs; the estimate is the main engine's `results`, so the full five steps show
+// the same number for the same answers. Until Step 1 is itemized the engine treats take-home pay
+// less monthly saving as today's spending (canonical §2, "Quick-start spending seed"). The saving
+// answer is written to monthlyContrib without the hasModifiedContrib flag, so itemized Step 1
+// investments later replace it.
+
+const figureStyle = {
+  fontFamily: 'var(--font-mono)',
+  fontVariantNumeric: 'tabular-nums' as const,
+  letterSpacing: '-0.02em',
+};
+
+function Figure({
+  label,
+  value,
+  note,
+  color,
+}: {
+  label: string;
+  value: string;
+  note: string;
+  color?: string;
+}) {
+  return (
+    <div className="min-w-0">
+      <div className="text-xs uppercase tracking-wide text-text-secondary">{label}</div>
+      <div className="text-2xl font-semibold" style={{ ...figureStyle, color: color ?? '#ffffff' }}>
+        {value}
+      </div>
+      <div className="text-xs text-text-secondary leading-snug">{note}</div>
+    </div>
+  );
+}
+
+export function QuickStart({ onStart }: QuickStartProps) {
+  const i = useStore(inputs);
+  const res = useStore(results);
+  // The plan lives in localStorage; render stored values only after mount so the server render
+  // and the first client render agree.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const ageEntered = mounted && i.currentAge >= 18;
+  const showEstimate = ageEntered && res.planReady && res.resultsValid && !res.planToAgeTooLow;
+  const odds = successPhrase(res.successProbability);
+  const zone = confidenceZone(res.successProbability * 100);
+  const toToday = (nominal: number) => nominal / res.inflationMult;
+
+  let prompt: string | null = null;
+  if (!ageEntered) prompt = 'Enter your age to see your estimate.';
+  else if (res.planToAgeTooLow)
+    prompt = `With the default retirement year of ${i.retYear} you would retire at ${res.retirementAge}, past the plan's age-${i.planToAge} horizon. Set your retirement year in the full plan.`;
+  else if (!res.planReady)
+    prompt =
+      i.takeHomePay > 0 && i.monthlyContrib >= i.takeHomePay
+        ? 'Monthly saving is all of your take-home pay, which leaves nothing to spend. Check both amounts.'
+        : 'Enter your monthly take-home pay to see your estimate.';
+
+  return (
+    <section
+      aria-labelledby="quick-start-heading"
+      className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-7"
+    >
+      <div className="text-center space-y-1 mb-5">
+        <div
+          className="text-xs font-semibold uppercase tracking-widest"
+          style={{ color: '#93c5fd' }}
+        >
+          Quick start
+        </div>
+        <h2 id="quick-start-heading" className="text-xl font-semibold text-white">
+          A first estimate in under a minute
+        </h2>
+        <p className="text-sm text-text-secondary">
+          Four questions. The estimate updates as you type.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <MoneyInput
+          label="Your age"
+          currency={false}
+          emptyAllowed
+          min={18}
+          max={100}
+          placeholder="e.g. 35"
+          helperText="Sets how long your money needs to last."
+          value={mounted ? i.currentAge : 0}
+          onChange={(value) => inputs.setKey('currentAge', Math.round(value))}
+        />
+        <MoneyInput
+          label="Monthly take-home pay"
+          placeholder="e.g. 5,000"
+          helperText="After tax: what lands in your bank account each month."
+          max={10_000_000}
+          value={mounted ? i.takeHomePay : 0}
+          onChange={(value) => inputs.setKey('takeHomePay', value)}
+        />
+        <MoneyInput
+          label="Saved or invested each month"
+          placeholder="e.g. 500"
+          helperText="About how much of that take-home pay you save or invest. $0 is fine."
+          max={10_000_000}
+          value={mounted ? i.monthlyContrib : 0}
+          onChange={(value) => inputs.setKey('monthlyContrib', value)}
+        />
+        <MoneyInput
+          label="Savings and investments today"
+          placeholder="e.g. 20,000"
+          helperText="Retirement accounts and investments, added together."
+          max={10_000_000_000}
+          value={mounted ? i.currentPortfolio : 0}
+          onChange={(value) => inputs.setKey('currentPortfolio', value)}
+        />
+      </div>
+
+      <div aria-live="polite" className="mt-6 max-w-3xl mx-auto">
+        {prompt && <p className="text-center text-sm text-text-secondary">{prompt}</p>}
+
+        {showEstimate && (
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 space-y-4">
+            <div>
+              <span
+                className="inline-block rounded-full px-3 py-0.5 text-xs font-semibold"
+                style={{
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  background: 'rgba(255,255,255,0.05)',
+                  color: '#cbd5e1',
+                }}
+              >
+                {res.spendingFromTakeHome ? 'A rough first look' : 'From your plan so far'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Figure
+                label="Your number"
+                value={formatLarge(toToday(res.requiredPortfolio))}
+                note={`In today's dollars (about ${formatLarge(res.requiredPortfolio)} in ${i.retYear}).`}
+              />
+              <Figure
+                label={`Typical outcome at ${res.retirementAge}`}
+                value={formatLarge(toToday(res.medianPortfolio))}
+                note="In today's dollars, the middle of 1,000 simulated markets."
+              />
+              <Figure
+                label={`Money lasts to ${i.planToAge}`}
+                value={odds.odds}
+                note={`${odds.pct} of simulated futures. ${zone.label}.`}
+                color={zone.textColor}
+              />
+            </div>
+
+            <p className="text-xs text-text-secondary leading-relaxed">
+              {res.spendingFromTakeHome
+                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} a month (take-home pay less what you save) and keep that lifestyle in retirement, `
+                : `Uses the spending in your plan (${formatMonthly(res.retirementMonthlySpend)} in retirement, today's dollars), `}
+              {i.monthlyContrib > 0
+                ? `keep saving ${formatMonthly(i.monthlyContrib)}, `
+                : 'add nothing more to savings, '}
+              retire in {i.retYear} at {res.retirementAge}, and receive about{' '}
+              {formatCurrency(i.socialSecurity)} a year from Social Security. Before tax, with a{' '}
+              {i.annualReturn}% average yearly return. Treat it as an estimate.
+            </p>
+          </div>
+        )}
+
+        <div className="mt-5 flex flex-col items-center gap-2 text-center">
+          {onStart ? (
+            <Button variant={showEstimate ? 'primary' : 'ghost'} onClick={onStart}>
+              {showEstimate ? 'Refine it in the full plan' : 'Skip to the full plan'}{' '}
+              <span aria-hidden="true">→</span>
+            </Button>
+          ) : (
+            <p className="text-sm text-text-secondary">Open Step 1 to build the full plan.</p>
+          )}
+          <p className="text-xs text-text-secondary max-w-md">
+            The five steps replace each assumption with your own numbers: spending by category,
+            where your saving goes, your retirement year and your Social Security estimate.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -109,7 +109,7 @@ export function Resources() {
             The withdrawal math is based on the Trinity Study (Bengen, 1994; Cooley, Hubbard &amp;
             Walz, 1998).
           </p>
-          <div className="rounded-lg border border-white/10 bg-white/5 p-3 text-sm text-text-secondary">
+          <div className="rounded-lg border border-overlay/10 bg-overlay/5 p-3 text-sm text-text-secondary">
             Your plan&apos;s odds and ranges come from 1,000 simulations in which returns vary each
             year. The Compound Calculator uses one steady return. Every figure is an educational
             estimate.

@@ -111,7 +111,7 @@ describe('NavigationTabs — structure and focus', () => {
 
   it('the sidebar app name is not a heading', async () => {
     await render(<NavigationTabs />);
-    const title = byText('aside *', 'Retirement Navigator')!;
+    const title = byText('aside *', 'Enough Plan')!;
     expect(title.tagName).not.toMatch(/^H\d$/);
   });
 

@@ -58,7 +58,7 @@ function DebtRow({ id, index }: { id: string; index: number }) {
   if (!d) return null;
   const legend = d.name.trim() || `Debt ${index + 1}`;
   return (
-    <fieldset data-debt={id} className="min-w-0 rounded-lg border border-white/10 p-4">
+    <fieldset data-debt={id} className="min-w-0 rounded-lg border border-overlay/10 p-4">
       <legend className="px-1 text-sm font-medium text-text-primary">{legend}</legend>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="min-w-0">
@@ -185,8 +185,12 @@ export function DebtPayoff() {
                     data-order={order}
                     className="flex min-w-0 cursor-pointer gap-3 rounded-lg border p-4"
                     style={{
-                      borderColor: selected ? 'rgba(59,130,246,0.6)' : 'rgba(255,255,255,0.1)',
-                      background: selected ? 'rgba(59,130,246,0.08)' : 'transparent',
+                      borderColor: selected
+                        ? 'color-mix(in srgb, var(--c-interactive) 60%, transparent)'
+                        : 'color-mix(in srgb, var(--c-overlay) 10%, transparent)',
+                      background: selected
+                        ? 'color-mix(in srgb, var(--c-interactive) 8%, transparent)'
+                        : 'transparent',
                     }}
                   >
                     <input
@@ -194,7 +198,7 @@ export function DebtPayoff() {
                       aria-label={ORDER_COPY[order].title}
                       aria-describedby={`${orderId}-${order}`}
                       name="debt-order"
-                      className="mt-1 h-5 w-5 shrink-0 accent-[#2563eb]"
+                      className="mt-1 h-5 w-5 shrink-0 accent-[var(--c-interactive-fill)]"
                       checked={selected}
                       onChange={() => inputs.setKey('debtSnowball', order === 'snowball')}
                     />
@@ -262,7 +266,7 @@ export function DebtPayoff() {
             estimates: a rate change or a new charge moves them.
           </p>
 
-          <div className="mt-6 rounded-lg border border-white/10 p-4">
+          <div className="mt-6 rounded-lg border border-overlay/10 p-4">
             <p className="font-medium text-text-primary">Pay down or invest?</p>
             <p className="mt-1 text-sm text-text-secondary">
               Paying a debt early earns its interest rate with no market risk. The fair comparison

@@ -43,9 +43,9 @@ describe('row 4 — dead-token layer', () => {
     }
   });
 
-  it('the AA-safe secondary (#94a3b8) is the declared text.secondary token', () => {
+  it('the AA-safe secondary is the declared text.secondary token', () => {
     const css = readFileSync(join(SRC, 'styles/global.css'), 'utf8');
-    expect(css).toMatch(/--color-text-secondary:\s*#94a3b8/i);
+    expect(css).toMatch(/--color-text-secondary:\s*var\(--c-muted\)/i);
   });
 
   it('tailwind.config.mjs is gone — @theme is the single token source', () => {
@@ -80,9 +80,10 @@ describe('row 20 — off-canonical status hexes', () => {
   });
 });
 
-// ── Gap-closure Stage 2 item 9: contrast is computed, not guessed (audit A1–A5, S7.1) ──
-// Recomputes WCAG 2.x contrast for the contrast-corrected tokens straight from the @theme block,
-// against the composited surfaces the app actually paints (Paper #101828, Ink #0a0f1e).
+// ── Aesthetic 3.0 (2026-12-02): contrast is computed for BOTH themes, from the token blocks ──
+// Every color is a --c-* token defined once for light (:root) and once for dark
+// (:root[data-theme='dark']). These tests recompute WCAG 2.x contrast for every text, control and
+// mark pair in each theme, so a token change that breaks either mode fails here (audit A1–A5, S7.1).
 type RGB = [number, number, number];
 const hexToRgb = (h: string): RGB => {
   const s = h.replace('#', '');
@@ -101,72 +102,106 @@ const contrast = (a: RGB, b: RGB) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-const token = (css: string, name: string): RGB => {
-  const m = css.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'));
-  if (!m) throw new Error(`token --${name} missing from @theme`);
-  return hexToRgb(m[1]);
-};
 
-describe('Stage 2 item 9 — computed contrast of the corrected tokens', () => {
-  const css = readFileSync(join(SRC, 'styles/global.css'), 'utf8');
-  const PAPER = hexToRgb('#101828');
-  const INK = hexToRgb('#0a0f1e');
-  const WHITE: RGB = [255, 255, 255];
+const CSS = readFileSync(join(SRC, 'styles/global.css'), 'utf8');
+const tokenBlock = (selector: RegExp): Record<string, RGB> => {
+  const m = CSS.match(selector);
+  if (!m) throw new Error(`token block ${selector} missing from global.css`);
+  const out: Record<string, RGB> = {};
+  for (const t of m[1].matchAll(/--c-([a-z0-9-]+):\s*(#[0-9a-f]{6})\b/gi))
+    out[t[1]] = hexToRgb(t[2]);
+  return out;
+};
+const THEMES = {
+  light: tokenBlock(/:root\s*\{([^}]*)\}/),
+  dark: tokenBlock(/:root\[data-theme='dark'\]\s*\{([^}]*)\}/),
+};
+const WHITE: RGB = [255, 255, 255];
+
+describe('Aesthetic 3.0: both themes define the same tokens', () => {
+  it('every light token has a dark value and the reverse', () => {
+    expect(Object.keys(THEMES.dark).sort()).toEqual(Object.keys(THEMES.light).sort());
+    expect(Object.keys(THEMES.light).length).toBeGreaterThanOrEqual(20);
+  });
+});
+
+describe.each(Object.entries(THEMES))('computed contrast, %s theme', (_mode, c) => {
+  const surfaces = { bg: c.bg, paper: c.paper, subtle: c.subtle, field: c.field };
+  const text = [
+    'ink',
+    'ink2',
+    'muted',
+    'interactive-text',
+    'money-text',
+    'warn-text',
+    'danger-text',
+    'violet-text',
+  ];
+
+  it.each(text)('text %s reaches 4.5:1 on every surface', (name) => {
+    for (const [surface, rgb] of Object.entries(surfaces)) {
+      expect(contrast(c[name], rgb), `${name} on ${surface}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 
   it('filled buttons: white text reaches 4.5:1 at rest and on hover', () => {
-    expect(contrast(WHITE, token(css, 'color-accent-primary-strong'))).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(WHITE, token(css, 'color-accent-primary-hover'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(WHITE, c['interactive-fill'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(WHITE, c['interactive-hover'])).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('active sidebar tab: the label reaches 4.5:1 on its blue tint', () => {
-    // Sidebar = Paper at 30% over Ink; active tab = accent-primary at 20% over the sidebar.
-    const sidebar = over(PAPER, 0.3, INK);
-    const tint = over(token(css, 'color-accent-primary'), 0.2, sidebar);
-    expect(contrast(token(css, 'color-accent-primary-text'), tint)).toBeGreaterThanOrEqual(4.5);
+  it('control boundary (input border, slider track) reaches 3:1 on paper, page and field', () => {
+    for (const s of [c.paper, c.bg, c.field])
+      expect(contrast(c.control, s)).toBeGreaterThanOrEqual(3);
   });
 
-  it('control boundary (input border, slider unfilled track) reaches 3:1 on Paper and Ink', () => {
-    const border = token(css, 'color-border-control');
-    expect(contrast(border, PAPER)).toBeGreaterThanOrEqual(3);
-    expect(contrast(border, INK)).toBeGreaterThanOrEqual(3);
+  it('slider, focus ring and chart marks reach 3:1 on paper and page (WCAG 1.4.11)', () => {
+    for (const mark of ['interactive', 'money', 'warn', 'danger', 'violet']) {
+      expect(contrast(c[mark], c.paper), mark).toBeGreaterThanOrEqual(3);
+      expect(contrast(c[mark], c.bg), mark).toBeGreaterThanOrEqual(3);
+    }
   });
 
-  it('the .fintech-input border and the slider track use the control-boundary value', () => {
-    const value = css.match(/--color-border-control:\s*(#[0-9a-f]{6})/i)![1];
-    const input = css.match(/\.fintech-input\s*\{[^}]*\}/)![0];
-    expect(input).toContain(`border: 1px solid ${value}`);
-    const track = css.match(/\.range-slider::-moz-range-track\s*\{[^}]*\}/)![0];
-    expect(track).toContain(value);
+  it('active sidebar tab: the label reaches 4.5:1 on its tint', () => {
+    // Sidebar = paper at 30% over the page; active tab = interactive at 20% over the sidebar.
+    const sidebar = over(c.paper, 0.3, c.bg);
+    const tint = over(c.interactive, 0.2, sidebar);
+    expect(contrast(c['interactive-text'], tint)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c['interactive-text'], c['interactive-tint'])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('Aesthetic 3.0: tokens are used, not bypassed', () => {
+  it('the input border and the slider track use the control token; placeholder uses muted', () => {
+    const input = CSS.match(/\.fintech-input\s*\{[^}]*\}/)![0];
+    expect(input).toContain('border: 1px solid var(--c-control)');
+    expect(CSS.match(/\.range-slider::-moz-range-track\s*\{[^}]*\}/)![0]).toContain(
+      'var(--c-control)'
+    );
+    expect(CSS).toMatch(/::placeholder\s*\{\s*color:\s*var\(--c-muted\)/);
   });
 
-  it('slider thumb and fill reach 3:1 on Paper', () => {
-    expect(contrast(token(css, 'color-accent-primary'), PAPER)).toBeGreaterThanOrEqual(3);
+  it('no component hard-codes a hex color (white on a filled button is the one exception)', () => {
+    const offenders = allSourceFiles(join(SRC, 'components'))
+      .filter((f) => !/\.test\.tsx?$/.test(f))
+      .flatMap((f) =>
+        [...readFileSync(f, 'utf8').matchAll(/#[0-9a-fA-F]{6}\b/g)]
+          .map((m) => m[0].toLowerCase())
+          .filter((hex) => hex !== '#ffffff')
+          .map((hex) => `${f}: ${hex}`)
+      );
+    expect(offenders).toEqual([]);
   });
 
-  it('violet as text (#a78bfa) reaches 4.5:1 on Paper', () => {
-    expect(contrast(token(css, 'color-accent-retirement-text'), PAPER)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it('placeholder text reaches 4.5:1 on the composited input fill', () => {
-    const fill = over(hexToRgb('#334155'), 0.3, PAPER);
-    const placeholder = css.match(/::placeholder\s*\{\s*color:\s*(#[0-9a-f]{6})/i)![1];
-    expect(contrast(hexToRgb(placeholder), fill)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it('the shared Button primary variant uses the corrected fill, not #3b82f6 under white text', () => {
+  it('the shared Button primary variant uses the filled token under white text', () => {
     const button = readFileSync(join(SRC, 'components/ui/Button.tsx'), 'utf8');
     expect(button).toContain('bg-accent-primary-strong text-white');
     expect(button).toContain('hover:bg-accent-primary-hover');
   });
 
-  it('no component paints white text on the 3.68:1 blue (#3b82f6 / bg-accent-primary)', () => {
-    const offenders = allSourceFiles(join(SRC, 'components')).filter((f) => {
-      const src = readFileSync(f, 'utf8');
-      return (
-        /\bbg-accent-primary text-white\b/.test(src) ||
-        /background:\s*'#3b82f6',\s*\n\s*color:\s*'#ffffff'/i.test(src)
-      );
-    });
+  it('no component paints white text on the mark-weight interactive color', () => {
+    const offenders = allSourceFiles(join(SRC, 'components')).filter((f) =>
+      /\bbg-accent-primary text-white\b/.test(readFileSync(f, 'utf8'))
+    );
     expect(offenders).toEqual([]);
   });
 });

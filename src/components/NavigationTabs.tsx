@@ -28,6 +28,7 @@ import { Welcome } from './Welcome';
 import { inputs, results } from '../stores/financialPlan';
 import { resetPlan } from '../stores/planData';
 import { ErrorBoundary } from './ui/ErrorBoundary';
+import { ThemeToggle } from './ui/ThemeToggle';
 import { usePlanData, PlanDataList } from './ui/PlanData';
 
 // Recharts is the heaviest dependency (~370 kB). The four chart-bearing screens are
@@ -132,7 +133,7 @@ const navOrder: TabId[] = [
 
 const getPageTitle = (tabId: TabId): string => {
   const tab = tabs.find((t) => t.id === tabId);
-  if (!tab || tab.isDivider) return 'Retirement Planning Navigator';
+  if (!tab || tab.isDivider) return 'Enough Plan';
   return tab.label;
 };
 
@@ -283,12 +284,12 @@ export function NavigationTabs() {
 
       <div className="flex min-h-screen">
         {/* ── Left Sidebar (desktop) ────────────────────────────────────────── */}
-        <aside className="nav-sidebar w-64 flex-shrink-0 border-r border-white/5 bg-background-paper/30 backdrop-blur-md print:hidden">
+        <aside className="nav-sidebar w-64 flex-shrink-0 border-r border-overlay/5 bg-background-paper/30 backdrop-blur-md print:hidden">
           <nav aria-label="Primary" className="sticky top-0 h-screen overflow-y-auto p-6">
             {/* App name, not a heading: each view's one h1 is the step name in the banner. */}
-            <div className="mb-8 pb-6 border-b border-white/5">
-              <p className="text-lg font-semibold text-text-primary tracking-tight">
-                Retirement Navigator
+            <div className="mb-8 pb-6 border-b border-overlay/5">
+              <p className="font-serif text-2xl font-semibold text-text-primary tracking-tight">
+                Enough Plan
               </p>
             </div>
 
@@ -304,7 +305,7 @@ export function NavigationTabs() {
                     <div
                       key="divider"
                       role="presentation"
-                      className="my-4 border-t border-white/5"
+                      className="my-4 border-t border-overlay/5"
                     />
                   );
                 }
@@ -329,7 +330,7 @@ export function NavigationTabs() {
                     }
                     className={clsx(
                       'w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 relative group',
-                      // Active label #60a5fa on its blue tint is 5.74:1 (was #3b82f6, 3.97:1).
+                      // Active label var(--c-interactive-text) on its blue tint is 5.74:1 (was var(--c-interactive), 3.97:1).
                       isActive
                         ? 'bg-accent-primary/20 text-accent-primary-text'
                         : 'text-text-secondary hover:text-accent-primary-text'
@@ -349,7 +350,7 @@ export function NavigationTabs() {
                         role="img"
                         aria-label="Complete"
                         className="w-2 h-2 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: '#10b981' }}
+                        style={{ backgroundColor: 'var(--c-money)' }}
                       />
                     )}
                     {!isActive && (
@@ -369,20 +370,23 @@ export function NavigationTabs() {
               })}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-white/5">
+            <div className="mt-8 pt-6 border-t border-overlay/5">
               <PlanDataList controls={planData} />
+              <div className="mt-2">
+                <ThemeToggle />
+              </div>
             </div>
           </nav>
         </aside>
 
         {/* ── Main Content ──────────────────────────────────────────────────── */}
         <main className="flex-1 min-w-0">
-          <header className="main-top-header sticky top-0 z-10 border-b border-white/5 bg-background/50 backdrop-blur-sm print:hidden">
+          <header className="main-top-header sticky top-0 z-10 border-b border-overlay/5 bg-background/50 backdrop-blur-sm print:hidden">
             <div className="px-8 py-4 max-w-6xl mx-auto flex items-center justify-between gap-3">
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="text-3xl font-light text-white tracking-tight truncate min-w-0 focus:outline-none"
+                className="text-3xl font-semibold text-text-primary tracking-tight truncate min-w-0 focus:outline-none"
               >
                 {getPageTitle(activeTab)}
               </h1>
@@ -398,7 +402,7 @@ export function NavigationTabs() {
                   onKeyDown={(e) => {
                     if (e.key === 'Escape') setMenuOpen(false);
                   }}
-                  className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-text-secondary active:bg-white/10"
+                  className="flex items-center gap-1.5 rounded-lg border border-overlay/10 bg-overlay/5 px-3 py-2 text-sm font-medium text-text-secondary active:bg-overlay/10"
                 >
                   <MoreHorizontal size={16} strokeWidth={1.75} aria-hidden="true" />
                   More
@@ -415,7 +419,7 @@ export function NavigationTabs() {
                     <div
                       role="menu"
                       aria-label="More pages"
-                      className="absolute right-0 mt-2 w-60 z-50 rounded-xl border border-white/10 bg-background-paper shadow-card overflow-hidden"
+                      className="absolute right-0 mt-2 w-60 z-50 rounded-xl border border-overlay/10 bg-background-paper shadow-card overflow-hidden"
                     >
                       {bonusTabs.map((tab) => (
                         <button
@@ -430,14 +434,19 @@ export function NavigationTabs() {
                             'w-full flex items-center gap-3 px-4 py-3 text-sm text-left transition-colors',
                             activeTab === tab.id
                               ? 'bg-accent-primary/15 text-accent-primary-text'
-                              : 'text-text-secondary hover:bg-white/5 hover:text-accent-primary-text'
+                              : 'text-text-secondary hover:bg-overlay/5 hover:text-accent-primary-text'
                           )}
                         >
                           {tab.icon && <tab.icon size={17} strokeWidth={1.75} aria-hidden="true" />}
                           <span>{tab.label.replace('Bonus: ', '')}</span>
                         </button>
                       ))}
-                      <div role="separator" className="border-t border-white/10" />
+                      <div role="separator" className="border-t border-overlay/10" />
+                      <ThemeToggle
+                        asMenuItem
+                        onDone={() => setMenuOpen(false)}
+                        className="w-full flex items-center gap-3 px-4 py-3 text-sm text-left text-text-secondary transition-colors hover:bg-overlay/5 hover:text-text-primary"
+                      />
                       {[
                         { label: 'Export my plan', run: planData.exportFile },
                         { label: 'Import a plan', run: planData.chooseImportFile },
@@ -451,7 +460,7 @@ export function NavigationTabs() {
                             setMenuOpen(false);
                             action.run();
                           }}
-                          className="w-full px-4 py-3 text-sm text-left text-text-secondary transition-colors hover:bg-white/5 hover:text-text-primary"
+                          className="w-full px-4 py-3 text-sm text-left text-text-secondary transition-colors hover:bg-overlay/5 hover:text-text-primary"
                         >
                           {action.label}
                         </button>
@@ -527,8 +536,8 @@ export function NavigationTabs() {
           right: 0,
           zIndex: 50,
           height: '64px',
-          borderTop: '1px solid rgba(255,255,255,0.07)',
-          background: 'rgba(10,15,30,0.95)',
+          borderTop: '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
+          background: 'color-mix(in srgb, var(--c-bg) 95%, transparent)',
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
           display: 'flex',
@@ -581,7 +590,7 @@ export function NavigationTabs() {
                     right: '20%',
                     height: '2px',
                     borderRadius: '0 0 2px 2px',
-                    background: '#3b82f6',
+                    background: 'var(--c-interactive)',
                   }}
                 />
               )}
@@ -597,7 +606,7 @@ export function NavigationTabs() {
                     width: '5px',
                     height: '5px',
                     borderRadius: '50%',
-                    background: '#10b981',
+                    background: 'var(--c-money)',
                   }}
                 />
               )}
@@ -606,7 +615,7 @@ export function NavigationTabs() {
                   size={18}
                   strokeWidth={1.75}
                   aria-hidden="true"
-                  style={{ color: isActive ? '#60a5fa' : '#94a3b8' }}
+                  style={{ color: isActive ? 'var(--c-interactive-text)' : 'var(--c-muted)' }}
                 />
               )}
               <span
@@ -614,7 +623,7 @@ export function NavigationTabs() {
                 style={{
                   fontSize: '0.6rem',
                   letterSpacing: '0.03em',
-                  color: isActive ? '#60a5fa' : '#94a3b8',
+                  color: isActive ? 'var(--c-interactive-text)' : 'var(--c-muted)',
                   fontWeight: isActive ? 600 : 400,
                   lineHeight: 1,
                 }}

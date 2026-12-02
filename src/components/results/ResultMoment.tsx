@@ -42,8 +42,8 @@ export function ResultMoment() {
       aria-label="Your plan at a glance"
       style={{
         borderRadius: '20px',
-        border: '1px solid rgba(255,255,255,0.08)',
-        background: 'rgba(255,255,255,0.02)',
+        border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
+        background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
         padding: 'clamp(22px, 5vw, 40px)',
       }}
     >
@@ -63,7 +63,7 @@ export function ResultMoment() {
             fontSize: '0.7rem',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: '#94a3b8',
+            color: 'var(--c-muted)',
             fontWeight: 600,
           }}
         >
@@ -75,8 +75,8 @@ export function ResultMoment() {
             alignItems: 'center',
             gap: '6px',
             fontSize: '0.72rem',
-            color: '#94a3b8',
-            border: '1px solid rgba(255,255,255,0.1)',
+            color: 'var(--c-muted)',
+            border: '1px solid color-mix(in srgb, var(--c-overlay) 10%, transparent)',
             borderRadius: '999px',
             padding: '4px 10px',
           }}
@@ -86,7 +86,7 @@ export function ResultMoment() {
       </div>
 
       {/* Hero number */}
-      <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '6px' }}>
+      <div style={{ fontSize: '0.85rem', color: 'var(--c-muted)', marginBottom: '6px' }}>
         The portfolio you&apos;re building toward
       </div>
       <div
@@ -97,7 +97,7 @@ export function ResultMoment() {
           fontWeight: 600,
           letterSpacing: '-0.03em',
           lineHeight: 1.02,
-          color: '#10b981',
+          color: 'var(--c-money)',
         }}
       >
         <CountUp value={requiredToday} format={formatLarge} />
@@ -105,7 +105,7 @@ export function ResultMoment() {
       <div
         style={{
           fontSize: '0.8rem',
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           marginTop: '6px',
           fontVariantNumeric: 'tabular-nums',
         }}
@@ -122,9 +122,9 @@ export function ResultMoment() {
             borderRadius: '10px',
             fontSize: '0.85rem',
             lineHeight: 1.5,
-            color: '#fbbf24',
-            background: 'rgba(245,158,11,0.08)',
-            border: '1px solid rgba(245,158,11,0.3)',
+            color: 'var(--c-warn-text)',
+            background: 'color-mix(in srgb, var(--c-warn) 8%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--c-warn) 30%, transparent)',
           }}
         >
           <span aria-hidden="true">⚠ </span>
@@ -150,12 +150,12 @@ export function ResultMoment() {
             >
               {zone.label}
             </span>
-            <span style={{ fontSize: 'clamp(1.05rem, 2.4vw, 1.35rem)', color: '#f8fafc' }}>
+            <span style={{ fontSize: 'clamp(1.05rem, 2.4vw, 1.35rem)', color: 'var(--c-ink)' }}>
               <span style={{ fontWeight: 700, color: zone.color }}>{oddsSentence}</span> simulated
               futures stay funded.
             </span>
           </div>
-          <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '6px' }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--c-muted)', marginTop: '6px' }}>
             {phrase.pct} of 1,000 market simulations fund all {res.retDuration} years.{' '}
             {zone.message}
           </div>
@@ -172,7 +172,7 @@ export function ResultMoment() {
                 gap: '10px',
                 alignItems: 'flex-start',
                 fontSize: '0.9rem',
-                color: '#cbd5e1',
+                color: 'var(--c-ink2)',
                 lineHeight: 1.5,
               }}
             >
@@ -180,7 +180,7 @@ export function ResultMoment() {
                 size={18}
                 aria-hidden="true"
                 style={{
-                  color: res.p10DepletionYear === null ? '#10b981' : '#f59e0b',
+                  color: res.p10DepletionYear === null ? 'var(--c-money)' : 'var(--c-warn)',
                   flexShrink: 0,
                   marginTop: '1px',
                 }}
@@ -194,18 +194,18 @@ export function ResultMoment() {
                   gap: '10px',
                   alignItems: 'flex-start',
                   fontSize: '0.9rem',
-                  color: '#cbd5e1',
+                  color: 'var(--c-ink2)',
                   lineHeight: 1.5,
                 }}
               >
                 <TrendingUp
                   size={18}
                   aria-hidden="true"
-                  style={{ color: '#3b82f6', flexShrink: 0, marginTop: '1px' }}
+                  style={{ color: 'var(--c-interactive)', flexShrink: 0, marginTop: '1px' }}
                 />
                 <span>
                   1 in 4 futures reach retirement above about{' '}
-                  <span style={{ fontFamily: 'var(--font-mono)', color: '#f8fafc' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--c-ink)' }}>
                     {formatLarge(p75Today)}
                   </span>{' '}
                   in today&apos;s dollars. That would leave room to spend a little more or retire a
@@ -221,10 +221,10 @@ export function ResultMoment() {
             marginTop: '24px',
             padding: '14px 16px',
             borderRadius: '10px',
-            background: 'rgba(59,130,246,0.06)',
-            border: '1px solid rgba(59,130,246,0.18)',
+            background: 'color-mix(in srgb, var(--c-interactive) 6%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--c-interactive) 18%, transparent)',
             fontSize: '0.9rem',
-            color: '#cbd5e1',
+            color: 'var(--c-ink2)',
           }}
         >
           Add your current portfolio and monthly investing below to see your odds and your lifetime
@@ -236,7 +236,7 @@ export function ResultMoment() {
       <div
         style={{
           marginTop: '28px',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
+          borderTop: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
           paddingTop: '20px',
         }}
       >
@@ -254,13 +254,13 @@ export function ResultMoment() {
       <div
         style={{
           marginTop: '24px',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
+          borderTop: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
           paddingTop: '20px',
         }}
       >
-        <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginBottom: '16px' }}>
-          <span style={{ fontWeight: 600, color: '#cbd5e1' }}>Try it</span> — drag a lever and watch
-          your number and timeline move.
+        <div style={{ fontSize: '0.78rem', color: 'var(--c-muted)', marginBottom: '16px' }}>
+          <span style={{ fontWeight: 600, color: 'var(--c-ink2)' }}>Try it</span> — drag a lever and
+          watch your number and timeline move.
         </div>
         <div
           style={{
@@ -305,11 +305,18 @@ export function ResultMoment() {
       <details style={{ marginTop: '22px' }}>
         <summary
           className="inline-flex min-h-6 items-center"
-          style={{ cursor: 'pointer', fontSize: '0.82rem', color: '#60a5fa' }}
+          style={{ cursor: 'pointer', fontSize: '0.82rem', color: 'var(--c-interactive-text)' }}
         >
           How we calculate this
         </summary>
-        <p style={{ marginTop: '10px', fontSize: '0.8rem', color: '#94a3b8', lineHeight: 1.65 }}>
+        <p
+          style={{
+            marginTop: '10px',
+            fontSize: '0.8rem',
+            color: 'var(--c-muted)',
+            lineHeight: 1.65,
+          }}
+        >
           Your number is your Step 2 retirement spending, grown for {formatPercent(i.inflation)}{' '}
           inflation to {i.retYear}, minus your guaranteed income (Social Security, pension and other
           income at their {i.retYear} value), divided by a {formatPercent(res.withdrawalRate * 100)}{' '}

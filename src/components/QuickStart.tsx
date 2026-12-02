@@ -37,7 +37,10 @@ function Figure({
   return (
     <div className="min-w-0">
       <div className="text-xs uppercase tracking-wide text-text-secondary">{label}</div>
-      <div className="text-2xl font-semibold" style={{ ...figureStyle, color: color ?? '#ffffff' }}>
+      <div
+        className="text-2xl font-semibold"
+        style={{ ...figureStyle, color: color ?? 'var(--c-ink)' }}
+      >
         {value}
       </div>
       <div className="text-xs text-text-secondary leading-snug">{note}</div>
@@ -72,16 +75,16 @@ export function QuickStart({ onStart }: QuickStartProps) {
   return (
     <section
       aria-labelledby="quick-start-heading"
-      className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-7"
+      className="rounded-2xl border border-overlay/10 bg-overlay/[0.02] p-4 sm:p-7"
     >
       <div className="text-center space-y-1 mb-5">
         <div
           className="text-xs font-semibold uppercase tracking-widest"
-          style={{ color: '#93c5fd' }}
+          style={{ color: 'var(--c-interactive-text)' }}
         >
           Quick start
         </div>
-        <h2 id="quick-start-heading" className="text-xl font-semibold text-white">
+        <h2 id="quick-start-heading" className="text-xl font-semibold text-text-primary">
           A first estimate in under a minute
         </h2>
         <p className="text-sm text-text-secondary">
@@ -131,14 +134,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
         {prompt && <p className="text-center text-sm text-text-secondary">{prompt}</p>}
 
         {showEstimate && (
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 space-y-4">
+          <div className="rounded-xl border border-overlay/10 bg-overlay/[0.03] p-4 sm:p-5 space-y-4">
             <div>
               <span
                 className="inline-block rounded-full px-3 py-0.5 text-xs font-semibold"
                 style={{
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  background: 'rgba(255,255,255,0.05)',
-                  color: '#cbd5e1',
+                  border: '1px solid color-mix(in srgb, var(--c-overlay) 12%, transparent)',
+                  background: 'color-mix(in srgb, var(--c-overlay) 5%, transparent)',
+                  color: 'var(--c-ink2)',
                 }}
               >
                 {res.spendingFromTakeHome ? 'A rough first look' : 'From your plan so far'}
@@ -188,7 +191,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
             <p className="text-sm text-text-secondary">Open Step 1 to build the full plan.</p>
           )}
           <p className="text-xs text-text-secondary max-w-md">
-            The five steps replace each assumption with your own numbers: spending by category,
+            The full plan replaces each assumption with your own numbers: spending by category,
             where your saving goes, your retirement year and your Social Security estimate.
           </p>
         </div>

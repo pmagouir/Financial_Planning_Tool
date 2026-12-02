@@ -15,11 +15,11 @@ export function HouseholdFields() {
   const h = useStore(results).household;
 
   return (
-    <div className="w-full min-w-0 md:col-span-2 border-t border-white/10 pt-6">
+    <div className="w-full min-w-0 md:col-span-2 border-t border-overlay/10 pt-6">
       <label className="flex min-h-6 items-start gap-3 text-sm text-text-primary">
         <input
           type="checkbox"
-          className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]"
+          className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--c-interactive-fill)]"
           checked={i.hasPartner}
           onChange={(e) => inputs.setKey('hasPartner', e.target.checked)}
         />

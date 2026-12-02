@@ -94,8 +94,12 @@ export function NextDollarChecklist() {
               aria-current={isNext ? 'step' : undefined}
               className="flex items-start gap-3 rounded-lg border px-3 py-2.5"
               style={{
-                borderColor: isNext ? 'rgba(16,185,129,0.5)' : 'rgba(255,255,255,0.08)',
-                background: isNext ? 'rgba(16,185,129,0.08)' : 'transparent',
+                borderColor: isNext
+                  ? 'color-mix(in srgb, var(--c-money) 50%, transparent)'
+                  : 'color-mix(in srgb, var(--c-overlay) 8%, transparent)',
+                background: isNext
+                  ? 'color-mix(in srgb, var(--c-money) 8%, transparent)'
+                  : 'transparent',
               }}
             >
               <span className="mt-0.5 w-5 shrink-0 font-mono text-sm text-text-secondary">
@@ -108,7 +112,8 @@ export function NextDollarChecklist() {
                     data-badge
                     className="text-xs font-semibold uppercase tracking-wider"
                     style={{
-                      color: isNext || step.done === true ? '#34d399' : '#94a3b8',
+                      color:
+                        isNext || step.done === true ? 'var(--c-money-text)' : 'var(--c-muted)',
                     }}
                   >
                     {badge}

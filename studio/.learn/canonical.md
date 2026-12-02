@@ -135,6 +135,14 @@ Independently computed in WolframAlpha 2026-06-06. QA writes one test per row. A
 | FV contributions (canonical monthly model) | $1,000/mo, g=3%, r=7%, 25 yr | **$1,031,790.90** | LOCKED 2026-06-06 — effective-monthly simulation, end-of-month |
 | projectedPortfolio (canonical) | the two rows above | **$1,574,534.16** | LOCKED 2026-06-06 |
 
+## 6–7. Design tokens and contrast — Aesthetic 3.0 "Paper and forest", RATIFIED 2026-12-02 (owner)
+
+Supersedes the Aesthetic 2.0 tables below for values; the Aesthetic 2.0 palette lives on as the dark theme. Source of truth: the `--c-*` blocks in `src/styles/global.css` (light `:root`, dark `:root[data-theme='dark']`). Contrast is computed, not asserted: `src/design-system.test.ts` checks every text token against page, card, quiet fill and input fill (≥ 4.5:1), white on filled buttons (≥ 4.5:1), controls and chart marks (≥ 3:1), and the active-tab tint, in **both** themes. An in-browser scan of all 11 screens (2026-12-02) found zero failures in either theme.
+
+Light values (contrast on #ffffff cards): ink #1f2a24 14.84:1 · ink2 #3a453f 9.99 · muted #5a635d 6.22 · interactive #1f5f7a 7.06 (white on it 7.06) · money #256b42 6.44 · warn #8a5a0b 5.92 · danger #a33a2a 6.57 · violet #5e3f99 7.93 · control #8c8577 3.66. Dark control border moved #5b6b82 → #63748b (it was 2.86:1 on the dark input fill; now 3.26).
+
+Name: **Enough Plan** (owner, 2026-12-02), after Morgan Housel's "enough". Wordmark and h1/h2 in Source Serif 4, self-hosted.
+
 ## 6. Design tokens (the @theme system)
 
 The palette is already specified in `tailwind.config.mjs`, but the project runs **Tailwind v4**, which does not auto-load the JS config. `global.css` has `@import "tailwindcss"` with no `@theme` block and no `@config` directive, so these tokens may not be active, and every `*-shiny-*` utility referenced in components resolves to nothing (`.learn/errors.md` row 4). Engineer + Designer task: migrate this palette into an `@theme` block in `global.css` (the v4 way) and replace all `*-shiny-*` references.

@@ -172,18 +172,23 @@ export function CompoundCalculator() {
             After {years} years the balance reaches about {formatLarge(finalTotal)}:{' '}
             {formatLarge(finalPrincipal)} you put in and {formatLarge(finalInterest)} of growth.
           </p>
-          <div className="mb-3 flex flex-wrap gap-5 text-xs" style={{ color: '#cbd5e1' }}>
+          <div className="mb-3 flex flex-wrap gap-5 text-xs" style={{ color: 'var(--c-ink2)' }}>
             <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                style={{ width: 10, height: 10, borderRadius: 999, background: '#3b82f6' }}
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: 999,
+                  background: 'var(--c-interactive)',
+                }}
               />
               Total principal
             </div>
             <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                style={{ width: 10, height: 10, borderRadius: 999, background: '#10b981' }}
+                style={{ width: 10, height: 10, borderRadius: 999, background: 'var(--c-money)' }}
               />
               Growth (interest earned)
             </div>
@@ -193,23 +198,23 @@ export function CompoundCalculator() {
               <AreaChart data={projectionData} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
                 <defs>
                   <linearGradient id="colorPrincipal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--c-interactive)" stopOpacity={0.8} />
+                    <stop offset="95%" stopColor="var(--c-interactive)" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorInterest" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--c-money)" stopOpacity={0.8} />
+                    <stop offset="95%" stopColor="var(--c-money)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--c-line)" />
                 <XAxis
                   dataKey="year"
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
-                  tickLine={{ stroke: '#1d2a44' }}
+                  tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
+                  tickLine={{ stroke: 'var(--c-line)' }}
                 />
                 <YAxis
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
-                  tickLine={{ stroke: '#1d2a44' }}
+                  tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
+                  tickLine={{ stroke: 'var(--c-line)' }}
                   tickFormatter={formatAxis}
                   width={64}
                 />
@@ -217,18 +222,18 @@ export function CompoundCalculator() {
                   formatter={(value) => (typeof value === 'number' ? formatCurrency(value) : '')}
                   labelFormatter={(label) => `Year ${String(label)}`}
                   contentStyle={{
-                    backgroundColor: '#101828',
-                    border: '1px solid #1d2a44',
+                    backgroundColor: 'var(--c-paper)',
+                    border: '1px solid var(--c-line)',
                     borderRadius: '8px',
-                    color: '#f8fafc',
+                    color: 'var(--c-ink)',
                   }}
-                  labelStyle={{ color: '#f8fafc' }}
+                  labelStyle={{ color: 'var(--c-ink)' }}
                 />
                 <Area
                   type="monotone"
                   dataKey="principal"
                   stackId="1"
-                  stroke="#3b82f6"
+                  stroke="var(--c-interactive)"
                   fillOpacity={1}
                   fill="url(#colorPrincipal)"
                   name="Total Principal"
@@ -237,7 +242,7 @@ export function CompoundCalculator() {
                   type="monotone"
                   dataKey="interest"
                   stackId="1"
-                  stroke="#10b981"
+                  stroke="var(--c-money)"
                   fillOpacity={1}
                   fill="url(#colorInterest)"
                   name="Interest Earned"
@@ -274,10 +279,10 @@ export function CompoundCalculator() {
       <div
         className="rounded-lg text-sm"
         style={{
-          border: '1px solid rgba(255,255,255,0.07)',
-          background: 'rgba(255,255,255,0.02)',
+          border: '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
+          background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
           padding: '14px 18px',
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           lineHeight: 1.6,
         }}
       >

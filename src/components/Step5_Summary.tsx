@@ -65,17 +65,17 @@ function NetWorthTooltip({ active, payload, label, requiredPortfolio }: CustomTo
   return (
     <div
       style={{
-        backgroundColor: '#0a0f1e',
-        border: '1px solid #1d2a44',
+        backgroundColor: 'var(--c-bg)',
+        border: '1px solid var(--c-line)',
         borderRadius: '10px',
         padding: '12px 16px',
         minWidth: '230px',
-        boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
+        boxShadow: '0 4px 24px var(--c-shadow)',
       }}
     >
       <div
         style={{
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           fontSize: '11px',
           marginBottom: '6px',
           letterSpacing: '0.08em',
@@ -84,23 +84,29 @@ function NetWorthTooltip({ active, payload, label, requiredPortfolio }: CustomTo
       >
         Year {label} · future dollars
       </div>
-      <div style={{ color: '#f8fafc', fontSize: '18px', fontWeight: 700 }}>
+      <div style={{ color: 'var(--c-ink)', fontSize: '18px', fontWeight: 700 }}>
         {formatCurrency(median)}
       </div>
-      <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '8px' }}>
+      <div style={{ fontSize: '11px', color: 'var(--c-muted)', marginBottom: '8px' }}>
         median (typical)
       </div>
       <div
         style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', fontSize: '12px' }}
       >
-        <span style={{ color: '#94a3b8' }}>10th–90th pct</span>
-        <span style={{ fontFamily: 'var(--font-mono)', color: '#cbd5e1' }}>
+        <span style={{ color: 'var(--c-muted)' }}>10th–90th pct</span>
+        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--c-ink2)' }}>
           {formatCurrency(row.p10)} – {formatCurrency(row.p90)}
         </span>
       </div>
-      <div style={{ borderTop: '1px solid #1d2a44', paddingTop: '8px', marginTop: '8px' }}>
-        <span style={{ fontSize: '11px', color: '#94a3b8' }}>median vs your number: </span>
-        <span style={{ fontSize: '12px', fontWeight: 700, color: isAbove ? '#10b981' : '#f87171' }}>
+      <div style={{ borderTop: '1px solid var(--c-line)', paddingTop: '8px', marginTop: '8px' }}>
+        <span style={{ fontSize: '11px', color: 'var(--c-muted)' }}>median vs your number: </span>
+        <span
+          style={{
+            fontSize: '12px',
+            fontWeight: 700,
+            color: isAbove ? 'var(--c-money)' : 'var(--c-danger-text)',
+          }}
+        >
           {isAbove ? '+' : ''}
           {formatCurrency(diff)}
         </span>
@@ -195,10 +201,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               Your summary isn&apos;t ready yet
             </h3>
             <p className="text-base text-text-secondary">
-              Add your current spending in <span className="font-semibold text-white">Step 1</span>{' '}
-              and design your retirement lifestyle in{' '}
-              <span className="font-semibold text-white">Step 2</span>. Once you&apos;ve set what
-              you&apos;ll spend in retirement, your required portfolio, projection, success
+              Add your current spending in{' '}
+              <span className="font-semibold text-text-primary">Step 1</span> and design your
+              retirement lifestyle in{' '}
+              <span className="font-semibold text-text-primary">Step 2</span>. Once you&apos;ve set
+              what you&apos;ll spend in retirement, your required portfolio, projection, success
               probability, and progress all appear here.
             </p>
             {onEditPlan && (
@@ -274,13 +281,13 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           <h3 className="uppercase text-xs tracking-widest text-text-secondary mb-2">
             Required Portfolio
           </h3>
-          <div className="text-3xl font-light tracking-tighter text-white leading-none">
+          <div className="text-3xl font-light tracking-tighter text-text-primary leading-none">
             <CountUp value={requiredToday} format={formatLarge} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
             {res.requiredPortfolio === 0 ? (
               res.incomeCoversOnlyEarlyYears ? (
-                <span style={{ color: '#f59e0b' }}>
+                <span style={{ color: 'var(--c-warn)' }}>
                   <span aria-hidden="true">⚠ </span>
                   Your guaranteed income covers your {formatMonthly(retMonthlySpend)} spending in
                   the first years only. Pension and other income stay flat after you retire and lose
@@ -308,7 +315,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           <h3 className="uppercase text-xs tracking-widest text-text-secondary mb-2">
             Projected Portfolio
           </h3>
-          <div className="text-3xl font-light tracking-tighter text-white leading-none">
+          <div className="text-3xl font-light tracking-tighter text-text-primary leading-none">
             <CountUp value={medianToday} format={formatLarge} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
@@ -324,7 +331,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           </h3>
           <div
             className="text-3xl font-light tracking-tighter leading-none"
-            style={{ color: gapIsPositive ? '#10b981' : '#f59e0b' }}
+            style={{ color: gapIsPositive ? 'var(--c-money)' : 'var(--c-warn)' }}
           >
             <span aria-hidden="true" style={{ marginRight: '4px', fontSize: '22px' }}>
               {gapIsPositive ? '↑' : '↓'}
@@ -345,7 +352,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           <h3 className="uppercase text-xs tracking-widest text-text-secondary mb-2">
             Withdrawal Rate
           </h3>
-          <div className="text-3xl font-light tracking-tighter text-white leading-none">
+          <div className="text-3xl font-light tracking-tighter text-text-primary leading-none">
             <CountUp value={res.withdrawalRate * 100} format={formatPercent} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
@@ -396,11 +403,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
         <div className="flex flex-wrap justify-between gap-2 text-xs text-text-secondary mb-2">
           <span>
             Projected (median, today&apos;s $):{' '}
-            <span className="text-white font-semibold">{formatLarge(medianToday)}</span>
+            <span className="text-text-primary font-semibold">{formatLarge(medianToday)}</span>
           </span>
           <span>
             Your number:{' '}
-            <span className="text-white font-semibold">{formatLarge(requiredToday)}</span>
+            <span className="text-text-primary font-semibold">{formatLarge(requiredToday)}</span>
           </span>
         </div>
 
@@ -410,8 +417,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             width: '100%',
             height: '16px',
             borderRadius: '9999px',
-            backgroundColor: '#101828',
-            border: '1px solid #1d2a44',
+            backgroundColor: 'var(--c-paper)',
+            border: '1px solid var(--c-line)',
             overflow: 'hidden',
             position: 'relative',
           }}
@@ -423,7 +430,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             style={{
               height: '100%',
               borderRadius: '9999px',
-              background: gapIsPositive ? '#10b981' : '#3b82f6',
+              background: gapIsPositive ? 'var(--c-money)' : 'var(--c-interactive)',
             }}
           />
           {/* Target marker at 100% */}
@@ -435,7 +442,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 top: 0,
                 bottom: 0,
                 width: '2px',
-                backgroundColor: '#ef4444',
+                backgroundColor: 'var(--c-danger)',
               }}
             />
           )}
@@ -443,12 +450,15 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
 
         {/* Percentage and gap label below bar */}
         <div className="flex flex-wrap justify-between items-center gap-2 mt-2">
-          <span className="text-xs" style={{ color: gapIsPositive ? '#10b981' : '#60a5fa' }}>
+          <span
+            className="text-xs"
+            style={{ color: gapIsPositive ? 'var(--c-money)' : 'var(--c-interactive-text)' }}
+          >
             {formatPercent(progressPct)} of target reached
           </span>
           <span
             className="text-sm font-bold"
-            style={{ color: gapIsPositive ? '#10b981' : '#f59e0b' }}
+            style={{ color: gapIsPositive ? 'var(--c-money)' : 'var(--c-warn)' }}
           >
             {gapIsPositive
               ? `${formatLarge(medianGapToday)} surplus`
@@ -500,12 +510,12 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 >
                   <defs>
                     <linearGradient id="gradientBlue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.6} />
-                      <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
+                      <stop offset="0%" stopColor="var(--c-interactive)" stopOpacity={0.6} />
+                      <stop offset="100%" stopColor="var(--c-interactive)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
 
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--c-line)" vertical={false} />
 
                   <XAxis
                     dataKey="year"
@@ -513,14 +523,14 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     domain={['dataMin', 'dataMax']}
                     allowDecimals={false}
                     allowDuplicatedCategory={false}
-                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
                     tickLine={false}
-                    axisLine={{ stroke: '#1d2a44' }}
+                    axisLine={{ stroke: 'var(--c-line)' }}
                     label={{
                       value: 'Year',
                       position: 'insideBottom',
                       offset: -10,
-                      fill: '#94a3b8',
+                      fill: 'var(--c-muted)',
                       fontSize: 11,
                     }}
                   />
@@ -529,7 +539,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     domain={[0, nwYMax]}
                     allowDataOverflow
                     tickFormatter={formatAxis}
-                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    tick={{ fill: 'var(--c-muted)', fontSize: 11 }}
                     tickLine={false}
                     axisLine={false}
                     width={72}
@@ -542,13 +552,13 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   {/* Retirement vertical reference line */}
                   <ReferenceLine
                     x={retirementYear}
-                    stroke="#f59e0b"
+                    stroke="var(--c-warn)"
                     strokeDasharray="6 4"
                     strokeWidth={1.5}
                     label={{
                       value: 'Retirement',
                       position: 'top',
-                      fill: '#f59e0b',
+                      fill: 'var(--c-warn)',
                       fontSize: 11,
                       fontWeight: 600,
                     }}
@@ -558,13 +568,13 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                       so it never clips at the right edge. */}
                   <ReferenceLine
                     y={res.requiredPortfolio}
-                    stroke="#ef4444"
+                    stroke="var(--c-danger)"
                     strokeDasharray="6 4"
                     strokeWidth={1.5}
                     label={{
                       value: 'Your number',
                       position: 'insideTopLeft',
-                      fill: '#f87171',
+                      fill: 'var(--c-danger-text)',
                       fontSize: 11,
                       fontWeight: 600,
                     }}
@@ -574,12 +584,17 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   <Area
                     type="monotone"
                     dataKey="p50"
-                    stroke="#3b82f6"
+                    stroke="var(--c-interactive)"
                     strokeWidth={3}
                     fill="url(#gradientBlue)"
                     name="Median (typical)"
                     dot={false}
-                    activeDot={{ r: 5, fill: '#3b82f6', stroke: '#1e40af', strokeWidth: 2 }}
+                    activeDot={{
+                      r: 5,
+                      fill: 'var(--c-interactive)',
+                      stroke: 'var(--c-interactive-hover)',
+                      strokeWidth: 2,
+                    }}
                     isAnimationActive={tween && !reduce}
                     animationDuration={400}
                     animationEasing="ease-out"
@@ -588,7 +603,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   <Line
                     type="monotone"
                     dataKey="p10"
-                    stroke="#cbd5e1"
+                    stroke="var(--c-ink2)"
                     strokeWidth={2}
                     strokeDasharray="5 4"
                     name="1-in-10 rough market"
@@ -606,28 +621,33 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               <div className="flex items-center gap-2">
                 <div
                   aria-hidden="true"
-                  style={{ width: 20, height: 3, borderRadius: 2, background: '#3b82f6' }}
+                  style={{
+                    width: 20,
+                    height: 3,
+                    borderRadius: 2,
+                    background: 'var(--c-interactive)',
+                  }}
                 />
                 <span>Median (typical) path</span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   aria-hidden="true"
-                  style={{ width: 20, height: 0, borderTop: '2px dashed #cbd5e1' }}
+                  style={{ width: 20, height: 0, borderTop: '2px dashed var(--c-ink2)' }}
                 />
                 <span>1-in-10 rough market (10th pct)</span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   aria-hidden="true"
-                  style={{ width: 20, height: 0, borderTop: '2px dashed #f59e0b' }}
+                  style={{ width: 20, height: 0, borderTop: '2px dashed var(--c-warn)' }}
                 />
                 <span>Retirement year</span>
               </div>
               <div className="flex items-center gap-2">
                 <div
                   aria-hidden="true"
-                  style={{ width: 20, height: 0, borderTop: '2px dashed #ef4444' }}
+                  style={{ width: 20, height: 0, borderTop: '2px dashed var(--c-danger)' }}
                 />
                 <span>Your number</span>
               </div>
@@ -665,18 +685,28 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               <p id="spend-chart-finding" className="text-sm text-text-primary mb-4">
                 {spendingFinding}
               </p>
-              <div className="mb-3 flex flex-wrap gap-5 text-xs" style={{ color: '#cbd5e1' }}>
+              <div className="mb-3 flex flex-wrap gap-5 text-xs" style={{ color: 'var(--c-ink2)' }}>
                 <div className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    style={{ width: 10, height: 10, borderRadius: 999, background: '#3b82f6' }}
+                    style={{
+                      width: 10,
+                      height: 10,
+                      borderRadius: 999,
+                      background: 'var(--c-interactive)',
+                    }}
                   />
                   Today
                 </div>
                 <div className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    style={{ width: 10, height: 10, borderRadius: 999, background: '#8b5cf6' }}
+                    style={{
+                      width: 10,
+                      height: 10,
+                      borderRadius: 999,
+                      background: 'var(--c-violet)',
+                    }}
                   />
                   Retirement
                 </div>
@@ -690,18 +720,22 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     barCategoryGap="28%"
                     barGap={4}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1d2a44" horizontal={false} />
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="var(--c-line)"
+                      horizontal={false}
+                    />
                     <XAxis
                       type="number"
                       tickFormatter={formatAxis}
-                      tick={{ fill: '#94a3b8', fontSize: 10 }}
+                      tick={{ fill: 'var(--c-muted)', fontSize: 10 }}
                       tickLine={false}
-                      axisLine={{ stroke: '#1d2a44' }}
+                      axisLine={{ stroke: 'var(--c-line)' }}
                     />
                     <YAxis
                       type="category"
                       dataKey="category"
-                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      tick={{ fill: 'var(--c-ink2)', fontSize: 11 }}
                       tickLine={false}
                       axisLine={false}
                       width={96}
@@ -709,24 +743,24 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     <Tooltip
                       formatter={(value, name) => [formatCurrency(Number(value)), name]}
                       contentStyle={{
-                        backgroundColor: '#0a0f1e',
-                        border: '1px solid #1d2a44',
+                        backgroundColor: 'var(--c-bg)',
+                        border: '1px solid var(--c-line)',
                         borderRadius: '8px',
-                        color: '#f8fafc',
+                        color: 'var(--c-ink)',
                         fontSize: '12px',
                       }}
                     />
                     <Bar
                       dataKey="current"
                       name="Today"
-                      fill="#3b82f6"
+                      fill="var(--c-interactive)"
                       radius={[0, 3, 3, 0]}
                       maxBarSize={14}
                     />
                     <Bar
                       dataKey="retirement"
                       name="Retirement"
-                      fill="#8b5cf6"
+                      fill="var(--c-violet)"
                       radius={[0, 3, 3, 0]}
                       maxBarSize={14}
                     />
@@ -794,9 +828,12 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 key={item.label}
                 style={{
                   padding: '10px 12px',
-                  borderBottom: '1px solid #1d2a44',
-                  borderRight: idx % 2 === 0 ? '1px solid #1d2a44' : 'none',
-                  backgroundColor: idx % 4 < 2 ? 'transparent' : 'rgba(255,255,255,0.02)',
+                  borderBottom: '1px solid var(--c-line)',
+                  borderRight: idx % 2 === 0 ? '1px solid var(--c-line)' : 'none',
+                  backgroundColor:
+                    idx % 4 < 2
+                      ? 'transparent'
+                      : 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
                 }}
               >
                 <div className="text-xs text-text-secondary leading-tight">{item.label}</div>
@@ -820,7 +857,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr style={{ borderBottom: '1px solid #1d2a44' }}>
+                <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
                   <th className="text-left py-3 px-4 text-xs font-semibold text-text-secondary uppercase tracking-wider">
                     Source
                   </th>
@@ -843,8 +880,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     <tr
                       key={row.label}
                       style={{
-                        borderBottom: '1px solid #1d2a44',
-                        backgroundColor: idx % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.02)',
+                        borderBottom: '1px solid var(--c-line)',
+                        backgroundColor:
+                          idx % 2 === 0
+                            ? 'transparent'
+                            : 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
                       }}
                     >
                       <td className="py-3 px-4 text-text-primary">{row.label}</td>
@@ -864,7 +904,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                       </td>
                       <td
                         className="py-3 px-4 text-right font-medium"
-                        style={{ color: offset > 0 ? '#10b981' : '#94a3b8' }}
+                        style={{ color: offset > 0 ? 'var(--c-money)' : 'var(--c-muted)' }}
                       >
                         {offset > 0 ? (
                           formatLarge(offset)
@@ -878,8 +918,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                 {/* Total row */}
                 <tr
                   style={{
-                    borderTop: '1px solid #1d2a44',
-                    backgroundColor: 'rgba(255,255,255,0.04)',
+                    borderTop: '1px solid var(--c-line)',
+                    backgroundColor: 'color-mix(in srgb, var(--c-overlay) 4%, transparent)',
                   }}
                 >
                   <td className="py-3 px-4 font-bold text-text-primary">Total</td>
@@ -889,7 +929,10 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   <td className="py-3 px-4 text-right font-bold text-text-primary">
                     {formatCurrency(res.futureIncome)}
                   </td>
-                  <td className="py-3 px-4 text-right font-bold" style={{ color: '#10b981' }}>
+                  <td
+                    className="py-3 px-4 text-right font-bold"
+                    style={{ color: 'var(--c-money)' }}
+                  >
                     {formatLarge(
                       res.incomeBreakdown.reduce((acc, r) => acc + r.portfolioOffset, 0)
                     )}
@@ -931,11 +974,11 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
       <div
         style={{
           borderRadius: '8px',
-          border: '1px solid rgba(255,255,255,0.08)',
-          backgroundColor: 'rgba(255,255,255,0.04)',
+          border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
+          backgroundColor: 'color-mix(in srgb, var(--c-overlay) 4%, transparent)',
           padding: '16px',
           fontSize: '12px',
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           lineHeight: '1.6',
         }}
       >

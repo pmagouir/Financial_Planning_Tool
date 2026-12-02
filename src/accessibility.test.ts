@@ -35,7 +35,7 @@ describe('row 5 — contrast (canonical §7)', () => {
 
   it('the input placeholder uses the AA-safe secondary, not #64748b', () => {
     const css = read('styles/global.css');
-    expect(css).toMatch(/::placeholder\s*\{\s*color:\s*#94a3b8/);
+    expect(css).toMatch(/::placeholder\s*\{\s*color:\s*var\(--c-muted\)/);
   });
 
   it('MoneyInput and RangeSlider helper text uses text-secondary, not text-muted', () => {
@@ -135,7 +135,7 @@ describe('Stage 2 — targets, structure and focus', () => {
     const nav = read('components/NavigationTabs.tsx');
     expect((nav.match(/<h1\b/g) || []).length).toBe(1);
     expect(nav).toMatch(/<h1\s+ref=\{headingRef\}\s+tabIndex=\{-1\}/);
-    expect(nav).not.toMatch(/<h2[^>]*>\s*Retirement Navigator/);
+    expect(nav).not.toMatch(/<h2[^>]*>\s*Enough Plan/);
   });
 
   it('no view renders its own h1 under the banner (one h1 per view)', () => {

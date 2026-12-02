@@ -21,8 +21,8 @@ const steps = [
 const pillars = [
   {
     pill: 'Conscious Spending',
-    pillColor: '#3b82f6',
-    arrowColor: '#60a5fa',
+    pillColor: 'var(--c-interactive)',
+    arrowColor: 'var(--c-interactive-text)',
     author: 'Ramit Sethi',
     book: 'I Will Teach You To Be Rich',
     url: 'https://www.iwillteachyoutoberich.com',
@@ -31,8 +31,8 @@ const pillars = [
   },
   {
     pill: 'Simple Investing',
-    pillColor: '#10b981',
-    arrowColor: '#10b981',
+    pillColor: 'var(--c-money)',
+    arrowColor: 'var(--c-money)',
     author: 'JL Collins',
     book: 'The Simple Path to Wealth',
     url: 'https://jlcollinsnh.com',
@@ -40,8 +40,8 @@ const pillars = [
   },
   {
     pill: 'Behavioral Wisdom',
-    pillColor: '#8b5cf6', // 3px rule only (non-text, 4.19:1 on Paper); the arrow glyph uses arrowColor
-    arrowColor: '#a78bfa', // violet as text: 6.52:1 on Paper
+    pillColor: 'var(--c-violet)', // 3px rule only (non-text, 4.19:1 on Paper); the arrow glyph uses arrowColor
+    arrowColor: 'var(--c-violet-text)', // violet as text: 6.52:1 on Paper
     author: 'Morgan Housel',
     book: 'The Psychology of Money',
     url: 'https://www.morganhousel.com',
@@ -54,7 +54,7 @@ const stats = [
   { count: 4, format: (n: number) => `${Math.round(n)}%`, label: 'From 1994 research' },
   { count: 25, format: (n: number) => `${Math.round(n)}x`, label: 'Portfolio multiplier' },
   { count: 0, format: (n: number) => `${Math.round(n)}`, label: 'Data leaves your browser' },
-  { count: 5, format: (n: number) => `${Math.round(n)} Steps`, label: 'Start to finish' },
+  { count: 6, format: (n: number) => `${Math.round(n)} Steps`, label: 'Start to finish' },
 ];
 
 export function Welcome({ onStart }: WelcomeProps) {
@@ -72,11 +72,11 @@ export function Welcome({ onStart }: WelcomeProps) {
               display: 'inline-block',
               padding: '4px 14px',
               borderRadius: '999px',
-              border: '1px solid rgba(59,130,246,0.35)',
-              background: 'rgba(59,130,246,0.08)',
+              border: '1px solid color-mix(in srgb, var(--c-interactive) 35%, transparent)',
+              background: 'color-mix(in srgb, var(--c-interactive) 8%, transparent)',
               fontSize: '0.75rem',
               letterSpacing: '0.05em',
-              color: '#93c5fd',
+              color: 'var(--c-interactive-text)',
               fontWeight: 500,
               position: 'relative',
             }}
@@ -88,12 +88,12 @@ export function Welcome({ onStart }: WelcomeProps) {
         {/* Main headline. An h2: the view's one h1 is "Welcome" in the banner. */}
         <Reveal delay={0.08}>
           <h2
-            className="text-5xl font-bold text-white tracking-tight leading-tight"
+            className="text-5xl font-bold text-text-primary tracking-tight leading-tight"
             style={{ position: 'relative' }}
           >
-            Find Your
+            Find your number.
             <br />
-            <span style={{ color: '#3b82f6' }}>Retirement Number.</span>
+            <span style={{ color: 'var(--c-money)' }}>Know what&apos;s enough.</span>
           </h2>
         </Reveal>
 
@@ -101,11 +101,10 @@ export function Welcome({ onStart }: WelcomeProps) {
         <Reveal delay={0.16}>
           <p
             className="text-lg max-w-xl mx-auto leading-relaxed"
-            style={{ color: '#94a3b8', position: 'relative' }}
+            style={{ color: 'var(--c-muted)', position: 'relative' }}
           >
-            Five steps. No accounts. No data leaving your browser.
-            <br />
-            Built on published financial research.
+            A free plan for your whole household: your safety net, your retirement number, and the
+            moves that matter. No accounts. Nothing leaves your browser.
           </p>
         </Reveal>
 
@@ -153,9 +152,9 @@ export function Welcome({ onStart }: WelcomeProps) {
                   gap: '6px',
                   padding: '8px 18px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  background: 'rgba(255,255,255,0.03)',
-                  color: '#94a3b8',
+                  border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
+                  background: 'color-mix(in srgb, var(--c-overlay) 3%, transparent)',
+                  color: 'var(--c-muted)',
                   fontSize: '0.875rem',
                 }}
               >
@@ -163,7 +162,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                 Select Step 1 to begin
               </div>
             )}
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+            <div style={{ fontSize: '0.75rem', color: 'var(--c-muted)' }}>
               or jump straight to any step
             </div>
           </div>
@@ -185,14 +184,14 @@ export function Welcome({ onStart }: WelcomeProps) {
         {/* 2×2 on phones (4-up crushes the labels under ~640px), 4-up on desktop. Dividers via nth-child. */}
         <style>{`
         .welcome-stats { display: grid; grid-template-columns: repeat(2, 1fr); }
-        .welcome-stats > div { border-right: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .welcome-stats > div { border-right: 1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent); }
         .welcome-stats > div:nth-child(2n) { border-right: none; }
         .welcome-stats > div:nth-child(n + 3) { border-bottom: none; }
         @media (min-width: 640px) {
           .welcome-stats { grid-template-columns: repeat(4, 1fr); }
           .welcome-stats > div,
           .welcome-stats > div:nth-child(2n),
-          .welcome-stats > div:nth-child(n + 3) { border-right: 1px solid rgba(255,255,255,0.06); border-bottom: none; }
+          .welcome-stats > div:nth-child(n + 3) { border-right: 1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent); border-bottom: none; }
           .welcome-stats > div:last-child { border-right: none; }
         }
       `}</style>
@@ -200,8 +199,8 @@ export function Welcome({ onStart }: WelcomeProps) {
           className="welcome-stats"
           style={{
             borderRadius: '12px',
-            border: '1px solid rgba(255,255,255,0.07)',
-            background: 'rgba(255,255,255,0.02)',
+            border: '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
+            background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
             overflow: 'hidden',
           }}
         >
@@ -214,7 +213,7 @@ export function Welcome({ onStart }: WelcomeProps) {
               }}
             >
               <div
-                className="text-2xl font-bold text-white"
+                className="text-2xl font-bold text-text-primary"
                 style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}
               >
                 <CountUp value={stat.count} format={stat.format} />
@@ -222,7 +221,7 @@ export function Welcome({ onStart }: WelcomeProps) {
               <div
                 style={{
                   fontSize: '0.7rem',
-                  color: '#94a3b8',
+                  color: 'var(--c-muted)',
                   marginTop: '4px',
                   letterSpacing: '0.04em',
                   textTransform: 'uppercase',
@@ -239,8 +238,8 @@ export function Welcome({ onStart }: WelcomeProps) {
       <Reveal>
         <div className="space-y-4">
           <div className="text-center space-y-1">
-            <h2 className="text-xl font-semibold text-white">How it works</h2>
-            <p style={{ fontSize: '0.875rem', color: '#94a3b8' }}>
+            <h2 className="text-xl font-semibold text-text-primary">How it works</h2>
+            <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)' }}>
               A guided five-step process, start to finish.
             </p>
           </div>
@@ -263,7 +262,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                 left: '10%',
                 right: '10%',
                 height: '1px',
-                background: 'rgba(255,255,255,0.08)',
+                background: 'color-mix(in srgb, var(--c-overlay) 8%, transparent)',
                 pointerEvents: 'none',
                 zIndex: 0,
               }}
@@ -282,21 +281,23 @@ export function Welcome({ onStart }: WelcomeProps) {
                       : idx === steps.length - 1
                         ? '20px 20px 20px 16px'
                         : '20px 16px',
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  background: 'color-mix(in srgb, var(--c-overlay) 3%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
                   borderLeft:
                     idx > 0
-                      ? '1px solid rgba(255,255,255,0.04)'
-                      : '1px solid rgba(255,255,255,0.07)',
+                      ? '1px solid color-mix(in srgb, var(--c-overlay) 4%, transparent)'
+                      : '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
                   borderRadius:
                     idx === 0 ? '12px 0 0 12px' : idx === steps.length - 1 ? '0 12px 12px 0' : '0',
                   transition: 'background 0.2s, border-color 0.2s',
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.055)';
+                  (e.currentTarget as HTMLDivElement).style.background =
+                    'color-mix(in srgb, var(--c-overlay) 5.5%, transparent)';
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.03)';
+                  (e.currentTarget as HTMLDivElement).style.background =
+                    'color-mix(in srgb, var(--c-overlay) 3%, transparent)';
                 }}
               >
                 {/* Step number bubble — one quiet treatment for all five (Aesthetic 2.0) */}
@@ -308,8 +309,8 @@ export function Welcome({ onStart }: WelcomeProps) {
                     width: '32px',
                     height: '32px',
                     borderRadius: '50%',
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.12)',
+                    background: 'color-mix(in srgb, var(--c-overlay) 4%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--c-overlay) 12%, transparent)',
                     marginBottom: '12px',
                   }}
                 >
@@ -317,7 +318,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                     style={{
                       fontSize: '0.65rem',
                       fontWeight: 600,
-                      color: '#10b981',
+                      color: 'var(--c-money)',
                       letterSpacing: '0.05em',
                       fontFamily: 'var(--font-mono)',
                       fontVariantNumeric: 'tabular-nums',
@@ -328,7 +329,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                 </div>
 
                 <div
-                  className="font-semibold text-white"
+                  className="font-semibold text-text-primary"
                   style={{ fontSize: '0.875rem', marginBottom: '6px', lineHeight: 1.3 }}
                 >
                   {step.title}
@@ -336,7 +337,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                 <div
                   style={{
                     fontSize: '0.75rem',
-                    color: '#94a3b8',
+                    color: 'var(--c-muted)',
                     lineHeight: 1.5,
                   }}
                 >
@@ -354,12 +355,12 @@ export function Welcome({ onStart }: WelcomeProps) {
             }
             .step-flow-grid > div {
               border-radius: 0 !important;
-              border-left: 1px solid rgba(255,255,255,0.07) !important;
-              border-top: 1px solid rgba(255,255,255,0.04) !important;
+              border-left: 1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent) !important;
+              border-top: 1px solid color-mix(in srgb, var(--c-overlay) 4%, transparent) !important;
             }
             .step-flow-grid > div:first-child {
               border-radius: 12px 12px 0 0 !important;
-              border-top: 1px solid rgba(255,255,255,0.07) !important;
+              border-top: 1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent) !important;
             }
             .step-flow-grid > div:last-child {
               border-radius: 0 0 12px 12px !important;
@@ -372,11 +373,13 @@ export function Welcome({ onStart }: WelcomeProps) {
       {/* ── Three Pillars Section ─────────────────────────────────────────────── */}
       <div className="space-y-4">
         <div className="text-center space-y-1">
-          <h2 className="text-xl font-semibold text-white">The philosophy behind this tool</h2>
-          <p style={{ fontSize: '0.875rem', color: '#94a3b8' }}>
+          <h2 className="text-xl font-semibold text-text-primary">
+            The philosophy behind this tool
+          </h2>
+          <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)' }}>
             Three frameworks. One coherent system.
           </p>
-          <p style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+          <p style={{ fontSize: '0.75rem', color: 'var(--c-muted)' }}>
             An independent tool that draws on these authors&apos; published work — it has no
             affiliation with, or endorsement from, any of them.
           </p>
@@ -399,11 +402,11 @@ export function Welcome({ onStart }: WelcomeProps) {
                       display: 'inline-block',
                       padding: '3px 10px',
                       borderRadius: '999px',
-                      background: 'rgba(255,255,255,0.05)',
-                      border: '1px solid rgba(255,255,255,0.12)',
+                      background: 'color-mix(in srgb, var(--c-overlay) 5%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--c-overlay) 12%, transparent)',
                       fontSize: '0.7rem',
                       fontWeight: 600,
-                      color: '#cbd5e1',
+                      color: 'var(--c-ink2)',
                       letterSpacing: '0.05em',
                       textTransform: 'uppercase',
                       marginBottom: '14px',
@@ -419,7 +422,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${pillar.author}'s website (opens in a new tab)`}
-                      className="inline-flex min-h-6 items-center gap-1 font-semibold text-white hover:underline"
+                      className="inline-flex min-h-6 items-center gap-1 font-semibold text-text-primary hover:underline"
                       style={{ fontSize: '0.9rem' }}
                     >
                       {pillar.author}
@@ -433,7 +436,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                     <div
                       style={{
                         fontSize: '0.75rem',
-                        color: '#94a3b8',
+                        color: 'var(--c-muted)',
                         fontStyle: 'italic',
                       }}
                     >
@@ -445,7 +448,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                   <p
                     style={{
                       fontSize: '0.85rem',
-                      color: '#94a3b8',
+                      color: 'var(--c-muted)',
                       lineHeight: 1.65,
                     }}
                   >
@@ -462,20 +465,20 @@ export function Welcome({ onStart }: WelcomeProps) {
       <div
         className="rounded-lg text-sm"
         style={{
-          border: '1px solid rgba(255,255,255,0.07)',
-          background: 'rgba(255,255,255,0.02)',
+          border: '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
+          background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
           padding: '16px 20px',
-          color: '#94a3b8',
+          color: 'var(--c-muted)',
           lineHeight: 1.65,
         }}
       >
-        <span style={{ color: '#94a3b8', fontWeight: 600 }}>Educational use only.</span> This tool
-        provides estimates to help you think about retirement planning — it is not personalized
+        <span style={{ color: 'var(--c-muted)', fontWeight: 600 }}>Educational use only.</span> This
+        tool provides estimates to help you think about retirement planning — it is not personalized
         financial advice. Projections run a 1,000-trial Monte Carlo simulation that varies market
         returns each year, so volatility and sequence-of-returns risk are modeled; figures are
         pre-tax and do not model taxes or fees. Consider consulting a Certified Financial Planner
         (CFP) before making major financial decisions.{' '}
-        <span style={{ color: '#94a3b8' }}>
+        <span style={{ color: 'var(--c-muted)' }}>
           Your data stays private. Everything is calculated locally in your browser.
         </span>
       </div>

@@ -191,3 +191,68 @@ export const SAFE_BOND_YIELD = {
   asOf: 'October 2026',
   source: 'J.P. Morgan 2027 Long-Term Capital Market Assumptions, US intermediate Treasuries',
 } as const;
+
+// ── Insurance and estate checklist (Stage 4.5, canonical §15). Facts for copy only: the checklist
+// prices nothing and recommends no product (research 03, F1 and anti-features). ──
+
+/**
+ * Disability risk (FAM-17): SSA Office of the Chief Actuary, Actuarial Note 2025.6, 2025 Trustees
+ * intermediate assumptions. An insured worker who is 20 in 2025 has a 24% chance of becoming
+ * disabled before normal retirement age (men and women alike) and a 13% chance of dying before it.
+ * SSA's definition is strict: unable to do any substantial gainful activity for 12 months or more.
+ */
+export const DISABILITY_RISK = {
+  disabledBeforeNraPct: 24,
+  diesBeforeNraPct: 13,
+  workerAge: 20,
+  cohortYear: 2025,
+  source: 'Social Security Administration, Actuarial Note 2025.6',
+  url: 'https://www.ssa.gov/oact/NOTES/ran6/an2025-6.pdf',
+} as const;
+
+/**
+ * Estate-document prevalence (FAM-18): Pew Research Center survey of 8,750 U.S. adults,
+ * September 2–8, 2025, published November 2025. Question: whether they have "a will that describes
+ * what to do with their assets and belongings after they die" (32%); a living will or advance
+ * directive for when they cannot make their own medical decisions (31%). Other surveys with other
+ * wording report 24% to 46%; Pew is used with its question stated (research 03, open questions).
+ */
+export const ESTATE_DOCS_PREVALENCE = {
+  willPct: 32,
+  directivePct: 31,
+  sampleSize: 8750,
+  surveyed: 'September 2025',
+  source: 'Pew Research Center (2025)',
+  url: 'https://www.pewresearch.org/social-trends/2025/11/06/experiences-with-estate-planning-and-discussing-end-of-life-preferences/',
+} as const;
+
+/**
+ * Federal estate tax filing threshold (IRS, "Estate tax" page): $15,000,000 for deaths in 2026
+ * ($13,990,000 in 2025). A surviving spouse can elect to use the unused exemption (portability).
+ * Shown as reassurance only; the app does not compute estate tax.
+ */
+export const ESTATE_TAX = {
+  filingThreshold: 15_000_000,
+  year: 2026,
+  priorThreshold: 13_990_000,
+  priorYear: 2025,
+  source: 'IRS',
+  url: 'https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax',
+} as const;
+
+/** Life insurance need (FAM-16): Insurance Information Institute (Triple-I), needs approach. */
+export const LIFE_INSURANCE_SOURCE = {
+  source: 'Insurance Information Institute',
+  url: 'https://www.iii.org/article/how-much-life-insurance-do-i-need',
+} as const;
+
+/**
+ * Umbrella liability (F17): pays after auto and home liability limits are used up; insurers
+ * typically want about $250,000 auto and $300,000 homeowners liability underneath (Triple-I).
+ */
+export const UMBRELLA = {
+  typicalAutoLiability: 250_000,
+  typicalHomeLiability: 300_000,
+  source: 'Insurance Information Institute',
+  url: 'https://www.iii.org/article/what-is-an-umbrella-liability-policy',
+} as const;

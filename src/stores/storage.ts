@@ -83,6 +83,20 @@ export interface FinancialInputs {
   ssReduced: boolean; // Trustees reduced-benefit scenario
   pensionCola: boolean; // pension grows with CPI in retirement
   spendingDecline: boolean; // retirement spending falls 1% a year in real terms
+  // Insurance and estate checklist (Stage 4.5). Who depends on the user, then "I have this" ticks.
+  depChildren: boolean; // children under 18
+  depPartner: boolean; // a partner or spouse who relies on the user's income
+  depAdult: boolean; // another adult the user supports or cares for
+  hasDisabilityCover: boolean;
+  hasLifeCover: boolean;
+  hasHealthCover: boolean;
+  hasPropertyCover: boolean;
+  hasUmbrellaCover: boolean;
+  hasWill: boolean;
+  hasGuardian: boolean;
+  hasBeneficiaries: boolean;
+  hasFinancialPoa: boolean;
+  hasHealthDirective: boolean;
   socialSecurity: number;
   // Two-person household (canonical §14): modeled only when hasPartner is on and both ages are set
   hasPartner: boolean;
@@ -169,6 +183,19 @@ export const DEFAULTS: FinancialInputs = {
   ssReduced: false,
   pensionCola: false,
   spendingDecline: false,
+  depChildren: false,
+  depPartner: false,
+  depAdult: false,
+  hasDisabilityCover: false,
+  hasLifeCover: false,
+  hasHealthCover: false,
+  hasPropertyCover: false,
+  hasUmbrellaCover: false,
+  hasWill: false,
+  hasGuardian: false,
+  hasBeneficiaries: false,
+  hasFinancialPoa: false,
+  hasHealthDirective: false,
   socialSecurity: 18000,
   hasPartner: false,
   partnerAge: 0,
@@ -192,7 +219,9 @@ export const STORAGE_PREFIX = 'finplan:';
 // 3: shortTermGoals, cashSavings, incomeVaries, cardDebt, cardApr (Stage 4.2)
 // 4: debts, debtExtra, debtSnowball (Stage 4.3); cardDebt and cardApr retired into the debt list
 // 5: hasPartner, partnerAge, partnerRetYear, partnerSocialSecurity, survivorYear (Stage 4.4)
-export const SCHEMA_VERSION = 5;
+// 6: insurance and estate checklist (dep*, has*Cover, hasWill, hasGuardian, hasBeneficiaries,
+//    hasFinancialPoa, hasHealthDirective) (Stage 4.5)
+export const SCHEMA_VERSION = 6;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -296,6 +325,19 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   ssReduced: BOOL,
   pensionCola: BOOL,
   spendingDecline: BOOL,
+  depChildren: BOOL,
+  depPartner: BOOL,
+  depAdult: BOOL,
+  hasDisabilityCover: BOOL,
+  hasLifeCover: BOOL,
+  hasHealthCover: BOOL,
+  hasPropertyCover: BOOL,
+  hasUmbrellaCover: BOOL,
+  hasWill: BOOL,
+  hasGuardian: BOOL,
+  hasBeneficiaries: BOOL,
+  hasFinancialPoa: BOOL,
+  hasHealthDirective: BOOL,
   socialSecurity: money(ANNUAL_MAX),
   hasPartner: BOOL,
   partnerAge: { kind: 'number', range: () => [18, 100], integer: true, zeroAllowed: true },

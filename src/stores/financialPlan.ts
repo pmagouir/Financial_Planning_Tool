@@ -15,6 +15,7 @@ import {
   MULTIPLIER_SOURCES,
   SOCIAL_SECURITY,
   SPENDING_DECLINE_PER_YEAR,
+  TAKE_HOME_SEED,
   curveRatePct,
 } from './parameters';
 import { projectAccumulation } from './compound';
@@ -123,16 +124,46 @@ const sumFields = (i: FinancialInputs, fields: readonly InputKey[]): number =>
 const seedValue = (today: number, ratio: number): number =>
   ratio === 1 ? today : Math.round(today * ratio);
 
+const hasSpending = (i: FinancialInputs): boolean =>
+  SPENDING_CATEGORIES.some((cat) => sumFields(i, cat.fields) > 0);
+
+// Everything set aside from take-home pay: the Investments and Savings buckets (Stage 4.2 split
+// emergency, 529 and short-term goals into Savings). The employer match is not part of take-home.
+const investFromTakeHome = (i: FinancialInputs): number =>
+  i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns + i.emergency + i.edu529 + i.shortTermGoals;
+
+// Money saved from take-home pay. Once any Step 1 investment line is itemized, those lines; before
+// that, the monthly contribution (the quick start's fourth answer, or a Step 4 entry).
+const savedFromTakeHome = (i: FinancialInputs): number =>
+  investFromTakeHome(i) + i.employerMatch > 0 ? investFromTakeHome(i) : i.monthlyContrib;
+
+// Quick-start seed (canonical §2, Stage 4.1, ratified 2026-12-01). Before any Step 1 spending is
+// itemized, a plan with an age treats take-home pay less money saved from it as today's spending
+// (the Step 1 budget identity). No age → 0, so a blank plan stays blank (errors.md row 16).
+const unitemizedSpending = (i: FinancialInputs): number =>
+  i.currentAge > 0 && !hasSpending(i) ? Math.max(0, i.takeHomePay - savedFromTakeHome(i)) : 0;
+
 // The suggested retirement amount for one category. The Medicare Part B premium is the health
 // floor (S2.7), applied only once the plan has spending, so a blank plan stays blank (row 16).
-const suggestedFor = (cat: SpendingCategory, i: FinancialInputs, anySpending: boolean): number => {
+// With the quick-start seed, the floor is carved out of the same total, the rest lands in Misc, and
+// retirement spending equals today's spending exactly.
+const suggestedFor = (
+  cat: SpendingCategory,
+  i: FinancialInputs,
+  anySpending: boolean,
+  fromTakeHome: number
+): number => {
+  if (fromTakeHome > 0) {
+    const health = Math.min(fromTakeHome, Math.round(MEDICARE.partBMonthly));
+    if (cat.retKey === 'retHealth') return health;
+    if (cat.retKey === 'retMisc') return seedValue(fromTakeHome - health, TAKE_HOME_SEED.ratio);
+    return 0;
+  }
   const seeded = seedValue(sumFields(i, cat.fields), cat.seedRatio);
   return cat.retKey === 'retHealth' && anySpending
     ? Math.max(seeded, Math.round(MEDICARE.partBMonthly))
     : seeded;
 };
-const hasSpending = (i: FinancialInputs): boolean =>
-  SPENDING_CATEGORIES.some((cat) => sumFields(i, cat.fields) > 0);
 
 // Contribution seed (canonical §3 note, 2026-12-01): retirement-directed accounts only.
 // The Savings bucket (emergency, 529, short-term goals) and cash-value life-insurance premiums
@@ -149,8 +180,9 @@ inputs.subscribe((raw) => {
 
   if (!val.hasModifiedRetirement) {
     const anySpending = hasSpending(val);
+    const fromTakeHome = unitemizedSpending(val);
     for (const cat of SPENDING_CATEGORIES) {
-      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending));
+      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending, fromTakeHome));
     }
   }
 
@@ -591,14 +623,20 @@ export const results = computed(inputs, (raw) => {
   const unallocated = i.takeHomePay - totalAllocated;
 
   const anySpending = hasSpending(i);
+  const fromTakeHome = unitemizedSpending(i);
+  // The quick-start seed is active while the retirement categories still follow it.
+  const spendingFromTakeHome = fromTakeHome > 0 && !i.hasModifiedRetirement;
   const categoryBreakdown = SPENDING_CATEGORIES.map((cat) => {
     const todayMonthly = sumFields(i, cat.fields);
     return {
       key: cat.key,
-      label: cat.label,
+      label:
+        spendingFromTakeHome && cat.retKey === 'retMisc'
+          ? 'Take-home pay, not itemized'
+          : cat.label,
       retKey: cat.retKey,
       todayMonthly,
-      suggestedMonthly: suggestedFor(cat, i, anySpending),
+      suggestedMonthly: suggestedFor(cat, i, anySpending, fromTakeHome),
       retirementMonthly: i[cat.retKey],
     };
   });
@@ -788,6 +826,9 @@ export const results = computed(inputs, (raw) => {
     // Has the user entered a retirement-spend target yet? The single source of the "is the plan
     // ready to summarize?" predicate, so Step 4 and Step 5 don't each recompute it (Pattern 1).
     planReady,
+    // Quick start (canonical §2, Stage 4.1): retirement spending is seeded from take-home pay
+    // because no Step 1 spending is itemized yet. Screens label the result "a rough first look".
+    spendingFromTakeHome,
     requiredPortfolio,
     projectedPortfolio,
     gap,

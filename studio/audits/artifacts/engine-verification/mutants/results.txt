@@ -1,0 +1,54 @@
+baseline (unmutated copy): exit 0, failed tests 0
+M01 | KILLED   | retirement multiplier 0.85 -> 0.8 | failing tests: 1 | first: drawdown success ≈ Wolfram ground truth for the $1M / 4% / 30-yr reference (§10.4 ≈ 73%)
+M02 | SURVIVED | drop the 4% retirement-return floor | failing tests: 0
+M03 | SURVIVED | retirement-return floor 4% -> 3% | failing tests: 0
+M04 | SURVIVED | accumulation sigma 0.16 -> 0.20 | failing tests: 0
+M05 | KILLED   | retirement sigma 0.10 -> 0.15 | failing tests: 1 | first: drawdown success ≈ Wolfram ground truth for the $1M / 4% / 30-yr reference (§10.4 ≈ 73%)
+M06 | KILLED   | bracket edge 35 -> 36 | failing tests: 1 | first: withdrawal-rate brackets, including the 34→35 cliff (Trinity)
+M07 | KILLED   | bracket edge >= 25 -> > 25 | failing tests: 1 | first: the Number: $60k/yr spend, $18k SS, 3% inflation, 25y, 4% WR = $2,198,466.83
+M08 | SURVIVED | bracket edge >= 15 -> > 15 | failing tests: 0
+M09 | KILLED   | bracket rate 4.5% -> 4.25% | failing tests: 1 | first: withdrawal-rate brackets, including the 34→35 cliff (Trinity)
+M10 | SURVIVED | custom withdrawal rate /100 -> /1000 | failing tests: 0
+M11 | KILLED   | contributions start-of-month instead of end-of-month | failing tests: 2 | first: projectedPortfolio: PV $100k + $1,000/mo, g 3%, r 7%, 25y = $1,574,534.16
+M12 | KILLED   | remove the annual step-up (deterministic) | failing tests: 2 | first: projectedPortfolio: PV $100k + $1,000/mo, g 3%, r 7%, 25y = $1,574,534.16
+M13 | KILLED   | step-up one month early | failing tests: 1 | first: projectedPortfolio: PV $100k + $1,000/mo, g 3%, r 7%, 25y = $1,574,534.16
+M14 | KILLED   | nominal monthly rate r/12 instead of effective | failing tests: 3 | first: FV lump sum: PV $100k, 7%, 25y, no contributions = $542,743.26
+M15 | SURVIVED | percentile index floor(p*n) -> floor(p*n) - 1 | failing tests: 0
+M16 | SURVIVED | MC contribution step-up y-1 -> y | failing tests: 0
+M17 | KILLED   | MC: remove contribution step-up | failing tests: 1 | first: adding the prescribed monthlyShortfall materially closes the median gap
+M18 | SURVIVED | MC: contribute one year fewer (<= -> <) | failing tests: 0
+M19 | SURVIVED | MC drawdown: withdraw first, then grow | failing tests: 0
+M20 | SURVIVED | MC withdrawal inflated one extra year | failing tests: 0
+M21 | KILLED   | MC: withdrawals not inflated at all | failing tests: 3 | first: drawdown success ≈ Wolfram ground truth for the $1M / 4% / 30-yr reference (§10.4 ≈ 73%)
+M22 | SURVIVED | MC: drop max(0, .) on the withdrawal | failing tests: 0
+M23 | KILLED   | lognormal: drop the -s2/2 drift correction | failing tests: 2 | first: median sits below the deterministic mean path (lognormal skew, §10.4)
+M24 | KILLED   | MC trials 1000 -> 100 | failing tests: 1 | first: drawdown success ≈ Wolfram ground truth for the $1M / 4% / 30-yr reference (§10.4 ≈ 73%)
+M25 | SURVIVED | MC seed changed | failing tests: 0
+M26 | KILLED   | drop max(0, .) on netNeed | failing tests: 1 | first: row 16 (zero-target trigger): an unentered plan has no target, so the UI must not show "fu
+M27 | SURVIVED | pension not CPI-indexed before retirement in the drawdown (flatIncome) | failing tests: 0
+M28 | KILLED   | pension treated as COLA income in the drawdown | failing tests: 1 | first: row 9: a flat (non-COLA) pension funds less than the same amount as COLA Social Security
+M29 | SURVIVED | drop max(0, .) on inflatingNet | failing tests: 0
+M30 | SURVIVED | ignore contribStopYear | failing tests: 0
+M31 | SURVIVED | drop min(yearsToRet, .) on yearsContributing | failing tests: 0
+M32 | SURVIVED | drop max(0, .) on yearsToRet | failing tests: 0
+M33 | SURVIVED | deterministic drawdown: withdraw first, then grow | failing tests: 0
+M34 | SURVIVED | deterministic drawdown: withdrawals not inflated | failing tests: 0
+M35 | SURVIVED | gap solver: start-of-month factor | failing tests: 0
+M36 | SURVIVED | gap solver closes the deterministic gap, not the median gap | failing tests: 0
+M37 | KILLED   | gap solver doubled | failing tests: 1 | first: adding the prescribed monthlyShortfall materially closes the median gap
+M38 | SURVIVED | p75 -> 60th percentile | failing tests: 0
+M39 | KILLED   | p10DepletionYear keyed on the median path | failing tests: 1 | first: textbook $1M / 4% / 30-yr: the p10 path depletes mid-retirement, exactly where the cone sa
+M40 | SURVIVED | planReady > 0 -> >= 0 | failing tests: 0
+M41 | SURVIVED | seed: retChild ratio 0.1 -> 0.5 | failing tests: 0
+M42 | SURVIVED | seed: retEnt ratio 1.2 -> 1.0 | failing tests: 0
+M43 | SURVIVED | seed: retMisc ratio 0.8 -> 1.0 | failing tests: 0
+M44 | SURVIVED | seed: emergency fund excluded from the contribution seed | failing tests: 0
+M45 | SURVIVED | budget: employer match counted in totalAllocated | failing tests: 0
+M46 | KILLED   | futureIncome: pension not inflated in the required portfolio | failing tests: 1 | first: row 9: a flat (non-COLA) pension funds less than the same amount as COLA Social Security
+M47 | KILLED   | inflation exponent yearsToRet -> yearsToRet + 1 | failing tests: 2 | first: inflation multiplier: 3% over 25 years = 2.093778
+M48 | KILLED   | Box-Muller cos -> sin (same distribution, different seeded values) | failing tests: 1 | first: adding the prescribed monthlyShortfall materially closes the median gap
+M49 | SURVIVED | success counts paths ending at exactly 0 (<= -> <) | failing tests: 0
+M50 | KILLED   | contribution seed ignores hasModifiedContrib | failing tests: 1 | first: row 7 (monthlyContrib guard): a hand-entered contribution survives a later Step 1 investme
+
+mutants: 50; killed 21; survived 29 (58%)
+survivors: M02, M03, M04, M08, M10, M15, M16, M18, M19, M20, M22, M25, M27, M29, M30, M31, M32, M33, M34, M35, M36, M38, M40, M41, M42, M43, M44, M45, M49

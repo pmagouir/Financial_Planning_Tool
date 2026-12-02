@@ -1,28 +1,29 @@
 import { useState, useMemo } from 'react';
 import { RangeSlider } from './ui/RangeSlider';
 import { CountUp } from './ui/CountUp';
+import { formatCurrency, formatLarge } from './results/format';
+import { compoundSchedule } from '../stores/compound';
 
 // An interactive "taste" of the tool, right on the landing page: drag the sliders and watch a
 // small monthly habit compound. It uses the same effective-monthly convention as the real
-// engine (canonical §3 — "7%" is a true 7% annual), but it's a deliberately simplified glimpse
-// (constant return, no inflation/taxes) — labeled as such. The real plan lives in the 5 steps.
+// engine (canonical §3: "7%" is a true 7% annual). It is a simplified glimpse (constant return,
+// no inflation, before taxes) and says so. The real plan lives in the five steps.
 
 const ANNUAL_RETURN = 0.07;
 
-const compact = (v: number): string =>
-  v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(2)}M` : `$${Math.round(v / 1000)}K`;
-const full = (v: number): string => `$${Math.round(v).toLocaleString('en-US')}`;
+// Shared formatters (results/format.ts): no local money formatting.
+const compact = formatLarge;
+const full = formatCurrency;
 
 export function TryItDemo() {
   const [monthly, setMonthly] = useState(500);
   const [years, setYears] = useState(30);
 
   const { future, contributed, growth, growthPct } = useMemo(() => {
-    const m = Math.pow(1 + ANNUAL_RETURN, 1 / 12) - 1; // effective monthly rate
-    const n = years * 12;
-    const fv = monthly * ((Math.pow(1 + m, n) - 1) / m); // FV of end-of-month contributions
-    const put = monthly * n;
-    const grown = fv - put;
+    const last = compoundSchedule(0, monthly, ANNUAL_RETURN, years)[years];
+    const fv = last.total;
+    const put = last.principal;
+    const grown = last.interest;
     return {
       future: fv,
       contributed: put,
@@ -66,7 +67,7 @@ export function TryItDemo() {
         Watch a small habit compound
       </h2>
       <p className="text-center text-sm text-text-secondary mb-6">
-        Drag the sliders — the result updates live.
+        Drag the sliders and the result updates live.
       </p>
 
       {/* Sliders */}
@@ -78,7 +79,7 @@ export function TryItDemo() {
           min={50}
           max={2500}
           step={50}
-          formatValue={(v) => `$${Math.round(v).toLocaleString('en-US')}`}
+          formatValue={formatCurrency}
         />
         <RangeSlider
           label="For how long"
@@ -102,7 +103,6 @@ export function TryItDemo() {
             color: '#10b981',
             fontFamily: 'var(--font-mono)',
             letterSpacing: '-0.03em',
-            textShadow: '0 0 50px rgba(16,185,129,0.35)',
           }}
         >
           <CountUp value={future} format={compact} durationMs={500} />
@@ -149,8 +149,9 @@ export function TryItDemo() {
 
       {/* Caveat + nudge */}
       <p className="text-center text-xs text-text-secondary mt-6 max-w-xl mx-auto leading-relaxed">
-        A simplified glimpse at a constant 7% return. Your real plan in the 5 steps adds inflation,
-        taxes, your actual spending, and 1,000 market simulations — start it below.
+        This glimpse uses a constant 7% return. Your full plan in the five steps adds inflation,
+        your own spending, Social Security and 1,000 market simulations. All figures are before
+        taxes.
       </p>
     </div>
   );

@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # scheduled-tasks local lock (transient, machine-local)
 .claude/scheduled_tasks.lock
+
+# large generated audit outputs (reproducible from the scripts beside them)
+studio/audits/artifacts/**/*.jsonl

@@ -1,237 +1,157 @@
 import { computed } from 'nanostores';
-import { persistentMap } from '@nanostores/persistent';
+import {
+  DEFAULTS,
+  createPersistentInputs,
+  sanitizeInputs,
+  type FinancialInputs,
+  type InputKey,
+} from './storage';
+import {
+  FEE_DRAG_PER_POINT,
+  MEDICARE,
+  MULTIPLIER_SOURCES,
+  SOCIAL_SECURITY,
+  SPENDING_DECLINE_PER_YEAR,
+  curveRatePct,
+} from './parameters';
+import { projectAccumulation } from './compound';
 
-// 1. STATE: All Inputs
-export interface FinancialInputs {
-  takeHomePay: number;
-  // Fixed
-  rent: number;
-  propTax: number;
-  utilities: number;
-  internet: number;
-  phone: number;
-  carPayment: number;
-  carIns: number;
-  gas: number;
-  carMaint: number;
-  metro: number;
-  groceries: number;
-  household: number;
-  healthIns: number;
-  otherIns: number;
-  debtMin: number;
-  childcare: number;
-  banking: number;
-  // Investments
-  k401: number;
-  employerMatch: number;
-  ira: number;
-  hsa: number;
-  taxable: number;
-  emergency: number;
-  edu529: number;
-  lifeIns: number;
-  // Guilt-Free
-  dining: number;
-  ent: number;
-  travel: number;
-  hobbies: number;
-  personal: number;
-  clothes: number;
-  gifts: number;
-  dev: number;
-  tech: number;
-  homeImp: number;
-  subscriptions: number;
-  misc: number;
-  // Retirement Design (sliders)
-  retHousing: number;
-  retTransport: number;
-  retGroceries: number;
-  retHealth: number;
-  retChild: number;
-  retIns: number;
-  retDebt: number;
-  retEnt: number;
-  retDining: number;
-  retPersonal: number;
-  retMisc: number;
-  hasModifiedRetirement: boolean; // user customized retirement-spend sliders → stop seeding them
-  hasModifiedContrib: boolean; // user hand-entered monthlyContrib → stop syncing it to Step 1 (row 7)
-  // Assumptions
-  retYear: number;
-  retDuration: number;
-  inflation: number;
-  socialSecurity: number;
-  pension: number;
-  otherIncome: number;
-  currentPortfolio: number;
-  monthlyContrib: number;
-  contribIncrease: number;
-  annualReturn: number;
-  contribStopYear: number; // 0 = never stop (defaults to retirement year)
-  withdrawalRate: number; // 0 = auto-calculate from duration
+export type { FinancialInputs };
+
+// 1. STATE: All inputs, persisted to localStorage so a refresh never wipes progress (errors.md
+// row 3). Every stored value is decoded in try/catch and validated against the input schema at
+// load; a bad value falls back to its default and is listed by planData.lastLoadRepairs().
+export const inputs = createPersistentInputs();
+
+// ── Spending categories: ONE mapping from Step 1 fields to the 11 retirement categories ──────
+// The smart-default seed and the exported per-category breakdown both read this table, so Step 2
+// and Step 5 can never re-sum a category differently (errors.md rows 22/32). Every Step 1 spending
+// field (Fixed Costs + Guilt-Free Spending) lands in exactly one category. Banking fees join Misc
+// (2026-12-01): they continue in retirement and were previously counted in no category, so the
+// Step 2 "today" total did not reconcile with Step 1.
+type RetKey =
+  | 'retHousing'
+  | 'retTransport'
+  | 'retGroceries'
+  | 'retHealth'
+  | 'retChild'
+  | 'retIns'
+  | 'retDebt'
+  | 'retEnt'
+  | 'retDining'
+  | 'retPersonal'
+  | 'retMisc';
+
+interface SpendingCategory {
+  key: string;
+  label: string;
+  retKey: RetKey;
+  fields: readonly InputKey[];
+  seedRatio: number; // smart-default multiplier, sourced in parameters.ts MULTIPLIER_SOURCES (S2.6)
 }
 
-const DEFAULTS: FinancialInputs = {
-  takeHomePay: 5000,
-  rent: 0,
-  propTax: 0,
-  utilities: 0,
-  internet: 0,
-  phone: 0,
-  carPayment: 0,
-  carIns: 0,
-  gas: 0,
-  carMaint: 0,
-  metro: 0,
-  groceries: 0,
-  household: 0,
-  healthIns: 0,
-  otherIns: 0,
-  debtMin: 0,
-  childcare: 0,
-  banking: 0,
-  k401: 0,
-  employerMatch: 0,
-  ira: 0,
-  hsa: 0,
-  taxable: 0,
-  emergency: 0,
-  edu529: 0,
-  lifeIns: 0,
-  dining: 0,
-  ent: 0,
-  travel: 0,
-  hobbies: 0,
-  personal: 0,
-  clothes: 0,
-  gifts: 0,
-  dev: 0,
-  tech: 0,
-  homeImp: 0,
-  subscriptions: 0,
-  misc: 0,
-  retHousing: 0,
-  retTransport: 0,
-  retGroceries: 0,
-  retHealth: 0,
-  retChild: 0,
-  retIns: 0,
-  retDebt: 0,
-  retEnt: 0,
-  retDining: 0,
-  retPersonal: 0,
-  retMisc: 0,
-  hasModifiedRetirement: false,
-  hasModifiedContrib: false,
-  retYear: 2049,
-  retDuration: 25,
-  inflation: 3.0,
-  socialSecurity: 18000,
-  pension: 0,
-  otherIncome: 0,
-  currentPortfolio: 0,
-  monthlyContrib: 0,
-  contribIncrease: 3.0,
-  annualReturn: 7.0,
-  contribStopYear: 0,
-  withdrawalRate: 0,
+const CATEGORY_FIELDS: readonly Omit<SpendingCategory, 'seedRatio'>[] = [
+  {
+    key: 'housing',
+    label: 'Housing',
+    retKey: 'retHousing',
+    fields: ['rent', 'propTax', 'utilities', 'internet', 'phone'],
+  },
+  {
+    key: 'transport',
+    label: 'Transport',
+    retKey: 'retTransport',
+    fields: ['carPayment', 'carIns', 'gas', 'carMaint', 'metro'],
+  },
+  {
+    key: 'food',
+    label: 'Groceries',
+    retKey: 'retGroceries',
+    fields: ['groceries', 'household'],
+  },
+  {
+    key: 'health',
+    label: 'Healthcare',
+    retKey: 'retHealth',
+    fields: ['healthIns'],
+  },
+  { key: 'child', label: 'Childcare', retKey: 'retChild', fields: ['childcare'] },
+  { key: 'ins', label: 'Insurance', retKey: 'retIns', fields: ['otherIns'] },
+  { key: 'debt', label: 'Debt Payments', retKey: 'retDebt', fields: ['debtMin'] },
+  {
+    key: 'ent',
+    label: 'Entertainment',
+    retKey: 'retEnt',
+    fields: ['ent', 'travel', 'hobbies'],
+  },
+  { key: 'dining', label: 'Dining Out', retKey: 'retDining', fields: ['dining'] },
+  {
+    key: 'personal',
+    label: 'Personal',
+    retKey: 'retPersonal',
+    fields: ['personal', 'clothes', 'gifts', 'dev'],
+  },
+  {
+    key: 'misc',
+    label: 'Misc',
+    retKey: 'retMisc',
+    fields: ['tech', 'homeImp', 'subscriptions', 'misc', 'banking'],
+  },
+];
+const SPENDING_CATEGORIES: readonly SpendingCategory[] = CATEGORY_FIELDS.map((cat) => ({
+  ...cat,
+  seedRatio: MULTIPLIER_SOURCES[cat.key].ratio, // sourced in parameters.ts (S2.6)
+}));
+
+const sumFields = (i: FinancialInputs, fields: readonly InputKey[]): number =>
+  fields.reduce((acc, f) => acc + (i[f] as number), 0);
+
+// Ratio-1 categories carry today's figure exactly; scaled ones round to whole dollars.
+const seedValue = (today: number, ratio: number): number =>
+  ratio === 1 ? today : Math.round(today * ratio);
+
+// The suggested retirement amount for one category. The Medicare Part B premium is the health
+// floor (S2.7), applied only once the plan has spending, so a blank plan stays blank (row 16).
+const suggestedFor = (cat: SpendingCategory, i: FinancialInputs, anySpending: boolean): number => {
+  const seeded = seedValue(sumFields(i, cat.fields), cat.seedRatio);
+  return cat.retKey === 'retHealth' && anySpending
+    ? Math.max(seeded, Math.round(MEDICARE.partBMonthly))
+    : seeded;
 };
+const hasSpending = (i: FinancialInputs): boolean =>
+  SPENDING_CATEGORIES.some((cat) => sumFields(i, cat.fields) > 0);
 
-// Persist inputs to localStorage so a refresh never wipes progress (errors.md row 3).
-// Each value is JSON-encoded so numbers and the boolean round-trip with their types.
-export const inputs = persistentMap<FinancialInputs>('finplan:', DEFAULTS, {
-  encode: JSON.stringify,
-  decode: JSON.parse,
-});
+// Contribution seed (canonical §3 note, 2026-12-01): retirement-directed accounts only.
+// Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 Investments
+// bucket but are not projected as retirement assets (ENG-V-08).
+const retirementContribution = (i: FinancialInputs): number =>
+  i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable;
 
-// 2. LOGIC: Smart Defaults — seed retirement spending and contribution from Step 1,
-// unless the user has modified the retirement sliders (hasModifiedRetirement guard).
-inputs.subscribe((val) => {
-  if (val.hasModifiedRetirement) return;
+// 2. LOGIC: Smart defaults. Two independent guards (ENG-V-09, QA-R-07):
+//   - retirement categories are seeded from Step 1 until hasModifiedRetirement;
+//   - monthlyContrib is seeded from retirement-directed accounts until hasModifiedContrib.
+// Touching a retirement slider never freezes the contribution seed.
+inputs.subscribe((raw) => {
+  const val = sanitizeInputs(raw, new Date().getFullYear());
 
-  const housing = val.rent + val.propTax + val.utilities + val.internet + val.phone;
-  const transport = val.carPayment + val.carIns + val.gas + val.carMaint + val.metro;
-  const food = val.groceries + val.household;
-  const health = val.healthIns;
-  const child = val.childcare;
-  const ins = val.otherIns;
-  const debt = val.debtMin;
-  const ent = val.ent + val.travel + val.hobbies;
-  const dining = val.dining;
-  const personal = val.personal + val.clothes + val.gifts + val.dev;
-  const misc = val.tech + val.homeImp + val.subscriptions + val.misc;
-
-  inputs.setKey('retHousing', housing);
-  inputs.setKey('retTransport', Math.round(transport * 0.5));
-  inputs.setKey('retGroceries', food);
-  inputs.setKey('retHealth', Math.round(health * 1.3));
-  inputs.setKey('retChild', Math.round(child * 0.1));
-  inputs.setKey('retIns', Math.round(ins * 1.1));
-  inputs.setKey('retDebt', Math.round(debt * 0.2));
-  inputs.setKey('retEnt', Math.round(ent * 1.2));
-  inputs.setKey('retDining', Math.round(dining * 0.7));
-  inputs.setKey('retPersonal', personal);
-  inputs.setKey('retMisc', Math.round(misc * 0.8));
-
-  // Seed monthly contribution from total investments (incl. employer match) — but ONLY until
-  // the user takes manual control. errors.md row 7: a value hand-entered in Step 4 sets
-  // hasModifiedContrib, after which this sync never clobbers it again. Defaults seed; intent wins.
-  const totalInvest =
-    val.k401 +
-    val.employerMatch +
-    val.ira +
-    val.hsa +
-    val.taxable +
-    val.emergency +
-    val.edu529 +
-    val.lifeIns;
-  if (totalInvest > 0 && !val.hasModifiedContrib) {
-    inputs.setKey('monthlyContrib', totalInvest);
-  }
-});
-
-// ── Canonical projection engine (canonical §3, ratified 2026-06-06) ──────────────
-// THE single projection in the app. Every screen reads from this — no component
-// recomputes a projection (errors.md row 2).
-//
-// Month-by-month simulation at the EFFECTIVE monthly rate m = (1+annualRate)^(1/12) − 1,
-// so (1+m)^12 = 1+annualRate exactly and the displayed annual return stays honest.
-// Contributions post end-of-month, step up by contribGrowth once per year, and stop
-// after `yearsContributing` years. Returns end-of-year balances; index 0 = today,
-// length = yearsToRet + 1.
-//
-// Validated in WolframAlpha 2026-06-06: PV $100k, $1,000/mo, g 3%, r 7%, 25 yr →
-// lump $542,743.26, contributions $1,031,790.90, total $1,574,534.16 (canonical §5).
-function projectAccumulation(
-  annualRate: number, // decimal, e.g. 0.07
-  currentPortfolio: number,
-  monthlyContrib: number,
-  contribGrowth: number, // decimal, e.g. 0.03
-  yearsToRet: number,
-  yearsContributing: number
-): number[] {
-  const m = Math.pow(1 + annualRate, 1 / 12) - 1;
-  const contributingMonths = yearsContributing * 12;
-  const series: number[] = [currentPortfolio];
-  let balance = currentPortfolio;
-  let globalMonth = 0;
-
-  for (let year = 1; year <= yearsToRet; year++) {
-    for (let monthInYear = 0; monthInYear < 12; monthInYear++) {
-      globalMonth += 1;
-      balance *= 1 + m; // grow one month
-      if (globalMonth <= contributingMonths) {
-        // end-of-month contribution
-        const stepUps = Math.floor((globalMonth - 1) / 12);
-        balance += monthlyContrib * Math.pow(1 + contribGrowth, stepUps);
-      }
+  if (!val.hasModifiedRetirement) {
+    const anySpending = hasSpending(val);
+    for (const cat of SPENDING_CATEGORIES) {
+      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending));
     }
-    series.push(balance);
   }
-  return series;
-}
+
+  // Seed monthly contribution — but ONLY until the user takes manual control. errors.md row 7:
+  // a value hand-entered in Step 4 sets hasModifiedContrib, after which this sync never clobbers
+  // it again. Defaults seed; intent wins.
+  const retirementInvest = retirementContribution(val);
+  if (retirementInvest > 0 && !val.hasModifiedContrib) {
+    inputs.setKey('monthlyContrib', retirementInvest);
+  }
+});
+
+// The canonical projection engine (canonical §3) lives in ./compound so the bonus calculator
+// and the Welcome demo share it.
 
 // ── Monte Carlo stochastic layer (canonical §10) ────────────────────────────────
 // Seeded so identical inputs always produce identical bands and success rate
@@ -283,6 +203,11 @@ interface MonteCarloResult {
   netWorthCone: PercentilePoint[]; // FULL lifecycle bands incl. drawdown (Step 5 — shows depletion)
   p75AtRetirement: number; // upside cue: "1 in 4 outcomes reach retirement above this" (§10.7)
   p10DepletionYear: number | null; // first retirement year the p10 path hits $0; null = downside funds the whole plan (§10.7)
+  // Sequence risk (S2.11, RET-25): success split by whether markets lost value over the first
+  // five years of retirement (product of the sampled growth factors < 1).
+  earlyLossShare: number; // fraction of trials with a market loss over the first five years
+  earlyLossSuccess: number | null; // success rate within those trials (null if none)
+  earlyGainSuccess: number | null; // success rate within the rest (null if none)
 }
 
 // One seeded Monte Carlo over the full lifecycle: stochastic accumulation, then
@@ -296,12 +221,10 @@ function runMonteCarlo(
   yearsToRet: number,
   yearsContributing: number,
   retReturn: number,
-  retDuration: number,
-  inflatingNet: number,
-  flatIncome: number,
-  inflation: number,
+  withdrawals: readonly number[], // nominal portfolio draw for retirement years 1..n (index 0 unused)
   currentYear: number
 ): MonteCarloResult {
+  const retDuration = withdrawals.length - 1;
   const rand = mulberry32(MC_SEED);
   const normal = makeNormal(rand);
   const accumP = lognormalParams(annualReturn, SIGMA_ACCUM);
@@ -311,6 +234,10 @@ function runMonteCarlo(
   const accumByYear: number[][] = Array.from({ length: yearsToRet + 1 }, () => []);
   const retByYear: number[][] = Array.from({ length: retDuration + 1 }, () => []); // index 1..retDuration
   let successes = 0;
+  const failedInYear: number[] = Array.from({ length: retDuration + 1 }, () => 0);
+  let earlyLoss = 0;
+  let earlyLossSurvived = 0;
+  let earlyGainSurvived = 0;
 
   for (let t = 0; t < MC_TRIALS; t++) {
     let bal = currentPortfolio;
@@ -326,17 +253,29 @@ function runMonteCarlo(
     // paths honestly; once a path hits 0 it stays at 0.
     let rbal = bal;
     let survived = true;
+    let earlyGrowth = 1;
     for (let y = 1; y <= retDuration; y++) {
-      // SS-adjusted spending grows with CPI; the flat (non-COLA) pension/other is then netted off.
-      const withdrawal = Math.max(0, inflatingNet * Math.pow(1 + inflation, y - 1) - flatIncome);
-      rbal = rbal * Math.exp(retP.nu + retP.s * normal()) - withdrawal;
-      if (rbal <= 0) {
+      const growth = Math.exp(retP.nu + retP.s * normal());
+      if (y <= 5) earlyGrowth *= growth;
+      // A plan fails only when a withdrawal cannot be paid. A $0 portfolio that is asked for
+      // nothing (income covers spending) has not run out (ENG-V-01 follow-up).
+      const next = rbal * growth - withdrawals[y];
+      if (next < 0) {
         rbal = 0;
+        if (survived) failedInYear[y]++;
         survived = false;
+      } else {
+        rbal = next;
       }
       retByYear[y].push(rbal);
     }
     if (survived) successes++;
+    if (earlyGrowth < 1) {
+      earlyLoss++;
+      if (survived) earlyLossSurvived++;
+    } else if (survived) {
+      earlyGainSurvived++;
+    }
   }
 
   const pct = (sorted: number[], p: number) =>
@@ -356,7 +295,18 @@ function runMonteCarlo(
   // run out by then, so "9 in 10 stay funded through {year − 1}" is exact.
   const finalAccumSorted = accumByYear[yearsToRet].slice().sort((a, b) => a - b);
   const p75AtRetirement = pct(finalAccumSorted, 0.75);
-  const p10DepletionYear = retCone.find((p) => p.p10 <= 0)?.year ?? null;
+  // First retirement year by which more than 10% of trials have run out (the same threshold as
+  // the 10th percentile reaching $0, counted from failures so a $0 plan that needs nothing is
+  // never reported as depleted).
+  let failedSoFar = 0;
+  let p10DepletionYear: number | null = null;
+  for (let y = 1; y <= retDuration; y++) {
+    failedSoFar += failedInYear[y];
+    if (failedSoFar > Math.floor(0.1 * MC_TRIALS)) {
+      p10DepletionYear = retYearAbs + y;
+      break;
+    }
+  }
 
   return {
     successProbability: successes / MC_TRIALS,
@@ -365,29 +315,41 @@ function runMonteCarlo(
     netWorthCone: [...cone, ...retCone],
     p75AtRetirement,
     p10DepletionYear,
+    earlyLossShare: earlyLoss / MC_TRIALS,
+    earlyLossSuccess: earlyLoss > 0 ? earlyLossSurvived / earlyLoss : null,
+    earlyGainSuccess: earlyLoss < MC_TRIALS ? earlyGainSurvived / (MC_TRIALS - earlyLoss) : null,
   };
 }
 
 // 3. ENGINE: Financial calculations
-export const results = computed(inputs, (i) => {
+export const results = computed(inputs, (raw) => {
   const currentYear = new Date().getFullYear();
+  // Defensive pass (ENG-40, QA-R-06): merge DEFAULTS under whatever the map holds, replace any
+  // non-finite or wrongly typed value with its default, and clamp numbers to the input schema.
+  // The engine can then never throw or emit NaN, even after a cross-tab clear.
+  const i = sanitizeInputs(raw ?? DEFAULTS, currentYear);
   const yearsToRet = Math.max(0, i.retYear - currentYear);
   const inflationMult = Math.pow(1 + i.inflation / 100, yearsToRet);
 
-  // A. Withdrawal rate (Trinity Study — canonical §1). Every branch below (incl. the final
-  // else) assigns, so no dead initial value — the bracket fully determines the rate.
-  let withdrawalRate: number;
-  if (i.withdrawalRate > 0) {
-    withdrawalRate = i.withdrawalRate / 100;
-  } else if (i.retDuration >= 35) {
-    withdrawalRate = 0.035;
-  } else if (i.retDuration >= 25) {
-    withdrawalRate = 0.04;
-  } else if (i.retDuration >= 15) {
-    withdrawalRate = 0.045;
-  } else {
-    withdrawalRate = 0.05;
-  }
+  // A0. Plan horizon (canonical §1, ratified 2026-12-01, S2.5). With an age entered, retirement
+  // lasts from the retirement age to the plan-to age (default 95), never to median life
+  // expectancy. Without an age, the stored retDuration applies (default 30 years).
+  const ageEntered = i.currentAge > 0;
+  const retirementAge = ageEntered ? i.currentAge + yearsToRet : null;
+  const retDuration =
+    retirementAge !== null ? Math.max(1, i.planToAge - retirementAge) : i.retDuration;
+  const planToAgeTooLow = retirementAge !== null && i.planToAge <= retirementAge;
+  // Retiring before Medicare eligibility leaves a coverage gap to pay for (S2.7, RET-19).
+  const yearsBeforeMedicare =
+    retirementAge !== null ? Math.max(0, MEDICARE.eligibilityAge - retirementAge) : 0;
+
+  // A. Withdrawal rate (canonical §1, ratified 2026-12-01, S2.1, S2.3): a continuous curve of
+  // retirement length, lowered by 0.45 points per 1% of yearly fees. A custom rate is used as is.
+  const fee = i.annualFee / 100;
+  const withdrawalRate =
+    i.withdrawalRate > 0
+      ? i.withdrawalRate / 100
+      : (curveRatePct(retDuration) - FEE_DRAG_PER_POINT * i.annualFee) / 100;
 
   // B. The Number (canonical §2)
   const annualRetSpend =
@@ -404,20 +366,55 @@ export const results = computed(inputs, (i) => {
       i.retMisc) *
     12;
   const futureAnnualNeed = annualRetSpend * inflationMult;
-  const futureIncome = (i.socialSecurity + i.pension + i.otherIncome) * inflationMult;
-  const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
-  const requiredPortfolio = withdrawalRate > 0 ? netNeed / withdrawalRate : 0;
 
   // Row 9 (canonical §2): SS keeps pace with CPI (COLA); pension + other are FIXED NOMINAL
   // (no COLA — a deliberately conservative default). So during retirement the portfolio's draw
-  // grows faster than CPI as the pension's real value erodes. `inflatingNet` (spending − SS)
-  // grows with CPI; `flatIncome` (pension + other) is held flat. At t=1 the draw equals netNeed.
-  const ssRet = i.socialSecurity * inflationMult; // COLA'd
-  const flatIncome = (i.pension + i.otherIncome) * inflationMult; // fixed nominal in retirement
-  const inflatingNet = Math.max(0, futureAnnualNeed - ssRet);
+  // grows faster than CPI as the pension's real value erodes.
+  // S2.8: with the reduced-benefit scenario on, Social Security paid in or after the Trustees
+  // depletion year is cut to the payable share. Retirement year t is paid in calendar year
+  // retYear + t − 1.
+  const ssShare = (t: number): number =>
+    i.ssReduced && i.retYear + t - 1 >= SOCIAL_SECURITY.depletionYear
+      ? SOCIAL_SECURITY.payableShare
+      : 1;
+  const ssRet = i.socialSecurity * inflationMult; // scheduled, at its retirement-year value
+  const futureIncome = ssRet * ssShare(1) + (i.pension + i.otherIncome) * inflationMult;
+  const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
+  // Per-source guaranteed income at its retirement-year value, for the Step 5 table. Social
+  // Security carries the reduced-benefit share, so the rows sum to futureIncome (Pattern 1).
+  const incomeRows = [
+    { label: 'Social Security', today: i.socialSecurity, atRetirement: ssRet * ssShare(1) },
+    { label: 'Pension', today: i.pension, atRetirement: i.pension * inflationMult },
+    { label: 'Other Income', today: i.otherIncome, atRetirement: i.otherIncome * inflationMult },
+  ];
+  const requiredPortfolio = withdrawalRate > 0 ? netNeed / withdrawalRate : 0;
+  const incomeBreakdown = incomeRows.map((row) => ({
+    ...row,
+    // The portfolio this income replaces at the withdrawal rate (a retirement-year snapshot).
+    portfolioOffset: withdrawalRate > 0 ? row.atRetirement / withdrawalRate : 0,
+  }));
+
+  // The portfolio's draw for each retirement year, shared by the deterministic path and the
+  // Monte Carlo: spending minus Social Security grows with CPI; flat income is netted off.
+  // At t = 1 the draw equals netNeed.
+  // Options (canonical §2, 2026-12-01): a pension with a cost-of-living raise grows with CPI
+  // like Social Security; spending that declines with age falls 1% a year in real terms. With both
+  // off this is the 2026-06-07 formula.
+  const pensionRet = i.pension * inflationMult;
+  const otherRet = i.otherIncome * inflationMult;
+  const decline = i.spendingDecline ? SPENDING_DECLINE_PER_YEAR : 0;
+  const cpi = 1 + i.inflation / 100;
+  const withdrawals: number[] = [0];
+  for (let t = 1; t <= retDuration; t++) {
+    const spend = futureAnnualNeed * Math.pow(cpi * (1 - decline), t - 1);
+    const indexed = (ssRet * ssShare(t) + (i.pensionCola ? pensionRet : 0)) * Math.pow(cpi, t - 1);
+    const flat = (i.pensionCola ? 0 : pensionRet) + otherRet;
+    withdrawals.push(Math.max(0, spend - indexed - flat));
+  }
 
   // C. Projection — single canonical engine (canonical §3)
-  const r = i.annualReturn / 100;
+  // Returns are net of the yearly investment cost (S2.3): the stated return is before fees.
+  const r = i.annualReturn / 100 - fee;
   const g = i.contribIncrease / 100;
   const contribStopYear = i.contribStopYear > 0 ? i.contribStopYear : i.retYear;
   const yearsContributing = Math.max(0, Math.min(yearsToRet, contribStopYear - currentYear));
@@ -447,22 +444,21 @@ export const results = computed(inputs, (i) => {
     })
   );
 
-  const retirementReturnRate = Math.max(0.04, r * 0.85); // realistic ~60/40 retirement return (canonical §4, ratified 2026-06-07)
+  // Realistic ~60/40 retirement return (canonical §4, ratified 2026-06-07), before fees, then
+  // net of the yearly cost.
+  const retirementReturnRate = Math.max(0.04, (i.annualReturn / 100) * 0.85) - fee;
   let portfolioAtRetirement = projectedPortfolio;
-  for (let yearOffset = 1; yearOffset <= i.retDuration; yearOffset++) {
+  for (let yearOffset = 1; yearOffset <= retDuration; yearOffset++) {
     let netWorth = portfolioAtRetirement * (1 + retirementReturnRate);
-    // Per-year net draw: SS-adjusted spending grows with CPI, flat (non-COLA) income netted off (§2, row 9).
-    const annualWithdrawalInflated = Math.max(
-      0,
-      inflatingNet * Math.pow(1 + i.inflation / 100, yearOffset - 1) - flatIncome
-    );
-    netWorth = Math.max(0, netWorth - annualWithdrawalInflated);
+    netWorth = Math.max(0, netWorth - withdrawals[yearOffset]);
     netWorthData.push({ year: i.retYear + yearOffset, netWorth, phase: 'Retirement' });
     portfolioAtRetirement = netWorth;
   }
 
-  // F. Spending breakdown for the budget ribbon.
-  // employerMatch is shown in the investments total but excluded from budget allocation (not take-home pay).
+  // F. Step 1 buckets (Sethi: Fixed Costs / Investments / Guilt-Free Spending) and the
+  // per-category breakdown. Budget identity: totalAllocated = currentFixed +
+  // currentInvestFromTakeHome + currentGuiltFree. The employer match is invested for the user
+  // but is not part of take-home pay, so it is reported on its own (employerMatchMonthly).
   const currentFixed =
     i.rent +
     i.propTax +
@@ -483,8 +479,11 @@ export const results = computed(inputs, (i) => {
     i.banking;
   const currentInvest =
     i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
-  const currentInvestForBudget =
+  const currentInvestFromTakeHome =
     i.k401 + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
+  const employerMatchMonthly = i.employerMatch;
+  const retirementContribMonthly = retirementContribution(i);
+  const otherSavingsMonthly = i.emergency + i.edu529 + i.lifeIns;
   const currentGuiltFree =
     i.dining +
     i.ent +
@@ -498,7 +497,22 @@ export const results = computed(inputs, (i) => {
     i.homeImp +
     i.subscriptions +
     i.misc;
-  const totalAllocated = currentFixed + currentInvestForBudget + currentGuiltFree;
+  const totalAllocated = currentFixed + currentInvestFromTakeHome + currentGuiltFree;
+  const unallocated = i.takeHomePay - totalAllocated;
+
+  const anySpending = hasSpending(i);
+  const categoryBreakdown = SPENDING_CATEGORIES.map((cat) => {
+    const todayMonthly = sumFields(i, cat.fields);
+    return {
+      key: cat.key,
+      label: cat.label,
+      retKey: cat.retKey,
+      todayMonthly,
+      suggestedMonthly: suggestedFor(cat, i, anySpending),
+      retirementMonthly: i[cat.retKey],
+    };
+  });
+  const currentMonthlySpend = categoryBreakdown.reduce((acc, c) => acc + c.todayMonthly, 0);
 
   // G. Monte Carlo (canonical §10) — the real probability layer. Seeded, so the same
   // plan always yields the same success rate and percentile cone. The deterministic
@@ -512,10 +526,7 @@ export const results = computed(inputs, (i) => {
     yearsToRet,
     yearsContributing,
     retirementReturnRate,
-    i.retDuration,
-    inflatingNet,
-    flatIncome,
-    i.inflation / 100,
+    withdrawals,
     currentYear
   );
 
@@ -543,24 +554,80 @@ export const results = computed(inputs, (i) => {
     for (let k = 1; k <= contributingMonths; k++) factorSum += Math.pow(1 + m, monthsToRet - k);
     if (factorSum > 0) monthlyShortfall = Math.abs(medianGap) / factorSum;
   }
+  // ENG-V-06: with no contributing years left, no monthly amount can close a shortfall. False
+  // only when there is a shortfall and contributions have ended (the UI then names the levers
+  // that remain: a later retirement year or lower spending).
+  const gapClosableByContributions = !(medianGap < 0 && yearsContributing === 0);
+
+  const planReady = annualRetSpend > 0;
+  // ENG-V-01: a Required Portfolio of $0 can come from a flat pension that covers only the first
+  // years of retirement. When the simulation still fails the plan often, the UI must warn.
+  const incomeCoversOnlyEarlyYears =
+    requiredPortfolio === 0 && planReady && mc.successProbability < 0.75;
+
+  // ENG-40: every headline number must be finite before a screen shows it.
+  const resultsValid = [
+    inflationMult,
+    withdrawalRate,
+    annualRetSpend,
+    futureAnnualNeed,
+    requiredPortfolio,
+    projectedPortfolio,
+    monthlyShortfall,
+    mc.successProbability,
+    mc.medianPortfolio,
+    medianGap,
+    mc.p75AtRetirement,
+    starter100FV,
+    totalAllocated,
+    currentMonthlySpend,
+  ].every((x) => Number.isFinite(x));
 
   return {
     inflationMult,
     withdrawalRate,
     yearsToRet,
     annualRetSpend,
+    retirementMonthlySpend: annualRetSpend / 12,
+    // Return label (canonical §2 note): the input is an average year; after fees, the typical
+    // (median) simulated path compounds at the lognormal median growth below.
+    netAverageReturn: r,
+    typicalCompoundReturn:
+      (1 + r) / Math.sqrt(1 + (SIGMA_ACCUM * SIGMA_ACCUM) / ((1 + r) * (1 + r))) - 1,
+    // Horizon (S2.5) and model settings the screens describe
+    retDuration,
+    retirementAge, // null until the user enters an age
+    planToAgeTooLow,
+    yearsBeforeMedicare,
+    usingFallbackHorizon: !ageEntered,
+    ssReducedShare: i.ssReduced ? ssShare(1) : 1,
+    healthBelowMedicareFloor: annualRetSpend > 0 && i.retHealth < MEDICARE.partBMonthly,
     futureAnnualNeed,
+    futureIncome, // SS + pension + other at their retirement-year value (canonical §2)
+    netNeed, // max(0, futureAnnualNeed − futureIncome): what the portfolio funds in year 1
+    incomeBreakdown, // per source: today, retirement-year value, portfolio offset
     // Has the user entered a retirement-spend target yet? The single source of the "is the plan
     // ready to summarize?" predicate, so Step 4 and Step 5 don't each recompute it (Pattern 1).
-    planReady: annualRetSpend > 0,
+    planReady,
     requiredPortfolio,
     projectedPortfolio,
     gap,
     monthlyShortfall,
+    gapClosableByContributions,
+    incomeCoversOnlyEarlyYears,
+    // Step 1 buckets (budget identity above)
     currentFixed,
-    currentInvest,
+    currentInvest, // all eight investment lines incl. employer match
+    currentInvestFromTakeHome, // investments paid from take-home pay (excludes the match)
+    employerMatchMonthly,
+    retirementContribMonthly, // 401(k) + match + IRA + HSA + taxable: the contribution seed
+    otherSavingsMonthly, // emergency + 529 + life insurance: in the budget, not projected
     currentGuiltFree,
     totalAllocated,
+    unallocated,
+    // The 11 retirement categories, today vs retirement (one mapping, read by Step 2 and Step 5)
+    categoryBreakdown,
+    currentMonthlySpend, // Fixed Costs + Guilt-Free Spending, monthly
     netWorthData,
     yearsContributing,
     starter100FV,
@@ -573,5 +640,9 @@ export const results = computed(inputs, (i) => {
     // §10.7 confidence-zone display quantities
     p75AtRetirement: mc.p75AtRetirement,
     p10DepletionYear: mc.p10DepletionYear,
+    earlyLossShare: mc.earlyLossShare,
+    earlyLossSuccess: mc.earlyLossSuccess,
+    earlyGainSuccess: mc.earlyGainSuccess,
+    resultsValid,
   };
 });

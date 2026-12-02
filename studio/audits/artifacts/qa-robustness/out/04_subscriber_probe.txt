@@ -1,0 +1,29 @@
+## 1. Cost of one Step 1 keystroke (results mounted)
+setKey(rent, 2) [seeds retHousing]: engine recomputes=1, results notifications=1, localStorage writes=23, 5.5 ms
+setKey(rent, 20): engine recomputes=1, results notifications=1, localStorage writes=23, 3.3 ms
+setKey(rent, 2000): engine recomputes=1, results notifications=1, localStorage writes=23, 3.2 ms
+setKey(k401, 500) [seeds monthlyContrib]: engine recomputes=1, results notifications=1, localStorage writes=25, 13.2 ms
+setKey(banking, 5) [no retirement mapping]: engine recomputes=1, results notifications=1, localStorage writes=13, 12.0 ms
+setKey(takeHomePay, 6000): engine recomputes=1, results notifications=1, localStorage writes=13, 10.3 ms
+setKey(rent, 2000) again (no change): engine recomputes=0, results notifications=0, localStorage writes=1, 0.0 ms
+
+## 2. Step 2 handler order (Step2_RetirementDesign.tsx:90-91 writes the VALUE, then the FLAG)
+before: retHousing=2000 hasModifiedRetirement=false
+after first slider change to 3000: store retHousing=2000, persisted=2000, flag=true
+after second slider change to 3050: store retHousing=3050
+
+## 3. One retirement slider freezes all eleven seeds AND the contribution seed
+monthlyContrib=500 (seeded from k401=500), hasModifiedContrib=false
+Step 1 k401 -> 1500: monthlyContrib=500  (currentInvest shown in Step 1 = 1500)
+Step 1 adds healthIns 900, childcare 2500, rent 2000->4500: retHealth=0, retChild=0, retHousing=3050; annualRetSpend=36600 (fixed costs today 7905/mo)
+
+## 4. Contribution-stop slider stores an absolute year
+slider at max ("Never stop (retirement)") stores contribStopYear=2049; yearsContributing=23 of 23
+retYear moved 6 years later in Step 3: yearsContributing=23 of 29
+
+## 5. Storage write that throws (quota / blocked storage)
+inputs.setKey threw QuotaExceededError: quota; store rent is still 4500
+
+## 6. Engine exception while mounted wedges every store listener
+setKey(retYear, 2049.5) threw: TypeError: Cannot read properties of undefined (reading 'slice')
+then three valid writes: inputs listener calls=0, results notifications=0; inputs.get().rent=2345, retHousing=3050

@@ -1,46 +1,23 @@
-// Test environment setup. Some jsdom/node combinations don't expose `localStorage` as a global
-// (it lives on `window` but isn't mirrored to globalThis), which breaks @nanostores/persistent and
-// every store test that uses bare `localStorage`. Reconcile them so the store and the tests share
-// one storage object:
-//   1. If a global already exists, do nothing.
-//   2. Else, if jsdom's window.localStorage exists (it does once the env has a real origin),
-//      alias the global to it — so persisted writes and test reads hit the same store.
-//   3. Else, fall back to a minimal in-memory implementation.
-const g = globalThis as typeof globalThis & { localStorage?: Storage; window?: Window };
+// Test environment setup: always use jsdom's real Storage as the global localStorage.
+//
+// Node 22+ defines its own `localStorage` accessor on globalThis (Node 26 returns undefined from it
+// unless --localstorage-file is passed). Vitest's jsdom environment does not overwrite a global key
+// that already exists, so jsdom's Storage was never installed and a hand-rolled object stood in,
+// which broke the persistence tests. Install jsdom's own Storage unconditionally, on every Node
+// version, so the store and the tests share one real Storage.
+const testGlobal = globalThis as typeof globalThis & {
+  jsdom?: { window: { localStorage: Storage } };
+};
+const jsdomStorage = testGlobal.jsdom?.window.localStorage;
 
-if (typeof g.localStorage === 'undefined') {
-  if (typeof g.window !== 'undefined' && g.window.localStorage) {
-    Object.defineProperty(globalThis, 'localStorage', {
-      value: g.window.localStorage,
-      configurable: true,
-    });
-  } else {
-    let store: Record<string, string> = {};
-    const memoryLocalStorage: Storage = {
-      getItem: (key: string) => (key in store ? store[key] : null),
-      setItem: (key: string, value: string) => {
-        store[key] = String(value);
-      },
-      removeItem: (key: string) => {
-        delete store[key];
-      },
-      clear: () => {
-        store = {};
-      },
-      key: (index: number) => Object.keys(store)[index] ?? null,
-      get length() {
-        return Object.keys(store).length;
-      },
-    };
-    Object.defineProperty(globalThis, 'localStorage', {
-      value: memoryLocalStorage,
-      configurable: true,
-    });
-    if (typeof g.window !== 'undefined') {
-      Object.defineProperty(g.window, 'localStorage', {
-        value: memoryLocalStorage,
-        configurable: true,
-      });
-    }
-  }
+if (!jsdomStorage) {
+  throw new Error('test-setup: the jsdom environment did not expose window.localStorage');
 }
+
+Object.defineProperty(globalThis, 'localStorage', {
+  value: jsdomStorage,
+  configurable: true,
+  writable: true,
+});
+
+export {};

@@ -1,0 +1,60 @@
+== lognormal moment matching (independent check) ==
+mu=0.0700 sigma=0.16: analytic mean 1.0700000000 sd 0.1600000000; sampled mean 1.07017 sd 0.15997; median growth 5.8234%
+mu=0.0595 sigma=0.10: analytic mean 1.0595000000 sd 0.1000000000; sampled mean 1.05951 sd 0.09998; median growth 5.4812%
+mu=0.0300 sigma=0.16: analytic mean 1.0300000000 sd 0.1600000000; sampled mean 1.03007 sd 0.16002; median growth 1.7793%
+mu=0.0400 sigma=0.10: analytic mean 1.0400000000 sd 0.1000000000; sampled mean 1.03997 sd 0.09998; median growth 3.5225%
+mu=0.1200 sigma=0.16: analytic mean 1.1200000000 sd 0.1600000000; sampled mean 1.11989 sd 0.15990; median growth 10.8743%
+mu=0.1020 sigma=0.10: analytic mean 1.1020000000 sd 0.1000000000; sampled mean 1.10206 sd 0.10000; median growth 9.7491%
+
+== app (seeded, N=1,000) vs independent truth (PCG64, N=1,000,000), app's annual-contribution model ==
+plan | success app / truth / z | median app / truth / z | p10 z | p90 z | p75 z | p10DepletionYear app / truth / batch distribution
+01-reference-accumulation    | 0.637 / 0.6434 / -0.42 | 1,300,218 / 1,306,322 / -0.22 (SE at N=1000 2.08%) | -1.01 (SE 2.53%) | -0.56 (SE 3.19%) | -0.74 (SE 2.41%) | 2068 / 2068 / {2066:2%, 2067:44%, 2068:50%, 2069:4%} | cone max|z| over all years 1.91
+02-defaults-2049             | 0.514 / 0.5215 / -0.47 | 1,071,323 / 1,117,578 / -2.12 (SE at N=1000 1.95%) | -1.68 (SE 2.44%) | -2.10 (SE 2.97%) | -1.73 (SE 2.34%) | 2061 / 2061 / {2060:5%, 2061:86%, 2062:10%} | cone max|z| over all years 2.60
+03-young-saver-40y           | 0.340 / 0.3251 / +1.00 | 1,823,324 / 1,793,616 / +0.64 (SE at N=1000 2.59%) | +0.21 (SE 3.09%) | +0.53 (SE 3.73%) | +0.19 (SE 2.91%) | 2075 / 2075 / {2074:42%, 2075:58%} | cone max|z| over all years 2.18
+04-late-starter-12y          | 0.064 / 0.0726 / -1.05 | 445,937 / 452,740 / -1.14 (SE at N=1000 1.32%) | -0.10 (SE 1.71%) | -0.27 (SE 1.96%) | -1.27 (SE 1.49%) | 2046 / 2046 / {2045:37%, 2046:63%} | cone max|z| over all years 2.75
+05-high-saver-15y-35yr-ret   | 0.354 / 0.3535 / +0.03 | 1,961,034 / 1,954,301 / +0.19 (SE at N=1000 1.78%) | +0.54 (SE 2.17%) | +0.48 (SE 2.61%) | +0.48 (SE 2.01%) | 2054 / 2054 / {2053:3%, 2054:84%, 2055:13%} | cone max|z| over all years 2.19
+06-pension-plan              | 0.710 / 0.7104 / -0.02 | 1,503,117 / 1,513,916 / -0.33 (SE at N=1000 2.17%) | +0.64 (SE 2.64%) | -0.17 (SE 3.32%) | -0.01 (SE 2.57%) | 2068 / 2068 / {2067:21%, 2068:69%, 2069:10%} | cone max|z| over all years 2.06
+07-textbook-1M-4pct-30y      | 0.719 / 0.7373 / -1.31 | n/a (retire now) | - | - | - | 2050 / 2051 / {2050:37%, 2051:61%, 2052:2%}
+08-boundary-75               | 0.735 / 0.7493 / -1.04 | n/a (retire now) | - | - | - | 2051 / 2051 / {2050:13%, 2051:77%, 2052:9%}
+09-boundary-90               | 0.890 / 0.8996 / -1.01 | n/a (retire now) | - | - | - | 2056 / 2056 / {none:52%, 2055:4%, 2056:44%}
+10-boundary-60               | 0.593 / 0.6003 / -0.47 | n/a (retire now) | - | - | - | 2048 / 2048 / {2047:13%, 2048:84%, 2049:3%}
+11-low-return-4pct           | 0.636 / 0.6408 / -0.31 | 1,401,562 / 1,430,395 / -0.98 (SE at N=1000 2.05%) | +0.57 (SE 2.44%) | -0.27 (SE 3.23%) | -0.46 (SE 2.44%) | 2067 / 2067 / {2066:33%, 2067:64%, 2068:2%} | cone max|z| over all years 2.00
+12-high-return-10pct         | 0.699 / 0.6985 / +0.03 | 2,157,232 / 2,163,128 / -0.12 (SE at N=1000 2.20%) | +0.44 (SE 2.73%) | -0.16 (SE 3.31%) | +0.20 (SE 2.55%) | 2065 / 2065 / {2064:45%, 2065:51%, 2066:3%} | cone max|z| over all years 2.15
+13-stop-contrib-early        | 0.702 / 0.6975 / +0.31 | 1,668,143 / 1,680,368 / -0.28 (SE at N=1000 2.62%) | +0.67 (SE 3.59%) | -0.56 (SE 3.71%) | +0.60 (SE 2.95%) | 2064 / 2065 / {2063:2%, 2064:40%, 2065:51%, 2066:7%} | cone max|z| over all years 2.02
+14-short-retirement-12y      | 0.436 / 0.4358 / +0.01 | 704,884 / 703,164 / +0.13 (SE at N=1000 1.90%) | -1.07 (SE 2.34%) | +0.51 (SE 2.79%) | +1.28 (SE 2.15%) | 2052 / 2052 / {2052:100%} | cone max|z| over all years 2.16
+15-contrib-only-30y          | 0.528 / 0.5347 / -0.42 | 1,575,424 / 1,597,730 / -0.69 (SE at N=1000 2.01%) | +0.61 (SE 2.39%) | -0.84 (SE 3.11%) | -1.40 (SE 2.30%) | 2070 / 2070 / {2069:6%, 2070:73%, 2071:21%} | cone max|z| over all years 2.69
+
+z-scores of app headline values vs truth: n=59, mean -0.28, sd 0.76, max |z| 2.12, share |z|>2: 3%
+standard error of the success rate at N=1,000: p=0.50: 1.58pp, p=0.60: 1.55pp, p=0.75: 1.37pp, p=0.90: 0.95pp, p=0.95: 0.69pp
+
+== contribution timing: app MC (annual, year-end) vs monthly posting vs 'geo' correction (N=300,000 each, same seed) ==
+plan | deterministic projected | MC mean annual / monthly | median annual / monthly / geo | median bias annual vs monthly | success annual / monthly / geo
+01-reference-accumulation    | 1,574,534 | 1,542,999 / 1,577,713 | 1,304,530 / 1,330,537 / 1,326,237 | -1.95% | 0.644 / 0.654 / 0.653
+02-defaults-2049             | 1,330,443 | 1,304,273 / 1,333,320 | 1,117,155 / 1,138,347 / 1,135,285 | -1.86% | 0.522 / 0.535 / 0.532
+03-young-saver-40y           | 2,324,793 | 2,254,896 / 2,327,861 | 1,794,367 / 1,840,810 / 1,836,482 | -2.52% | 0.324 / 0.340 / 0.337
+04-late-starter-12y          | 496,289 | 484,390 / 496,731 | 453,019 / 462,786 / 461,794 | -2.11% | 0.072 / 0.084 / 0.083
+05-high-saver-15y-35yr-ret   | 2,218,827 | 2,185,317 / 2,221,302 | 1,953,703 / 1,982,143 / 1,978,452 | -1.43% | 0.353 / 0.365 / 0.363
+06-pension-plan              | 1,845,906 | 1,814,487 / 1,849,868 | 1,511,070 / 1,539,063 / 1,532,424 | -1.82% | 0.711 / 0.717 / 0.717
+11-low-return-4pct           | 1,714,908 | 1,696,408 / 1,718,374 | 1,428,308 / 1,443,964 / 1,438,523 | -1.08% | 0.641 / 0.645 / 0.644
+12-high-return-10pct         | 2,649,412 | 2,582,215 / 2,655,098 | 2,159,454 / 2,218,040 / 2,209,384 | -2.64% | 0.699 / 0.712 / 0.711
+13-stop-contrib-early        | 2,149,898 | 2,117,602 / 2,151,481 | 1,676,855 / 1,699,214 / 1,695,709 | -1.32% | 0.699 / 0.703 / 0.703
+14-short-retirement-12y      | 820,528 | 804,542 / 822,018 | 702,825 / 715,311 / 713,995 | -1.75% | 0.436 / 0.450 / 0.449
+15-contrib-only-30y          | 1,925,752 | 1,866,330 / 1,929,248 | 1,597,997 / 1,644,061 / 1,638,762 | -2.80% | 0.534 / 0.554 / 0.551
+analytic contribution-FV ratio annual/monthly = 12 / (r/m): r=3%: -1.35%, r=5%: -2.22%, r=7%: -3.07%, r=9%: -3.90%, r=12%: -5.11%
+
+== withdrawal timing: app convention (grow, then withdraw at year end) vs withdraw at start of year ==
+01-reference-accumulation    | end-of-year 0.645 | start-of-year 0.611 | difference -3.4pp
+02-defaults-2049             | end-of-year 0.522 | start-of-year 0.484 | difference -3.8pp
+03-young-saver-40y           | end-of-year 0.325 | start-of-year 0.296 | difference -2.9pp
+04-late-starter-12y          | end-of-year 0.073 | start-of-year 0.053 | difference -2.0pp
+05-high-saver-15y-35yr-ret   | end-of-year 0.354 | start-of-year 0.314 | difference -4.0pp
+06-pension-plan              | end-of-year 0.711 | start-of-year 0.682 | difference -2.9pp
+07-textbook-1M-4pct-30y      | end-of-year 0.739 | start-of-year 0.687 | difference -5.3pp
+08-boundary-75               | end-of-year 0.751 | start-of-year 0.701 | difference -5.1pp
+09-boundary-90               | end-of-year 0.901 | start-of-year 0.879 | difference -2.2pp
+10-boundary-60               | end-of-year 0.602 | start-of-year 0.530 | difference -7.2pp
+11-low-return-4pct           | end-of-year 0.642 | start-of-year 0.621 | difference -2.1pp
+12-high-return-10pct         | end-of-year 0.700 | start-of-year 0.654 | difference -4.6pp
+13-stop-contrib-early        | end-of-year 0.699 | start-of-year 0.674 | difference -2.5pp
+14-short-retirement-12y      | end-of-year 0.436 | start-of-year 0.394 | difference -4.2pp
+15-contrib-only-30y          | end-of-year 0.535 | start-of-year 0.498 | difference -3.7pp

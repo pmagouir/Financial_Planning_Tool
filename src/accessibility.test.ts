@@ -122,3 +122,69 @@ describe('rows 18–19 — contrast hardening (Wave 3 per-screen pass)', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+// ── Gap-closure Stage 2 items 10–12 (targets, structure, focus) ──
+describe('Stage 2 — targets, structure and focus', () => {
+  it('the tab panel carries no tabIndex (no invisible focus stop)', () => {
+    const nav = read('components/NavigationTabs.tsx');
+    const panel = nav.match(/role="tabpanel"[\s\S]*?>/)![0];
+    expect(panel).not.toMatch(/tabIndex/);
+  });
+
+  it('NavigationTabs owns the one h1 (the banner) and moves focus to it', () => {
+    const nav = read('components/NavigationTabs.tsx');
+    expect((nav.match(/<h1\b/g) || []).length).toBe(1);
+    expect(nav).toMatch(/<h1\s+ref=\{headingRef\}\s+tabIndex=\{-1\}/);
+    expect(nav).not.toMatch(/<h2[^>]*>\s*Retirement Navigator/);
+  });
+
+  it('no view renders its own h1 under the banner (one h1 per view)', () => {
+    const offenders = liveComponentFiles(join(SRC, 'components'))
+      .filter((f) => !f.endsWith('NavigationTabs.tsx'))
+      .filter((f) => !/\.test\.tsx?$/.test(f))
+      .filter((f) => /<h1\b/.test(readFileSync(f, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
+
+  it('no code scrolls the page to the top on a step change (HSE-49)', () => {
+    const offenders = liveComponentFiles(join(SRC, 'components')).filter((f) =>
+      /scrollTo\(\{\s*top:\s*0|scrollTo\(0,\s*0\)/.test(readFileSync(f, 'utf8'))
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it('every view is wrapped in the error boundary', () => {
+    const nav = read('components/NavigationTabs.tsx');
+    expect(nav).toMatch(
+      /<ErrorBoundary[\s\S]*<Suspense[\s\S]*\{renderContent\(\)\}[\s\S]*<\/Suspense>\s*<\/ErrorBoundary>/
+    );
+  });
+
+  it('the slider hit area is at least 24px tall and the visible track stays thin', () => {
+    const css = read('styles/global.css');
+    const box = css.match(/\.range-slider\s*\{[^}]*\}/)![0];
+    expect(Number(box.match(/height:\s*(\d+)px/)![1])).toBeGreaterThanOrEqual(24);
+    expect(read('components/ui/RangeSlider.tsx')).toContain('className="range-slider"');
+  });
+
+  it('RangeSlider always sets aria-valuetext', () => {
+    const src = read('components/ui/RangeSlider.tsx');
+    expect(src).toMatch(/aria-valuetext=\{formatDisplay\(/);
+    expect(src).not.toMatch(/aria-valuetext=\{formatValue \?/);
+  });
+
+  it('violet #8b5cf6 is never a text color (use #a78bfa — errors.md row 20)', () => {
+    const offenders = liveComponentFiles(join(SRC, 'components')).filter((f) =>
+      /\bcolor:\s*['"]#8b5cf6|text-\[#8b5cf6\]/i.test(readFileSync(f, 'utf8'))
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it('MoneyInput exposes bounds, aria-invalid and a decimal keypad', () => {
+    const src = read('components/ui/MoneyInput.tsx');
+    expect(src).toContain('aria-invalid');
+    expect(src).toContain('inputMode="decimal"');
+    expect(src).toMatch(/min\?: number/);
+    expect(src).toMatch(/max\?: number/);
+  });
+});

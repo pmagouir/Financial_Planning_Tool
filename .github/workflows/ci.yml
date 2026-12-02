@@ -1,12 +1,17 @@
 name: CI
 
-# The studio gate, mirrored in CI: lint (zero warnings) → test → build (type-checks + bundles).
+# The studio gate, mirrored in CI: type-check → lint (zero warnings) → test → build →
+# dist checks (zero third-party requests, CSP hashes match the build).
 # Runs on every push and PR so no defect reaches main without clearing the same bar the
 # local Definition of Done requires.
 
 on:
   push:
   pull_request:
+
+# Least privilege (ENG-25): the job only reads the repository.
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -16,16 +21,25 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions are pinned to full commit SHAs (ENG-21); Dependabot proposes bumps weekly.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
           cache: npm
-      - name: Install dependencies
+      - name: Install dependencies (lockfile exact)
         run: npm ci
+      - name: Type-check (tsc --noEmit)
+        run: npm run typecheck
       - name: Lint (eslint — zero warnings)
         run: npm run lint
       - name: Test (Vitest — financial engine + a11y + design-system guards)
         run: npm test
-      - name: Build (Astro — type-checks and bundles)
+      - name: Test build scripts (node --test — third-party and CSP checkers)
+        run: npm run test:scripts
+      - name: Build (Astro)
         run: npm run build
+      - name: Dist checks (zero third-party request targets; CSP hashes cover every inline script)
+        run: npm run check:dist

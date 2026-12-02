@@ -1,0 +1,61 @@
+## Named extremes
+all numeric fields 0 (incl. retYear 0) | ok | req 0 median 0 success 1 shortfall 0 yrs 0 wr 0.05 lens 1/1 0.5ms
+all money 0, default assumptions (blank plan with takeHome 0, SS 0) | ok | req 0 median 0 success 0 shortfall 0 yrs 23 wr 0.04 lens 24/49 4.7ms
+shipped DEFAULTS (blank plan) | ok | req 0 median 0 success 0 shortfall 0 yrs 23 wr 0.04 lens 24/49 6.0ms
+every money field -1000 | ok | req 0 median -866412.11 success 0 shortfall 1106.47 yrs 25 wr 0.04 lens 26/56 6.2ms
+every money field 1000000000 | ok | req 6.7524e+12 median 8.6684e+11 success 0 shortfall 7.5163e+9 yrs 25 wr 0.04 lens 26/56 8.3ms
+every money field 1000000000000000 | ok | req 6.7524e+18 median 8.6684e+17 success 0 shortfall 7.5163e+15 yrs 25 wr 0.04 lens 26/56 7.1ms
+every money field 0.37 | ok | req 2498.401 median 320.732 success 0 shortfall 2.781 yrs 25 wr 0.04 lens 26/56 6.6ms
+income fully covers spending (SS 60000) | ok | req 0 median 1.3002e+6 success 1 shortfall 0 yrs 25 wr 0.04 lens 26/56 9.3ms
+income covers spending, zero savings | ok | req 0 median 0 success 0 shortfall 0 yrs 25 wr 0.04 lens 26/56 4.6ms
+zero contributions, zero portfolio | ok | req 1.2563e+6 median 0 success 0 shortfall 1604.342 yrs 25 wr 0.04 lens 26/56 3.2ms
+retire this year | I14_shortfall_zero_while_gap_negative {medianGap -500000, monthlyShortfall 0, yearsContributing 0} | req 600000 median 100000 success 0 shortfall 0 yrs 0 wr 0.04 lens 1/31 2.3ms
+retire this year, zero portfolio | I14_shortfall_zero_while_gap_negative {medianGap -600000, monthlyShortfall 0, yearsContributing 0} | req 600000 median 0 success 0 shortfall 0 yrs 0 wr 0.04 lens 1/31 1.8ms
+contribStopYear = this year (slider min) | I14_shortfall_zero_while_gap_negative {medianGap -845140.7974055433, monthlyShortfall 0, yearsContributing 0} | req 1.2563e+6 median 411125.96 success 0.109 shortfall 0 yrs 25 wr 0.04 lens 26/56 7.9ms
+
+## Single-field sweep on the reference plan (only rows with a violation or a throw are printed)
+retYear=2026 | I14_shortfall_zero_while_gap_negative {medianGap -500000, monthlyShortfall 0, yearsContributing 0}
+retYear=2025 | I3_calendar_divergence {index 1: netWorthData.year 2026 vs mcNetWorthCone.year 2027} ; I3_netWorthData_years_not_consecutive {index 1: 2026 -> 2026} ; I14_shortfall_zero_while_gap_negative {medianGap -500000, monthlyShortfall 0, yearsContributing 0}
+retYear=1996 | I3_calendar_divergence {index 1: netWorthData.year 1997 vs mcNetWorthCone.year 2027} ; I3_netWorthData_years_not_consecutive {index 1: 2026 -> 1997} ; I14_shortfall_zero_while_gap_negative {medianGap -500000, monthlyShortfall 0, yearsContributing 0}
+retYear=2026.5 | THROWS | TypeError: Cannot read properties of undefined (reading 'slice') |     at runMonteCarlo (file://~/Desktop/Financial_Planning_Tool/src/stores/financialPlan.ts:357:52) |     at file
+retYear=0 | I3_calendar_divergence {index 1: netWorthData.year 1 vs mcNetWorthCone.year 2027} ; I3_netWorthData_years_not_consecutive {index 1: 2026 -> 1} ; I14_shortfall_zero_while_gap_negative {medianGap -500000, monthlyShortfall 0, yearsContributing 0}
+retYear=-5 | I3_calendar_divergence {index 1: netWorthData.year -4 vs mcNetWorthCone.year 2027} ; I3_netWorthData_years_not_consecutive {index 1: 2026 -> -4} ; I14_shortfall_zero_while_gap_negative {medianGap -500000, monthlyShortfall 0, yearsContributing 0}
+retYear=NaN | THROWS | TypeError: Cannot read properties of undefined (reading 'push') |     at runMonteCarlo (file://~/Desktop/Financial_Planning_Tool/src/stores/financialPlan.ts:317:20) |     at file:
+retYear=Infinity | NOT RUN (unbounded loop: projectAccumulation iterates 12 x yearsToRet; see 02b_hang.mts)
+retYear=10000000 | NOT RUN (unbounded loop: projectAccumulation iterates 12 x yearsToRet; see 02b_hang.mts)
+retDuration=NaN | I3_len_netWorthData {26 != NaN (yearsToRet 25, retDuration NaN)} ; I3_len_mcNetWorthCone {26 != NaN}
+inflation=NaN | I1_nonfinite {inflationMult=NaN; futureAnnualNeed=NaN; requiredPortfolio=NaN; gap=NaN; netWorthData[26].netWorth=NaN; netWor} ; I4_percentile_order {mcNetWorthCone[26] p10 NaN p50 NaN p90 NaN}
+annualReturn=-100 | I1_nonfinite {mcCone[1].p10=NaN; mcCone[2].p10=NaN; mcCone[3].p10=NaN; mcCone[4].p10=NaN; mcCone[5].p10=NaN; mcCone[6].p10=N} ; I4_percentile_order {mcCone[1] p10 NaN p50 NaN p90 12000} ; I4_percentile_order {mcNetWorthCone[1] p10 NaN p50 NaN p90 12000} ; I11_p75_order {p50 NaN p75 NaN p90 NaN}
+annualReturn=-150 | I1_nonfinite {projectedPortfolio=NaN; gap=NaN; netWorthData[1].netWorth=NaN; netWorthData[2].netWorth=NaN; netWorthData[3].n} ; I4_percentile_order {mcCone[1] p10 NaN p50 NaN p90 NaN} ; I4_percentile_order {mcNetWorthCone[1] p10 NaN p50 NaN p90 NaN} ; I11_p75_order {p50 NaN p75 NaN p90 NaN}
+annualReturn=NaN | I1_nonfinite {projectedPortfolio=NaN; gap=NaN; netWorthData[1].netWorth=NaN; netWorthData[2].netWorth=NaN; netWorthData[3].n} ; I4_percentile_order {mcCone[1] p10 NaN p50 NaN p90 NaN} ; I4_percentile_order {mcNetWorthCone[1] p10 NaN p50 NaN p90 NaN} ; I11_p75_order {p50 NaN p75 NaN p90 NaN}
+withdrawalRate=Infinity | I1_nonfinite {withdrawalRate=Infinity} ; I12_withdrawalRate {Infinity}
+contribStopYear=2021 | I14_shortfall_zero_while_gap_negative {medianGap -845140.7974055433, monthlyShortfall 0, yearsContributing 0}
+contribStopYear=2026 | I14_shortfall_zero_while_gap_negative {medianGap -845140.7974055433, monthlyShortfall 0, yearsContributing 0}
+contribStopYear=1 | I14_shortfall_zero_while_gap_negative {medianGap -845140.7974055433, monthlyShortfall 0, yearsContributing 0}
+contribStopYear=0.5 | I14_shortfall_zero_while_gap_negative {medianGap -845140.7974055433, monthlyShortfall 0, yearsContributing 0}
+contribIncrease=NaN | I1_nonfinite {projectedPortfolio=NaN; gap=NaN; netWorthData[2].netWorth=NaN; netWorthData[3].netWorth=NaN; netWorthData[4].n} ; I4_percentile_order {mcCone[2] p10 NaN p50 NaN p90 NaN} ; I4_percentile_order {mcNetWorthCone[2] p10 NaN p50 NaN p90 NaN} ; I11_p75_order {p50 NaN p75 NaN p90 NaN}
+socialSecurity=NaN | I1_nonfinite {requiredPortfolio=NaN; gap=NaN; netWorthData[26].netWorth=NaN; netWorthData[27].netWorth=NaN; netWorthData[28]} ; I4_percentile_order {mcNetWorthCone[26] p10 NaN p50 NaN p90 NaN}
+pension=NaN | I1_nonfinite {requiredPortfolio=NaN; gap=NaN; netWorthData[26].netWorth=NaN; netWorthData[27].netWorth=NaN; netWorthData[28]} ; I4_percentile_order {mcNetWorthCone[26] p10 NaN p50 NaN p90 NaN}
+otherIncome=NaN | I1_nonfinite {requiredPortfolio=NaN; gap=NaN; netWorthData[26].netWorth=NaN; netWorthData[27].netWorth=NaN; netWorthData[28]} ; I4_percentile_order {mcNetWorthCone[26] p10 NaN p50 NaN p90 NaN}
+currentPortfolio=NaN | I1_nonfinite {projectedPortfolio=NaN; gap=NaN; netWorthData[0].netWorth=NaN; netWorthData[1].netWorth=NaN; netWorthData[2].n} ; I4_percentile_order {mcCone[0] p10 NaN p50 NaN p90 NaN} ; I4_percentile_order {mcNetWorthCone[0] p10 NaN p50 NaN p90 NaN} ; I11_p75_order {p50 NaN p75 NaN p90 NaN}
+currentPortfolio=Infinity | I1_nonfinite {projectedPortfolio=Infinity; gap=Infinity; netWorthData[0].netWorth=Infinity; netWorthData[1].netWorth=Infinit}
+monthlyContrib=NaN | I1_nonfinite {projectedPortfolio=NaN; gap=NaN; netWorthData[1].netWorth=NaN; netWorthData[2].netWorth=NaN; netWorthData[3].n} ; I4_percentile_order {mcCone[1] p10 NaN p50 NaN p90 NaN} ; I4_percentile_order {mcNetWorthCone[1] p10 NaN p50 NaN p90 NaN} ; I11_p75_order {p50 NaN p75 NaN p90 NaN}
+monthlyContrib=Infinity | I1_nonfinite {projectedPortfolio=Infinity; gap=Infinity; netWorthData[1].netWorth=Infinity; netWorthData[2].netWorth=Infinit}
+rent=NaN | I1_nonfinite {currentFixed=NaN; totalAllocated=NaN}
+rent=Infinity | I1_nonfinite {currentFixed=Infinity; totalAllocated=Infinity}
+k401=NaN | I1_nonfinite {currentInvest=NaN; totalAllocated=NaN}
+k401=Infinity | I1_nonfinite {currentInvest=Infinity; totalAllocated=Infinity}
+dining=NaN | I1_nonfinite {currentGuiltFree=NaN; totalAllocated=NaN}
+dining=Infinity | I1_nonfinite {currentGuiltFree=Infinity; totalAllocated=Infinity}
+retHousing=NaN | I1_nonfinite {annualRetSpend=NaN; futureAnnualNeed=NaN; requiredPortfolio=NaN; gap=NaN; netWorthData[26].netWorth=NaN; netWo} ; I4_percentile_order {mcNetWorthCone[26] p10 NaN p50 NaN p90 NaN}
+retHousing=Infinity | I1_nonfinite {annualRetSpend=Infinity; futureAnnualNeed=Infinity; requiredPortfolio=Infinity; gap=-Infinity; monthlyShortfal}
+(33 of 140 single-field cases violated an invariant or threw)
+
+## Recompute time vs horizon (reference plan)
+yearsToRet 25, retDuration 30: 8.5 ms
+yearsToRet 50, retDuration 50: 15.4 ms
+yearsToRet 100, retDuration 50: 23.2 ms
+yearsToRet 200, retDuration 100: 46.7 ms
+yearsToRet 200, retDuration 1000: 178.6 ms
+yearsToRet 1000, retDuration 100: 166.9 ms
+yearsToRet 5000, retDuration 100: 761.0 ms

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/pmagouir/Financial_Planning_Tool/actions/workflows/ci.yml/badge.svg)](https://github.com/pmagouir/Financial_Planning_Tool/actions/workflows/ci.yml)
 
-A dark-themed, all-in-one personal finance web app that synthesizes best practices from the most trusted voices in personal finance into a single, guided experience. Not a calculator — a coach.
+A dark-themed, all-in-one personal finance web app that brings ideas from three widely read personal finance authors into a single, guided experience that works like a coach.
 
-Built with Astro + React + TypeScript. No accounts. No data leaving the browser. Every figure is independently validated and traceable to a source on the in-app **Methodology** page.
+Built with Astro + React + TypeScript. No accounts. Your plan is calculated and saved in your browser, the fonts are self-hosted, and an automated check of every build (`npm run check:dist`) fails if the site would request anything from another server. Every figure traces to a formula and a source on the in-app **Methodology** page.
 
 ---
 
@@ -24,8 +24,8 @@ Three frameworks form the intellectual backbone of every design and calculation 
 |------|--------------|
 | **1 — Current Reality** | Enter take-home pay and spending. Animated stacked bar (Fixed / Investing / Guilt-Free) with Ramit Sethi benchmarks updates live. |
 | **2 — Retirement Design** | Adjust planned retirement spending with smart defaults pre-filled from Step 1. Per-category bar chart (Today vs Retirement) updates live as you move sliders. |
-| **3 — Your Number** | Cinematic reveal of your required retirement portfolio. Giant glowing number + 4-step math chain showing the exact calculation path. |
-| **4 — Investment Path** | Enter current portfolio and contributions. A real seeded Monte Carlo (1,000 paths) shows a 10th–90th percentile cone, the median path, and a stated success probability. |
+| **3 — Your Number** | Your required retirement portfolio in today's dollars, with a five-row calculation chain: monthly spending, × 12, × inflation, − guaranteed income, ÷ withdrawal rate. |
+| **4 — Investment Path** | Enter current portfolio and contributions. A seeded Monte Carlo (1,000 paths) shows a 10th–90th percentile cone, the median path, the success odds, and the levers that close a gap. |
 | **Summary** | Median net-worth path with a 10th-percentile downside band (accumulation + withdrawal), success probability, progress bar, spending comparison, key assumptions. |
 
 ---
@@ -34,9 +34,9 @@ Three frameworks form the intellectual backbone of every design and calculation 
 
 - **Guided flow** — "Next Step →" button on each step; Welcome page "Get Started →" routes directly to Step 1
 - **Smart defaults** — Retirement spending pre-populated from current spending (healthcare +30%, transport −50%, etc.)
-- **Monte Carlo simulation** — 1,000 seeded paths (lognormal, moment-matched), a 10th–90th percentile cone, a stated success probability, and genuine sequence-of-returns risk in the drawdown
+- **Monte Carlo simulation** — 1,000 seeded paths (lognormal, moment-matched), a 10th–90th percentile cone, success odds worded as "about N in 10" (above 95%: "more than 95 in 100"), and sequence-of-returns risk in the drawdown
 - **Mobile bottom nav** — Collapses to a fixed bottom bar at ≤639px; desktop sidebar unchanged
-- **No data leaves the browser** — All state saved to localStorage via Nanostores persistent
+- **Your plan stays in the browser** — saved to `localStorage`, with every stored value checked against an input schema when it loads
 - **Trinity Study withdrawal rates** — Auto-calculated by retirement duration (3.5–5%), user-overridable
 
 ---
@@ -47,8 +47,8 @@ Three frameworks form the intellectual backbone of every design and calculation 
 | Retirement Duration | Rate |
 |---|---|
 | 35+ years | 3.5% |
-| 25–35 years | 4.0% (the "4% rule") |
-| 15–25 years | 4.5% |
+| 25–34 years | 4.0% (the "4% rule") |
+| 15–24 years | 4.5% |
 | < 15 years | 5.0% |
 
 ### Required Portfolio
@@ -56,13 +56,16 @@ Three frameworks form the intellectual backbone of every design and calculation 
 requiredPortfolio = (futureAnnualSpend − futurePassiveIncome) / withdrawalRate
 futureValue       = presentValue × (1 + inflation)^yearsToRetirement
 ```
-Social Security grows with inflation (COLA); pensions and other income are held flat — a conservative default. Figures are pre-tax and shown in today's dollars (with the future-dollar amount beside them).
+All income is entered in today's dollars. Social Security grows with inflation before and during retirement (COLA). Pension and other income grow with inflation until retirement and are counted at their retirement-year value, then stay flat in dollars with no cost-of-living raise, so their buying power erodes; the Monte Carlo drawdown carries that erosion. When income covers year-one spending (a $0 required portfolio) but the simulated success rate is below 75%, the app warns instead of presenting the plan as funded. Figures are pre-tax and shown in today's dollars (with the future-dollar amount beside them).
+
+### Monthly Contribution Seed
+Until the user types a monthly contribution, it is seeded from retirement accounts only: 401(k) + employer match + IRA + HSA + taxable brokerage. Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 budget but are not projected as retirement assets. Touching a Step 2 retirement slider does not stop this seed from updating.
 
 ### Post-Retirement Returns
 ```
 retirementReturnRate = max(4%, annualReturn × 0.85)
 ```
-A realistic ~60/40 retirement return. This deterministic path is the mean; sequence-of-returns risk and volatility live in the Monte Carlo (1,000 seeded paths).
+A ~60/40 retirement return. This deterministic path is the mean; sequence-of-returns risk and volatility live in the Monte Carlo (1,000 seeded paths). The Monte Carlo adds each year's contributions at year end, which understates growth by about 1–3% against monthly investing.
 
 > The full formula-by-formula chain, every reference value, and every source live on the in-app **Methodology** page and in `studio/.learn/canonical.md`.
 
@@ -72,9 +75,9 @@ A realistic ~60/40 retirement return. This deterministic path is the mean; seque
 
 This tool ships as a public resource on three commitments:
 
-- **Every figure is validated.** Each formula is recomputed independently in WolframAlpha and locked to a reference value an automated test asserts against. If the engine ever returns a different number, CI fails.
-- **No data leaves your browser.** No accounts, no servers. Everything is calculated locally and saved only to your browser's `localStorage`.
-- **Open and honest.** It is open source, every projection is labeled an estimate, and the in-app **Methodology** page documents every formula and source — including what the tool deliberately does *not* model (taxes, fat tails). Check our work.
+- **Every figure is checked.** Each formula is recomputed independently in WolframAlpha and locked to a reference value an automated test asserts against. If the engine returns a different number, CI fails.
+- **Your plan stays in your browser.** No accounts, and no server receives your plan. Everything is calculated locally and saved only to your browser's `localStorage`. Fonts are self-hosted, and `npm run check:dist` scans the build for any request to another host. That static check covers the built files; a full-session browser test is the stronger proof.
+- **Open.** It is an independent open-source project, every projection is labeled an estimate, and the in-app **Methodology** page documents every formula and source, its version and review date, a change log, and what the tool does *not* model (taxes, fees, fat tails). Report a wrong number on the [issues page](https://github.com/pmagouir/Financial_Planning_Tool/issues).
 
 The app is improved by a continuous five-agent studio (`studio/`, `.claude/skills/finplan-*`): a Scout sweeps the field, an Analyst prioritizes, a specialist bench builds, an Auditor reviews against four lenses, and a Director reports to the maintainer. Every formula and token traces to `studio/.learn/canonical.md`; every fixed defect becomes a regression test.
 
@@ -114,6 +117,8 @@ npm run preview # preview production build
 ### Code quality
 
 ```bash
+npm run typecheck   # tsc --noEmit
+npm test            # Vitest
 npm run lint        # ESLint
 npm run lint:fix    # ESLint --fix
 npm run format      # Prettier
@@ -135,13 +140,16 @@ src/
 │   ├── Methodology.tsx           # Public methodology page — every formula + source
 │   ├── calculator/
 │   │   └── Step3_YourNumber.tsx  # Retirement number hero reveal
+│   ├── results/                  # Shared formatters, confidence wording, result hero, lifetime chart
 │   ├── bonus/
 │   │   ├── CompoundCalculator.tsx
 │   │   └── Resources.tsx
 │   ├── ui/                       # Design system components
 │   └── NavigationTabs.tsx        # App shell + routing
 ├── stores/
-│   └── financialPlan.ts          # ALL financial logic + state
+│   ├── financialPlan.ts          # ALL financial logic + state
+│   ├── planData.ts               # Reset, export, import, intent-safe writes
+│   └── storage.ts                # Input schema and validated persistence
 └── pages/
     └── index.astro
 ```
@@ -156,8 +164,7 @@ The chart-bearing screens (Step 2, Step 4, Step 5, Compound Calculator) are lazy
 
 Deployed on Vercel. Connects to `main` branch — every push auto-deploys.
 
-Config: `vercel.json` sets framework to Astro, build command to `npm run build`, output to `dist`.
-`.npmrc` sets `legacy-peer-deps=true` to handle ESLint 9 peer dependency resolution.
+Config: `vercel.json` sets framework to Astro, build command to `npm run build`, output to `dist`, and the security headers.
 
 ---
 

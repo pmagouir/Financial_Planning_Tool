@@ -1,0 +1,3155 @@
+{
+  "domain": "accessibility-inclusive-design",
+  "anchors": [
+    {
+      "id": "E1a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Information, structure, and relationships conveyed through presentation can be programmatically determined or are available in text.",
+      "supports": "A11Y-02, F2 || SC 1.3.1"
+    },
+    {
+      "id": "E1b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The purpose of each input field collecting information about the user can be programmatically determined when",
+      "supports": "F2 || SC 1.3.5"
+    },
+    {
+      "id": "E1c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.",
+      "supports": "A11Y-15, F2 || SC 1.4.1"
+    },
+    {
+      "id": "E1d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1",
+      "supports": "A11Y-08, F2 || SC 1.4.3"
+    },
+    {
+      "id": "E1e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "text can be resized without assistive technology up to 200 percent without loss of content or functionality",
+      "supports": "A11Y-19, F2 || SC 1.4.4"
+    },
+    {
+      "id": "E1f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Vertical scrolling content at a width equivalent to 320 CSS pixels",
+      "supports": "A11Y-17, F2 || SC 1.4.10"
+    },
+    {
+      "id": "E1g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The visual presentation of the following have a contrast ratio of at least 3:1 against adjacent color(s)",
+      "supports": "A11Y-10, A11Y-11, F2 || SC 1.4.11"
+    },
+    {
+      "id": "E1h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Parts of graphics required to understand the content, except when a particular presentation of graphics is essential to the information being conveyed.",
+      "supports": "F2 || SC 1.4.11 graphical objects"
+    },
+    {
+      "id": "E1i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Line height (line spacing) to at least 1.5 times the font size",
+      "supports": "A11Y-19, F2 || SC 1.4.12"
+    },
+    {
+      "id": "E1j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A mechanism is available to dismiss the additional content without moving pointer hover or keyboard focus",
+      "supports": "A11Y-32, F2 || SC 1.4.13"
+    },
+    {
+      "id": "E1k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "All functionality of the content is operable through a keyboard interface without requiring specific timings for individual keystrokes",
+      "supports": "F2 || SC 2.1.1"
+    },
+    {
+      "id": "E1l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "focus can be moved away from that component using only a keyboard interface",
+      "supports": "F2 || SC 2.1.2"
+    },
+    {
+      "id": "E1m",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For any auto-updating information that (1) starts automatically and (2) is presented in parallel with other content",
+      "supports": "F2 || SC 2.2.2 auto-updating"
+    },
+    {
+      "id": "E1n",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "moving, blinking or scrolling information that (1) starts automatically, (2) lasts more than five seconds, and (3) is presented in parallel with other content",
+      "supports": "A11Y-41, F2, F25 || SC 2.2.2 moving"
+    },
+    {
+      "id": "E1o",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Motion animation triggered by interaction can be disabled, unless the animation is essential to the functionality or the information being conveyed.",
+      "supports": "A11Y-42, F25 || SC 2.3.3 (AAA)"
+    },
+    {
+      "id": "E1p",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "All functionality that uses a dragging movement for operation can be achieved by a single pointer without dragging",
+      "supports": "A11Y-23, F2 || SC 2.5.7"
+    },
+    {
+      "id": "E1q",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The size of the target for pointer inputs is at least 24 by 24 CSS pixels, except when",
+      "supports": "A11Y-21, F2, F22 || SC 2.5.8"
+    },
+    {
+      "id": "E1r",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Targets that allow for values to be selected spatially based on position within the target are considered one target",
+      "supports": "F2, F22 || SC 2.5.8 sliders"
+    },
+    {
+      "id": "E1s",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The size of the target for pointer inputs is at least 44 by 44 CSS pixels except when",
+      "supports": "A11Y-22, F22 || SC 2.5.5 (AAA)"
+    },
+    {
+      "id": "E1t",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Changing the setting of any user interface component does not automatically cause a change of context unless the user has been advised of the behavior",
+      "supports": "A11Y-29, F2 || SC 3.2.2"
+    },
+    {
+      "id": "E1u",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the item that is in error is identified and the error is described to the user in text",
+      "supports": "A11Y-07, F2 || SC 3.3.1"
+    },
+    {
+      "id": "E1v",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Labels or instructions are provided when content requires user input.",
+      "supports": "A11Y-02, F2 || SC 3.3.2"
+    },
+    {
+      "id": "E1w",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "suggestions for correction are known, then the suggestions are provided to the user",
+      "supports": "F2 || SC 3.3.3"
+    },
+    {
+      "id": "E1x",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Information previously entered by or provided to the user that is required to be entered again in the same process is either",
+      "supports": "A11Y-44, F2 || SC 3.3.7"
+    },
+    {
+      "id": "E1y",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "notification of changes to these items is available to user agents, including assistive technologies",
+      "supports": "F2 || SC 4.1.2"
+    },
+    {
+      "id": "E1z",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "status messages can be programmatically determined through role or properties such that they can be presented to the user by assistive technologies without receiving focus",
+      "supports": "A11Y-30, F2 || SC 4.1.3"
+    },
+    {
+      "id": "E1aa",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "provides information to the user on the success or results of an action, on the waiting state of an application",
+      "supports": "F2 || status message definition"
+    },
+    {
+      "id": "E1ab",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Content does not restrict its view and operation to a single display orientation, such as portrait or landscape",
+      "supports": "A11Y-20, F2 || SC 1.3.4"
+    },
+    {
+      "id": "E1ac",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "It is not recommended that Level AAA conformance be required as a general policy for entire sites",
+      "supports": "F1 || conformance level policy"
+    },
+    {
+      "id": "E1ad",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "changes made to 2.2 since its original publication on 05 October 2023",
+      "supports": "F5 || WCAG 2.2 status"
+    },
+    {
+      "id": "E1ae",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "2024-12-12: Republished WCAG 2.2, incorporating the following errata",
+      "supports": "F5 || WCAG 2.2 status"
+    },
+    {
+      "id": "E1af",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "even content that conforms at the highest level (AAA) will not be accessible to individuals with all types, degrees, or combinations of disability",
+      "supports": "F18 || limits of WCAG; cognitive"
+    },
+    {
+      "id": "E1ag",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "with at least 18 point or 14 point bold or font size that would yield equivalent size",
+      "supports": "large-scale text definition"
+    },
+    {
+      "id": "E1ah",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A full page includes each variation of the page that is automatically presented by the page for various screen sizes",
+      "supports": "A11Y-01, F1 || conformance: responsive variations"
+    },
+    {
+      "id": "E1ai",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Contrast ratios can range from 1 to 21",
+      "supports": "F27 || contrast ratio definition"
+    },
+    {
+      "id": "E1aj",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the W3C advises the use of WCAG 2.2 to maximize future applicability of accessibility efforts",
+      "supports": "A11Y-01, F1 || WCAG 2.2 as the target version"
+    },
+    {
+      "id": "E2a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "to identify that a control is present and how to operate it must have a minimum 3:1 contrast ratio with the adjacent colors",
+      "supports": "A11Y-10, F2, F28 || SC 1.4.11 UI components"
+    },
+    {
+      "id": "E2b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Having a visual boundary indicating the hit area is only required when there is no other visual way to identify the presence of the control",
+      "supports": "A11Y-10, F2, F28 || SC 1.4.11 boundaries nuance"
+    },
+    {
+      "id": "E2c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the computed values should not be rounded (e.g. 2.999:1 would not meet the 3:1 threshold)",
+      "supports": "F27 || contrast thresholds no rounding"
+    },
+    {
+      "id": "E2d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "authors are encouraged to avoid particularly thin lines and shapes, or to use a combination of colors that exceeds the normative requirements",
+      "supports": "F14, F28 || hairline borders caution"
+    },
+    {
+      "id": "E2e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the visual focus indicator for a component must have sufficient contrast against the adjacent background when the component is focused",
+      "supports": "A11Y-12, F2, F29 || focus indicator 3:1"
+    },
+    {
+      "id": "E2f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "such as the check in a checkbox or the thumb of a slider, that part might be within the component",
+      "supports": "A11Y-11, F2, F28 || slider thumb contrast"
+    },
+    {
+      "id": "E2g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the important parts of a more complex diagram such as each line in a graph",
+      "supports": "A11Y-38, F2, F14 || chart marks are graphical objects"
+    },
+    {
+      "id": "E2h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The information is available in another form, such as in a table that follows the graph",
+      "supports": "A11Y-37, F14 || table alternative exempts graphic contrast"
+    },
+    {
+      "id": "E2i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A graphic with text embedded or overlaid conveys the same information, such as labels and values on a chart",
+      "supports": "F14 || direct labels exempt graphic contrast"
+    },
+    {
+      "id": "E2j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A graph uses a light background and ensures that the colors for each line have a 3:1 contrast ratio against the background.",
+      "supports": "A11Y-38, F14 || chart line contrast example"
+    },
+    {
+      "id": "E2k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "User Interface Components that are not available for user interaction (e.g., a disabled control in HTML) are not required to meet contrast requirements.",
+      "supports": "F28 || inactive exemption"
+    },
+    {
+      "id": "E2l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "authors are still encouraged to delineate the boundary of all controls, even those that have visible content, to aid people with cognitive disabilities",
+      "supports": "F28 || boundaries aid cognitive"
+    },
+    {
+      "id": "E2m",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Text input - no label or other indication, low contrast border",
+      "supports": "A11Y-10, F2, F28 || failing example heading"
+    },
+    {
+      "id": "E2n",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "If there are multiple colors and/or a gradient, choose the least contrasting area to test",
+      "supports": "F2 || test method graphics"
+    },
+    {
+      "id": "E3a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The purpose of this success criterion is not to force authors to generate new status messages.",
+      "supports": "F4 || SC 4.1.3 scope"
+    },
+    {
+      "id": "E3b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "there is a risk of making an application too \"chatty\" for a screen reader user",
+      "supports": "F4 || live region restraint"
+    },
+    {
+      "id": "E3c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "modifications to this text are usually equivalent to a new status message",
+      "supports": "A11Y-30, F2, F4 || updated result text is a status message"
+    },
+    {
+      "id": "E3d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "marking the entire \"3 items\" string as the status text would normally be a better solution",
+      "supports": "A11Y-30, F2, F4 || aria-atomic whole string"
+    },
+    {
+      "id": "E3e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "ARIA22: Using role=status to present status messages",
+      "supports": "F2 || sufficient technique 4.1.3"
+    },
+    {
+      "id": "E3f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "F103: Failure of Success Criterion 4.1.3 due to providing status messages that cannot be programmatically determined through role or properties",
+      "supports": "F2 || failure 4.1.3"
+    },
+    {
+      "id": "E3g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the list of results obtained from a search are not considered a status update",
+      "supports": "F4 || 4.1.3 scope limit"
+    },
+    {
+      "id": "E3h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The intended beneficiaries are blind and low vision users of assistive technologies with screen reader capabilities.",
+      "supports": "4.1.3 beneficiaries"
+    },
+    {
+      "id": "E4a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-not-obscured-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-not-obscured-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "When a user interface component receives keyboard focus, the component is not entirely hidden due to author-created content.",
+      "supports": "A11Y-16, F2 || SC 2.4.11 text"
+    },
+    {
+      "id": "E4b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-not-obscured-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-not-obscured-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Typical types of content that can overlap focused items are sticky footers, sticky headers, and non-modal dialogs.",
+      "supports": "A11Y-16, F2, F23 || 2.4.11 mobile bottom bar"
+    },
+    {
+      "id": "E4c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-not-obscured-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-not-obscured-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "focused item is not completely visually obscured by the footer because content in the viewport scrolls up to always display the item with keyboard focus",
+      "supports": "A11Y-16, F2, F23 || 2.4.11 scroll-padding technique"
+    },
+    {
+      "id": "E4d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-not-obscured-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-not-obscured-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A properly constructed modal dialog will always pass this SC.",
+      "supports": "F2 || 2.4.11 modal"
+    },
+    {
+      "id": "E4e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-not-obscured-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-not-obscured-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the focus indicator must be evaluated against the contrast requirements of 1.4.11 while its appearance is affected by the overlays",
+      "supports": "F29 || overlay + focus contrast"
+    },
+    {
+      "id": "E5a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-target-size-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/target-size-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "it must be conceptually possible to draw a solid 24 by 24 CSS pixel square",
+      "supports": "A11Y-21, F2, F22 || 2.5.8 test"
+    },
+    {
+      "id": "E5b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-target-size-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/target-size-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "authors are encouraged to at least meet the minimum size requirement of the success criterion, regardless of spacing",
+      "supports": "F2, F22 || 2.5.8 best practice"
+    },
+    {
+      "id": "E5c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-target-size-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/target-size-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For important links/controls, consider aiming for the stricter 2.5.5 Target Size (Enhanced)",
+      "supports": "A11Y-22, F22 || 44px for primary controls"
+    },
+    {
+      "id": "E5d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-target-size-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/target-size-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The requirement is independent of the zoom factor of the page",
+      "supports": "F2, F22 || 2.5.8 zoom"
+    },
+    {
+      "id": "E5e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-target-size-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/target-size-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "uses the larger 44 by 44 CSS pixel measure as its threshold size",
+      "supports": "F22 || 2.5.5 threshold"
+    },
+    {
+      "id": "E5f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-target-size-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/target-size-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A similar example is an interactive data visualization where targets are necessarily dense.",
+      "supports": "F2 || 2.5.8 essential exception dataviz"
+    },
+    {
+      "id": "E5g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-target-size-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/target-size-minimum.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the Working Group settled on the smaller measure of 24 by 24 CSS pixels",
+      "supports": "F22 || 2.5.8 rationale"
+    },
+    {
+      "id": "E6a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-dragging-movements.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/dragging-movements.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "an alternative pointer method to change the value is to click/tap anywhere on the slider track to move the thumb to that position",
+      "supports": "A11Y-23, F2 || 2.5.7 slider track tap"
+    },
+    {
+      "id": "E6b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-dragging-movements.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/dragging-movements.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "an input beside a slider could allow any user to enter a precise value for the slider",
+      "supports": "A11Y-23, F2 || 2.5.7 paired input"
+    },
+    {
+      "id": "E6c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-dragging-movements.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/dragging-movements.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "achieving keyboard equivalence for a dragging operation does not automatically meet this success criterion",
+      "supports": "F2 || 2.5.7 vs keyboard"
+    },
+    {
+      "id": "E6d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-dragging-movements.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/dragging-movements.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "unless dragging is essential or the functionality is determined by the user agent and not modified by the author",
+      "supports": "F2 || 2.5.7 native range exception"
+    },
+    {
+      "id": "E7a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-visible.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-visible.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Any keyboard operable user interface has a mode of operation where the keyboard focus indicator is visible.",
+      "supports": "A11Y-12, F2, F29 || SC 2.4.7 text"
+    },
+    {
+      "id": "E7b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-visible.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-visible.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The focus indicator must not be time limited: when the keyboard focus is shown, it must remain visible.",
+      "supports": "A11Y-12, F2 || 2.4.7 persistence"
+    },
+    {
+      "id": "E7c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-visible.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-visible.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "they are also subject to Success Criterion 1.4.11 Non-text Contrast (Level AA)",
+      "supports": "F2, F29 || focus ring 3:1"
+    },
+    {
+      "id": "E8a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-appearance.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-appearance.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "has a contrast ratio of at least 3:1 between the same pixels in the focused and unfocused states",
+      "supports": "A11Y-13, F29 || SC 2.4.13 (AAA) change of contrast"
+    },
+    {
+      "id": "E8b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-appearance.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-appearance.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The outline must be at least 2px thick.",
+      "supports": "A11Y-13, F29 || 2.4.13 solid outline"
+    },
+    {
+      "id": "E8c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-appearance.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-appearance.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the simplest way to meet the size requirement is to use a focus indicator which is a solid 2 CSS pixel thick perimeter",
+      "supports": "A11Y-13, F29 || 2.4.13 simplest pass"
+    },
+    {
+      "id": "E8d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-appearance.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-appearance.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "C40: Creating a two-color focus indicator to ensure sufficient contrast with all components",
+      "supports": "F29 || two-color focus ring technique"
+    },
+    {
+      "id": "E8e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-appearance.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-appearance.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the default focus indicators in some browsers can be difficult to see (such as a 1px dotted outline)",
+      "supports": "F29 || why author focus styles"
+    },
+    {
+      "id": "E8f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-appearance.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-appearance.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "where the author alters the pixels directly adjacent to the default focus indicator, the user agent exception does not apply",
+      "supports": "F29 || dark theme voids UA-default exception"
+    },
+    {
+      "id": "E9a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-pause-stop-hide.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"starts automatically\" broadly refers to animations/updates that are not the direct result of a user's intentional activation",
+      "supports": "F2, F25 || 2.2.2 starts automatically"
+    },
+    {
+      "id": "E9b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-pause-stop-hide.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "or when it starts as a result of an indirect interaction (such as focusing/hovering over an element, or scrolling an element into view)",
+      "supports": "F2, F25 || 2.2.2 scroll-triggered counts as automatic"
+    },
+    {
+      "id": "E9c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-pause-stop-hide.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Five seconds was chosen because it is long enough to get a user's attention",
+      "supports": "A11Y-41, F2, F25 || 2.2.2 five second rationale"
+    },
+    {
+      "id": "E9d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-pause-stop-hide.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"Auto-updating\" refers to content that updates or disappears based on a preset time interval.",
+      "supports": "F2 || 2.2.2 auto-updating definition"
+    },
+    {
+      "id": "E9e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-pause-stop-hide.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "consider providing a single mechanism to pause, stop, hide",
+      "supports": "F2 || 2.2.2 single control"
+    },
+    {
+      "id": "E10a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-animation-from-interactions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/animation-from-interactions.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "C39: Using the CSS prefers-reduced-motion query to prevent motion",
+      "supports": "A11Y-42, F25 || 2.3.3 technique"
+    },
+    {
+      "id": "E10b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-animation-from-interactions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/animation-from-interactions.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Take advantage of the reduce motion feature in the user agent or operating system.",
+      "supports": "F26 || reduced motion"
+    },
+    {
+      "id": "E10c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-animation-from-interactions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/animation-from-interactions.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The impact of animation on people with vestibular disorders can be quite severe.",
+      "supports": "F26 || motion harm"
+    },
+    {
+      "id": "E10d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-animation-from-interactions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/animation-from-interactions.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "SCR40: Using the CSS prefers-reduced-motion query in JavaScript to prevent motion",
+      "supports": "F25 || 2.3.3 JS technique"
+    },
+    {
+      "id": "E11a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-reflow.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/reflow.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "320 CSS pixels is equivalent to a starting viewport width of 1280 CSS pixels wide at 400% zoom.",
+      "supports": "A11Y-17, F2, F23 || 1.4.10 test viewport"
+    },
+    {
+      "id": "E11b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-reflow.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/reflow.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "it is possible to have these elements stay within the bounds of the viewport even as other content zooms to 400%",
+      "supports": "A11Y-17, F2 || charts should fit viewport"
+    },
+    {
+      "id": "E11c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-reflow.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/reflow.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "at smaller viewport sizes that such components are modified to have static positioning, or their display can be toggled by the user",
+      "supports": "A11Y-18, F2, F23 || sticky bars at zoom"
+    },
+    {
+      "id": "E11d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-reflow.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/reflow.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "C34: Using media queries to un-fixing sticky headers / footers",
+      "supports": "A11Y-18, F2, F23 || reflow advisory technique"
+    },
+    {
+      "id": "E11e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-reflow.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/reflow.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "it should be possible to increase the size of all text to at least 200% while simultaneously meeting Reflow",
+      "supports": "F2 || 1.4.4 with 1.4.10"
+    },
+    {
+      "id": "E11f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-reflow.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/reflow.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A data table relies on two-dimensional layout for understanding, but by presenting the table in its own scrollable container",
+      "supports": "A11Y-17, F2 || data table in own scroll container"
+    },
+    {
+      "id": "E12a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-use-of-color.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/use-of-color.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "F13: Failure of Success Criteria 1.1.1, 1.3.3, and 1.4.1 due to having a chart that conveys information by color",
+      "supports": "A11Y-38, F2, F13 || chart color-only failure"
+    },
+    {
+      "id": "E12b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-use-of-color.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/use-of-color.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This criterion requires a visible alternative to color.",
+      "supports": "A11Y-15, F2 || 1.4.1 visible alternative"
+    },
+    {
+      "id": "E12c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-use-of-color.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/use-of-color.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "relies on the user's ability to accurately perceive or differentiate a particular color an additional visual indicator will be required regardless of the contrast ratio",
+      "supports": "A11Y-15, F2, F14 || red/green status needs non-color cue"
+    },
+    {
+      "id": "E12d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-use-of-color.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/use-of-color.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "F81: Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only",
+      "supports": "F2 || error fields color-only failure"
+    },
+    {
+      "id": "E12e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-use-of-color.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/use-of-color.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "G14: Ensuring that information conveyed by color differences is also available in text",
+      "supports": "F2 || 1.4.1 sufficient technique"
+    },
+    {
+      "id": "E13a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This success criterion applies to text in the page, including placeholder text and text that is shown when a pointer is hovering over an object",
+      "supports": "A11Y-09, F2 || 1.4.3 covers placeholder + hover text"
+    },
+    {
+      "id": "E13b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the computed values should not be rounded (e.g., 4.499:1 would not meet the 4.5:1 threshold)",
+      "supports": "A11Y-08, F2, F27 || no rounding"
+    },
+    {
+      "id": "E13c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "14pt and 18pt are equivalent to approximately 18.5px and 24px",
+      "supports": "A11Y-08, F2 || large text px sizes"
+    },
+    {
+      "id": "E13d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "commonly reported as typical visual acuity of elders at roughly age 80",
+      "supports": "F30 || 4.5:1 rationale: aging"
+    },
+    {
+      "id": "E13e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "authors are encouraged to choose a font with stronger/thicker lines, or to aim for a foreground/background color combination that exceeds the normative requirements",
+      "supports": "F30 || thin fonts exceed minimum"
+    },
+    {
+      "id": "E13f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "F24: Failure of Success Criteria 1.4.3, 1.4.6, and 1.4.8 due to specifying foreground colors without specifying background colors or vice versa",
+      "supports": "F2 || 1.4.3 failure"
+    },
+    {
+      "id": "E13g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "G18: Ensuring that a contrast ratio of at least 4.5:1 exists between text (and images of text) and background behind the text",
+      "supports": "F2 || 1.4.3 sufficient technique"
+    },
+    {
+      "id": "E14a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-on-input.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/on-input.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This success criterion is automatically met if changes in content are not also changes of context.",
+      "supports": "A11Y-29, F2 || 3.2.2 live recalculation is content change"
+    },
+    {
+      "id": "E14b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-on-input.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/on-input.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "entering text into a text field, or changing the selected option in a list control changes its setting",
+      "supports": "F2 || 3.2.2 scope"
+    },
+    {
+      "id": "E14c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-on-input.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/on-input.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Because only parts of the entry change and the overall structure remains the same, the basic context remains for the user.",
+      "supports": "F2 || 3.2.2 partial update OK"
+    },
+    {
+      "id": "E15a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-redundant-entry.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/redundant-entry.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "It reduces cognitive effort where information is asked for more than once during a process.",
+      "supports": "A11Y-44, F2, F19 || 3.3.7 intent"
+    },
+    {
+      "id": "E15b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-redundant-entry.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/redundant-entry.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This success criterion does not add a requirement to store information between sessions.",
+      "supports": "F3 || 3.3.7 scope; persistence exceeds it"
+    },
+    {
+      "id": "E15c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-redundant-entry.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/redundant-entry.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "G221: Provide data from a previous step in a process",
+      "supports": "F2 || 3.3.7 technique"
+    },
+    {
+      "id": "E15d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-redundant-entry.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/redundant-entry.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Requiring people to recall information previously entered can cause them to give up or re-enter the same information incorrectly.",
+      "supports": "F19 || memory load across steps"
+    },
+    {
+      "id": "E16a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-identify-input-purpose.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/identify-input-purpose.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "An input field for information that is not about the user does not need to programmatically expose its purpose",
+      "supports": "F2, F3 || 1.3.5 scope for money inputs"
+    },
+    {
+      "id": "E16b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-identify-input-purpose.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/identify-input-purpose.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This success criterion is specifically scoped to inputs collecting information about the user.",
+      "supports": "F2 || 1.3.5 scope"
+    },
+    {
+      "id": "E17a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-content-on-hover-or-focus.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/content-on-hover-or-focus.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Custom tooltips, sub-menus, and other nonmodal popups that display on hover and focus are examples of additional content covered by this criterion.",
+      "supports": "F2 || 1.4.13 covers tooltips incl. chart tooltips"
+    },
+    {
+      "id": "E17b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-content-on-hover-or-focus.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/content-on-hover-or-focus.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "SCR39: Making content on focus or hover hoverable, dismissible, and persistent",
+      "supports": "F2 || 1.4.13 technique"
+    },
+    {
+      "id": "E17c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-content-on-hover-or-focus.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/content-on-hover-or-focus.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Content which can be triggered via pointer hover should also be able to be triggered by keyboard focus.",
+      "supports": "A11Y-32, F2 || hover content needs keyboard path"
+    },
+    {
+      "id": "E17d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-content-on-hover-or-focus.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/content-on-hover-or-focus.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "F95: Failure of Success Criterion 1.4.13 due to content shown on hover not being hoverable",
+      "supports": "F2 || 1.4.13 failure"
+    },
+    {
+      "id": "E17e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-content-on-hover-or-focus.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/content-on-hover-or-focus.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "dismiss any additional content without the need to move their mouse or keyboard focus, such as pressing the Esc key",
+      "supports": "A11Y-32, F2 || 1.4.13 Esc dismiss"
+    },
+    {
+      "id": "E18a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-error-identification.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/error-identification.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "page automatically changes that value to fall within the allowed range, the user's error would still need to be described to them",
+      "supports": "A11Y-07, F2, F20 || silent clamping must be described"
+    },
+    {
+      "id": "E18b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-error-identification.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/error-identification.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the only requirement is for errors to be presented to users in text or a text alternative",
+      "supports": "F2 || 3.3.1 text requirement"
+    },
+    {
+      "id": "E18c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-error-identification.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/error-identification.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The default HTML validation error messages are generally quite generic",
+      "supports": "F2 || native validation limits"
+    },
+    {
+      "id": "E19a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-labels-or-instructions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/labels-or-instructions.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "because the labels or instructions are not presented to all users, but only to those using assistive technologies",
+      "supports": "F2 || aria-label alone can fail 3.3.2"
+    },
+    {
+      "id": "E19b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-labels-or-instructions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/labels-or-instructions.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "When labels or instructions are provided, they need to be persistently available to users.",
+      "supports": "A11Y-02, A11Y-09, F2, F19 || labels persistent, not placeholder-only"
+    },
+    {
+      "id": "E19c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-labels-or-instructions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/labels-or-instructions.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "instructions or labels may specify the necessary format(s) for data entry",
+      "supports": "A11Y-04, F2 || format/unit instructions"
+    },
+    {
+      "id": "E19d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-labels-or-instructions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/labels-or-instructions.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Too much information or instruction can be just as harmful as too little.",
+      "supports": "F2, F21 || instruction restraint"
+    },
+    {
+      "id": "E20a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-order.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-order.html",
+      "fetched_at": "2026-12-01T15:50:38+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "focusable components receive focus in an order that preserves meaning and operability",
+      "supports": "F2 || SC 2.4.3 text"
+    },
+    {
+      "id": "E20b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-order.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-order.html",
+      "fetched_at": "2026-12-01T15:50:38+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "When the dialog is dismissed, focus returns to the button or the element following the button.",
+      "supports": "A11Y-34, F2 || focus return"
+    },
+    {
+      "id": "E20c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-order.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-order.html",
+      "fetched_at": "2026-12-01T15:50:38+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "G59: Placing the interactive elements in an order that follows sequences and relationships within the content",
+      "supports": "F2 || 2.4.3 technique"
+    },
+    {
+      "id": "E21a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-headings-and-labels.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/headings-and-labels.html",
+      "fetched_at": "2026-12-01T15:50:38+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Headings and labels describe topic or purpose.",
+      "supports": "A11Y-46, F2 || SC 2.4.6 text"
+    },
+    {
+      "id": "E21b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-headings-and-labels.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/headings-and-labels.html",
+      "fetched_at": "2026-12-01T15:50:38+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "if labels are present, they must be accurate and sufficiently clear or descriptive",
+      "supports": "F2 || 2.4.6 label quality"
+    },
+    {
+      "id": "E1ak",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "(L1 + 0.05) / (L2 + 0.05)",
+      "supports": "F27, F31 || contrast ratio formula (D8)"
+    },
+    {
+      "id": "E1al",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "contrast is measured with respect to the specified background over which the text is rendered in normal usage",
+      "supports": "A11Y-08, F27 || contrast measured against the rendered background (D8 translucent layers)"
+    },
+    {
+      "id": "E1am",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "standard HTML controls already meet this success criterion when used according to specification",
+      "supports": "F2, F10 || SC 4.1.2 note: native HTML first (D3)"
+    },
+    {
+      "id": "E1an",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "All non-text content that is presented to the user has a text alternative that serves the equivalent purpose",
+      "supports": "A11Y-36, F2, F13 || SC 1.1.1 (charts need text alternatives, D4)"
+    },
+    {
+      "id": "E1ao",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "When text requires reading ability more advanced than the lower secondary education level",
+      "supports": "A11Y-45, F21 || SC 3.1.5 Reading Level (AAA) (D5)"
+    },
+    {
+      "id": "E1ap",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "that modify or delete user-controllable data in data storage systems",
+      "supports": "A11Y-35, F20 || SC 3.3.4 Error Prevention scope (reset/clear plan, D5)"
+    },
+    {
+      "id": "E1aq",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "do not contain anything that flashes more than three times in any one second period",
+      "supports": "F2 || SC 2.3.1 Three Flashes (D7)"
+    },
+    {
+      "id": "E1ar",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the name contains the text that is presented visually",
+      "supports": "A11Y-03, F2 || SC 2.5.3 Label in Name"
+    },
+    {
+      "id": "E1as",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "testable with a combination of automated testing and human evaluation",
+      "supports": "A11Y-47, F33 || WCAG is designed for automated plus human testing (D9)"
+    },
+    {
+      "id": "E1at",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Conformance claims are not required",
+      "supports": "A11Y-50, F1 || conformance claims optional (D2)"
+    },
+    {
+      "id": "E1au",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The default human language of each web page can be programmatically determined.",
+      "supports": "A11Y-46, F2 || SC 3.1.1 Language of Page"
+    },
+    {
+      "id": "E1av",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-guidelines-22.md",
+      "source_url": "https://w3c.github.io/wcag/guidelines/22/",
+      "fetched_at": "2026-12-01T15:47:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "addition of steps between conditions to create the illusion of movement or to give a sense of a smooth transition",
+      "supports": "F25 || definition of motion animation (D7)"
+    },
+    {
+      "id": "E2o",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "it will still need to have a sufficiently contrasting focus indication",
+      "supports": "F29 || focus indication contrast required even without a boundary"
+    },
+    {
+      "id": "E2p",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the unfocused default version must already have sufficiently contrasting colors or text",
+      "supports": "F14 || interactive charts: default state must already contrast (D4)"
+    },
+    {
+      "id": "E2q",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-non-text-contrast.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/non-text-contrast.html",
+      "fetched_at": "2026-12-01T15:50:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "refer to the colors obtained from the user agent, or the underlying markup and stylesheets",
+      "supports": "F27 || non-text contrast is tested on computed colors (D8)"
+    },
+    {
+      "id": "E3i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "aria-live=\"assertive\" on content which is not important and time-sensitive",
+      "supports": "A11Y-31, F11 || assertive/alert reserved for important, time-sensitive messages (D3)"
+    },
+    {
+      "id": "E3j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "selecting a different tab item in a tablist. None of the resulting changes to content meet the definition of status messages.",
+      "supports": "F4 || tab switches are not status messages (covered by 4.1.2)"
+    },
+    {
+      "id": "E3k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-status-messages.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/status-messages.html",
+      "fetched_at": "2026-12-01T15:50:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "User testing should be carried out to ensure the appropriate level of feedback is achieved.",
+      "supports": "A11Y-51, F4, F33 || live-region verbosity needs user testing (D9)"
+    },
+    {
+      "id": "E13h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "refer to the foreground and background colors obtained from the user agent, or the underlying markup and stylesheets",
+      "supports": "A11Y-08, F27 || text contrast is tested on computed colors (D8)"
+    },
+    {
+      "id": "E13i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "except for the use of predominantly long wavelength colors against darker colors (generally appearing black) for those who have protanopia",
+      "supports": "F30 || red on dark backgrounds is the stated weak spot of the luminance formula (D8)"
+    },
+    {
+      "id": "E13j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-contrast-minimum.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/contrast-minimum.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the loss of contrast sensitivity that typically accompanies aging",
+      "supports": "F30 || 4.5:1 rationale includes aging (retirement-age users)"
+    },
+    {
+      "id": "E9f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-pause-stop-hide.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/pause-stop-hide.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "starts automatically from an indirect interaction also potentially fails",
+      "supports": "F25 || scroll- or focus-triggered animation also potentially fails 2.3.3 (D7)"
+    },
+    {
+      "id": "E19e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-labels-or-instructions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/labels-or-instructions.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "fail Success Criterion 2.5.3 Label in Name, if the visible text label is not included in the accessible name of the control",
+      "supports": "A11Y-03, F2 || aria-label must contain the visible label text (SC 2.5.3)"
+    },
+    {
+      "id": "E12f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-use-of-color.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/use-of-color.html",
+      "fetched_at": "2026-12-01T15:50:35+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "many older users do not see color well",
+      "supports": "F30 || use of color: older users"
+    },
+    {
+      "id": "E8g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-focus-appearance.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/focus-appearance.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "People with attention limitations, short term memory limitations, or limitations in executive processes benefit by being able to discover where the focus is located.",
+      "supports": "F19 || visible focus also serves cognitive access (D5)"
+    },
+    {
+      "id": "E11g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-reflow.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/reflow.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "It should be noted that 400% applies to the dimension, not the area.",
+      "supports": "F2, F23 || reflow test definition (D6)"
+    },
+    {
+      "id": "E10e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-animation-from-interactions.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/animation-from-interactions.html",
+      "fetched_at": "2026-12-01T15:50:34+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Avoid using unnecessary animation.",
+      "supports": "F26 || motion restraint (D7)"
+    },
+    {
+      "id": "E15e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wcag-understanding-redundant-entry.html.md",
+      "source_url": "https://w3c.github.io/wcag/understanding/redundant-entry.html",
+      "fetched_at": "2026-12-01T15:50:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "All users experience a natural gradual mental fatigue as they proceed through steps in a process.",
+      "supports": "F19 || memory load across steps (D5)"
+    },
+    {
+      "id": "E22a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WCAG 2.2 was published on 5 October 2023, and an update was published on 12 December 2024.",
+      "supports": "F5 || WCAG 2.2 status (D2)"
+    },
+    {
+      "id": "E22b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WCAG 2.2 is an approved International Organization for Standardization (ISO) standard: ISO/IEC 40500:2025",
+      "supports": "F5 || ISO adoption of WCAG 2.2 (D2)"
+    },
+    {
+      "id": "E22c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "We expect the December 2024 version of WCAG 2.2 to be available as ISO/IEC 40500:2026 by late 2026.",
+      "supports": "F5 || ISO/IEC 40500:2026 expected (D2)"
+    },
+    {
+      "id": "E22d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The 2026 version of EN 301 549 uses WCAG 2.2.",
+      "supports": "F5 || EN 301 549 (EAA harmonised standard) uses WCAG 2.2 (D2)"
+    },
+    {
+      "id": "E22e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WCAG 2.2 adds 9 success criteria.",
+      "supports": "F3 || WCAG 2.2 delta over 2.1 (D2)"
+    },
+    {
+      "id": "E22f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "W3C encourages you to use the latest version of WCAG.",
+      "supports": "A11Y-01, F1 || target the latest WCAG version (D2)"
+    },
+    {
+      "id": "E23a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag-wcag3-intro.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/wcag3-intro/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "W3C Accessibility Guidelines (WCAG) 3 is currently an incomplete draft that will change",
+      "supports": "F6, F31 || WCAG 3 status (D2)"
+    },
+    {
+      "id": "E23b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag-wcag3-intro.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/wcag3-intro/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The best way to prepare for WCAG 3 in the future, is to meet WCAG 2.2 success criteria now.",
+      "supports": "F6 || WCAG 2.2 is the working target while WCAG 3 is drafted (D2)"
+    },
+    {
+      "id": "E23c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag-wcag3-intro.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/wcag3-intro/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WCAG 3 is not expected to be a completed W3C standard for a few more years.",
+      "supports": "F6 || WCAG 3 timeline (D2)"
+    },
+    {
+      "id": "E23d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag-wcag3-intro.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/wcag3-intro/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WCAG 3 will not supersede WCAG 2 and WCAG 2 will not be deprecated for several years after WCAG 3 is finalized.",
+      "supports": "F6 || WCAG 2 longevity (D2)"
+    },
+    {
+      "id": "E23e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag-wcag3-intro.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/wcag3-intro/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "In September 2026, we published updated drafts",
+      "supports": "F6 || WCAG 3 latest draft vintage (D2)"
+    },
+    {
+      "id": "E23f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-wcag-wcag3-intro.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/wcag/wcag3-intro/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "cover more user needs, including more needs of people with cognitive disabilities",
+      "supports": "F6 || WCAG 3 goal: cognitive coverage (D2, D5)"
+    },
+    {
+      "id": "E24a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-aria.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/aria/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WAI-ARIA 1.2 was published as a completed W3C Recommendation on 6 June 2023.",
+      "supports": "F7 || ARIA 1.2 status (D2)"
+    },
+    {
+      "id": "E24b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-aria.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/aria/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WAI-ARIA 1.3 Draft is under development.",
+      "supports": "F7 || ARIA 1.3 status (D2)"
+    },
+    {
+      "id": "E24c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-standards-guidelines-aria.md",
+      "source_url": "https://w3c.github.io/wai-website/standards-guidelines/aria/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "recommends approaches to help web application developers make widgets, navigation, and behaviors accessible using WAI-ARIA roles, states, and properties",
+      "supports": "role of the APG (D3)"
+    },
+    {
+      "id": "E25a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-2024-03-08-web-rule.md",
+      "source_url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments’ web content and mobile apps.",
+      "supports": "F8 || ADA Title II technical standard (D2)"
+    },
+    {
+      "id": "E25b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-2024-03-08-web-rule.md",
+      "source_url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "extending the compliance date for State and local government entities with a total population of 50,000 or more to April 26, 2027",
+      "supports": "F8 || ADA Title II compliance date, large entities, per April 2026 IFR (D2)"
+    },
+    {
+      "id": "E25c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-2024-03-08-web-rule.md",
+      "source_url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The compliance date for public entities with a total population of less than 50,000, or any special district government, is extended to April 26, 2028.",
+      "supports": "F8 || ADA Title II compliance date, small entities (D2)"
+    },
+    {
+      "id": "E25d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-2024-03-08-web-rule.md",
+      "source_url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+      "fetched_at": "2026-12-01T15:56:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This includes when a state or local government has an arrangement with someone else who provides or makes available web content for them.",
+      "supports": "F8 || Title II reaches third-party content a public entity adopts by arrangement (D2)"
+    },
+    {
+      "id": "E26a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-web-guidance.md",
+      "source_url": "https://www.ada.gov/resources/web-guidance/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The Americans with Disabilities Act applies to state and local governments (Title II) and businesses that are open to the public (Title III).",
+      "supports": "F9 || ADA coverage (D2)"
+    },
+    {
+      "id": "E26b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-web-guidance.md",
+      "source_url": "https://www.ada.gov/resources/web-guidance/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The Department of Justice does not have a regulation setting out detailed standards",
+      "supports": "F9 || no detailed DOJ web standard for Title III businesses (2022 guidance; D2)"
+    },
+    {
+      "id": "E26c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-web-guidance.md",
+      "source_url": "https://www.ada.gov/resources/web-guidance/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "A “clean” report does not necessarily mean everything is accessible.",
+      "supports": "F33 || limits of automated checkers (D9)"
+    },
+    {
+      "id": "E26d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-web-guidance.md",
+      "source_url": "https://www.ada.gov/resources/web-guidance/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Pairing a manual check of a website with the use of automated checkers can give you a better sense of the accessibility of your website.",
+      "supports": "A11Y-48, F33 || manual plus automated testing (D9)"
+    },
+    {
+      "id": "E26e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-web-guidance.md",
+      "source_url": "https://www.ada.gov/resources/web-guidance/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Websites that provide a way for the public to report accessibility problems allow website owners to fix accessibility issues.",
+      "supports": "A11Y-50, F36 || accessibility feedback route (D2, D9)"
+    },
+    {
+      "id": "E26f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ada.gov/resources-web-guidance.md",
+      "source_url": "https://www.ada.gov/resources/web-guidance/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Text alternatives convey the purpose of an image, including pictures, illustrations, charts, etc.",
+      "supports": "F13 || charts need text alternatives (D4)"
+    },
+    {
+      "id": "E27a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.section508.gov/manage-laws-and-policies.md",
+      "source_url": "https://www.section508.gov/manage/laws-and-policies/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "applies to all federal agencies when they develop, procure, maintain, or use electronic and information technology",
+      "supports": "F9 || Section 508 scope (D2)"
+    },
+    {
+      "id": "E27b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.section508.gov/manage-laws-and-policies.md",
+      "source_url": "https://www.section508.gov/manage/laws-and-policies/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The final rule went into effect on January 18, 2018.",
+      "supports": "F9 || Revised 508 Standards effective date (D2)"
+    },
+    {
+      "id": "E27c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.section508.gov/manage-laws-and-policies.md",
+      "source_url": "https://www.section508.gov/manage/laws-and-policies/",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Web Content Accessibility Guidelines (WCAG 2.0), a globally recognized voluntary consensus standard for web content and ICT",
+      "supports": "F9 || Revised 508 Standards harmonised with WCAG 2.0 (D2)"
+    },
+    {
+      "id": "E28a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/commission.europa.eu/strategy-and-policy-policies-justice-and-fundamental-rights-disability-european--7aa6dadf.md",
+      "source_url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Member States had to incorporate the European Accessibility Act into their national law by June 2022.",
+      "supports": "F9 || EAA transposition (D2)"
+    },
+    {
+      "id": "E28b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/commission.europa.eu/strategy-and-policy-policies-justice-and-fundamental-rights-disability-european--7aa6dadf.md",
+      "source_url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en",
+      "fetched_at": "2026-12-01T15:56:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "products and services that have been identified as being most important for persons with disabilities",
+      "supports": "F9 || EAA covers a listed set of products and services (D2)"
+    },
+    {
+      "id": "E29a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/accessible-eu-centre.ec.europa.eu/content-corner-news-eaa-comes-effect-june-2025-are-you-ready-2025-01-31_en.md",
+      "source_url": "https://accessible-eu-centre.ec.europa.eu/content-corner/news/eaa-comes-effect-june-2025-are-you-ready-2025-01-31_en",
+      "fetched_at": "2026-12-01T15:57:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The European Accessibility Act, approved in 2019, will come into effect on 28 June 2025",
+      "supports": "F9 || EAA application date (D2)"
+    },
+    {
+      "id": "E30a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tabs.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tabs/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It is recommended that tabs activate automatically when they receive focus as long as their associated tab panels are displayed without noticeable latency.",
+      "supports": "A11Y-28, F11 || APG tabs: automatic activation when panels are instant (D3)"
+    },
+    {
+      "id": "E30b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tabs.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tabs/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Otherwise, automatic activation slows focus movement, which significantly hampers users' ability to navigate efficiently across the tab list.",
+      "supports": "A11Y-28, F11 || APG tabs: manual activation when panels are slow (lazy-loaded) (D3)"
+    },
+    {
+      "id": "E30c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tabs.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tabs/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The element that serves as the container for the set of tabs has role tablist",
+      "supports": "A11Y-27, F11 || APG tabs roles (D3)"
+    },
+    {
+      "id": "E30d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tabs.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tabs/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Each element that serves as a tab has role tab and is contained within the element with",
+      "supports": "A11Y-27, F11 || APG tabs roles (D3)"
+    },
+    {
+      "id": "E30e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tabs.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tabs/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When focus moves into the tab list, places focus on the active tab element.",
+      "supports": "A11Y-27, F11 || APG tabs: one Tab stop, focus lands on the active tab (D3)"
+    },
+    {
+      "id": "E30f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tabs.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tabs/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the tabpanel should set tabindex=\"0\" to include it in the tab sequence of the page",
+      "supports": "F11 || APG tabs: focusable tabpanel when it has no focusable first element (D3)"
+    },
+    {
+      "id": "E30g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tabs.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tabs/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Activates the tab if it was not activated automatically on focus.",
+      "supports": "F11 || APG tabs: Space/Enter activation (D3)"
+    },
+    {
+      "id": "E31a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-slider.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/slider/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Authors should fully test slider widgets using assistive technologies on devices where touch is a primary input mechanism before considering incorporation into production systems.",
+      "supports": "A11Y-26, F11, F12 || APG slider warning: touch AT support (D3, D6)"
+    },
+    {
+      "id": "E31b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-slider.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/slider/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Some users of touch-based assistive technologies may experience difficulty utilizing widgets that implement this slider pattern",
+      "supports": "F11, F12 || APG slider warning (D3)"
+    },
+    {
+      "id": "E31c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-slider.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/slider/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "property is set to a string that makes the slider value understandable",
+      "supports": "A11Y-25, F11 || APG slider: aria-valuetext for human-readable values (D3)"
+    },
+    {
+      "id": "E31d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-slider.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/slider/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Set the slider to the first allowed value in its range.",
+      "supports": "F11 || APG slider keyboard: Home/End (D3)"
+    },
+    {
+      "id": "E31e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-slider.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/slider/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Increase the value of the slider by one step.",
+      "supports": "F11 || APG slider keyboard: arrows (D3)"
+    },
+    {
+      "id": "E31f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-slider.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/slider/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The element serving as the focusable slider control has role slider",
+      "supports": "F11 || APG slider role (D3)"
+    },
+    {
+      "id": "E31g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-slider.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/slider/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "to communicate unit of measure for a temperature input",
+      "supports": "F11 || APG slider example: units belong in aria-valuetext (D3)"
+    },
+    {
+      "id": "E32a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-disclosure.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/disclosure/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The element that shows and hides the content has role button",
+      "supports": "A11Y-33, F11 || APG disclosure role (D3)"
+    },
+    {
+      "id": "E32b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-disclosure.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/disclosure/",
+      "fetched_at": "2026-12-01T16:06:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "activates the disclosure control and toggles the visibility of the disclosure content",
+      "supports": "F11 || APG disclosure keyboard: Enter and Space (D3)"
+    },
+    {
+      "id": "E33a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-menu-button.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/menu-button/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "opens the menu and places focus on the first menu item",
+      "supports": "F11 || APG menu button keyboard (D3)"
+    },
+    {
+      "id": "E33b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-menu-button.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/menu-button/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The element that opens the menu has role button",
+      "supports": "F11 || APG menu button role (D3)"
+    },
+    {
+      "id": "E33c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-menu-button.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/menu-button/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The element that contains the menu items displayed by activating the button has role menu",
+      "supports": "F11 || APG menu role (D3)"
+    },
+    {
+      "id": "E34a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tooltip.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tooltip/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "This design pattern is work in progress; it does not yet have task force consensus.",
+      "supports": "A11Y-33, F11 || APG tooltip pattern is not settled (D3)"
+    },
+    {
+      "id": "E34b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tooltip.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tooltip/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Tooltip widgets do not receive focus.",
+      "supports": "A11Y-33, F11 || APG tooltip (D3)"
+    },
+    {
+      "id": "E34c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tooltip.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tooltip/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Escape: Dismisses the Tooltip.",
+      "supports": "F11 || APG tooltip keyboard (D3)"
+    },
+    {
+      "id": "E34d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tooltip.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tooltip/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it remains open as long as the cursor is over the trigger or the tooltip",
+      "supports": "A11Y-32, F11 || APG tooltip hover persistence (D3)"
+    },
+    {
+      "id": "E34e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-tooltip.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/tooltip/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The element that triggers the tooltip references the tooltip element with aria-describedby",
+      "supports": "F11 || APG tooltip association (D3)"
+    },
+    {
+      "id": "E35a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-dialog-modal.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/dialog-modal/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When a dialog opens, focus moves to an element inside the dialog.",
+      "supports": "F11 || APG modal dialog focus (D3)"
+    },
+    {
+      "id": "E35b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-dialog-modal.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/dialog-modal/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When a dialog closes, focus returns to the element that invoked the dialog unless either",
+      "supports": "A11Y-34, F11 || APG modal dialog focus return (D3)"
+    },
+    {
+      "id": "E35c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-dialog-modal.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/dialog-modal/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it may be advisable to set focus on the least destructive action",
+      "supports": "A11Y-35, F11, F20 || APG dialog: destructive confirmations (reset plan) (D3, D5)"
+    },
+    {
+      "id": "E35d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-dialog-modal.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/dialog-modal/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Windows under a modal dialog are inert.",
+      "supports": "F11 || APG modal dialog (D3)"
+    },
+    {
+      "id": "E35e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-dialog-modal.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/dialog-modal/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It is strongly recommended that the tab sequence of all dialogs include a visible element with role button that closes the dialog",
+      "supports": "F11 || APG dialog close button (D3)"
+    },
+    {
+      "id": "E36a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-alert.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/alert/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "displays a brief, important message in a way that attracts the user's attention without interrupting the user's task",
+      "supports": "A11Y-31, F11 || APG alert definition (D3)"
+    },
+    {
+      "id": "E36b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-alert.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/alert/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it is crucial they do not affect keyboard focus",
+      "supports": "F11 || APG alert: no focus move (D3)"
+    },
+    {
+      "id": "E36c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-alert.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/alert/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It is also important to avoid designing alerts that disappear automatically.",
+      "supports": "F11 || APG alert: no auto-dismiss (D3)"
+    },
+    {
+      "id": "E36d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-alert.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/alert/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Frequent interruptions inhibit usability for people with visual and cognitive disabilities",
+      "supports": "A11Y-31, F11 || APG alert: interruption frequency (D3, D5)"
+    },
+    {
+      "id": "E36e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-alert.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/alert/",
+      "fetched_at": "2026-12-01T16:06:45+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "screen readers do not inform users of alerts that are present on the page before page load completes",
+      "supports": "F11 || APG alert: inject after load (D3)"
+    },
+    {
+      "id": "E37a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-meter.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/meter/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "A meter is a graphical display of a numeric value that varies within a defined range.",
+      "supports": "F11 || APG meter definition (D3)"
+    },
+    {
+      "id": "E37b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-meter.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/meter/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "should not be used to indicate progress, such as loading or percent completion of a task",
+      "supports": "F11 || APG meter vs progressbar (D3)"
+    },
+    {
+      "id": "E37c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-meter.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/meter/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Assistive technologies often present aria-valuenow as a percentage.",
+      "supports": "F11 || APG meter: why aria-valuetext is needed for money values (D3)"
+    },
+    {
+      "id": "E37d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-patterns-meter.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/patterns/meter/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "property is set to a string that makes the meter value understandable",
+      "supports": "F11 || APG meter aria-valuetext (D3)"
+    },
+    {
+      "id": "E38a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-practices-read-me-first.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/practices/read-me-first/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "No ARIA is better than Bad ARIA",
+      "supports": "F10 || APG first principle (D3)"
+    },
+    {
+      "id": "E38b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-practices-read-me-first.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/practices/read-me-first/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Unlike HTML input elements, ARIA roles do not cause browsers to provide keyboard behaviors or styling.",
+      "supports": "F10 || a role is a promise (D3)"
+    },
+    {
+      "id": "E38c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-practices-read-me-first.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/practices/read-me-first/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Testing assistive technology interoperability is essential before using code from this guide in production.",
+      "supports": "F12 || APG patterns need AT testing (D3, D9)"
+    },
+    {
+      "id": "E38d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-practices-read-me-first.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/practices/read-me-first/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "some ARIA features are not supported in any mobile browser",
+      "supports": "A11Y-26, F12 || APG mobile caveat (D3, D6)"
+    },
+    {
+      "id": "E38e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-practices-read-me-first.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/practices/read-me-first/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It is thus advisable to test implementations thoroughly with each browser and assistive technology combination that is relevant within a target audience.",
+      "supports": "A11Y-48, F12 || test matrix: browser x AT combinations (D9)"
+    },
+    {
+      "id": "E39a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-ARIA-apg-practices-range-related-properties.md",
+      "source_url": "https://w3c.github.io/wai-website/ARIA/apg/practices/range-related-properties/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "If a numeric value is not sufficiently descriptive, this property can define a text description of the current value of a range widget.",
+      "supports": "A11Y-25, F11 || aria-valuetext definition for range widgets (D3)"
+    },
+    {
+      "id": "E40a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/using-aria.md",
+      "source_url": "https://w3c.github.io/using-aria/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "If you can use a native HTML element [[HTML]] or attribute with the semantics and behavior you require already built in",
+      "supports": "A11Y-24, F10 || First Rule of ARIA Use: native HTML first (D3)"
+    },
+    {
+      "id": "E40b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/using-aria.md",
+      "source_url": "https://w3c.github.io/using-aria/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "All interactive ARIA controls must be usable with the keyboard.",
+      "supports": "F2 || Third Rule of ARIA Use (D3)"
+    },
+    {
+      "id": "E40c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/using-aria.md",
+      "source_url": "https://w3c.github.io/using-aria/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Do not change native semantics, unless you really have to.",
+      "supports": "F10 || Second Rule of ARIA Use (D3)"
+    },
+    {
+      "id": "E40d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/using-aria.md",
+      "source_url": "https://w3c.github.io/using-aria/",
+      "fetched_at": "2026-12-01T16:06:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Do not use role=\"presentation\" or aria-hidden=\"true\" on a focusable element",
+      "supports": "Fourth Rule of ARIA Use (D3)"
+    },
+    {
+      "id": "E41a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-status_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "providing advisory information that is not important enough to justify an alert",
+      "supports": "F4, F11 || role=status definition (D3)"
+    },
+    {
+      "id": "E41b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-status_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Do not give focus to the status when its content updates.",
+      "supports": "F11 || status regions never take focus (D3)"
+    },
+    {
+      "id": "E41c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-status_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Elements with the role status have an implicit aria-live value of polite and an implicit aria-atomic value of true.",
+      "supports": "A11Y-30, F4, F11 || role=status = polite + atomic (D3)"
+    },
+    {
+      "id": "E41d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-status_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "meaning screen readers will announce changes inside the log when the user is idle",
+      "supports": "F4, F11 || polite announcements wait for idle (D3)"
+    },
+    {
+      "id": "E42a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-slider_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/slider_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It is recommended to use native <input type=\"range\"> elements rather than the slider role.",
+      "supports": "A11Y-24, F11 || native range input preferred over role=slider (D3)"
+    },
+    {
+      "id": "E42b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-slider_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/slider_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "we get an already-styled range-input widget with keyboard focus, focus styling, keyboard interactions, and value updated on user interaction for free",
+      "supports": "F11 || what the native range input provides (D3)"
+    },
+    {
+      "id": "E42c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-slider_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/slider_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "you can include aria-valuetext on any <input> type",
+      "supports": "F11 || aria-valuetext is valid on input type=range (D3)"
+    },
+    {
+      "id": "E42d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-slider_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/slider_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The aria-valuetext value must be updated as the value or aria-valuenow is updated.",
+      "supports": "A11Y-25, F11 || keep aria-valuetext in sync (D3)"
+    },
+    {
+      "id": "E42e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-slider_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/slider_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Do not use aria-valuemax or aria-valuemin attributes on <input type=\"range\"> elements; use min and max instead.",
+      "supports": "F11 || native range: min/max attributes, no aria duplicates (D3)"
+    },
+    {
+      "id": "E42f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Accessibility-ARIA-Reference-Roles-slider_role.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/slider_role",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "An accessible name is required.",
+      "supports": "A11Y-25, F11 || sliders need an accessible name (D3)"
+    },
+    {
+      "id": "E43a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-prefers-reduced-motion.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the user prefers an interface that removes, reduces, or replaces motion-based animations",
+      "supports": "A11Y-42, F26 || prefers-reduced-motion semantics: remove, reduce or replace (D7)"
+    },
+    {
+      "id": "E43b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-prefers-reduced-motion.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Animations such as scaling or panning large objects can be vestibular motion triggers.",
+      "supports": "F26 || which motion is risky (D7)"
+    },
+    {
+      "id": "E43c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-prefers-reduced-motion.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It’s been available across browsers since January 2020.",
+      "supports": "F26 || prefers-reduced-motion support baseline (D7)"
+    },
+    {
+      "id": "E43d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-prefers-reduced-motion.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "which is a more muted animation that is not a vestibular motion trigger",
+      "supports": "F26 || reduced motion may swap movement for a dissolve (D7)"
+    },
+    {
+      "id": "E44a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-forced-colors.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "enforces a user-chosen limited color palette on the page",
+      "supports": "A11Y-40, F17 || forced-colors mode definition (D4, D8)"
+    },
+    {
+      "id": "E44b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-forced-colors.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "box-shadow is forced to 'none'",
+      "supports": "A11Y-14, F17 || forced colors removes box-shadow (focus rings or borders drawn with shadows vanish) (D8)"
+    },
+    {
+      "id": "E44c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-forced-colors.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "background-image is forced to 'none' for values that are not url-based",
+      "supports": "A11Y-40, F17 || forced colors removes CSS gradients (slider track fills drawn with gradients vanish) (D8)"
+    },
+    {
+      "id": "E44d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-forced-colors.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "User agents choose system colors based on native element semantics, not on added ARIA roles.",
+      "supports": "F17 || forced colors rewards native elements (D3, D8)"
+    },
+    {
+      "id": "E44e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Reference-At-rules-media-forced-colors.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+      "fetched_at": "2026-12-01T16:08:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "its intended usage is to make small tweaks to improve usability or legibility when the default application of forced colors does not work well",
+      "supports": "F17 || how to use the forced-colors media query (D8)"
+    },
+    {
+      "id": "E45a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-HTML-Reference-Global_attributes-inputmode.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode",
+      "fetched_at": "2026-12-01T16:08:26+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "This allows a browser to display an appropriate virtual keyboard.",
+      "supports": "F24 || inputmode selects the on-screen keyboard (D6)"
+    },
+    {
+      "id": "E45b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-HTML-Reference-Global_attributes-inputmode.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode",
+      "fetched_at": "2026-12-01T16:08:26+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Fractional numeric input keyboard containing the digits and decimal separator for the user's locale",
+      "supports": "A11Y-05, F24 || inputmode=decimal (D6)"
+    },
+    {
+      "id": "E45c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-HTML-Reference-Global_attributes-inputmode.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode",
+      "fetched_at": "2026-12-01T16:08:26+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Numeric input keyboard, but only requires the digits 0–9.",
+      "supports": "A11Y-05, F24 || inputmode=numeric (D6)"
+    },
+    {
+      "id": "E45d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-HTML-Reference-Global_attributes-inputmode.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode",
+      "fetched_at": "2026-12-01T16:08:26+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the inputmode attribute doesn't cause any validity requirements to be enforced on input",
+      "supports": "F24 || inputmode is a hint, validation still needed (D6)"
+    },
+    {
+      "id": "E46a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-tutorials-images-complex.md",
+      "source_url": "https://w3c.github.io/wai-website/tutorials/images/complex/",
+      "fetched_at": "2026-12-01T16:13:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Make long descriptions available to everyone to reach a wider audience with your content.",
+      "supports": "A11Y-37, F13 || chart descriptions visible to all (D4)"
+    },
+    {
+      "id": "E46b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-tutorials-images-complex.md",
+      "source_url": "https://w3c.github.io/wai-website/tutorials/images/complex/",
+      "fetched_at": "2026-12-01T16:13:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The long description provides detailed information, including scales, values, relationships and trends that are represented visually.",
+      "supports": "A11Y-37, F13 || what a chart long description contains (D4)"
+    },
+    {
+      "id": "E46c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-tutorials-images-complex.md",
+      "source_url": "https://w3c.github.io/wai-website/tutorials/images/complex/",
+      "fetched_at": "2026-12-01T16:13:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It is also good practice to refer to and summarize more complex images from the accompanying text.",
+      "supports": "A11Y-36, F13 || state the chart's takeaway in adjacent text (D4)"
+    },
+    {
+      "id": "E46d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-tutorials-images-complex.md",
+      "source_url": "https://w3c.github.io/wai-website/tutorials/images/complex/",
+      "fetched_at": "2026-12-01T16:13:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "this approach only works for long descriptions that are text-only, without needing structural information",
+      "supports": "A11Y-37, F13 || aria-describedby flattens tables; data tables must be real markup (D4)"
+    },
+    {
+      "id": "E47a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/chartability.fizz.studio/index.md",
+      "source_url": "https://chartability.fizz.studio/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Chartability is a set of heuristics (testable questions) for ensuring that data visualizations, systems, and interfaces are accessible.",
+      "supports": "F16 || Chartability as the chart audit method (D4)"
+    },
+    {
+      "id": "E47b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/chartability.fizz.studio/index.md",
+      "source_url": "https://chartability.fizz.studio/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "a shortlist of 14 tests that can be conducted in 20-40 minutes",
+      "supports": "A11Y-49, F16 || Chartability quick audit (D4, D9)"
+    },
+    {
+      "id": "E47c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/chartability.fizz.studio/index.md",
+      "source_url": "https://chartability.fizz.studio/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Chartability's full test suite is also incredibly robust (50 heuristics total)",
+      "supports": "F16 || Chartability full audit (D4)"
+    },
+    {
+      "id": "E48a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-wiki-Recharts-and-accessibility.md",
+      "source_url": "https://github.com/recharts/recharts/wiki/Recharts-and-accessibility",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "This is false by default in 2.x, and true by default in 3.0 and later.",
+      "supports": "A11Y-39, F15 || Recharts accessibilityLayer default (D4)"
+    },
+    {
+      "id": "E48b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-wiki-Recharts-and-accessibility.md",
+      "source_url": "https://github.com/recharts/recharts/wiki/Recharts-and-accessibility",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "then Recharts adds aria labels, roles, and keyboard controls to charts",
+      "supports": "F15 || what the Recharts accessibility layer provides (D4)"
+    },
+    {
+      "id": "E48c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-wiki-Recharts-and-accessibility.md",
+      "source_url": "https://github.com/recharts/recharts/wiki/Recharts-and-accessibility",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the points become navigable with the arrow keys",
+      "supports": "F15 || Recharts keyboard access to data points (D4)"
+    },
+    {
+      "id": "E48d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-wiki-Recharts-and-accessibility.md",
+      "source_url": "https://github.com/recharts/recharts/wiki/Recharts-and-accessibility",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "By adding the role=\"application\" attribute to the chart container, JAWS and NVDA knows to automatically pop the user into Forms Mode.",
+      "supports": "F15 || Recharts uses role=application (D4)"
+    },
+    {
+      "id": "E48e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-wiki-Recharts-and-accessibility.md",
+      "source_url": "https://github.com/recharts/recharts/wiki/Recharts-and-accessibility",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "If you're using VoiceOver on a Mac, you will need to turn QuickNav off in order to navigate our charts.",
+      "supports": "A11Y-39, F15 || Recharts VoiceOver limitation: document it or do not rely on it (D4)"
+    },
+    {
+      "id": "E49a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-wiki-3.0-migration-guide.md",
+      "source_url": "https://github.com/recharts/recharts/wiki/3.0-migration-guide",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "In 2.x this prop is false by default, in 3.0 it's true by default.",
+      "supports": "F15 || Recharts 3 accessibilityLayer default (D4)"
+    },
+    {
+      "id": "E50a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.deque.com/automated-accessibility-coverage-report.md",
+      "source_url": "https://www.deque.com/automated-accessibility-coverage-report/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "57.38% of issues from first-time audit customers could be found from automated testing",
+      "supports": "F32 || automated coverage by issue volume (D9)"
+    },
+    {
+      "id": "E50b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.deque.com/automated-accessibility-coverage-report.md",
+      "source_url": "https://www.deque.com/automated-accessibility-coverage-report/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "we found automated issues for 16 out of the 50 Success Criteria under WCAG 2.1 Level AA",
+      "supports": "F32 || automated coverage by criteria (D9)"
+    },
+    {
+      "id": "E50c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.deque.com/automated-accessibility-coverage-report.md",
+      "source_url": "https://www.deque.com/automated-accessibility-coverage-report/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "spanning 13,000+ pages/page states, and nearly 300,000 issues",
+      "supports": "F32 || Deque sample size (D9)"
+    },
+    {
+      "id": "E50d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.deque.com/automated-accessibility-coverage-report.md",
+      "source_url": "https://www.deque.com/automated-accessibility-coverage-report/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Focus Visible | 7,312 | 7,312 | 0 | 100.00%",
+      "supports": "A11Y-48, F32 || focus visibility issues were found only manually (D9)"
+    },
+    {
+      "id": "E51a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/alphagov.github.io/accessibility-tool-audit.md",
+      "source_url": "https://alphagov.github.io/accessibility-tool-audit/",
+      "fetched_at": "2026-12-01T16:13:12+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "The best performing tool in this category found 40% of the problems we introduced.",
+      "supports": "F32 || GDS tool audit: best automated tool found 40% (D9)"
+    },
+    {
+      "id": "E51b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/alphagov.github.io/accessibility-tool-audit.md",
+      "source_url": "https://alphagov.github.io/accessibility-tool-audit/",
+      "fetched_at": "2026-12-01T16:13:12+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "We deliberately introduced 142 accessibility barriers to a page of content, and ran them through 13 automated tools.",
+      "supports": "F32 || GDS tool audit method (D9)"
+    },
+    {
+      "id": "E51c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/alphagov.github.io/accessibility-tool-audit.md",
+      "source_url": "https://alphagov.github.io/accessibility-tool-audit/",
+      "fetched_at": "2026-12-01T16:13:12+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Last updated: 13 April 2018",
+      "supports": "F32 || GDS tool audit vintage (D9)"
+    },
+    {
+      "id": "E52a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-test-evaluate-conformance-wcag-em.md",
+      "source_url": "https://w3c.github.io/wai-website/test-evaluate/conformance/wcag-em/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WCAG Evaluation Methodology (WCAG-EM) 2 was published on 23 July 2026.",
+      "supports": "F34 || WCAG-EM 2 status (D9)"
+    },
+    {
+      "id": "E52b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-test-evaluate-conformance-wcag-em.md",
+      "source_url": "https://w3c.github.io/wai-website/test-evaluate/conformance/wcag-em/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "WCAG-EM also recommends involving real users with disabilities during evaluation",
+      "supports": "A11Y-51, F34 || user involvement in evaluation (D9)"
+    },
+    {
+      "id": "E52c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-test-evaluate-conformance-wcag-em.md",
+      "source_url": "https://w3c.github.io/wai-website/test-evaluate/conformance/wcag-em/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Accessibility should be integrated from the beginning and throughout the project lifecycle",
+      "supports": "F34 || evaluation is not the first accessibility step (D9)"
+    },
+    {
+      "id": "E52d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/wai-website-test-evaluate-conformance-wcag-em.md",
+      "source_url": "https://w3c.github.io/wai-website/test-evaluate/conformance/wcag-em/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The conformance evaluation procedure is detailed under 5 main steps",
+      "supports": "A11Y-49, F34 || WCAG-EM five steps (D9)"
+    },
+    {
+      "id": "E53a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webaim.org/projects-million.md",
+      "source_url": "https://webaim.org/projects/million/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "95.9% of home pages had detected WCAG 2 failures.",
+      "supports": "F35 || WebAIM Million 2026 headline (D9)"
+    },
+    {
+      "id": "E53b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webaim.org/projects-million.md",
+      "source_url": "https://webaim.org/projects/million/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "96% of all errors detected fall into these six categories.",
+      "supports": "F35 || six failure types dominate (D9)"
+    },
+    {
+      "id": "E53c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webaim.org/projects-million.md",
+      "source_url": "https://webaim.org/projects/million/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Low contrast text, below the WCAG 2 AA thresholds, was found on 83.9% of home pages",
+      "supports": "F35 || low contrast is the most common failure (D8, D9)"
+    },
+    {
+      "id": "E53d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webaim.org/projects-million.md",
+      "source_url": "https://webaim.org/projects/million/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "One third (33.1%) of those form inputs were not properly labeled",
+      "supports": "F35 || unlabeled inputs (D9)"
+    },
+    {
+      "id": "E53e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webaim.org/projects-million.md",
+      "source_url": "https://webaim.org/projects/million/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Home pages with ARIA present had significantly more errors (59.1 on average) than pages without ARIA (42 on average)",
+      "supports": "F10 || more ARIA correlates with more errors (D3, D9)"
+    },
+    {
+      "id": "E53f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webaim.org/projects-million.md",
+      "source_url": "https://webaim.org/projects/million/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Absence of detected errors does not indicate that a page is accessible or conformant.",
+      "supports": "F33 || limits of automated detection (D9)"
+    },
+    {
+      "id": "E53g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webaim.org/projects-million.md",
+      "source_url": "https://webaim.org/projects/million/",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The 2026 report on the accessibility of the top 1,000,000 home pages",
+      "supports": "F35 || WebAIM Million vintage (D9)"
+    },
+    {
+      "id": "E54a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/Myndex-SAPC-APCA-master-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/Myndex/SAPC-APCA/master/README.md",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "a new way to predict contrast for text and non-text content on self-illuminated displays",
+      "supports": "F31 || what APCA is (D8)"
+    },
+    {
+      "id": "E54b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/Myndex-SAPC-APCA-master-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/Myndex/SAPC-APCA/master/README.md",
+      "fetched_at": "2026-12-01T16:13:11+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The draft independent APCA Readability Criterion is up as a work in progress",
+      "supports": "F31 || APCA criterion is a draft outside WCAG 2 (D8)"
+    },
+    {
+      "id": "E55a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-accessibility-testing.md",
+      "source_url": "https://playwright.dev/docs/accessibility-testing",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "But many accessibility problems can only be discovered through manual testing.",
+      "supports": "F33 || automated tests are partial (D9)"
+    },
+    {
+      "id": "E55b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-accessibility-testing.md",
+      "source_url": "https://playwright.dev/docs/accessibility-testing",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "We recommend using a combination of automated testing, manual accessibility assessments, and inclusive user testing.",
+      "supports": "A11Y-47, F33 || three-part test method (D9)"
+    },
+    {
+      "id": "E55c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-accessibility-testing.md",
+      "source_url": "https://playwright.dev/docs/accessibility-testing",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "will scan the page in its current state when you call it",
+      "supports": "A11Y-47, F33 || axe scans one UI state: scan each step and open state (D9)"
+    },
+    {
+      "id": "E55d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-accessibility-testing.md",
+      "source_url": "https://playwright.dev/docs/accessibility-testing",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Note that automated testing cannot detect all types of WCAG violations.",
+      "supports": "F33 || automated tests are partial (D9)"
+    },
+    {
+      "id": "E56a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "Do not use <input type=\"number\"> unless your user research shows that there’s a need for it.",
+      "supports": "A11Y-05, F24 || avoid type=number for money entry (D6)"
+    },
+    {
+      "id": "E56b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "Do not rely on prefixes or suffixes alone, because screen readers will not read them out.",
+      "supports": "A11Y-04, F24 || currency and per-month units belong in the label (D5, D6)"
+    },
+    {
+      "id": "E56c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "it vanishes when the user starts typing, which can cause problems for users with memory conditions or when reviewing answers",
+      "supports": "A11Y-09, F19 || no placeholder-as-label (D5)"
+    },
+    {
+      "id": "E56d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "Allow for this in your validation and do not show an error.",
+      "supports": "A11Y-06, F20 || accept typed $ and commas in money fields (D5, D6)"
+    },
+    {
+      "id": "E56e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/design-system.service.gov.uk/components-text-input.md",
+      "source_url": "https://design-system.service.gov.uk/components/text-input/",
+      "fetched_at": "2026-12-01T15:49:20+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "this will show a numeric keypad to users on devices with on-screen keyboards, including a decimal separator",
+      "supports": "F24 || inputmode=decimal for money (D6)"
+    },
+    {
+      "id": "E57a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/coga-content-usable.md",
+      "source_url": "https://w3c.github.io/coga/content-usable/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Following this guidance is not required for conformance to WCAG",
+      "supports": "F18 || COGA guidance is supplemental (D5)"
+    },
+    {
+      "id": "E57b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/coga-content-usable.md",
+      "source_url": "https://w3c.github.io/coga/content-usable/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "People with impairments that affect the comprehension of mathematical concepts may not understand or confuse numerical references such as percentages.",
+      "supports": "A11Y-43, F18 || percentages are a barrier for some users (D5)"
+    },
+    {
+      "id": "E57c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/coga-content-usable.md",
+      "source_url": "https://w3c.github.io/coga/content-usable/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "I need content that provides alternatives like a non-math textual explanation.",
+      "supports": "A11Y-43, F18 || plain-words alternative for every key number (D5)"
+    },
+    {
+      "id": "E57d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/coga-content-usable.md",
+      "source_url": "https://w3c.github.io/coga/content-usable/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Is the content usable without understanding math concepts?",
+      "supports": "A11Y-43, F18 || COGA test question for numeracy (D5)"
+    },
+    {
+      "id": "E57e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/coga-content-usable.md",
+      "source_url": "https://w3c.github.io/coga/content-usable/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "A good design makes errors less likely. Ask the user only for what you need!",
+      "supports": "F20 || error prevention and input minimisation (D5)"
+    },
+    {
+      "id": "E57f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/coga-content-usable.md",
+      "source_url": "https://w3c.github.io/coga/content-usable/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Memory barriers stop people with cognitive disabilities from using content.",
+      "supports": "F19 || memory load (D5)"
+    },
+    {
+      "id": "E57g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/w3c.github.io/coga-content-usable.md",
+      "source_url": "https://w3c.github.io/coga/content-usable/",
+      "fetched_at": "2026-12-01T16:13:10+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "alternatives for numbers are all examples of extra help and support",
+      "supports": "F18 || alternatives for numbers (D5)"
+    }
+  ]
+}

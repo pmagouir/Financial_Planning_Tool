@@ -1,0 +1,13 @@
+[
+ {
+  "id": "s1",
+  "lite": true,
+  "inputs": {
+   "takeHomePay": 5000,
+   "rent": 2500,
+   "k401": 500,
+   "employerMatch": 250,
+   "dining": 1750
+  }
+ }
+]

@@ -1,0 +1,4005 @@
+{
+ "domain": "competitive-landscape",
+ "anchors": [
+  {
+   "id": "E1a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "We examine twelve non-randomly selected retirement planning software programs.",
+   "supports": "F1"
+  },
+  {
+   "id": "E1b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "programs use rates of return that are too high, either due to program defaults or likely user error by unsophisticated users",
+   "supports": "F1, F2, CMP-05"
+  },
+  {
+   "id": "E1c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The failure of programs to take into account fees on investments overstates net returns",
+   "supports": "F2, CMP-06"
+  },
+  {
+   "id": "E1d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Most software programs inadequately estimate the level of Social Security benefits users are entitled to",
+   "supports": "F3, CMP-07"
+  },
+  {
+   "id": "E1e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The programs usually do not include a statement of suitability helping users understand what questions they will answer well.",
+   "supports": "F4, CMP-11"
+  },
+  {
+   "id": "E1f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Programs generally need to better address the income needs of survivors and issues for couples.",
+   "supports": "F5, CMP-09"
+  },
+  {
+   "id": "E1g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Programs, particularly consumer programs, should improve their checking for input errors.",
+   "supports": "F4, CMP-12"
+  },
+  {
+   "id": "E1h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "programs focus on better treatment of key inputs: longevity, rates of return, Social Security benefits, housing, and target consumption",
+   "supports": "F1, CMP-01"
+  },
+  {
+   "id": "E1i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "In a deterministic setting, an expected rate of return of 10 percent is easily perceived as a risk free rate of return of 10 percent.",
+   "supports": "F2, CMP-04"
+  },
+  {
+   "id": "E1j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "all programs as outputs could provide results for three ages of death so that users could evaluate the range of possible outcomes",
+   "supports": "F6, CMP-08"
+  },
+  {
+   "id": "E1k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The tools, however, should help users identify risks, rather than relying on the sophistication of the user.",
+   "supports": "F4, CMP-13"
+  },
+  {
+   "id": "E1l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The default inflation rate varies across programs we examined from 2.3 percent to 4.6 percent.",
+   "supports": "F2"
+  },
+  {
+   "id": "E1m",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "providing a longevity calculator based on age, gender, and health risks, may be the best approach",
+   "supports": "F6, CMP-08"
+  },
+  {
+   "id": "E1n",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The use of consumer software should be an educational experience.",
+   "supports": "F4, CMP-14"
+  },
+  {
+   "id": "E1o",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The programs commonly advise users to consider increasing the risk in their portfolios if they face a financial shortfall",
+   "supports": "F2, anti-features"
+  },
+  {
+   "id": "E1p",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "one program requires that the user be successful in 90 percent of the scenarios, while other programs use lower standards",
+   "supports": "F2"
+  },
+  {
+   "id": "E1q",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "it also raises questions of the security of the financial information that users are transmitting over the internet",
+   "supports": "F20, white space"
+  },
+  {
+   "id": "E1r",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Fourth, the rates of return used often do not take into account taxes.",
+   "supports": "F2, CMP-10"
+  },
+  {
+   "id": "E1s",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Several programs set the cost-of-living increase for Social Security benefits in payment at less than the inflation rate.",
+   "supports": "F3"
+  },
+  {
+   "id": "E1t",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Extreme stock market declines seen recently are underrepresented in the Monte Carlo models.",
+   "supports": "F2"
+  },
+  {
+   "id": "E2a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-exec.pdf.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-exec.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The programs generally do not take into account the risk of retiring earlier than expected",
+   "supports": "F6"
+  },
+  {
+   "id": "E2b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-exec.pdf.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-exec.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Consumer software should take into account the results of behavioral finance studies indicating that many users have a low level of knowledge about financial issues.",
+   "supports": "F4, CMP-13"
+  },
+  {
+   "id": "E3a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261030233554-https-papers.ssrn.com-sol3-papers.cfm__abstract_id-2732927.md",
+   "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2732927",
+   "fetched_at": "2026-12-01T15:49:46+00:00",
+   "tier": 2,
+   "level": "abstract-only",
+   "quote": "The authors conclude that the advice provided from a majority of these tools is extremely misleading to households",
+   "supports": "F7"
+  },
+  {
+   "id": "E3b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261030233554-https-papers.ssrn.com-sol3-papers.cfm__abstract_id-2732927.md",
+   "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2732927",
+   "fetched_at": "2026-12-01T15:49:46+00:00",
+   "tier": 2,
+   "level": "abstract-only",
+   "quote": "used to test the efficacy of 41 publicly available retirement planning tools",
+   "supports": "F7, contradictions"
+  },
+  {
+   "id": "E4a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cnbc.com/2016-05-08-using-a-free-online-retirement-calculator-be-cautious.html.md",
+   "source_url": "https://www.cnbc.com/2016/05/08/using-a-free-online-retirement-calculator-be-cautious.html",
+   "fetched_at": "2026-12-01T15:49:45+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Only 30 percent of the online tools suggested the clients needed to save more",
+   "supports": "F7"
+  },
+  {
+   "id": "E4b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cnbc.com/2016-05-08-using-a-free-online-retirement-calculator-be-cautious.html.md",
+   "source_url": "https://www.cnbc.com/2016/05/08/using-a-free-online-retirement-calculator-be-cautious.html",
+   "fetched_at": "2026-12-01T15:49:45+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "But even the 30 percent of tools that suggested more savings gave wildly different answers",
+   "supports": "F7"
+  },
+  {
+   "id": "E4c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cnbc.com/2016-05-08-using-a-free-online-retirement-calculator-be-cautious.html.md",
+   "source_url": "https://www.cnbc.com/2016/05/08/using-a-free-online-retirement-calculator-be-cautious.html",
+   "fetched_at": "2026-12-01T15:49:45+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "only when you agree with the assumptions being made will you be able to trust the advice the tool provides",
+   "supports": "F7, CMP-03"
+  },
+  {
+   "id": "E5a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.planadviser.com/how-reliable-are-common-retirement-planning-tools.md",
+   "source_url": "https://www.planadviser.com/how-reliable-are-common-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:44+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Tool inputs and default settings are sometimes established, in some tools, to guide households into purchasing financial products",
+   "supports": "F8, anti-features"
+  },
+  {
+   "id": "E5b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.planadviser.com/how-reliable-are-common-retirement-planning-tools.md",
+   "source_url": "https://www.planadviser.com/how-reliable-are-common-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:44+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Future return assumptions (stocks, bonds); inflation assumptions; tax assumptions.",
+   "supports": "F7, CMP-01"
+  },
+  {
+   "id": "E5c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.planadviser.com/how-reliable-are-common-retirement-planning-tools.md",
+   "source_url": "https://www.planadviser.com/how-reliable-are-common-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:44+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Personal health; smoker vs non-smoker; family mortality history.",
+   "supports": "F7, CMP-08"
+  },
+  {
+   "id": "E5d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.planadviser.com/how-reliable-are-common-retirement-planning-tools.md",
+   "source_url": "https://www.planadviser.com/how-reliable-are-common-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:44+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "taxable (e.g. cash, brokerage accounts); tax-deferred (e.g. 401k, traditional IRA); Tax-free (e.g. Roth 401k, Roth IRA, 529)",
+   "supports": "F7, CMP-10"
+  },
+  {
+   "id": "E5e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.planadviser.com/how-reliable-are-common-retirement-planning-tools.md",
+   "source_url": "https://www.planadviser.com/how-reliable-are-common-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:44+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Most of the tools also do not recognize that some households prefer to retire gradually",
+   "supports": "F7"
+  },
+  {
+   "id": "E6a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cxoadvisory.com/strategic-allocation-adequacy-of-publicly-available-retirement-planning-tools.md",
+   "source_url": "https://www.cxoadvisory.com/strategic-allocation/adequacy-of-publicly-available-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:47+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "25 of 36 tools fail to warn the couple that their retirement plan is too risky.",
+   "supports": "F7"
+  },
+  {
+   "id": "E6b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cxoadvisory.com/strategic-allocation-adequacy-of-publicly-available-retirement-planning-tools.md",
+   "source_url": "https://www.cxoadvisory.com/strategic-allocation/adequacy-of-publicly-available-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:47+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "the 36 tools tested use only 57% of the 10 inputs from theory and 36% of the 24 inputs",
+   "supports": "F7"
+  },
+  {
+   "id": "E6c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cxoadvisory.com/strategic-allocation-adequacy-of-publicly-available-retirement-planning-tools.md",
+   "source_url": "https://www.cxoadvisory.com/strategic-allocation/adequacy-of-publicly-available-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:47+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "generating an unacceptably low 53% probability of successful retirement",
+   "supports": "F7"
+  },
+  {
+   "id": "E6d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cxoadvisory.com/strategic-allocation-adequacy-of-publicly-available-retirement-planning-tools.md",
+   "source_url": "https://www.cxoadvisory.com/strategic-allocation/adequacy-of-publicly-available-retirement-planning-tools/",
+   "fetched_at": "2026-12-01T15:49:47+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Among the 11 tools that pass, there is a large variation in estimated probability of successful retirement.",
+   "supports": "F7"
+  },
+  {
+   "id": "E7a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "A good retirement planning tool must find the right balance between ease of use and the computational rigor needed to provide useful estimates.",
+   "supports": "F9, CMP-02"
+  },
+  {
+   "id": "E7b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The authors conclude that only 30 percent of the online tools succeeded in providing adequate advice",
+   "supports": "F7"
+  },
+  {
+   "id": "E7c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "In general, the tools that require more user inputs provide more comprehensive retirement information",
+   "supports": "F9"
+  },
+  {
+   "id": "E7d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Some users might not understand the distinction between current and constant dollars and therefore misinterpret the estimates.",
+   "supports": "F9, CMP-15"
+  },
+  {
+   "id": "E7e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Some users may not be familiar with the expected inflation rate and expected salary increase inputs, and may not enter realistic or useful values.",
+   "supports": "F9, CMP-05"
+  },
+  {
+   "id": "E7f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The website clearly explains its key assumptions and estimates.",
+   "supports": "F9, CMP-03"
+  },
+  {
+   "id": "E7g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Tools provided by for-profit companies also educate their users, but they may also have an interest in selling financial advice or more individualized retirement-planning products.",
+   "supports": "F8, anti-features"
+  },
+  {
+   "id": "E7h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "the default claiming age is 70. That age produces the highest monthly benefit, which might be unrealistically optimistic for some users",
+   "supports": "F9, CMP-05"
+  },
+  {
+   "id": "E7i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The input definitions are located relatively far from the input query fields.",
+   "supports": "F9, CMP-16"
+  },
+  {
+   "id": "E7j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "They are available to the public, do not require the user to create an account with the organization, and are free to use.",
+   "supports": "F9, F20"
+  },
+  {
+   "id": "E7k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "provides default entries in the query fields so that a user can view a sample result without having to enter inputs",
+   "supports": "F9, CMP-17"
+  },
+  {
+   "id": "E7l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "the tools that account for additional sources of retirement income allow users to enter the benefit estimates provided by SSA",
+   "supports": "F3, CMP-07"
+  },
+  {
+   "id": "E7m",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "the user must understand the purpose and limitations of each tool before following any advice it provides",
+   "supports": "F4, CMP-11"
+  },
+  {
+   "id": "E7n",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "identifies more than 20 factors that provide consumers with credible recommendations",
+   "supports": "F7"
+  },
+  {
+   "id": "E7o",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Users of online calculators should understand why they may receive different benefit estimates from different tools",
+   "supports": "F9, CMP-03"
+  },
+  {
+   "id": "E8a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/people.bu.edu/kotlikof-New-20Kotlikoff-20Web-20Page-Economics-20Approach-20to-20Fin-20Planning-d22c52a0.md",
+   "source_url": "https://people.bu.edu/kotlikof/New%20Kotlikoff%20Web%20Page/Economics%20Approach%20to%20Fin%20Planning,%20JFP11-08-07%20posted%20Jan%203,%202008.pdf",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "conventional planning either a) asks households to set their own targets, b) uses households’ current spending to establish targets",
+   "supports": "F10"
+  },
+  {
+   "id": "E8b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/people.bu.edu/kotlikof-New-20Kotlikoff-20Web-20Page-Economics-20Approach-20to-20Fin-20Planning-d22c52a0.md",
+   "source_url": "https://people.bu.edu/kotlikof/New%20Kotlikoff%20Web%20Page/Economics%20Approach%20to%20Fin%20Planning,%20JFP11-08-07%20posted%20Jan%203,%202008.pdf",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "focusing on the probability of meeting the target as opposed to the level to which one’s living standard will fall if one’s assets perform poorly",
+   "supports": "F10, CMP-18"
+  },
+  {
+   "id": "E8c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/people.bu.edu/kotlikof-New-20Kotlikoff-20Web-20Page-Economics-20Approach-20to-20Fin-20Planning-d22c52a0.md",
+   "source_url": "https://people.bu.edu/kotlikof/New%20Kotlikoff%20Web%20Page/Economics%20Approach%20to%20Fin%20Planning,%20JFP11-08-07%20posted%20Jan%203,%202008.pdf",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "household should adjust its spending each year in light of the current market value of its remaining economic resources",
+   "supports": "F10, CMP-19"
+  },
+  {
+   "id": "E8d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/people.bu.edu/kotlikof-New-20Kotlikoff-20Web-20Page-Economics-20Approach-20to-20Fin-20Planning-d22c52a0.md",
+   "source_url": "https://people.bu.edu/kotlikof/New%20Kotlikoff%20Web%20Page/Economics%20Approach%20to%20Fin%20Planning,%20JFP11-08-07%20posted%20Jan%203,%202008.pdf",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Carolyn would be told by conventional planning to spend $40,000 a year regardless of whether her assets fall in value from $1 million to $100,000",
+   "supports": "F10"
+  },
+  {
+   "id": "E8e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/people.bu.edu/kotlikof-New-20Kotlikoff-20Web-20Page-Economics-20Approach-20to-20Fin-20Planning-d22c52a0.md",
+   "source_url": "https://people.bu.edu/kotlikof/New%20Kotlikoff%20Web%20Page/Economics%20Approach%20to%20Fin%20Planning,%20JFP11-08-07%20posted%20Jan%203,%202008.pdf",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "my company markets ESPlanner, the first commercially available software program to implement consumption smoothing",
+   "supports": "F10"
+  },
+  {
+   "id": "E8f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/people.bu.edu/kotlikof-New-20Kotlikoff-20Web-20Page-Economics-20Approach-20to-20Fin-20Planning-d22c52a0.md",
+   "source_url": "https://people.bu.edu/kotlikof/New%20Kotlikoff%20Web%20Page/Economics%20Approach%20to%20Fin%20Planning,%20JFP11-08-07%20posted%20Jan%203,%202008.pdf",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Clearly, no single replacement rate fits all.",
+   "supports": "F10"
+  },
+  {
+   "id": "E8g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/people.bu.edu/kotlikof-New-20Kotlikoff-20Web-20Page-Economics-20Approach-20to-20Fin-20Planning-d22c52a0.md",
+   "source_url": "https://people.bu.edu/kotlikof/New%20Kotlikoff%20Web%20Page/Economics%20Approach%20to%20Fin%20Planning,%20JFP11-08-07%20posted%20Jan%203,%202008.pdf",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Third, the replacement rate presumes that the household’s demographic composition will remain constant throughout retirement.",
+   "supports": "F10, F5"
+  },
+  {
+   "id": "E9a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.financialplanningassociation.org/article-journal-AUG11-how-improve-retirement-income-planning-software-mid-market.md",
+   "source_url": "https://www.financialplanningassociation.org/article/journal/AUG11-how-improve-retirement-income-planning-software-mid-market",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "The study applied the data of 6 hypothetical case studies to all 19 programs",
+   "supports": "F1"
+  },
+  {
+   "id": "E9b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.financialplanningassociation.org/article-journal-AUG11-how-improve-retirement-income-planning-software-mid-market.md",
+   "source_url": "https://www.financialplanningassociation.org/article/journal/AUG11-how-improve-retirement-income-planning-software-mid-market",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "The study demonstrated that most programs treat post-retirement planning as an extension of accumulation planning.",
+   "supports": "F1"
+  },
+  {
+   "id": "E9c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.financialplanningassociation.org/article-journal-AUG11-how-improve-retirement-income-planning-software-mid-market.md",
+   "source_url": "https://www.financialplanningassociation.org/article/journal/AUG11-how-improve-retirement-income-planning-software-mid-market",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "What default rates should programs provide for inflation, investment returns, life expectancy, and income replacement?",
+   "supports": "F2, open questions"
+  },
+  {
+   "id": "E9d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.financialplanningassociation.org/article-journal-AUG11-how-improve-retirement-income-planning-software-mid-market.md",
+   "source_url": "https://www.financialplanningassociation.org/article/journal/AUG11-how-improve-retirement-income-planning-software-mid-market",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "should not be used as the sole input for decision-making for retirees",
+   "supports": "F1, CMP-11"
+  },
+  {
+   "id": "E9e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.financialplanningassociation.org/article-journal-AUG11-how-improve-retirement-income-planning-software-mid-market.md",
+   "source_url": "https://www.financialplanningassociation.org/article/journal/AUG11-how-improve-retirement-income-planning-software-mid-market",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "What probability of success is desired when using stochastic modeling?",
+   "supports": "F2, open questions"
+  },
+  {
+   "id": "E9f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.financialplanningassociation.org/article-journal-AUG11-how-improve-retirement-income-planning-software-mid-market.md",
+   "source_url": "https://www.financialplanningassociation.org/article/journal/AUG11-how-improve-retirement-income-planning-software-mid-market",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "How well the program provided opportunities to educate the user",
+   "supports": "F4, CMP-14"
+  },
+  {
+   "id": "E10a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/crr.bc.edu/retirement-calculators-3-good-options.md",
+   "source_url": "https://crr.bc.edu/retirement-calculators-3-good-options/",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "They met our criteria of being reliable, free, and easy to use.",
+   "supports": "F11"
+  },
+  {
+   "id": "E10b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/crr.bc.edu/retirement-calculators-3-good-options.md",
+   "source_url": "https://crr.bc.edu/retirement-calculators-3-good-options/",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "how much an older worker and spouse (or single person) have saved, their portfolio’s returns, and estimates of their Social Security and pension income",
+   "supports": "F11, CMP-01"
+  },
+  {
+   "id": "E10c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/crr.bc.edu/retirement-calculators-3-good-options.md",
+   "source_url": "https://crr.bc.edu/retirement-calculators-3-good-options/",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Many other calculators were quickly eliminated, because they were indecipherable or created issues on the first try.",
+   "supports": "F11, CMP-02"
+  },
+  {
+   "id": "E10d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/crr.bc.edu/retirement-calculators-3-good-options.md",
+   "source_url": "https://crr.bc.edu/retirement-calculators-3-good-options/",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "The NewRetirement calculator is worth the price of using it: providing an email address.",
+   "supports": "F11, F20"
+  },
+  {
+   "id": "E10e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/crr.bc.edu/retirement-calculators-3-good-options.md",
+   "source_url": "https://crr.bc.edu/retirement-calculators-3-good-options/",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Each time, the outcomes were in the same ballpark as the adviser’s.",
+   "supports": "F11"
+  },
+  {
+   "id": "E11a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "We earn a commission from the offers on this page, which influences which offers are displayed and how and where the offers appear.",
+   "supports": "F12"
+  },
+  {
+   "id": "E11b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "have a complete snapshot of their retirement readiness in under five minutes",
+   "supports": "F12, F14, CMP-02"
+  },
+  {
+   "id": "E11c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Empower then runs the data through a Monte Carlo simulation and reports the likelihood of the plan’s success.",
+   "supports": "F12"
+  },
+  {
+   "id": "E11d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "the ability to model different retirement withdrawal strategies, such as the 4% Rule, Guyten-Klinger, and Variable Percentage Withdrawal",
+   "supports": "F12, F13"
+  },
+  {
+   "id": "E11e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "In contrast, a retirement calculator uses just a few inputs to give one a high-level view of their retirement readiness.",
+   "supports": "F12"
+  },
+  {
+   "id": "E12a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "These criteria include having clear and fair assumptions (especially related to investment growth and inflation).",
+   "supports": "F12, CMP-03"
+  },
+  {
+   "id": "E12b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "It also needed to provide details about an investor’s expected net worth at retirement and their portfolio’s expected longevity following retirement.",
+   "supports": "F12, CMP-04"
+  },
+  {
+   "id": "E12c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "the most important criterion for judging these calculators was usability for the average person. This accounted for two-thirds of the overall score.",
+   "supports": "F12, CMP-02"
+  },
+  {
+   "id": "E12d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "We also excluded tools that require you to have a retirement account with the brokerage in order to use the tool.",
+   "supports": "F12, F20"
+  },
+  {
+   "id": "E12e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "high-level enough to get your answer in under five minutes",
+   "supports": "F12, CMP-02"
+  },
+  {
+   "id": "E12f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Any calculator that required users to wade through jargon or text-heavy pages was discounted on the usability front.",
+   "supports": "F12, CMP-16"
+  },
+  {
+   "id": "E13a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.whitecoatinvestor.com/best-retirement-calculators-2025.md",
+   "source_url": "https://www.whitecoatinvestor.com/best-retirement-calculators-2025/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "It must be utilitarian but intuitive, devoid of nudging advertisements, and trustworthy in its methodology and security.",
+   "supports": "F12, F21"
+  },
+  {
+   "id": "E13b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.whitecoatinvestor.com/best-retirement-calculators-2025.md",
+   "source_url": "https://www.whitecoatinvestor.com/best-retirement-calculators-2025/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "I couldn’t proceed without providing banking information (which I was disinclined to do)",
+   "supports": "F12, F21, anti-features"
+  },
+  {
+   "id": "E13c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.whitecoatinvestor.com/best-retirement-calculators-2025.md",
+   "source_url": "https://www.whitecoatinvestor.com/best-retirement-calculators-2025/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Personally, it’s too much nudging toward paid services for my taste",
+   "supports": "F21, anti-features"
+  },
+  {
+   "id": "E13d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.whitecoatinvestor.com/best-retirement-calculators-2025.md",
+   "source_url": "https://www.whitecoatinvestor.com/best-retirement-calculators-2025/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "I’ve been amazed at the variation in predictive values between calculators.",
+   "supports": "F12"
+  },
+  {
+   "id": "E13e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.whitecoatinvestor.com/best-retirement-calculators-2025.md",
+   "source_url": "https://www.whitecoatinvestor.com/best-retirement-calculators-2025/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "The major banks and brokerages all have their own simple calculators that lead to paid financial services.",
+   "supports": "F8, F21"
+  },
+  {
+   "id": "E13f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.whitecoatinvestor.com/best-retirement-calculators-2025.md",
+   "source_url": "https://www.whitecoatinvestor.com/best-retirement-calculators-2025/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "ProjectionLab came in with a nearly perfect score.",
+   "supports": "F12"
+  },
+  {
+   "id": "E14a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "plugging the same information for one test subject into different calculators resulted in monthly income forecasts ranging from $3,470 to $3,880",
+   "supports": "F12, CMP-03"
+  },
+  {
+   "id": "E14b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "once we weeded out those with various problems, such as asking for too much personal data",
+   "supports": "F12, F20, anti-features"
+  },
+  {
+   "id": "E14c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "All of these assumptions could be wrong, and not every calculator makes it easy to tinker with them.",
+   "supports": "F12, CMP-05"
+  },
+  {
+   "id": "E14d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Be Aware: The Retirement Score is just for one person, not a couple.",
+   "supports": "F5, F12, CMP-09"
+  },
+  {
+   "id": "E14e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "The calculator is designed for individuals, not couples; changing inputs doesn’t update results automatically.",
+   "supports": "F5, F12, CMP-09"
+  },
+  {
+   "id": "E14f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "There’s not much nuance—no inputs for tax treatment of savings, for example.",
+   "supports": "F12, CMP-10"
+  },
+  {
+   "id": "E14g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "It may take 10 to 20 minutes to set up the planner and a few hours or longer to get the most out of it.",
+   "supports": "F14, F12"
+  },
+  {
+   "id": "E14h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Answer six simple questions and see whether your retirement planning is On Target, Good, Fair or Needs Attention.",
+   "supports": "F14, F12"
+  },
+  {
+   "id": "E14i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "half of workers who calculated how much they’ll need in retirement started saving more",
+   "supports": "F12"
+  },
+  {
+   "id": "E14j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "you’ll get more accurate projections and claiming strategies by entering Social Security’s estimate based on your actual earnings history",
+   "supports": "F3, CMP-07"
+  },
+  {
+   "id": "E14k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Default life expectancy ages are 84 for men and 87 for women.",
+   "supports": "F6, F12"
+  },
+  {
+   "id": "E15a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "No link to your accounts",
+   "supports": "F13, F20, T-PL"
+  },
+  {
+   "id": "E15b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Identify trade-offs, backtest against historical data, and experiment with different investment strategies, account types, contribution orders, drawdown options, and portfolio blends over time.",
+   "supports": "F13, T-PL"
+  },
+  {
+   "id": "E15c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Target federal brackets, IRMAA cliffs, or ACA limits",
+   "supports": "F13, F17, T-PL"
+  },
+  {
+   "id": "E15d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Plan as a couple",
+   "supports": "F5, T-PL, CMP-09"
+  },
+  {
+   "id": "E15e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Get started for free",
+   "supports": "T-PL"
+  },
+  {
+   "id": "E16a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/pricing.md",
+   "source_url": "https://projectionlab.com/pricing",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We never sell your data. Many free apps rely on ads or selling user data to make money.",
+   "supports": "F20, T-PL"
+  },
+  {
+   "id": "E17a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/security.md",
+   "source_url": "https://projectionlab.com/security",
+   "fetched_at": "2026-12-01T15:57:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "you can use ProjectionLab without connecting a bank or brokerage account",
+   "supports": "F20, T-PL"
+  },
+  {
+   "id": "E17b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/security.md",
+   "source_url": "https://projectionlab.com/security",
+   "fetched_at": "2026-12-01T15:57:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Application data is stored in Google Cloud Firestore",
+   "supports": "F20, T-PL"
+  },
+  {
+   "id": "E17c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/security.md",
+   "source_url": "https://projectionlab.com/security",
+   "fetched_at": "2026-12-01T15:57:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You can export your planning data for portability and delete your account and planning data from within the app.",
+   "supports": "F20, T-PL, CMP-21"
+  },
+  {
+   "id": "E17d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/security.md",
+   "source_url": "https://projectionlab.com/security",
+   "fetched_at": "2026-12-01T15:57:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "ProjectionLab does not ask for sensitive information like account numbers, and you don’t even need to use your real name.",
+   "supports": "F20, T-PL"
+  },
+  {
+   "id": "E18a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-data-security.md",
+   "source_url": "https://projectionlab.com/help/data-security",
+   "fetched_at": "2026-12-01T15:57:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Your plans save to your account so you can open them on another device, and we never sell your planning data.",
+   "supports": "F20, T-PL"
+  },
+  {
+   "id": "E19a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/financial-terms-monte-carlo-simulation.md",
+   "source_url": "https://projectionlab.com/financial-terms/monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "About 1,000 trials is usually enough for a stable success rate.",
+   "supports": "F15, canonical 10.3"
+  },
+  {
+   "id": "E19b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/financial-terms-monte-carlo-simulation.md",
+   "source_url": "https://projectionlab.com/financial-terms/monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "A Monte Carlo simulation is only as good as its assumptions.",
+   "supports": "F15, CMP-03"
+  },
+  {
+   "id": "E19c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/financial-terms-monte-carlo-simulation.md",
+   "source_url": "https://projectionlab.com/financial-terms/monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Many implementations also assume returns are independent and normally distributed, which understates the real world’s tendency toward extreme events and multi-year trends.",
+   "supports": "F15, canonical 10.8"
+  },
+  {
+   "id": "E19d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/financial-terms-monte-carlo-simulation.md",
+   "source_url": "https://projectionlab.com/financial-terms/monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Pushing toward 100% usually means saving far more or spending far less than you need to",
+   "supports": "F15, canonical 10.7"
+  },
+  {
+   "id": "E19e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/financial-terms-monte-carlo-simulation.md",
+   "source_url": "https://projectionlab.com/financial-terms/monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "a success rate is a probability, not a guarantee",
+   "supports": "F15, CMP-04"
+  },
+  {
+   "id": "E20a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-run-chance-of-success.md",
+   "source_url": "https://projectionlab.com/help/run-chance-of-success",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Automatic (default) uses the same market paths every time, across all your plans.",
+   "supports": "F15, canonical 10.3"
+  },
+  {
+   "id": "E20b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-run-chance-of-success.md",
+   "source_url": "https://projectionlab.com/help/run-chance-of-success",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Line shows percentiles, including the median and the worst 10% of trials; Fan shades the range between them.",
+   "supports": "F15, canonical 10.6"
+  },
+  {
+   "id": "E20c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-run-chance-of-success.md",
+   "source_url": "https://projectionlab.com/help/run-chance-of-success",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "An 80% Success Rate means 20% of trials ran short if you never changed course. In real life, you would.",
+   "supports": "F15, F10, CMP-18"
+  },
+  {
+   "id": "E20d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-run-chance-of-success.md",
+   "source_url": "https://projectionlab.com/help/run-chance-of-success",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Historical data replays real history: S&P 500 returns and dividends, and US inflation.",
+   "supports": "F15, T-PL"
+  },
+  {
+   "id": "E20e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-run-chance-of-success.md",
+   "source_url": "https://projectionlab.com/help/run-chance-of-success",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Builds each trial from random blocks of consecutive years.",
+   "supports": "F15, canonical 10.8"
+  },
+  {
+   "id": "E20f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-run-chance-of-success.md",
+   "source_url": "https://projectionlab.com/help/run-chance-of-success",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Trials that ran out are grouped by how early it happened.",
+   "supports": "F15, CMP-18"
+  },
+  {
+   "id": "E21a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "$168 billed annually after your 14 day free trial",
+   "supports": "F16, T-Boldin"
+  },
+  {
+   "id": "E21b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Boldin AI New ask questions, or have it update your plan for you",
+   "supports": "F19, T-Boldin"
+  },
+  {
+   "id": "E21c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Social Security Explorer compare claiming strategies for you and your spouse.",
+   "supports": "F3, F5, T-Boldin, CMP-09"
+  },
+  {
+   "id": "E21d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Stress Testing & Monte Carlo test your plan against downturns, inflation, and thousands of possible futures",
+   "supports": "F16, T-Boldin"
+  },
+  {
+   "id": "E21e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Connected Accounts & Reports keep balances current and get a shareable report of your financial future",
+   "supports": "F20, T-Boldin"
+  },
+  {
+   "id": "E21f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Lifetime Tax Planning project federal and state taxes and make tax-smart withdrawal decisions",
+   "supports": "F17, T-Boldin, CMP-10"
+  },
+  {
+   "id": "E21g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "$3,200 flat fee",
+   "supports": "F16, T-Boldin"
+  },
+  {
+   "id": "E21h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "| Comprehensive inputs | 100+ | 250+ | 250+ |",
+   "supports": "F14, T-Boldin"
+  },
+  {
+   "id": "E22a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-5805671-boldin-s-monte-carlo-simulation.md",
+   "source_url": "https://help.boldin.com/en/articles/5805671-boldin-s-monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:57:09+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Boldin conducts a Monte Carlo simulation with 1,000 iterations calculating a normal distribution curve",
+   "supports": "F15, T-Boldin, canonical 10.3"
+  },
+  {
+   "id": "E22c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-5805671-boldin-s-monte-carlo-simulation.md",
+   "source_url": "https://help.boldin.com/en/articles/5805671-boldin-s-monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:57:09+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The blue plot line represents the median portfolio value each year.",
+   "supports": "F15, T-Boldin, canonical 10.6"
+  },
+  {
+   "id": "E22d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-5805671-boldin-s-monte-carlo-simulation.md",
+   "source_url": "https://help.boldin.com/en/articles/5805671-boldin-s-monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:57:09+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "This indicates a \"bad but not catastrophic\" scenario, as 90% of simulations yielded more than this amount",
+   "supports": "F15, T-Boldin, canonical 10.7"
+  },
+  {
+   "id": "E22e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-5805671-boldin-s-monte-carlo-simulation.md",
+   "source_url": "https://help.boldin.com/en/articles/5805671-boldin-s-monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:57:09+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "A consistent Monte Carlo success rate, particularly 90% or higher, suggests your financial plan allows for increased spending beyond current projections.",
+   "supports": "F15, T-Boldin, canonical 10.7"
+  },
+  {
+   "id": "E22f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-5805671-boldin-s-monte-carlo-simulation.md",
+   "source_url": "https://help.boldin.com/en/articles/5805671-boldin-s-monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:57:09+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "If perhaps 20% or more of your Monte Carlo simulations indicate a poor outcome, it suggests your plan could be improved.",
+   "supports": "F15, T-Boldin, canonical 10.7"
+  },
+  {
+   "id": "E23a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-11452478-financial-planning-methods.md",
+   "source_url": "https://help.boldin.com/en/articles/11452478-financial-planning-methods",
+   "fetched_at": "2026-12-01T15:57:10+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Boldin's default Based on Spending Needs Strategy is a Goal Based strategy.",
+   "supports": "T-Boldin, F10"
+  },
+  {
+   "id": "E23b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-11452478-financial-planning-methods.md",
+   "source_url": "https://help.boldin.com/en/articles/11452478-financial-planning-methods",
+   "fetched_at": "2026-12-01T15:57:10+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "In each trial, investment returns fluctuate monthly to project how likely you are to meet your financial goals.",
+   "supports": "T-Boldin, F15"
+  },
+  {
+   "id": "E24a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matter-67f164bd.md",
+   "source_url": "https://www.boldin.com/retirement/understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matters-and-whats-new/",
+   "fetched_at": "2026-12-01T15:55:59+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Rather than a pass/fail grade, think of your score as a probability of needing to make adjustments.",
+   "supports": "F15, F10, CMP-18"
+  },
+  {
+   "id": "E24b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matter-67f164bd.md",
+   "source_url": "https://www.boldin.com/retirement/understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matters-and-whats-new/",
+   "fetched_at": "2026-12-01T15:55:59+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We recommend using both: linear for clarity, and Monte Carlo for realism.",
+   "supports": "F15, canonical 4"
+  },
+  {
+   "id": "E24c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matter-67f164bd.md",
+   "source_url": "https://www.boldin.com/retirement/understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matters-and-whats-new/",
+   "fetched_at": "2026-12-01T15:55:59+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We are now using an AAGR (Arithmetic Mean) instead of a CAGR (Geometric Mean) when running the Monte Carlo forecast.",
+   "supports": "F15, canonical 10.1"
+  },
+  {
+   "id": "E24d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matter-67f164bd.md",
+   "source_url": "https://www.boldin.com/retirement/understanding-boldins-monte-carlo-simulation-what-it-is-why-it-matters-and-whats-new/",
+   "fetched_at": "2026-12-01T15:55:59+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "single blended rate of return (for example, 6%), resulting in a single standard deviation (for example, 11%)",
+   "supports": "F15, canonical 10.2"
+  },
+  {
+   "id": "E22b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/help.boldin.com/en-articles-5805671-boldin-s-monte-carlo-simulation.md",
+   "source_url": "https://help.boldin.com/en/articles/5805671-boldin-s-monte-carlo-simulation",
+   "fetched_at": "2026-12-01T15:57:09+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "a Monte Carlo score of 90 means that in 90% of the test simulations savings stayed at $0 or more in every year",
+   "supports": "F15, T-Boldin, CMP-04"
+  },
+  {
+   "id": "E25a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.schwab.com/retirement-planning-tools-retirement-calculator.md",
+   "source_url": "https://www.schwab.com/retirement-planning-tools/retirement-calculator",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Start by entering your current age, the age you plan to retire, and your investment style (such as conservative or moderately aggressive).",
+   "supports": "F14, matrix"
+  },
+  {
+   "id": "E25b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.schwab.com/retirement-planning-tools-retirement-calculator.md",
+   "source_url": "https://www.schwab.com/retirement-planning-tools/retirement-calculator",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "provide details about your annual income and savings contributions, your expected Social Security income, and your expected retirement spending",
+   "supports": "F14, matrix, CMP-01"
+  },
+  {
+   "id": "E25c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.schwab.com/retirement-planning-tools-retirement-calculator.md",
+   "source_url": "https://www.schwab.com/retirement-planning-tools/retirement-calculator",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "the calculator has the option to manually add your expected annual Social Security or let the calculator automatically calculate how much you'll expect to receive",
+   "supports": "F3, matrix, CMP-07"
+  },
+  {
+   "id": "E25d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.schwab.com/retirement-planning-tools-retirement-calculator.md",
+   "source_url": "https://www.schwab.com/retirement-planning-tools/retirement-calculator",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Open an account in about 10 minutes.",
+   "supports": "F8, F21"
+  },
+  {
+   "id": "E26a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/investor.vanguard.com/tools-calculators-retirement-income-calculator.md",
+   "source_url": "https://investor.vanguard.com/tools-calculators/retirement-income-calculator",
+   "fetched_at": "2026-12-01T15:56:22+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "made available to you as educational tools for your independent use and are not intended to provide financial planning or investment advice",
+   "supports": "F4, CMP-11, matrix"
+  },
+  {
+   "id": "E26b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/investor.vanguard.com/tools-calculators-retirement-income-calculator.md",
+   "source_url": "https://investor.vanguard.com/tools-calculators/retirement-income-calculator",
+   "fetched_at": "2026-12-01T15:56:22+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We cannot and do not guarantee the accuracy of the results or their applicability to your individual circumstances.",
+   "supports": "F4, CMP-11"
+  },
+  {
+   "id": "E27a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/ficalc.app/index.md",
+   "source_url": "https://ficalc.app/",
+   "fetched_at": "2026-12-01T15:56:24+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "FI Calc is a calculator that evaluates retirement plans using historical data.",
+   "supports": "F18, matrix"
+  },
+  {
+   "id": "E27b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/ficalc.app/index.md",
+   "source_url": "https://ficalc.app/",
+   "fetched_at": "2026-12-01T15:56:24+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "All dollar amounts are shown in first-year dollars, adjusted for inflation.",
+   "supports": "F18, CMP-15, matrix"
+  },
+  {
+   "id": "E27c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/ficalc.app/index.md",
+   "source_url": "https://ficalc.app/",
+   "fetched_at": "2026-12-01T15:56:24+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "FI Calc is supported by donations.",
+   "supports": "F18, F20, matrix"
+  },
+  {
+   "id": "E28a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261130113423-https-www.ssa.gov-benefits-calculators.md",
+   "source_url": "https://www.ssa.gov/benefits/calculators/",
+   "fetched_at": "2026-12-01T15:56:28+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Compare retirement estimates for ages 62, your full retirement age (FRA), and 70 based on your earnings record.",
+   "supports": "F3, CMP-07, matrix"
+  },
+  {
+   "id": "E28b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261130113423-https-www.ssa.gov-benefits-calculators.md",
+   "source_url": "https://www.ssa.gov/benefits/calculators/",
+   "fetched_at": "2026-12-01T15:56:28+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "You can get a rough estimate of your retirement benefit in today's dollars or future dollars",
+   "supports": "F3, CMP-15, matrix"
+  },
+  {
+   "id": "E28c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261130113423-https-www.ssa.gov-benefits-calculators.md",
+   "source_url": "https://www.ssa.gov/benefits/calculators/",
+   "fetched_at": "2026-12-01T15:56:28+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Estimate the average number of years you (or your spouse) can expect to live based only on your sex and date of birth.",
+   "supports": "F6, CMP-08"
+  },
+  {
+   "id": "E29a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121105059-https-www.ssa.gov-OACT-quickcalc.md",
+   "source_url": "https://www.ssa.gov/OACT/quickcalc/",
+   "fetched_at": "2026-12-01T15:56:30+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "So benefit estimates made by the Quick Calculator are rough.",
+   "supports": "F3, CMP-07"
+  },
+  {
+   "id": "E30a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/retirement-planner.md",
+   "source_url": "https://www.empower.com/retirement-planner",
+   "fetched_at": "2026-12-01T15:56:00+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Compare scenarios to see what impact they could have on your retirement.",
+   "supports": "T-Empower, matrix"
+  },
+  {
+   "id": "E30b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/retirement-planner.md",
+   "source_url": "https://www.empower.com/retirement-planner",
+   "fetched_at": "2026-12-01T15:56:00+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Advisory services are provided for a fee by Empower Advisory Group, LLC",
+   "supports": "T-Empower, F8"
+  },
+  {
+   "id": "E30c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/tools-retirement-planner.md",
+   "source_url": "https://www.empower.com/tools/retirement-planner",
+   "fetched_at": "2026-12-01T15:56:00+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Financial professionals are ready to create and adjust your plan to reflect your ups and downs, goals, and lifestyle.",
+   "supports": "T-Empower, F8"
+  },
+  {
+   "id": "E31a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "a set of hypothetical financial market return scenarios or simulations (a minimum of 250) are run",
+   "supports": "T-Fidelity, F15, canonical 10.3"
+  },
+  {
+   "id": "E31b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "we also present your plan under the “Poor” market assumption at the 90% confidence level",
+   "supports": "T-Fidelity, F15, canonical 10.7"
+  },
+  {
+   "id": "E31c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Fidelity suggests this level of success be 90% or more, which means that 9 out of 10 times your plan achieves success.",
+   "supports": "T-Fidelity, F15, canonical 10.7"
+  },
+  {
+   "id": "E31d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "we display both the 90% and 50% levels of market confidence",
+   "supports": "T-Fidelity, F15, canonical 10.6"
+  },
+  {
+   "id": "E31e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "projection is based on a 90% confidence level (“poor market” scenario)",
+   "supports": "T-Fidelity, F15, canonical 10.7"
+  },
+  {
+   "id": "E31f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Some people have an easier time understanding a value if it’s translated to the equivalent value today.",
+   "supports": "T-Fidelity, CMP-15, canonical 2"
+  },
+  {
+   "id": "E31g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The tool is only as good as the information you put into it.",
+   "supports": "T-Fidelity, CMP-03"
+  },
+  {
+   "id": "E31h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Performance returns for actual investments will generally be reduced by fees or expenses not reflected in these hypothetical illustrations.",
+   "supports": "T-Fidelity, F2, CMP-06"
+  },
+  {
+   "id": "E31i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The tool estimates federal, state, and local individual income taxes",
+   "supports": "T-Fidelity, F17, CMP-10"
+  },
+  {
+   "id": "E31j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "If you have obtained an estimate of benefits directly from the Social Security Administration, you may prefer to enter that amount.",
+   "supports": "T-Fidelity, F3, CMP-07"
+  },
+  {
+   "id": "E31k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Who Should Not Use the Tool",
+   "supports": "T-Fidelity, F4, CMP-11"
+  },
+  {
+   "id": "E31l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "are hypothetical in nature, do not reflect actual investment results, and are not guarantees of future results",
+   "supports": "T-Fidelity, CMP-11"
+  },
+  {
+   "id": "E31m",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Updated April 2015",
+   "supports": "T-Fidelity, canonical 9"
+  },
+  {
+   "id": "E31n",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "you have constructed what we believe to be a solid plan based on historical market returns",
+   "supports": "T-Fidelity, canonical 10.7"
+  },
+  {
+   "id": "E31o",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The tool uses a color-coding system of red (significant concern), yellow (concern), and green (acceptable).",
+   "supports": "T-Fidelity, F15"
+  },
+  {
+   "id": "E32a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Get Started with MaxiFi from $109 Per Year",
+   "supports": "T-MaxiFi, F16, matrix"
+  },
+  {
+   "id": "E32b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Calculates Federal, State, and FICA Taxes",
+   "supports": "T-MaxiFi, F17, CMP-10"
+  },
+  {
+   "id": "E32c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Life Insurance Coverage Suggestions",
+   "supports": "T-MaxiFi, F17, matrix"
+  },
+  {
+   "id": "E32d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Includes One Big Beautiful Bill Act of 2025 (OBBBA) Tax Law",
+   "supports": "T-MaxiFi, F17"
+  },
+  {
+   "id": "E33a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/index.md",
+   "source_url": "https://www.maxifi.com/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Other personal financial planning tools ask you to guess at income and spending through retirement.",
+   "supports": "T-MaxiFi, F10"
+  },
+  {
+   "id": "E33b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/index.md",
+   "source_url": "https://www.maxifi.com/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We don’t sell your data, offer financial products, or manage assets.",
+   "supports": "T-MaxiFi, F20, F21"
+  },
+  {
+   "id": "E33c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/index.md",
+   "source_url": "https://www.maxifi.com/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "no Social Security number or personal ID required",
+   "supports": "T-MaxiFi, F20"
+  },
+  {
+   "id": "E33d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/index.md",
+   "source_url": "https://www.maxifi.com/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Instead of using a fixed spending target, MaxiFi is dynamic.",
+   "supports": "T-MaxiFi, F10, CMP-19"
+  },
+  {
+   "id": "E34a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/pricing.md",
+   "source_url": "https://www.rightcapital.com/pricing/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Iris™ AI planning agent",
+   "supports": "F19, matrix"
+  },
+  {
+   "id": "E34b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/pricing.md",
+   "source_url": "https://www.rightcapital.com/pricing/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Try RightCapital free for 14 days, and decide which option fits you best.",
+   "supports": "F16, matrix"
+  },
+  {
+   "id": "E34c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/features.md",
+   "source_url": "https://www.rightcapital.com/features/",
+   "fetched_at": "2026-12-01T16:00:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "demonstrate the impacts of tax-smart strategies such as Roth conversions, equity allocation, and tax-efficient withdrawals",
+   "supports": "F17, matrix"
+  },
+  {
+   "id": "E34d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/features.md",
+   "source_url": "https://www.rightcapital.com/features/",
+   "fetched_at": "2026-12-01T16:00:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Simplify data entry by having clients link their accounts to their financial plan.",
+   "supports": "F17, F20, matrix"
+  },
+  {
+   "id": "E35a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.moneyguidepro.com/ifa.md",
+   "source_url": "https://www.moneyguidepro.com/ifa/",
+   "fetched_at": "2026-12-01T16:00:36+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "MoneyGuide helps clients define and prioritize their Goals into Needs, Wants and Wishes before meeting with you.",
+   "supports": "F17, CMP-20, matrix"
+  },
+  {
+   "id": "E35c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.moneyguidepro.com/ifa.md",
+   "source_url": "https://www.moneyguidepro.com/ifa/",
+   "fetched_at": "2026-12-01T16:00:36+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "What Are You Afraid of? is a dynamic presentation feature allowing you to plan for factors outside of anyone's control",
+   "supports": "F17, CMP-13, matrix"
+  },
+  {
+   "id": "E36a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/emoneyadvisor.com/products.md",
+   "source_url": "https://emoneyadvisor.com/products/",
+   "fetched_at": "2026-12-01T16:00:35+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You decide the target probability of success and what it evaluates based on your client’s situation.",
+   "supports": "F17, F15, matrix"
+  },
+  {
+   "id": "E36b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/emoneyadvisor.com/products.md",
+   "source_url": "https://emoneyadvisor.com/products/",
+   "fetched_at": "2026-12-01T16:00:35+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Goals-based and cash flow planning solutions in a single platform",
+   "supports": "F17, matrix"
+  },
+  {
+   "id": "E37a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/incomelaboratory.com/index.md",
+   "source_url": "https://incomelaboratory.com/",
+   "fetched_at": "2026-12-01T16:00:37+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Not a probability. A plan. Specific spending amounts and the triggers that adjust them.",
+   "supports": "F10, F17, CMP-19, matrix"
+  },
+  {
+   "id": "E37c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/incomelaboratory.com/index.md",
+   "source_url": "https://incomelaboratory.com/",
+   "fetched_at": "2026-12-01T16:00:37+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "9,000+ claiming combinations for couples.",
+   "supports": "F17, F5, matrix"
+  },
+  {
+   "id": "E37d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/incomelaboratory.com/index.md",
+   "source_url": "https://incomelaboratory.com/",
+   "fetched_at": "2026-12-01T16:00:37+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Penny's answers: math from deterministic engines.",
+   "supports": "F19, CMP-22"
+  },
+  {
+   "id": "E37e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/incomelaboratory.com/index.md",
+   "source_url": "https://incomelaboratory.com/",
+   "fetched_at": "2026-12-01T16:00:37+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "2008 crash. Dot-com bubble. Great Depression. Show your client how the plan held up.",
+   "supports": "F17, CMP-13, matrix"
+  },
+  {
+   "id": "E38a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/en-us-insights-how-monte-carlo-analysis-could-improve-your-retirement-plan.md",
+   "source_url": "https://www.troweprice.com/en/us/insights/how-monte-carlo-analysis-could-improve-your-retirement-plan",
+   "fetched_at": "2026-12-01T16:00:32+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "the tool runs 1,000 simulations that result in a Confidence Score illustrating the percent of successful trials",
+   "supports": "T-TRP, F15, canonical 10.3"
+  },
+  {
+   "id": "E38b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/en-us-insights-how-monte-carlo-analysis-could-improve-your-retirement-plan.md",
+   "source_url": "https://www.troweprice.com/en/us/insights/how-monte-carlo-analysis-could-improve-your-retirement-plan",
+   "fetched_at": "2026-12-01T16:00:32+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "counsel investors to aim for a Confidence Zone that ranges from 80% to 95%",
+   "supports": "T-TRP, F15, canonical 10.7"
+  },
+  {
+   "id": "E38c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/en-us-insights-how-monte-carlo-analysis-could-improve-your-retirement-plan.md",
+   "source_url": "https://www.troweprice.com/en/us/insights/how-monte-carlo-analysis-could-improve-your-retirement-plan",
+   "fetched_at": "2026-12-01T16:00:32+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The tool assumes that your expenses will remain constant through retirement, and it assumes that your income will remain relatively constant as well.",
+   "supports": "T-TRP, F4, CMP-11"
+  },
+  {
+   "id": "E38d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/en-us-insights-how-monte-carlo-analysis-could-improve-your-retirement-plan.md",
+   "source_url": "https://www.troweprice.com/en/us/insights/how-monte-carlo-analysis-could-improve-your-retirement-plan",
+   "fetched_at": "2026-12-01T16:00:32+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Lee is surprised to see that a more aggressive allocation does not change his score.",
+   "supports": "T-TRP, F2"
+  },
+  {
+   "id": "E38e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/en-us-insights-how-monte-carlo-analysis-could-improve-your-retirement-plan.md",
+   "source_url": "https://www.troweprice.com/en/us/insights/how-monte-carlo-analysis-could-improve-your-retirement-plan",
+   "fetched_at": "2026-12-01T16:00:32+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "They can also enter their spouse’s information to get a more complete picture.",
+   "supports": "T-TRP, F5, CMP-09"
+  },
+  {
+   "id": "E38f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/en-us-insights-how-monte-carlo-analysis-could-improve-your-retirement-plan.md",
+   "source_url": "https://www.troweprice.com/en/us/insights/how-monte-carlo-analysis-could-improve-your-retirement-plan",
+   "fetched_at": "2026-12-01T16:00:32+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Advisors generally recommend that investors aim for a good, rather than a perfect, score.",
+   "supports": "T-TRP, F15, canonical 10.7"
+  },
+  {
+   "id": "E39a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "For clients ages 45 and over, the Confidence Zone is 80% to 95%.",
+   "supports": "T-TRP, F15, canonical 10.7"
+  },
+  {
+   "id": "E39b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "For clients ages 44 and younger, the Confidence Zone is 70% to 95%.",
+   "supports": "T-TRP, F15, canonical 10.7"
+  },
+  {
+   "id": "E39c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "gender (used for life expectancy), current age, marital status, and state of residence (used for federal and state tax calculations)",
+   "supports": "T-TRP, F14, CMP-01"
+  },
+  {
+   "id": "E39d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "inflation (assumed to be 3% based on historic inflation rates)",
+   "supports": "T-TRP, canonical 2"
+  },
+  {
+   "id": "E39e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "For males under the age of 71, we assume retirement lasts until age 92.",
+   "supports": "T-TRP, F6, CMP-08"
+  },
+  {
+   "id": "E39f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "This Tool assumes 85% of the Social Security benefit is taxable income as a conservative estimate.",
+   "supports": "T-TRP, F17, CMP-10"
+  },
+  {
+   "id": "E39g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "These returns do not reflect taxes, fees and expenses, or the effects of inflation.",
+   "supports": "T-TRP, F2, CMP-06"
+  },
+  {
+   "id": "E39h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "This Tool does not include recommendations for portfolio allocations, account types, individual securities or other investment products.",
+   "supports": "T-TRP, CMP-11"
+  },
+  {
+   "id": "E39i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "if 600 of those runs are successful (i.e., all your goals are funded and you have at least $1 of assets remaining at the end)",
+   "supports": "T-TRP, F15, CMP-04"
+  },
+  {
+   "id": "E39j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The results may vary with each use and over time.",
+   "supports": "T-TRP, canonical 10.3"
+  },
+  {
+   "id": "E39k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "assumes approximately 60-85% of your pre-retirement income is needed to maintain your standard of living",
+   "supports": "T-TRP, F10, F14"
+  },
+  {
+   "id": "E39l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You can use the Play Zone on the results screen to alter inputs and see the impact on your Confidence Score",
+   "supports": "T-TRP, CMP-17"
+  },
+  {
+   "id": "E40a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.morningstar.com.au/personal-finance-the-hidden-assumptions-of-financial-calculators.md",
+   "source_url": "https://www.morningstar.com.au/personal-finance/the-hidden-assumptions-of-financial-calculators",
+   "fetched_at": "2026-12-01T16:01:14+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Schwab recommends a somewhat lower success target, at 75% to 90%.",
+   "supports": "F15, canonical 10.7"
+  },
+  {
+   "id": "E40b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.morningstar.com.au/personal-finance-the-hidden-assumptions-of-financial-calculators.md",
+   "source_url": "https://www.morningstar.com.au/personal-finance/the-hidden-assumptions-of-financial-calculators",
+   "fetched_at": "2026-12-01T16:01:14+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "One site's calculator, for example, defaults to a 95% success rate.",
+   "supports": "F15, F18"
+  },
+  {
+   "id": "E40c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.morningstar.com.au/personal-finance-the-hidden-assumptions-of-financial-calculators.md",
+   "source_url": "https://www.morningstar.com.au/personal-finance/the-hidden-assumptions-of-financial-calculators",
+   "fetched_at": "2026-12-01T16:01:14+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "it's important to recognize that a 90% success rate is no more natural or \"realistic\" than the previous standard of the median",
+   "supports": "F15, canonical 10.6"
+  },
+  {
+   "id": "E40d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.morningstar.com.au/personal-finance-the-hidden-assumptions-of-financial-calculators.md",
+   "source_url": "https://www.morningstar.com.au/personal-finance/the-hidden-assumptions-of-financial-calculators",
+   "fetched_at": "2026-12-01T16:01:14+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "They input their specific situations, press the button, and await the output.",
+   "supports": "F2, CMP-05"
+  },
+  {
+   "id": "E40e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.morningstar.com.au/personal-finance-the-hidden-assumptions-of-financial-calculators.md",
+   "source_url": "https://www.morningstar.com.au/personal-finance/the-hidden-assumptions-of-financial-calculators",
+   "fetched_at": "2026-12-01T16:01:14+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "The withdrawal rate jumps to 3.7% when the success rate is cut to 95%",
+   "supports": "F15"
+  },
+  {
+   "id": "E41a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/foolwealth.com/hubfs-one-pager-retirement-plan-be-successful.pdf.md",
+   "source_url": "https://foolwealth.com/hubfs/one-pager/retirement-plan-be-successful.pdf",
+   "fetched_at": "2026-12-01T16:01:39+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "We identify the Confidence Zone as the probability of Success between 75% and 90%. Source: MoneyGuidePro.",
+   "supports": "F15, canonical 10.7"
+  },
+  {
+   "id": "E41b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/foolwealth.com/hubfs-one-pager-retirement-plan-be-successful.pdf.md",
+   "source_url": "https://foolwealth.com/hubfs/one-pager/retirement-plan-be-successful.pdf",
+   "fetched_at": "2026-12-01T16:01:39+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "from 1000 Monte Carlo trials that were successful in funding all the goals",
+   "supports": "F15, canonical 10.3"
+  },
+  {
+   "id": "E35b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.moneyguidepro.com/ifa.md",
+   "source_url": "https://www.moneyguidepro.com/ifa/",
+   "fetched_at": "2026-12-01T16:00:36+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "allows clients to vary plan elements that are within their control, e.g., retirement age, goals and savings, and immediately see the impact",
+   "supports": "F17, CMP-17, matrix"
+  },
+  {
+   "id": "E37b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/incomelaboratory.com/index.md",
+   "source_url": "https://incomelaboratory.com/",
+   "fetched_at": "2026-12-01T16:00:37+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Higher chance of adjustment",
+   "supports": "F10, CMP-18"
+  },
+  {
+   "id": "E42a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.monarch.com/pricing.md",
+   "source_url": "https://www.monarch.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Core: $99.99 per year or $14.99 per month",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E42b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.monarch.com/pricing.md",
+   "source_url": "https://www.monarch.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Personal finance apps are only useful when they are able to sync with real-time data from all of your accounts.",
+   "supports": "F22, F20, matrix"
+  },
+  {
+   "id": "E42c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.monarch.com/pricing.md",
+   "source_url": "https://www.monarch.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We never sell your financial data",
+   "supports": "F22, F20"
+  },
+  {
+   "id": "E42d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.monarch.com/pricing.md",
+   "source_url": "https://www.monarch.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "With Plus, you can plan further ahead with our forecasting tools",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E43a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ynab.com/pricing.md",
+   "source_url": "https://www.ynab.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "But $109 a year will get you pretty close.",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E43b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ynab.com/pricing.md",
+   "source_url": "https://www.ynab.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Share YNAB with partners, families, and other close-knit groups of up to six people",
+   "supports": "F22, F5, matrix"
+  },
+  {
+   "id": "E43c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ynab.com/pricing.md",
+   "source_url": "https://www.ynab.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Nope, no credit card needed when you sign up directly through us!",
+   "supports": "F22, anti-features"
+  },
+  {
+   "id": "E43d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ynab.com/pricing.md",
+   "source_url": "https://www.ynab.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You’re bad at money (but not a bad person).",
+   "supports": "F22, tone"
+  },
+  {
+   "id": "E43e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ynab.com/ynab-method.md",
+   "source_url": "https://www.ynab.com/ynab-method",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "It’s your money and your plan for it can change at any time—without guilt, stress, or second-guessing.",
+   "supports": "F22, tone"
+  },
+  {
+   "id": "E44a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.quicken.com/products-simplifi.md",
+   "source_url": "https://www.quicken.com/products/simplifi/",
+   "fetched_at": "2026-12-01T16:00:40+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Quicken Simplifi doesn’t force you to choose a single budgeting system.",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E44b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.quicken.com/products-simplifi.md",
+   "source_url": "https://www.quicken.com/products/simplifi/",
+   "fetched_at": "2026-12-01T16:00:40+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "See how much you have left to spend per day for the rest of the month, calculated automatically",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E45a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/tiller.com/pricing.md",
+   "source_url": "https://tiller.com/pricing/",
+   "fetched_at": "2026-12-01T16:00:41+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "After 30 days, Tiller is just $99/year, never any ads or hidden fees.",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E46a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/lunchmoney.app/pricing.md",
+   "source_url": "https://lunchmoney.app/pricing",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Your financial data belongs to you: import from external systems and export at any time, with no lock-in.",
+   "supports": "F22, F20, CMP-21"
+  },
+  {
+   "id": "E46b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/lunchmoney.app/pricing.md",
+   "source_url": "https://lunchmoney.app/pricing",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "No chatbots here.",
+   "supports": "F19, F22"
+  },
+  {
+   "id": "E46c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/lunchmoney.app/pricing.md",
+   "source_url": "https://lunchmoney.app/pricing",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Charging a subscription is the only way we make money.",
+   "supports": "F22, F21"
+  },
+  {
+   "id": "E47a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/index.md",
+   "source_url": "https://actualbudget.org/",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Actual is a local app, plain and simple.",
+   "supports": "F23, F20, matrix"
+  },
+  {
+   "id": "E47b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/index.md",
+   "source_url": "https://actualbudget.org/",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You own your data and can do whatever you want with it.",
+   "supports": "F23, F20, CMP-21"
+  },
+  {
+   "id": "E47c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/index.md",
+   "source_url": "https://actualbudget.org/",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We help you learn, instead of dictating.",
+   "supports": "F23, tone"
+  },
+  {
+   "id": "E47d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/index.md",
+   "source_url": "https://actualbudget.org/",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "A robust undo system allows you to rollback any changes you make, and redo them if desired.",
+   "supports": "F23, CMP-23"
+  },
+  {
+   "id": "E47e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/index.md",
+   "source_url": "https://actualbudget.org/",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "By default, we include net worth and cash flow reports.",
+   "supports": "F23, matrix"
+  },
+  {
+   "id": "E48a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firefly-iii.org/index.md",
+   "source_url": "https://www.firefly-iii.org/",
+   "fetched_at": "2026-12-01T16:00:43+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "A free and open source personal finance manager",
+   "supports": "F23, matrix"
+  },
+  {
+   "id": "E49a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/maybe-finance-maybe.md",
+   "source_url": "https://github.com/maybe-finance/maybe",
+   "fetched_at": "2026-12-01T16:00:43+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "This repository is no longer actively maintained.",
+   "supports": "F23, matrix"
+  },
+  {
+   "id": "E50a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/index.md",
+   "source_url": "https://useorigin.com/",
+   "fetched_at": "2026-12-01T16:03:31+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Your Financial Health Score and list of detailed actions show you what's working and where to focus for the biggest impact.",
+   "supports": "F19, matrix"
+  },
+  {
+   "id": "E50b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/index.md",
+   "source_url": "https://useorigin.com/",
+   "fetched_at": "2026-12-01T16:03:31+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Invite your partner to build your budget, plan your estate and manage your finances in one place.",
+   "supports": "F19, F5, matrix"
+  },
+  {
+   "id": "E51a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/resources-blog-introducing-the-first-sec-regulated-ai-financial-advisor.md",
+   "source_url": "https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor",
+   "fetched_at": "2026-12-01T16:03:30+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The first full-spectrum AI financial advisor regulated by the SEC",
+   "supports": "F19, matrix"
+  },
+  {
+   "id": "E51b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/resources-blog-introducing-the-first-sec-regulated-ai-financial-advisor.md",
+   "source_url": "https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor",
+   "fetched_at": "2026-12-01T16:03:30+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Hybrid reasoning: LLMs interpret complex scenarios, while deterministic engines handle the math with absolute precision.",
+   "supports": "F19, CMP-22"
+  },
+  {
+   "id": "E51c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/resources-blog-introducing-the-first-sec-regulated-ai-financial-advisor.md",
+   "source_url": "https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor",
+   "fetched_at": "2026-12-01T16:03:30+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Recommendations are based on algorithms and may contain errors or 'model hallucinations'",
+   "supports": "F19, CMP-22"
+  },
+  {
+   "id": "E51d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/resources-blog-introducing-the-first-sec-regulated-ai-financial-advisor.md",
+   "source_url": "https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor",
+   "fetched_at": "2026-12-01T16:03:30+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "To receive personalized advice, users must first complete our suitability questionnaire",
+   "supports": "F19, CMP-11"
+  },
+  {
+   "id": "E51e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/resources-blog-introducing-the-first-sec-regulated-ai-financial-advisor.md",
+   "source_url": "https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor",
+   "fetched_at": "2026-12-01T16:03:30+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Because Origin already connects to your accounts, every answer is personalized to your goals, spending, and investments.",
+   "supports": "F19, F20"
+  },
+  {
+   "id": "E51f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/resources-blog-introducing-the-first-sec-regulated-ai-financial-advisor.md",
+   "source_url": "https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor",
+   "fetched_at": "2026-12-01T16:03:30+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "our AI partners operate under strict zero-retention agreements",
+   "supports": "F19, F20"
+  },
+  {
+   "id": "E52a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kiplinger.com/personal-finance-how-to-save-money-best-budgeting-apps.md",
+   "source_url": "https://www.kiplinger.com/personal-finance/how-to-save-money/best-budgeting-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Best overall budgeting app: You Need a Budget",
+   "supports": "F22"
+  },
+  {
+   "id": "E52b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kiplinger.com/personal-finance-how-to-save-money-best-budgeting-apps.md",
+   "source_url": "https://www.kiplinger.com/personal-finance/how-to-save-money/best-budgeting-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Best app for couples: Honeydue",
+   "supports": "F22, F5"
+  },
+  {
+   "id": "E52c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kiplinger.com/personal-finance-how-to-save-money-best-budgeting-apps.md",
+   "source_url": "https://www.kiplinger.com/personal-finance/how-to-save-money/best-budgeting-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Your partner won’t be able to see information about your individual accounts and vice versa.",
+   "supports": "F22, F5, CMP-24"
+  },
+  {
+   "id": "E53a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Plan ahead for financial decisions versus simply tracking past transactions.",
+   "supports": "F22, CMP-25"
+  },
+  {
+   "id": "E53b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Share financial information with partners or members of the same household.",
+   "supports": "F22, F5, CMP-24"
+  },
+  {
+   "id": "E53c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Sync several types of financial accounts (and opt out of syncing).",
+   "supports": "F22, F20, CMP-26"
+  },
+  {
+   "id": "E53d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Users stress that the best budget app is the one you’ll actually use and stick with.",
+   "supports": "F24"
+  },
+  {
+   "id": "E53e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "YNAB is frequently thought of as a top choice, with its biggest caveat being cost.",
+   "supports": "F24"
+  },
+  {
+   "id": "E53f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Google Sheets and Excel come up consistently as a free and customizable way to make a budget.",
+   "supports": "F24, F20"
+  },
+  {
+   "id": "E53g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Many people download apps only to quit weeks or months later because it’s not a good fit.",
+   "supports": "F24, F22"
+  },
+  {
+   "id": "E53h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Flex budgeting is a high-level view that groups spending into three buckets",
+   "supports": "F22, canonical buckets"
+  },
+  {
+   "id": "E53i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Are a beginner who might feel overwhelmed by lots of features and options.",
+   "supports": "F22, F24, CMP-02"
+  },
+  {
+   "id": "E53j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Recent updates include an AI assistant, weekly spending recaps, improved goal-setting tools and support for equity compensation.",
+   "supports": "F19, F22"
+  },
+  {
+   "id": "E53k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Those ratings were checked and updated on March 17, 2026.",
+   "supports": "F22"
+  },
+  {
+   "id": "E53l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Copilot Money costs $13 per month, or $95 if billed annually.",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E54a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/the-currency-money-how-much-do-i-need-to-retire.md",
+   "source_url": "https://www.empower.com/the-currency/money/how-much-do-i-need-to-retire",
+   "fetched_at": "2026-12-01T16:04:41+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "In the end, you will receive a probability-of-success ranking of low, medium or high.",
+   "supports": "T-Empower, F15, canonical 9"
+  },
+  {
+   "id": "E54b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/the-currency-money-how-much-do-i-need-to-retire.md",
+   "source_url": "https://www.empower.com/the-currency/money/how-much-do-i-need-to-retire",
+   "fetched_at": "2026-12-01T16:04:41+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "you can see how a new scenario stacks up to your current plan with a side-by-side comparison",
+   "supports": "T-Empower, CMP-17"
+  },
+  {
+   "id": "E54c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/the-currency-money-how-much-do-i-need-to-retire.md",
+   "source_url": "https://www.empower.com/the-currency/money/how-much-do-i-need-to-retire",
+   "fetched_at": "2026-12-01T16:04:41+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "One rule of thumb is to plan on needing between 70% and 80% of your pre-retirement income after you retire.",
+   "supports": "T-Empower, F10"
+  },
+  {
+   "id": "E54d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/the-currency-money-how-much-do-i-need-to-retire.md",
+   "source_url": "https://www.empower.com/the-currency/money/how-much-do-i-need-to-retire",
+   "fetched_at": "2026-12-01T16:04:41+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "A Monte Carlo simulation will run thousands of hypothetical scenarios",
+   "supports": "T-Empower, F15"
+  },
+  {
+   "id": "E55a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/blog-kitces-report-technology.md",
+   "source_url": "https://www.rightcapital.com/blog/kitces-report-technology/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "While eMoney remains the category leader with 31% market share",
+   "supports": "F17"
+  },
+  {
+   "id": "E55b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/blog-kitces-report-technology.md",
+   "source_url": "https://www.rightcapital.com/blog/kitces-report-technology/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "RightCapital is now the #2 most-used comprehensive financial planning software and the primary tool for about 25% of advisors",
+   "supports": "F17"
+  },
+  {
+   "id": "E55c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/blog-kitces-report-technology.md",
+   "source_url": "https://www.rightcapital.com/blog/kitces-report-technology/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "MoneyGuide’s market share has steadily declined, from 30.3% in 2021 to 22% in 2023, and is now down to 18.6% in the 2025 report.",
+   "supports": "F17"
+  },
+  {
+   "id": "E55d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/blog-kitces-report-technology.md",
+   "source_url": "https://www.rightcapital.com/blog/kitces-report-technology/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "the demand from advisors is for “easier to use without sacrificing comprehensiveness and depth”, not “simpler” planning software",
+   "supports": "F17, CMP-02"
+  },
+  {
+   "id": "E55e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/blog-kitces-report-technology.md",
+   "source_url": "https://www.rightcapital.com/blog/kitces-report-technology/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Tax Planning, Client Portal, Customer Support, Estate Planning, Account Aggregation/Automation, College, Customization, Plan Delivery, Depth/Comprehensiveness, Insurance, Retirement Accumulation, Retirement Decumulation, and Ease Of Use/Simplicity",
+   "supports": "F17, CMP-27"
+  },
+  {
+   "id": "E37f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/incomelaboratory.com/index.md",
+   "source_url": "https://incomelaboratory.com/",
+   "fetched_at": "2026-12-01T16:00:37+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "8.7/10 Advisor Satisfaction (Kitces Report 2025)",
+   "supports": "F17"
+  },
+  {
+   "id": "E56a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/money-retirement-retirement-calculator.md",
+   "source_url": "https://www.aarp.org/money/retirement/retirement-calculator/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Simply answer a few questions about your household status, salary and retirement savings",
+   "supports": "F14, matrix"
+  },
+  {
+   "id": "E56b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/money-retirement-retirement-calculator.md",
+   "source_url": "https://www.aarp.org/money/retirement/retirement-calculator/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "whether you expect to spend more, less or about the same as a retiree",
+   "supports": "F14, F10, matrix"
+  },
+  {
+   "id": "E56c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/money-retirement-retirement-calculator.md",
+   "source_url": "https://www.aarp.org/money/retirement/retirement-calculator/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "How long you plan to save, what kind of returns you expect on those savings, and how long you need your money to last.",
+   "supports": "F14, CMP-01"
+  },
+  {
+   "id": "E56d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/money-retirement-retirement-calculator.md",
+   "source_url": "https://www.aarp.org/money/retirement/retirement-calculator/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We don't guarantee the accuracy of the tool and recommend consulting a financial advisor regarding your particular situation.",
+   "supports": "F4, CMP-11"
+  },
+  {
+   "id": "E56e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/money-retirement-retirement-calculator.md",
+   "source_url": "https://www.aarp.org/money/retirement/retirement-calculator/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "it’s probably best to plan as though you’ll live into your mid-80s — and perhaps well into your 90s if you are in good health",
+   "supports": "F6, CMP-08"
+  },
+  {
+   "id": "E56f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/money-retirement-retirement-calculator.md",
+   "source_url": "https://www.aarp.org/money/retirement/retirement-calculator/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "don’t overestimate your skill or your luck",
+   "supports": "F2, CMP-05"
+  },
+  {
+   "id": "E57a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "FIRECalc shows you the results of every starting point, since 1871",
+   "supports": "F18, matrix"
+  },
+  {
+   "id": "E57b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "portfolio of 75% stock index and 25% bond funds, with a 0.18% fee to the fund",
+   "supports": "F18, F2, CMP-06"
+  },
+  {
+   "id": "E57c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Averages don't tell you much at all.",
+   "supports": "F18, CMP-04"
+  },
+  {
+   "id": "E57d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "All data is preserved as you go among these tabs.",
+   "supports": "F18, CMP-23"
+  },
+  {
+   "id": "E57e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Not sure how many years to plan for? See Vanguard's longevity calculator for an estimate.",
+   "supports": "F18, F6, CMP-08"
+  },
+  {
+   "id": "E11f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "There’s a free version, and Premium is $129 a year.",
+   "supports": "T-PL, matrix"
+  },
+  {
+   "id": "E11g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "when you plan to take Social Security, and your estimated life expectancy",
+   "supports": "T-PL, matrix"
+  },
+  {
+   "id": "E11h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Once a user connects their 401k, IRA, and other investment accounts, Empower pulls all the data from the accounts into its Retirement Planner.",
+   "supports": "T-Empower, matrix"
+  },
+  {
+   "id": "E12g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "The Premium Plan is $129 per year.",
+   "supports": "T-PL, matrix"
+  },
+  {
+   "id": "E12h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "With a near-perfect score on usability, a sophisticated approach to analysis, a deep level of customization, and a free price tag",
+   "supports": "T-TRP, matrix"
+  },
+  {
+   "id": "E14l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "The Simple Retirement Calculator takes less than a minute to estimate how long your money will last.",
+   "supports": "T-Boldin, F14, CMP-02"
+  },
+  {
+   "id": "E15f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Analyze estimated taxes, cash-flow, drawdown, and more",
+   "supports": "T-PL, matrix, F17"
+  },
+  {
+   "id": "E15g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Plan for buying a home",
+   "supports": "T-PL, matrix"
+  },
+  {
+   "id": "E15h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/index.md",
+   "source_url": "https://projectionlab.com/",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You are not the product",
+   "supports": "T-PL, F21"
+  },
+  {
+   "id": "E21i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "| Monte Carlo analysis | — |",
+   "supports": "T-Boldin, matrix, F16"
+  },
+  {
+   "id": "E21j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "| Adjustable plan assumptions | — |",
+   "supports": "T-Boldin, matrix, F16, CMP-05"
+  },
+  {
+   "id": "E21k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Try “what if” scenarios",
+   "supports": "T-Boldin, matrix"
+  },
+  {
+   "id": "E21l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.boldin.com/retirement-pricing.md",
+   "source_url": "https://www.boldin.com/retirement/pricing/",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "| Print reports or export data | — |",
+   "supports": "T-Boldin, matrix, F16, CMP-21"
+  },
+  {
+   "id": "E7p",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "is limited to Social Security benefit estimates and does not capture other sources of retirement income",
+   "supports": "matrix, F3"
+  },
+  {
+   "id": "E31p",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "based on your date of birth, your most recent earned income amount, and the retirement age you enter",
+   "supports": "T-Fidelity, matrix, F3"
+  },
+  {
+   "id": "E39m",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "we will pre-fill fields we already know about you, as well as save your Profile and Input information",
+   "supports": "T-TRP, matrix"
+  },
+  {
+   "id": "E39n",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "will receive estimated Social Security amounts based on your retirement age and current salary, beginning at age 70",
+   "supports": "T-TRP, matrix, F3"
+  },
+  {
+   "id": "E39o",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "This Tool does not include assumptions for any inherited retirement account assets, Roth individual retirement accounts or Roth savings in workplace retirement plans.",
+   "supports": "T-TRP, matrix, CMP-11"
+  },
+  {
+   "id": "E39p",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "are encouraged to consider services offered by T. Rowe Price Advisory Services, Inc.",
+   "supports": "T-TRP, F8, matrix"
+  },
+  {
+   "id": "E39q",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "the estimates provide projections only and have certain limitations",
+   "supports": "T-TRP, CMP-11"
+  },
+  {
+   "id": "E57f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "enter how much you need, how much you have, and how many full years you want the plan to last",
+   "supports": "F18, F14, matrix"
+  },
+  {
+   "id": "E57g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "is where you enter Social Security, pensions, and other yearly adjustments",
+   "supports": "F18, matrix"
+  },
+  {
+   "id": "E27d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/ficalc.app/index.md",
+   "source_url": "https://ficalc.app/",
+   "fetched_at": "2026-12-01T15:56:24+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Simulations that sustained withdrawals for the entire retirement.",
+   "supports": "F18, matrix"
+  },
+  {
+   "id": "E32e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Maximizes Social Security",
+   "supports": "T-MaxiFi, matrix"
+  },
+  {
+   "id": "E32f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "simulations show how different investment strategies and spending behaviors impact your discretionary spending",
+   "supports": "T-MaxiFi, matrix, CMP-18"
+  },
+  {
+   "id": "E32g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "PDF and Excel Export",
+   "supports": "T-MaxiFi, matrix, CMP-21"
+  },
+  {
+   "id": "E32h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Handles 529 Education Savings Plans",
+   "supports": "T-MaxiFi, matrix"
+  },
+  {
+   "id": "E32i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Create Annual Budget and Track Spending",
+   "supports": "T-MaxiFi, matrix"
+  },
+  {
+   "id": "E33e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/index.md",
+   "source_url": "https://www.maxifi.com/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Run unlimited “what-if” scenarios to see how major decisions impact your finances.",
+   "supports": "T-MaxiFi, matrix, CMP-17"
+  },
+  {
+   "id": "E33f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/index.md",
+   "source_url": "https://www.maxifi.com/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "MaxiFi calculates how much you can afford to spend each year for life",
+   "supports": "T-MaxiFi, F10"
+  },
+  {
+   "id": "E34e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/features.md",
+   "source_url": "https://www.rightcapital.com/features/",
+   "fetched_at": "2026-12-01T16:00:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Social Security Optimization",
+   "supports": "matrix"
+  },
+  {
+   "id": "E34f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/pricing.md",
+   "source_url": "https://www.rightcapital.com/pricing/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "College planning",
+   "supports": "matrix"
+  },
+  {
+   "id": "E34g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rightcapital.com/pricing.md",
+   "source_url": "https://www.rightcapital.com/pricing/",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Budgeting tools",
+   "supports": "matrix"
+  },
+  {
+   "id": "E42e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.monarch.com/pricing.md",
+   "source_url": "https://www.monarch.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Plus: $199.99 per year",
+   "supports": "matrix"
+  },
+  {
+   "id": "E42f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.monarch.com/pricing.md",
+   "source_url": "https://www.monarch.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Your first week is on us",
+   "supports": "matrix"
+  },
+  {
+   "id": "E43f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ynab.com/pricing.md",
+   "source_url": "https://www.ynab.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Enjoy future-focused freedom with debt management features, including an integrated loan calculator.",
+   "supports": "matrix"
+  },
+  {
+   "id": "E47f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/index.md",
+   "source_url": "https://actualbudget.org/",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "optional end-to-end encryption ensures your data remains unreadable, even to the server",
+   "supports": "matrix, F23"
+  },
+  {
+   "id": "E47g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/index.md",
+   "source_url": "https://actualbudget.org/",
+   "fetched_at": "2026-12-01T16:00:42+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Actual has built in support for bank syncing using goCardless (EU/UK) and SimpleFIN (US/Canada).",
+   "supports": "matrix, F23"
+  },
+  {
+   "id": "E51g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/useorigin.com/resources-blog-introducing-the-first-sec-regulated-ai-financial-advisor.md",
+   "source_url": "https://useorigin.com/resources/blog/introducing-the-first-sec-regulated-ai-financial-advisor",
+   "fetched_at": "2026-12-01T16:03:30+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Model out the financial impact of major life decisions",
+   "supports": "matrix, F19"
+  },
+  {
+   "id": "E53m",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Empower is free.",
+   "supports": "T-Empower, matrix"
+  },
+  {
+   "id": "E53n",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "You can connect and monitor checking, savings and credit card accounts, as well as IRAs, 401(k)s, mortgages and loans.",
+   "supports": "T-Empower, matrix"
+  },
+  {
+   "id": "E53o",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "you can add a household member to the same subscription at no extra cost",
+   "supports": "matrix, F5"
+  },
+  {
+   "id": "E53p",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "or you can opt out of syncing and manually add or import transactions",
+   "supports": "matrix, CMP-26"
+  },
+  {
+   "id": "E7q",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "| Financial Engines | 1,925 | 2,750 | 3,408 |",
+   "supports": "F3"
+  },
+  {
+   "id": "E7r",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Nevertheless, they do vary from tool to tool.",
+   "supports": "F3"
+  },
+  {
+   "id": "E7s",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "1,818 | 2,240 | 2,542",
+   "supports": "F3"
+  },
+  {
+   "id": "E7t",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260608083949-https-www.ssa.gov-policy-docs-rsnotes-rsn2016-03.html.md",
+   "source_url": "https://www.ssa.gov/policy/docs/rsnotes/rsn2016-03.html",
+   "fetched_at": "2026-12-01T15:52:40+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "The user can also check boxes that gauge the impact of risks such as “market tanks” or “spouse dies.”",
+   "supports": "CMP-13"
+  },
+  {
+   "id": "E9g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.financialplanningassociation.org/article-journal-AUG11-how-improve-retirement-income-planning-software-mid-market.md",
+   "source_url": "https://www.financialplanningassociation.org/article/journal/AUG11-how-improve-retirement-income-planning-software-mid-market",
+   "fetched_at": "2026-12-01T15:52:41+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Creating an income floor based on essential and discretionary expenses",
+   "supports": "CMP-20"
+  },
+  {
+   "id": "E11i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "But economists strongly believe that the second approach is better. I don’t; I like both approaches.",
+   "supports": "F10"
+  },
+  {
+   "id": "E11j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "it can take 10 minutes or more to run various scenarios",
+   "supports": "matrix"
+  },
+  {
+   "id": "E11k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "You enter your income, expenses, and investments.",
+   "supports": "matrix"
+  },
+  {
+   "id": "E11l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/robberger.com/best-retirement-calculators.md",
+   "source_url": "https://robberger.com/best-retirement-calculators/",
+   "fetched_at": "2026-12-01T15:52:42+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "allows users to model both income events (e.g., savings, sale of real estate, social security, pensions) and spending goals",
+   "supports": "matrix"
+  },
+  {
+   "id": "E12i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/thecollegeinvestor.com/44829.md",
+   "source_url": "https://thecollegeinvestor.com/44829/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "The calculator focuses exclusively on retirement",
+   "supports": "matrix"
+  },
+  {
+   "id": "E14m",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/publications-bulletins-aarp-bulletin-november-2024-page9.md",
+   "source_url": "https://www.aarp.org/publications/bulletins/aarp-bulletin-november-2024/page9/",
+   "fetched_at": "2026-12-01T15:52:43+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Spend a few minutes answering questions about your salary, savings and hoped-for retirement income",
+   "supports": "matrix"
+  },
+  {
+   "id": "E20g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help-run-chance-of-success.md",
+   "source_url": "https://projectionlab.com/help/run-chance-of-success",
+   "fetched_at": "2026-12-01T15:55:58+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You can rename them and change where their lines fall.",
+   "supports": "matrix"
+  },
+  {
+   "id": "E25e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.schwab.com/retirement-planning-tools-retirement-calculator.md",
+   "source_url": "https://www.schwab.com/retirement-planning-tools/retirement-calculator",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "including total savings, savings needed, and extra savings or any additional amount you may need",
+   "supports": "matrix"
+  },
+  {
+   "id": "E25f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.schwab.com/retirement-planning-tools-retirement-calculator.md",
+   "source_url": "https://www.schwab.com/retirement-planning-tools/retirement-calculator",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Test out different scenarios to see how your results change.",
+   "supports": "matrix"
+  },
+  {
+   "id": "E28d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261130113423-https-www.ssa.gov-benefits-calculators.md",
+   "source_url": "https://www.ssa.gov/benefits/calculators/",
+   "fetched_at": "2026-12-01T15:56:28+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "when you enter your date of birth, this year's earnings, and the date you intend to stop working",
+   "supports": "matrix"
+  },
+  {
+   "id": "E28e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261130113423-https-www.ssa.gov-benefits-calculators.md",
+   "source_url": "https://www.ssa.gov/benefits/calculators/",
+   "fetched_at": "2026-12-01T15:56:28+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Compute the effect of early retirement on spouse's benefits.",
+   "supports": "matrix"
+  },
+  {
+   "id": "E30d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.empower.com/tools-retirement-planner.md",
+   "source_url": "https://www.empower.com/tools/retirement-planner",
+   "fetched_at": "2026-12-01T15:56:00+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "See exactly how much you'll need to pursue goals like dream vacations, college for your loved ones",
+   "supports": "matrix"
+  },
+  {
+   "id": "E31q",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Certain accounts maintained by or at Fidelity automatically display and are defaulted to be included in your plan",
+   "supports": "matrix"
+  },
+  {
+   "id": "E31r",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Any data and account information you have included in the tool may also be included in certain other Fidelity tools.",
+   "supports": "matrix"
+  },
+  {
+   "id": "E31s",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250303191208-https-www.fidelity.com-planning-retirement-pdf-rqc_methodology.pdf.md",
+   "source_url": "https://www.fidelity.com/planning/retirement/pdf/rqc_methodology.pdf",
+   "fetched_at": "2026-12-01T15:56:15+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "If a person is planning with a spouse/planning partner and the individuals are in different life stages",
+   "supports": "matrix"
+  },
+  {
+   "id": "E32j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.maxifi.com/pricing.md",
+   "source_url": "https://www.maxifi.com/pricing",
+   "fetched_at": "2026-12-01T16:00:33+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "in case of the untimely death of you or your spouse",
+   "supports": "matrix"
+  },
+  {
+   "id": "E35d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.moneyguidepro.com/ifa.md",
+   "source_url": "https://www.moneyguidepro.com/ifa/",
+   "fetched_at": "2026-12-01T16:00:36+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Account Aggregation",
+   "supports": "matrix"
+  },
+  {
+   "id": "E35e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.moneyguidepro.com/ifa.md",
+   "source_url": "https://www.moneyguidepro.com/ifa/",
+   "fetched_at": "2026-12-01T16:00:36+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Tax Planning",
+   "supports": "matrix"
+  },
+  {
+   "id": "E35f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.moneyguidepro.com/ifa.md",
+   "source_url": "https://www.moneyguidepro.com/ifa/",
+   "fetched_at": "2026-12-01T16:00:36+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Social Security Optimization",
+   "supports": "matrix"
+  },
+  {
+   "id": "E39r",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Large-Cap Equity 8.04% 18.00% S&P 500 January 1940",
+   "supports": "canonical"
+  },
+  {
+   "id": "E39s",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.troweprice.com/content-dam-iinvestor-Forms-retirement-income-calculator-methodology.pdf.md",
+   "source_url": "https://www.troweprice.com/content/dam/iinvestor/Forms/retirement-income-calculator-methodology.pdf",
+   "fetched_at": "2026-12-01T16:01:38+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The Tool will estimate whether you are Above, In, or Below the Confidence Zone",
+   "supports": "matrix"
+  },
+  {
+   "id": "E40f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.morningstar.com.au/personal-finance-the-hidden-assumptions-of-financial-calculators.md",
+   "source_url": "https://www.morningstar.com.au/personal-finance/the-hidden-assumptions-of-financial-calculators",
+   "fetched_at": "2026-12-01T16:01:14+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "reaches 5.3% for the median",
+   "supports": "canonical"
+  },
+  {
+   "id": "E40g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.morningstar.com.au/personal-finance-the-hidden-assumptions-of-financial-calculators.md",
+   "source_url": "https://www.morningstar.com.au/personal-finance/the-hidden-assumptions-of-financial-calculators",
+   "fetched_at": "2026-12-01T16:01:14+00:00",
+   "tier": 4,
+   "level": "full-text",
+   "quote": "Using current conventions, the calculator suggests a withdrawal rate of 4.0%.",
+   "supports": "canonical"
+  },
+  {
+   "id": "E43g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.ynab.com/pricing.md",
+   "source_url": "https://www.ynab.com/pricing",
+   "fetched_at": "2026-12-01T16:00:39+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We only want to make money from you paying us money",
+   "supports": "matrix"
+  },
+  {
+   "id": "E47h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/actualbudget.org/docs.md",
+   "source_url": "https://actualbudget.org/docs/",
+   "fetched_at": "2026-12-01T16:00:43+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The Actual application is actively maintained and updated by a dedicated group of contributors and maintainers",
+   "supports": "matrix"
+  },
+  {
+   "id": "E53q",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.nerdwallet.com/finance-learn-best-budget-apps.md",
+   "source_url": "https://www.nerdwallet.com/finance/learn/best-budget-apps",
+   "fetched_at": "2026-12-01T16:03:32+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "The app provides a spending snapshot by listing recent transactions by category.",
+   "supports": "matrix"
+  },
+  {
+   "id": "E57h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "will tell you how often your strategy would have worked throughout history",
+   "supports": "matrix"
+  },
+  {
+   "id": "E57i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.firecalc.com/index.md",
+   "source_url": "https://www.firecalc.com/",
+   "fetched_at": "2026-12-01T15:56:23+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "allows you to investigate the consequences of some of the other choices",
+   "supports": "matrix"
+  },
+  {
+   "id": "E58a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-library-newsletters-the-actuary-magazine-2010-june-act-2010--9061c7a8.md",
+   "source_url": "https://www.soa.org/globalassets/assets/library/newsletters/the-actuary-magazine/2010/june/act-2010-vol7-iss3-turner.pdf",
+   "fetched_at": "2026-12-01T15:49:43+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Suitability Statements: Different people have different issues and considerations in retirement planning",
+   "supports": "F4"
+  },
+  {
+   "id": "E59a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/projectionlab.com/help.md",
+   "source_url": "https://projectionlab.com/help",
+   "fetched_at": "2026-12-01T15:55:57+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "However, they should not be solely relied upon for creating a complete financial plan.",
+   "supports": "CMP-11"
+  },
+  {
+   "id": "E1u",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Some programs are not capable of dealing with cost-of-living adjustments on pensions.",
+   "supports": "F25, CMP-28, canonical 2"
+  },
+  {
+   "id": "E1v",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Programs that request more detail in the inputs for sources of income may tend to yield a higher probability of success",
+   "supports": "F9, F25"
+  },
+  {
+   "id": "E1w",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Second, the software can provide help when it appears that user",
+   "supports": "F4, CMP-12"
+  },
+  {
+   "id": "E1x",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Instead, programs should integrate with the online calculator provided by the Social Security Administration",
+   "supports": "F3, CMP-07"
+  },
+  {
+   "id": "E1y",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "costs one person 62.5 percent as much to live as it does two people",
+   "supports": "F5, CMP-09"
+  },
+  {
+   "id": "E1z",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.soa.org/globalassets-assets-files-research-projects-research-pen-retire-planning-soft-hi-3d5b4c9a.md",
+   "source_url": "https://www.soa.org/globalassets/assets/files/research/projects/research-pen-retire-planning-soft-highlights.pdf",
+   "fetched_at": "2026-12-01T15:49:42+00:00",
+   "tier": 2,
+   "level": "full-text",
+   "quote": "Some programs are not capable of handling expenses that last only a few years, such as college expenses for dependent children.",
+   "supports": "F25, CMP-29"
+  },
+  {
+   "id": "E60a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/ghostfolio-ghostfolio.md",
+   "source_url": "https://github.com/ghostfolio/ghostfolio",
+   "fetched_at": "2026-12-01T16:00:44+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Ghostfolio is an open source wealth management software built with web technology.",
+   "supports": "F23, matrix"
+  },
+  {
+   "id": "E60b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/ghostfolio-ghostfolio.md",
+   "source_url": "https://github.com/ghostfolio/ghostfolio",
+   "fetched_at": "2026-12-01T16:00:44+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Import and export transactions",
+   "supports": "F23, CMP-21, matrix"
+  },
+  {
+   "id": "E60c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/ghostfolio-ghostfolio.md",
+   "source_url": "https://github.com/ghostfolio/ghostfolio",
+   "fetched_at": "2026-12-01T16:00:44+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Model Context Protocol (MCP) server for AI clients (experimental)",
+   "supports": "F19, F23, matrix"
+  },
+  {
+   "id": "E60d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/ghostfolio-ghostfolio.md",
+   "source_url": "https://github.com/ghostfolio/ghostfolio",
+   "fetched_at": "2026-12-01T16:00:44+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Ghostfolio is 100% free and open source.",
+   "supports": "F23, matrix"
+  },
+  {
+   "id": "E61a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.copilot.money/index.md",
+   "source_url": "https://www.copilot.money",
+   "fetched_at": "2026-12-01T16:00:40+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We never sell your financial data, train external AI models on it, or show you ads.",
+   "supports": "F20, F22, matrix"
+  },
+  {
+   "id": "E61b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.copilot.money/index.md",
+   "source_url": "https://www.copilot.money",
+   "fetched_at": "2026-12-01T16:00:40+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "No tiers, no add-ons, no AI credits.",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E61c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.copilot.money/index.md",
+   "source_url": "https://www.copilot.money",
+   "fetched_at": "2026-12-01T16:00:40+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "my spouse and I have become addicted to Copilot",
+   "supports": "F24 (Tier 5 vendor-curated review)"
+  },
+  {
+   "id": "E62a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kubera.com/index.md",
+   "source_url": "https://www.kubera.com/",
+   "fetched_at": "2026-12-01T16:14:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "$2500/year. Not 1% of your wealth",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E62b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kubera.com/index.md",
+   "source_url": "https://www.kubera.com/",
+   "fetched_at": "2026-12-01T16:14:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "2 users, including your spouse",
+   "supports": "F5, matrix"
+  },
+  {
+   "id": "E62c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kubera.com/index.md",
+   "source_url": "https://www.kubera.com/",
+   "fetched_at": "2026-12-01T16:14:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "The best investment decision is often no decision at all. Kubera makes it easier to do nothing.",
+   "supports": "F26, tone"
+  },
+  {
+   "id": "E62d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kubera.com/index.md",
+   "source_url": "https://www.kubera.com/",
+   "fetched_at": "2026-12-01T16:14:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "For your AI, Kubera is the source of truth.",
+   "supports": "F19, matrix"
+  },
+  {
+   "id": "E62e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kubera.com/index.md",
+   "source_url": "https://www.kubera.com/",
+   "fetched_at": "2026-12-01T16:14:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "We don't sell financial products. We don't sell data. We don't run ads. We sell software.",
+   "supports": "F21, F20"
+  },
+  {
+   "id": "E62f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kubera.com/index.md",
+   "source_url": "https://www.kubera.com/",
+   "fetched_at": "2026-12-01T16:14:06+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "$250/year",
+   "supports": "matrix"
+  },
+  {
+   "id": "E63a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rocketmoney.com/index.md",
+   "source_url": "https://www.rocketmoney.com/",
+   "fetched_at": "2026-12-01T16:14:07+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Link your checking, savings, credit cards, and investments accounts to see everything in one place.",
+   "supports": "F22, F20, matrix"
+  },
+  {
+   "id": "E63b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rocketmoney.com/index.md",
+   "source_url": "https://www.rocketmoney.com/",
+   "fetched_at": "2026-12-01T16:14:07+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Let us cancel your subscriptions for you.",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E63c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rocketmoney.com/index.md",
+   "source_url": "https://www.rocketmoney.com/",
+   "fetched_at": "2026-12-01T16:14:07+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Turbocharge your finances with net worth tracking, shared accounts, unlimited budgets, and more.",
+   "supports": "F22, F8, matrix"
+  },
+  {
+   "id": "E63d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.rocketmoney.com/index.md",
+   "source_url": "https://www.rocketmoney.com/",
+   "fetched_at": "2026-12-01T16:14:07+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Our concierge will identify bills that can be lowered and negotiate on your behalf for the best rates available.",
+   "supports": "F22, matrix"
+  },
+  {
+   "id": "E64a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.wealthfront.com/index.md",
+   "source_url": "https://www.wealthfront.com/",
+   "fetched_at": "2026-12-01T16:14:08+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "3.55% Base Annual Percentage Yield (APY) as of 11/13/2026 is provided by program banks and is subject to change.",
+   "supports": "F8, matrix"
+  },
+  {
+   "id": "E64b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/www.wealthfront.com/index.md",
+   "source_url": "https://www.wealthfront.com/",
+   "fetched_at": "2026-12-01T16:14:08+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Let us build and manage your portfolio or create your own.",
+   "supports": "F8, matrix"
+  },
+  {
+   "id": "E65a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/boknows-cFIREsim-open.md",
+   "source_url": "https://github.com/boknows/cFIREsim-open",
+   "fetched_at": "2026-12-01T16:14:31+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "has been redone, and is currently closed-source. This project will remain open as a reference.",
+   "supports": "F18, F23, matrix"
+  },
+  {
+   "id": "E66a",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "bug fix in how tax rate on additional income is applied",
+   "supports": "F18, CMP-30"
+  },
+  {
+   "id": "E66b",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "It is important to note that these frequencies in the past are not the same as actual probabilities.",
+   "supports": "F18, CMP-04"
+  },
+  {
+   "id": "E66c",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "You can now choose between three different mortality tables",
+   "supports": "F6, F18, CMP-08"
+  },
+  {
+   "id": "E66d",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Enter your average investment fees (e.g. expense ratios).",
+   "supports": "F18, CMP-06"
+  },
+  {
+   "id": "E66e",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "how the likelihood of dying is much higher than running out of money",
+   "supports": "F6, F18"
+  },
+  {
+   "id": "E66f",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "Use this button to generate a URL that you can share a specific set of inputs and graphs.",
+   "supports": "F18, CMP-21"
+  },
+  {
+   "id": "E66g",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 3,
+   "level": "full-text",
+   "quote": "If you think you’ll have some flexibility in your spending post-retirement, you can enter the percentage reduction in spending",
+   "supports": "F10, F18, CMP-19"
+  },
+  {
+   "id": "E66h",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Not nearly so helpful to the ~10% of the population with red/green color blindness.",
+   "supports": "F24 (Tier 5 user comment)"
+  },
+  {
+   "id": "E66i",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Can you please constrain the stock/bond/cash percentages to add up to 100%?",
+   "supports": "F24, CMP-12 (Tier 5 user comment)"
+  },
+  {
+   "id": "E66j",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Most private pensions are fixed and that would allow them to “shrink” over time",
+   "supports": "F24, F25, CMP-28 (Tier 5 user comment)"
+  },
+  {
+   "id": "E66k",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "It’d be great to have a version of this for couples!",
+   "supports": "F24, F5 (Tier 5 user comment)"
+  },
+  {
+   "id": "E66l",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "is the annual spending amount pre or post tax?",
+   "supports": "F24, CMP-10 (Tier 5 user comment)"
+  },
+  {
+   "id": "E66m",
+   "cached_path": "~/Desktop/BRAIN/.webread_cache/engaging-data.com/will-money-last-retire-early.md",
+   "source_url": "https://engaging-data.com/will-money-last-retire-early/",
+   "fetched_at": "2026-12-01T16:14:34+00:00",
+   "tier": 5,
+   "level": "full-text",
+   "quote": "Most of the calculators are too static and don’t replicate the fact that we can make real-time adjustments.",
+   "supports": "F24, F10 (Tier 5 user comment)"
+  }
+ ]
+}

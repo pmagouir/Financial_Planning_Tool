@@ -23,6 +23,14 @@
   --color-accent-success: #10b981; /* Emerald — signature: money, positive, on track */
   --color-accent-warning: #f59e0b; /* Amber — approaching limits */
   --color-accent-danger: #ef4444; /* Red — over budget, shortfall */
+  /* Contrast-corrected companions (gap-closure Stage 2 item 9, audit A1–A5). Ratios computed with
+     WCAG 2.x relative luminance against the composited surface; the design-system test recomputes
+     them from this block. Same blue/slate/violet families, so Aesthetic 2.0 holds. */
+  --color-accent-primary-strong: #2563eb; /* Filled-button fill: white text 5.17:1 (was #3b82f6, 3.68:1) */
+  --color-accent-primary-hover: #1d4ed8; /* Filled-button hover, one step darker: white text 6.70:1 */
+  --color-accent-primary-text: #60a5fa; /* Blue as text on blue tints: active tab 5.74:1 on its #15284c tab fill */
+  --color-border-control: #5b6b82; /* Input border + slider unfilled track: 3.27:1 on Paper, 3.52:1 on Ink */
+  --color-accent-retirement-text: #a78bfa; /* Violet as text: 6.52:1 on Paper (#8b5cf6 is 4.19:1, chart-only) */
   /* Type & elevation */
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; /* every financial figure */
@@ -74,9 +82,11 @@
   }
 
   /* The "Terminal" Input Style */
+  /* Border #5b6b82 = --color-border-control (3.27:1 on Paper, WCAG 1.4.11; the old white/10%
+     hairline was 1.32:1). Placeholder #94a3b8 is 6.06:1 on the composited field fill #1b2436. */
   .fintech-input {
     background-color: rgba(51, 65, 85, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid #5b6b82;
     border-radius: 0.5rem;
     padding: 0.5rem 1rem;
     color: #f8fafc;
@@ -86,15 +96,19 @@
   .fintech-input::placeholder {
     color: #94a3b8;
   }
+  .fintech-input[aria-invalid='true'] {
+    border-color: #f87171; /* 6.42:1 on Paper */
+  }
   .fintech-input:focus {
     border-color: #3b82f6;
     box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
     background-color: rgba(51, 65, 85, 0.5);
   }
 
-  /* Button — solid interactive blue, no halo (Aesthetic 2.0). */
+  /* Button — solid interactive blue, no halo (Aesthetic 2.0). #2563eb carries white text at
+     5.17:1; hover darkens to #1d4ed8 (6.70:1). */
   .fintech-btn {
-    background-color: #3b82f6;
+    background-color: #2563eb;
     color: white;
     font-weight: 600;
     border-radius: 0.5rem;
@@ -102,10 +116,84 @@
     transition: background-color 0.2s;
   }
   .fintech-btn:hover {
-    background-color: #2563eb;
+    background-color: #1d4ed8;
   }
   .fintech-btn:active {
     transform: scale(0.97);
+  }
+}
+
+/* Range slider (audit A6, S6.2, S7.2). The input box is 24px tall so the pointer target meets
+   WCAG 2.5.8; the visible track stays a 6px hairline-weight bar drawn inside it. Unfilled track
+   #5b6b82 is 3.27:1 on Paper; the fill and the 20px thumb are #3b82f6 at 4.83:1 on Paper (WCAG
+   1.4.11). --fill is set inline by RangeSlider to the thumb position. */
+@layer components {
+  .range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      #3b82f6 0%,
+      #3b82f6 var(--fill, 0%),
+      #5b6b82 var(--fill, 0%),
+      #5b6b82 100%
+    );
+  }
+  .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border-radius: 9999px;
+    border: 0;
+    background: #3b82f6;
+    transition: background-color 0.15s;
+  }
+  .range-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: #5b6b82;
+  }
+  .range-slider::-moz-range-progress {
+    height: 6px;
+    border-radius: 9999px;
+    background: #3b82f6;
+  }
+  .range-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    border: 0;
+    background: #3b82f6;
+    transition: background-color 0.15s;
+  }
+  .range-slider:hover::-webkit-slider-thumb {
+    background: #60a5fa;
+  }
+  .range-slider:hover::-moz-range-thumb {
+    background: #60a5fa;
+  }
+  /* Keyboard focus: a ring on the thumb (the global input outline is suppressed for fields). */
+  .range-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 2px #0a0f1e,
+      0 0 0 4px #60a5fa;
+  }
+  .range-slider:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 2px #0a0f1e,
+      0 0 0 4px #60a5fa;
   }
 }
 
@@ -130,7 +218,7 @@
   nav,
   nav *,
   button:not(.print-keep),
-  .print\\:hidden,
+  .print\:hidden,
   [role="navigation"],
   [role="tablist"],
   aside,

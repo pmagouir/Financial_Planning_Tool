@@ -3,18 +3,20 @@ import { FintechCard } from '../ui/FintechCard';
 interface BookResource {
   title: string;
   author: string;
-  keyInsight: string;
+  keyInsight: string; // attributed paraphrase, never a quotation (no verified frozen source)
   link: string;
   variant: 'primary' | 'success' | 'warning' | 'info';
 }
 
-// Books from lines 1856-1925 with their specific Key Insight text
+// Each blurb is an attributed paraphrase. Quotation marks are reserved for text verified word for
+// word against a frozen source, and none is. Links are plain Amazon product pages with no
+// affiliate tag (checked by results.test.ts).
 const books: BookResource[] = [
   {
     title: 'The Psychology of Money',
     author: 'Morgan Housel',
     keyInsight:
-      "Wealth is what you don't see. The ability to do what you want, when you want, for as long as you want, is the highest dividend money pays.",
+      'Housel argues that wealth is the money you do not spend, and that control over your own time is the greatest return money can offer.',
     link: 'https://www.amazon.com/Psychology-Money-Timeless-lessons-happiness/dp/0857197681',
     variant: 'primary',
   },
@@ -22,7 +24,7 @@ const books: BookResource[] = [
     title: 'The Millionaire Next Door',
     author: 'Thomas J. Stanley & William D. Danko',
     keyInsight:
-      'Most millionaires are ordinary people who live below their means, save consistently, and invest wisely. Wealth is built through discipline, not income.',
+      'Stanley and Danko report that many of the millionaires they surveyed earned ordinary incomes, lived below their means and saved steadily for decades.',
     link: 'https://www.amazon.com/Millionaire-Next-Door-Surprising-Americas/dp/1589795474',
     variant: 'success',
   },
@@ -30,7 +32,7 @@ const books: BookResource[] = [
     title: 'The Simple Path to Wealth',
     author: 'JL Collins',
     keyInsight:
-      'Invest in low-cost index funds, avoid debt, and live below your means. Financial independence is achievable through simplicity and consistency.',
+      'Collins argues that low-cost broad index funds, little or no debt and spending less than you earn are enough to reach financial independence.',
     link: 'https://www.amazon.com/Simple-Path-Wealth-financial-independence/dp/1533667926',
     variant: 'info',
   },
@@ -38,7 +40,7 @@ const books: BookResource[] = [
     title: 'I Will Teach You To Be Rich',
     author: 'Ramit Sethi',
     keyInsight:
-      "Spend extravagantly on the things you love, and cut costs mercilessly on the things you don't. Automate your finances to build wealth effortlessly.",
+      'Sethi argues for spending freely on what you love, cutting hard on what you do not, and automating your saving and investing.',
     link: 'https://www.amazon.com/Will-Teach-You-Be-Rich/dp/0761147489',
     variant: 'primary',
   },
@@ -46,7 +48,7 @@ const books: BookResource[] = [
     title: 'Your Money or Your Life',
     author: 'Vicki Robin & Joe Dominguez',
     keyInsight:
-      'Money is life energy. Calculate your real hourly wage after expenses, and make every purchase decision based on whether it brings you fulfillment.',
+      'Robin and Dominguez treat money as something you trade your life energy for. They ask readers to work out their real hourly wage and weigh each purchase against it.',
     link: 'https://www.amazon.com/Your-Money-Life-Transforming-Relationship/dp/0143115766',
     variant: 'warning',
   },
@@ -54,7 +56,7 @@ const books: BookResource[] = [
     title: "The Bogleheads' Guide to Investing",
     author: 'Taylor Larimore, Mel Lindauer, Michael LeBoeuf',
     keyInsight:
-      'Keep investing simple: low-cost index funds, broad diversification, and a long-term perspective. Costs matter more than you think.',
+      'The authors argue for simple, broadly diversified, low-cost index investing held for the long term, with close attention to costs.',
     link: 'https://www.amazon.com/Bogleheads-Guide-Investing-Taylor-Larimore/dp/1118921283',
     variant: 'info',
   },
@@ -62,7 +64,7 @@ const books: BookResource[] = [
     title: 'A Random Walk Down Wall Street',
     author: 'Burton Malkiel',
     keyInsight:
-      "The stock market is efficient in the long run. You can't consistently beat the market, so invest in low-cost index funds and hold for the long term.",
+      'Malkiel argues that prices take in new information quickly, so most attempts to beat the market fall short, and a low-cost index fund held for the long term serves most investors better.',
     link: 'https://www.amazon.com/Random-Walk-Down-Wall-Street/dp/0393358380',
     variant: 'success',
   },
@@ -73,10 +75,9 @@ export function Resources() {
     <div className="space-y-8">
       {/* Header */}
       <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-text-primary">Recommended Resources</h1>
+        <h2 className="text-4xl font-bold text-text-primary">Recommended Resources</h2>
         <p className="text-xl text-text-secondary max-w-3xl mx-auto">
-          Essential books to deepen your understanding of personal finance, investing, and building
-          wealth
+          Books to deepen your understanding of personal finance, investing and building wealth
         </p>
       </div>
 
@@ -87,33 +88,31 @@ export function Resources() {
             The Methodology Behind This Tool
           </h3>
           <p className="text-sm text-text-secondary leading-relaxed">
-            This tool synthesizes three proven frameworks:
+            This tool draws on the ideas of three authors:
           </p>
           <ul className="space-y-2 text-sm text-text-secondary">
             <li>
-              •{' '}
-              <span className="text-text-primary font-medium">
-                The Trinity Study (Bengen 1994, Cooley et al. 1998)
-              </span>{' '}
-              — basis for the 4% safe withdrawal rate
+              • <span className="text-text-primary font-medium">Ramit Sethi</span>,{' '}
+              <em>I Will Teach You To Be Rich</em>: the Fixed Costs / Investments / Guilt-Free
+              Spending structure in Step 1
             </li>
             <li>
-              •{' '}
-              <span className="text-text-primary font-medium">
-                Ramit Sethi's Conscious Spending Plan
-              </span>{' '}
-              — the Fixed / Investments / Guilt-Free bucket structure
+              • <span className="text-text-primary font-medium">JL Collins</span>,{' '}
+              <em>The Simple Path to Wealth</em>: low-cost index funds and simple return assumptions
             </li>
             <li>
-              •{' '}
-              <span className="text-text-primary font-medium">
-                JL Collins' Simple Path to Wealth
-              </span>{' '}
-              — index fund philosophy and FI/RE principles
+              • <span className="text-text-primary font-medium">Morgan Housel</span>,{' '}
+              <em>The Psychology of Money</em>: behavior over cleverness, and your own number
             </li>
           </ul>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            The withdrawal math is based on the Trinity Study (Bengen, 1994; Cooley, Hubbard &amp;
+            Walz, 1998).
+          </p>
           <div className="rounded-lg border border-white/10 bg-white/5 p-3 text-sm text-text-secondary">
-            All projections assume constant returns and are educational estimates, not guarantees.
+            Your plan&apos;s odds and ranges come from 1,000 simulations in which returns vary each
+            year. The Compound Calculator uses one steady return. Every figure is an educational
+            estimate.
           </div>
         </div>
       </FintechCard>
@@ -138,7 +137,7 @@ export function Resources() {
               {/* Key Insight */}
               <div className="mb-4 flex-grow">
                 <p className="text-sm text-text-primary leading-relaxed italic">
-                  "{book.keyInsight}"
+                  {book.keyInsight}
                 </p>
               </div>
 
@@ -170,6 +169,12 @@ export function Resources() {
           </FintechCard>
         ))}
       </div>
+
+      <p className="text-sm text-text-secondary text-center max-w-3xl mx-auto">
+        The book links are plain retailer links to Amazon with no affiliate tag, and this project
+        earns no commission from them. This project has no affiliation with, or endorsement from,
+        any author listed here.
+      </p>
     </div>
   );
 }

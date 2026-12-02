@@ -1,0 +1,1805 @@
+{
+ "domain": "house-standards",
+ "anchors": [
+  {
+   "id": "E1",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Introduce numbers bare, with no adjectives. State the number, then provide comparison context.",
+   "supports": "F2, HSE-11"
+  },
+  {
+   "id": "E2",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Estimates carry \"roughly\" or \"about\"; exact figures stand bare. Never fake precision, never hedge a number that is actually known.",
+   "supports": "F2, HSE-11"
+  },
+  {
+   "id": "E3",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Decorative transitions (However, Moreover, Furthermore, Additionally, That said) stay at zero in every register",
+   "supports": "F1, HSE-04"
+  },
+  {
+   "id": "E4",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A sentence can carry several ideas, joined with commas and plain connecting words (and, so, because, which), but never a colon.",
+   "supports": "F1, HSE-06"
+  },
+  {
+   "id": "E5",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Exempt from the colon rule: a lead-in line directly followed by a bulleted list, table cells, short labels",
+   "supports": "F1, HSE-06"
+  },
+  {
+   "id": "E6",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The em-dash ceiling (≤2 per piece) still holds.",
+   "supports": "F1, HSE-05"
+  },
+  {
+   "id": "E7",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Never drop to a two- or three-word sentence.",
+   "supports": "F1, HSE-07"
+  },
+  {
+   "id": "E8",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Only people can be active subjects in sentences.",
+   "supports": "F1, HSE-08"
+  },
+  {
+   "id": "E9",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Reserve bullets for technical/structural content only. When using bullets, keep them short, parallel, no periods, sentence fragments.",
+   "supports": "F3"
+  },
+  {
+   "id": "E10",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Vocabulary: leverage, utilize, delve, navigate (metaphorical), landscape (metaphorical), ecosystem, synergy, innovative, groundbreaking, transformative, game-changing, revolutionary",
+   "supports": "F1, HSE-02"
+  },
+  {
+   "id": "E11",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Never use in any content: \"doing the heavy lifting,\" \"the real question is,\" \"here's the thing nobody is talking about,\"",
+   "supports": "F1, HSE-01"
+  },
+  {
+   "id": "E12",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Tone: superlatives as emphasis, declarations of emotion/passion, TED-talk-ready sentences, motivational-poster language",
+   "supports": "F1, HSE-02"
+  },
+  {
+   "id": "E13",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "No pointer before its referent.",
+   "supports": "F4, HSE-13"
+  },
+  {
+   "id": "E14",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Plain main text, detail one layer down. Use rounded figures and plain titles.",
+   "supports": "F4, HSE-14"
+  },
+  {
+   "id": "E15",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Numbers visible, each with its place and population.",
+   "supports": "F2, HSE-12"
+  },
+  {
+   "id": "E16",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Every number traces to a specific column in a specific public dataset; by design, the platform infers nothing and discloses every estimate.",
+   "supports": "F2, F18"
+  },
+  {
+   "id": "E17",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Lead with main point — Most important information first",
+   "supports": "F4, HSE-13"
+  },
+  {
+   "id": "E18",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Precision still governs — vary only where the referent stays unambiguous, and keep canonical terms canonical",
+   "supports": "F5, HSE-15"
+  },
+  {
+   "id": "E19",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Exit 1 blocks delivery: fix every HARD and STAT violation and re-run until exit 0",
+   "supports": "F6, HSE-21"
+  },
+  {
+   "id": "E20",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "is anyone actually making the claim the sentence denies? If not, delete the negation and state the positive",
+   "supports": "F1, HSE-09"
+  },
+  {
+   "id": "E21",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Em-dash overuse (more than 2 per piece)",
+   "supports": "F1, HSE-05"
+  },
+  {
+   "id": "E22",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Rhetorical questions mid-argument | Never.",
+   "supports": "F1, HSE-09"
+  },
+  {
+   "id": "E23",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A balanced two-clause sentence earns its place only when each half names a concrete thing a reader could verify.",
+   "supports": "F1, HSE-09"
+  },
+  {
+   "id": "E24",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "pick the single most important fact and open with it, stated plainly.",
+   "supports": "F1, HSE-09"
+  },
+  {
+   "id": "E25",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "It states things that are true and safe and skips the specific, falsifiable, lived judgment a real person brings.",
+   "supports": "F1"
+  },
+  {
+   "id": "E26",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "find every sentence whose subject is a machine or structure metaphor for the system or the org. Name the actual component instead.",
+   "supports": "F1, HSE-09"
+  },
+  {
+   "id": "E27",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Opens with a declarative fact or outcome",
+   "supports": "F4, HSE-13"
+  },
+  {
+   "id": "E28",
+   "cached_path": "~/.claude/skills/preston-writing/reference/structure_principles_brian_2026-10.md",
+   "source_url": "local:preston-writing/structure_principles",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Do not open on the institution, the program or the mechanism.",
+   "supports": "F4, HSE-13"
+  },
+  {
+   "id": "E29",
+   "cached_path": "~/.claude/skills/preston-writing/reference/structure_principles_brian_2026-10.md",
+   "source_url": "local:preston-writing/structure_principles",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Any arrow that points outside the piece, or across a section the reader has since moved past, is a defect.",
+   "supports": "F4, HSE-13"
+  },
+  {
+   "id": "E30",
+   "cached_path": "~/.claude/skills/preston-writing/reference/structure_principles_brian_2026-10.md",
+   "source_url": "local:preston-writing/structure_principles",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A number never floats free of its population and place.",
+   "supports": "F2, HSE-12"
+  },
+  {
+   "id": "E31",
+   "cached_path": "~/.claude/skills/preston-writing/reference/rejected_patterns_ewif.md",
+   "source_url": "local:preston-writing/rejected_patterns",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Symmetrical semicolon sentences where each half carries an abstraction. Quotable, says nothing checkable.",
+   "supports": "F1, HSE-09"
+  },
+  {
+   "id": "E32",
+   "cached_path": "~/.claude/skills/preston-writing/reference/rejected_patterns_ewif.md",
+   "source_url": "local:preston-writing/rejected_patterns",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The preposition-flip antithesis is the \"not X, but Y\" tic wearing a suit.",
+   "supports": "F1, HSE-03"
+  },
+  {
+   "id": "E33",
+   "cached_path": "~/.claude/skills/preston-writing/lint/voice_lint.py",
+   "source_url": "local:preston-writing/voice_lint.py",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "DECOR_TRANSITIONS = r\"^\\s*(However|Moreover|Furthermore|Additionally|That said)\\b\"",
+   "supports": "HSE-04, lexicon"
+  },
+  {
+   "id": "E34",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/glossary.md",
+   "source_url": "local:studio/.learn/glossary.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Every output is an estimate. Never imply certainty.",
+   "supports": "F2, HSE-18"
+  },
+  {
+   "id": "E35",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/glossary.md",
+   "source_url": "local:studio/.learn/glossary.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "No spending category is ever labeled \"bad,\" \"too much,\" \"overspending,\" or \"wasteful.\"",
+   "supports": "F5, HSE-15"
+  },
+  {
+   "id": "E36",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/glossary.md",
+   "source_url": "local:studio/.learn/glossary.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "All financial numbers render in monospace, formatted with Intl.NumberFormat, $ prefixed.",
+   "supports": "F9, HSE-26"
+  },
+  {
+   "id": "E37",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/glossary.md",
+   "source_url": "local:studio/.learn/glossary.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Every projection screen states the assumptions behind it in plain language.",
+   "supports": "F2, HSE-18"
+  },
+  {
+   "id": "E38",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/glossary.md",
+   "source_url": "local:studio/.learn/glossary.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Author names never appear as a bare list or byline",
+   "supports": "F5, HSE-19"
+  },
+  {
+   "id": "E39",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/glossary.md",
+   "source_url": "local:studio/.learn/glossary.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Plain odds read human; bare percentiles read clinical-doom to a first-timer",
+   "supports": "F5, HSE-15"
+  },
+  {
+   "id": "E40",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/glossary.md",
+   "source_url": "local:studio/.learn/glossary.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "\"The research shows\" without a specific citation",
+   "supports": "F1, HSE-10"
+  },
+  {
+   "id": "E41",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/lessons.md",
+   "source_url": "local:studio/.learn/lessons.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Contrast is a calculation, not an aesthetic opinion.",
+   "supports": "F10, HSE-27"
+  },
+  {
+   "id": "E42",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/lessons.md",
+   "source_url": "local:studio/.learn/lessons.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Smart defaults help only until they override intent. Persist progress. Seed defaults, then let user input win.",
+   "supports": "F23"
+  },
+  {
+   "id": "E43",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/lessons.md",
+   "source_url": "local:studio/.learn/lessons.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The fastest way to destroy a financial tool's credibility is to dress a simple calculation in the language of a sophisticated one.",
+   "supports": "F2, HSE-18"
+  },
+  {
+   "id": "E44",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/canonical.md",
+   "source_url": "local:studio/.learn/canonical.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "If a formula or number is not here, it does not ship.",
+   "supports": "F17, HSE-50"
+  },
+  {
+   "id": "E45",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/canonical.md",
+   "source_url": "local:studio/.learn/canonical.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Status must never be conveyed by color alone — pair every red/green/amber signal with text or an icon.",
+   "supports": "F10, HSE-28"
+  },
+  {
+   "id": "E46",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/canonical.md",
+   "source_url": "local:studio/.learn/canonical.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "`background.DEFAULT` | `#0f172a` | Slate 900",
+   "supports": "Conflicts C1"
+  },
+  {
+   "id": "E47",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/canonical.md",
+   "source_url": "local:studio/.learn/canonical.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Type: Inter (sans). All financial numbers render in monospace (UI/UX standing rule). Motion is subtle; respect `prefers-reduced-motion`.",
+   "supports": "F9, Conflicts C1"
+  },
+  {
+   "id": "E48",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/canonical.md",
+   "source_url": "local:studio/.learn/canonical.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Still banned: \"guarantee,\" \"ensures,\" and any implication the model captures crashes/fat tails it does not.",
+   "supports": "F2, HSE-18"
+  },
+  {
+   "id": "E49",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/errors.md",
+   "source_url": "local:studio/.learn/errors.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A defect that recurs is a protocol failure — escalate to Critical.",
+   "supports": "F21, HSE-60"
+  },
+  {
+   "id": "E50",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/.learn/errors.md",
+   "source_url": "local:studio/.learn/errors.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A scary number must always show what drives it.",
+   "supports": "F5, HSE-17"
+  },
+  {
+   "id": "E51",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/VERIFICATION.md",
+   "source_url": "local:studio/VERIFICATION.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "any number a user sees must be Tier 1 (traceable to `canonical.md`).",
+   "supports": "F17, HSE-50"
+  },
+  {
+   "id": "E52",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/VERIFICATION.md",
+   "source_url": "local:studio/VERIFICATION.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Tier 5 can spark an idea but never grounds a shipped claim.",
+   "supports": "F17, HSE-51"
+  },
+  {
+   "id": "E53",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/studio/audits/TEMPLATE.md",
+   "source_url": "local:studio/audits/TEMPLATE.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "If 2+ lenses flagged the same issue, label it \"Convergent (N lenses)\" and escalate.",
+   "supports": "F21, audit method"
+  },
+  {
+   "id": "E54",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/CLAUDE.md",
+   "source_url": "local:CLAUDE.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Background default: #0a0f1e (Ink — main bg, owned blue-black)",
+   "supports": "F8, Conflicts C1"
+  },
+  {
+   "id": "E55",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/CLAUDE.md",
+   "source_url": "local:CLAUDE.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "flat solid surfaces, hairline borders, no glow/glass/orbs/text-shadow,",
+   "supports": "F8, HSE-24"
+  },
+  {
+   "id": "E56",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/CLAUDE.md",
+   "source_url": "local:CLAUDE.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "color encodes meaning (never sequence), charts tween ~400ms ease-out on input change.",
+   "supports": "F8, F11, HSE-25, HSE-29"
+  },
+  {
+   "id": "E57",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/CLAUDE.md",
+   "source_url": "local:CLAUDE.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Geist Mono (tabular) — every financial figure; Inter for UI text",
+   "supports": "F9, HSE-26"
+  },
+  {
+   "id": "E58",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/CLAUDE.md",
+   "source_url": "local:CLAUDE.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Every plan goes to the user for approval before execution begins",
+   "supports": "F23, HSE-58"
+  },
+  {
+   "id": "E59",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/CLAUDE.md",
+   "source_url": "local:CLAUDE.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "#3b82f6 (Blue — INTERACTIVE only: CTAs, tabs, links)",
+   "supports": "F8, HSE-25"
+  },
+  {
+   "id": "E60",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-auditor/SKILL.md",
+   "source_url": "local:finplan-auditor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The errors.md scan is total, not selective.",
+   "supports": "F21, audit method"
+  },
+  {
+   "id": "E61",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-auditor/SKILL.md",
+   "source_url": "local:finplan-auditor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "cap the verdict at \"revise\" (never \"ship\") until a live pass runs",
+   "supports": "F21, audit method"
+  },
+  {
+   "id": "E62",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-auditor/failure_modes.md",
+   "source_url": "local:finplan-auditor/failure_modes",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Convergence escalates a concern; it does not confirm correctness.",
+   "supports": "F21, audit method"
+  },
+  {
+   "id": "E63",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-content/SKILL.md",
+   "source_url": "local:finplan-content",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Copy that is clear but unsourced does not pass. Copy that is accurate but reads as AI does not pass.",
+   "supports": "F5, HSE-21"
+  },
+  {
+   "id": "E64",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-content/SKILL.md",
+   "source_url": "local:finplan-content",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "When a scary number appears (a shortfall, a large required portfolio), the copy gives context and a next action, never a dead end.",
+   "supports": "F5, HSE-17"
+  },
+  {
+   "id": "E65",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-content/learnings.md",
+   "source_url": "local:finplan-content/learnings",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The fix is one short \"why\" per field, not a paragraph — the card layout punishes long helpers (F7).",
+   "supports": "F5, HSE-16"
+  },
+  {
+   "id": "E66",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-designer/failure_modes.md",
+   "source_url": "local:finplan-designer/failure_modes",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A token is real only when it appears in the built/served CSS.",
+   "supports": "F8, HSE-23"
+  },
+  {
+   "id": "E67",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-designer/SKILL.md",
+   "source_url": "local:finplan-designer",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Animations are quiet — this is a planning tool, not a marketing page.",
+   "supports": "F11, HSE-29"
+  },
+  {
+   "id": "E68",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-designer/SKILL.md",
+   "source_url": "local:finplan-designer",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Confirm the new utilities resolve in the built CSS and the screen looks right at 375px and 1280px.",
+   "supports": "F12, HSE-32"
+  },
+  {
+   "id": "E69",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-designer/SKILL.md",
+   "source_url": "local:finplan-designer",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "An accepted prop that does nothing is a lie to the caller.",
+   "supports": "F8, HSE-33"
+  },
+  {
+   "id": "E70",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-a11y/SKILL.md",
+   "source_url": "local:finplan-a11y",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Replace failing inline `style={{color}}` and chart `fill`/`tick` colors too — Recharts axis labels are text.",
+   "supports": "F10, HSE-27"
+  },
+  {
+   "id": "E71",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-a11y/SKILL.md",
+   "source_url": "local:finplan-a11y",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "On view change, focus is managed so a keyboard/screen-reader user is not stranded.",
+   "supports": "F10, HSE-35"
+  },
+  {
+   "id": "E72",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-a11y/SKILL.md",
+   "source_url": "local:finplan-a11y",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A native element with the right semantics beats a `div` with bolted-on ARIA.",
+   "supports": "F10, HSE-35"
+  },
+  {
+   "id": "E73",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-a11y/verification.md",
+   "source_url": "local:finplan-a11y/verification",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "An accessibility claim not observed in a browser is unverified.",
+   "supports": "F16, HSE-48"
+  },
+  {
+   "id": "E74",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-qa/SKILL.md",
+   "source_url": "local:finplan-qa",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Delete or weaken a red test to make the suite green. A real failure is a finding.",
+   "supports": "F16, HSE-47"
+  },
+  {
+   "id": "E75",
+   "cached_path": "~/Desktop/Financial_Planning_Tool/.claude/skills/finplan-qa/SKILL.md",
+   "source_url": "local:finplan-qa",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Compute the expected value in Wolfram first, then assert against that number.",
+   "supports": "F16, HSE-47"
+  },
+  {
+   "id": "E76",
+   "cached_path": "~/.claude/skills/front-end-design/SKILL.md",
+   "source_url": "local:front-end-design",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Generic AI aesthetics: Purple gradients on white with Inter/Roboto, centered-everything, gratuitous glassmorphism",
+   "supports": "F7, HSE-24"
+  },
+  {
+   "id": "E77",
+   "cached_path": "~/.claude/skills/front-end-design/SKILL.md",
+   "source_url": "local:front-end-design",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "One well-orchestrated page load with staggered reveals beats scattered micro-interactions",
+   "supports": "Conflicts C4"
+  },
+  {
+   "id": "E78",
+   "cached_path": "~/.claude/skills/front-end-design/SKILL.md",
+   "source_url": "local:front-end-design",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "`prefers-reduced-motion` media query present",
+   "supports": "F11, HSE-29"
+  },
+  {
+   "id": "E79",
+   "cached_path": "~/.claude/skills/front-end-design/SKILL.md",
+   "source_url": "local:front-end-design",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Zero external requests: a search for `https://` in the file returns nothing",
+   "supports": "F14, Conflicts C3"
+  },
+  {
+   "id": "E80",
+   "cached_path": "~/.claude/skills/front-end-design/references/dark-theme.md",
+   "source_url": "local:front-end-design/dark-theme",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Each slide gets a unique gradient mesh for depth.",
+   "supports": "Conflicts C2"
+  },
+  {
+   "id": "E81",
+   "cached_path": "~/.claude/skills/front-end-design/references/dark-theme.md",
+   "source_url": "local:front-end-design/dark-theme",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "--text-dim: rgba(255, 255, 255, 0.35);",
+   "supports": "Conflicts C2"
+  },
+  {
+   "id": "E82",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "body and placeholder text ≥4.5:1, large text ≥3:1.",
+   "supports": "F10, HSE-27"
+  },
+  {
+   "id": "E83",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Theme them from the palette. This is the cheapest signal that a page was built rather than assembled",
+   "supports": "F7, HSE-31"
+  },
+  {
+   "id": "E84",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A kicker or eyebrow above a heading. This one is a ban, not a default: no brief earns it back.",
+   "supports": "F7, HSE-30"
+  },
+  {
+   "id": "E85",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Gradient text. Emphasis comes from weight or size.",
+   "supports": "F7, HSE-24"
+  },
+  {
+   "id": "E86",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Monospace as a costume for \"technical\" rather than for code, data, or measurement.",
+   "supports": "F9, HSE-26"
+  },
+  {
+   "id": "E87",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The hero-metric template: big number, small label, supporting stats, accent.",
+   "supports": "Conflicts C5"
+  },
+  {
+   "id": "E88",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A colored `border-left` or `border-right` above 1px on cards, list items, callouts, or alerts.",
+   "supports": "F7, HSE-30"
+  },
+  {
+   "id": "E89",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "States: hover, disabled, loading, error, empty.",
+   "supports": "F12, HSE-34"
+  },
+  {
+   "id": "E90",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Controls name their action; errors name the problem and the recovery.",
+   "supports": "F5, HSE-20"
+  },
+  {
+   "id": "E91",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/craft-floor.md",
+   "source_url": "local:front-end-design/impeccable/craft-floor",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Unicode glyphs or emoji standing in for an icon system.",
+   "supports": "F7, HSE-30"
+  },
+  {
+   "id": "E92",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/quieter.md",
+   "source_url": "local:front-end-design/impeccable/quieter",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Operate + Read: \"quieter\" means reducing visual noise. Fewer background accents, flatter cards, less color, less motion.",
+   "supports": "F7"
+  },
+  {
+   "id": "E93",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/quieter.md",
+   "source_url": "local:front-end-design/impeccable/quieter",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Use ease-out-quart for smooth, understated motion. Never bounce or elastic",
+   "supports": "F11, HSE-29"
+  },
+  {
+   "id": "E94",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/typeset.md",
+   "source_url": "local:front-end-design/impeccable/typeset",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Keep prose in the 45–75ch range.",
+   "supports": "F12, HSE-31"
+  },
+  {
+   "id": "E95",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/typeset.md",
+   "source_url": "local:front-end-design/impeccable/typeset",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Use 1rem / 16px as the ordinary web body floor",
+   "supports": "F12, HSE-31"
+  },
+  {
+   "id": "E96",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/typeset.md",
+   "source_url": "local:front-end-design/impeccable/typeset",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Compensate light text on dark surfaces on all three perceptual axes",
+   "supports": "F12"
+  },
+  {
+   "id": "E97",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/layout.md",
+   "source_url": "local:front-end-design/impeccable/layout",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Use a documented spacing scale rather than one-off values.",
+   "supports": "F12, HSE-31"
+  },
+  {
+   "id": "E98",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/layout.md",
+   "source_url": "local:front-end-design/impeccable/layout",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Keyboard, touch, and assistive-technology order agree with the visual order.",
+   "supports": "F10, HSE-35"
+  },
+  {
+   "id": "E99",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/animate.md",
+   "source_url": "local:front-end-design/impeccable/animate",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "150–300 ms | routine state change",
+   "supports": "F11, HSE-29"
+  },
+  {
+   "id": "E100",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/animate.md",
+   "source_url": "local:front-end-design/impeccable/animate",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Exit faster than entrance.",
+   "supports": "F11, HSE-29"
+  },
+  {
+   "id": "E101",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/animate.md",
+   "source_url": "local:front-end-design/impeccable/animate",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Keep content visible in the default state so failed scripts do not hide the page.",
+   "supports": "F11, HSE-29"
+  },
+  {
+   "id": "E102",
+   "cached_path": "~/.claude/skills/front-end-design/references/impeccable/reference/animate.md",
+   "source_url": "local:front-end-design/impeccable/animate",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Reduced motion means fewer and gentler animations, not disabling all motion",
+   "supports": "F11, HSE-29"
+  },
+  {
+   "id": "E103",
+   "cached_path": "~/.claude/skills/web-launch-qa/SKILL.md",
+   "source_url": "local:web-launch-qa",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "title/description/canonical/og:title/og:description/og:url/og:image/og:type/twitter:card present; favicon links; theme-color",
+   "supports": "F14, HSE-43"
+  },
+  {
+   "id": "E104",
+   "cached_path": "~/.claude/skills/web-launch-qa/SKILL.md",
+   "source_url": "local:web-launch-qa",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "axe critical/serious = 0",
+   "supports": "F14, HSE-44"
+  },
+  {
+   "id": "E105",
+   "cached_path": "~/.claude/skills/web-launch-qa/SKILL.md",
+   "source_url": "local:web-launch-qa",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Live adds: 200, HSTS, nosniff, referrer-policy, CSP, byte-identity vs local, robots 200, og:image 200 + 1200×630, unknown path 404, http→https redirect, valid cert.",
+   "supports": "F14, HSE-43, HSE-45, HSE-46"
+  },
+  {
+   "id": "E106",
+   "cached_path": "~/.claude/skills/web-launch-qa/SKILL.md",
+   "source_url": "local:web-launch-qa",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Lighthouse mobile a11y ≥ 95 and SEO ≥ 95 (performance is reported, not gated",
+   "supports": "F14, HSE-44"
+  },
+  {
+   "id": "E107",
+   "cached_path": "~/.claude/skills/web-launch-qa/SKILL.md",
+   "source_url": "local:web-launch-qa",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Full-page screenshots of a long report are useless at thumbnail size; use viewport shots per section.",
+   "supports": "F14, HSE-48"
+  },
+  {
+   "id": "E108",
+   "cached_path": "~/.claude/skills/web-launch-qa/failure_modes.md",
+   "source_url": "local:web-launch-qa/failure_modes",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Re-probe ×3 before failing; note in report",
+   "supports": "F14"
+  },
+  {
+   "id": "E109",
+   "cached_path": "~/.claude/skills/web-launch-qa/learnings.md",
+   "source_url": "local:web-launch-qa/learnings",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Rule: every outbound request in this script sets the UA explicitly.",
+   "supports": "F14"
+  },
+  {
+   "id": "E110",
+   "cached_path": "~/.claude/skills/launch-readiness/SKILL.md",
+   "source_url": "local:launch-readiness",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Mechanism over absolute.",
+   "supports": "F2, HSE-18"
+  },
+  {
+   "id": "E111",
+   "cached_path": "~/.claude/skills/launch-readiness/SKILL.md",
+   "source_url": "local:launch-readiness",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A figure without a file path or URL does not go in. An estimate without the word \"estimate\" does not go in.",
+   "supports": "F17, HSE-52"
+  },
+  {
+   "id": "E112",
+   "cached_path": "~/.claude/skills/launch-readiness/SKILL.md",
+   "source_url": "local:launch-readiness",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "student-facing copy stays at 8",
+   "supports": "F5, HSE-22"
+  },
+  {
+   "id": "E113",
+   "cached_path": "~/.claude/skills/launch-readiness/SKILL.md",
+   "source_url": "local:launch-readiness",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "If the repo is silent, the line says UNKNOWN-ASK; inventing a monitor, a runbook, or a second operator is the catastrophic failure.",
+   "supports": "F23, HSE-59"
+  },
+  {
+   "id": "E114",
+   "cached_path": "~/.claude/skills/static-site-deploy/SKILL.md",
+   "source_url": "local:static-site-deploy",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Every rollback pairs with `git revert` on `main`",
+   "supports": "F15, HSE-46"
+  },
+  {
+   "id": "E115",
+   "cached_path": "~/.claude/skills/static-site-deploy/SKILL.md",
+   "source_url": "local:static-site-deploy",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "`trailingSlash: false` (undefined invites duplicate indexing)",
+   "supports": "F14"
+  },
+  {
+   "id": "E116",
+   "cached_path": "~/.claude/skills/static-site-deploy/SKILL.md",
+   "source_url": "local:static-site-deploy",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "`X-Content-Type-Options nosniff`, `X-Frame-Options SAMEORIGIN`, `Referrer-Policy strict-origin-when-cross-origin`, `Permissions-Policy`",
+   "supports": "F14, HSE-45"
+  },
+  {
+   "id": "E117",
+   "cached_path": "~/.claude/skills/static-site-deploy/SKILL.md",
+   "source_url": "local:static-site-deploy",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Byte-identity before \"done\":",
+   "supports": "F15, HSE-46"
+  },
+  {
+   "id": "E118",
+   "cached_path": "~/.claude/skills/ai-governance-site-qa/references/bug-catalog.md",
+   "source_url": "local:ai-governance-site-qa/bug-catalog",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "IntersectionObserver doesn't check if an element is visible in the DOM",
+   "supports": "F15, HSE-49"
+  },
+  {
+   "id": "E119",
+   "cached_path": "~/.claude/skills/ai-governance-site-qa/references/bug-catalog.md",
+   "source_url": "local:ai-governance-site-qa/bug-catalog",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Using `window.scrollTo({top: 0})` to reset scroll position when switching tabs, which disrupts the user's context.",
+   "supports": "F15, HSE-49"
+  },
+  {
+   "id": "E120",
+   "cached_path": "~/.claude/skills/adversarial-audit/SKILL.md",
+   "source_url": "local:adversarial-audit",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Score: X/10 with one-sentence justification",
+   "supports": "F20, audit method"
+  },
+  {
+   "id": "E121",
+   "cached_path": "~/.claude/skills/adversarial-audit/SKILL.md",
+   "source_url": "local:adversarial-audit",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Agents do NOT see each other's outputs.",
+   "supports": "F20, audit method"
+  },
+  {
+   "id": "E122",
+   "cached_path": "~/.claude/skills/adversarial-audit/SKILL.md",
+   "source_url": "local:adversarial-audit",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "for every figure, ask \"is this number the right ORDER for its stated scope?\"",
+   "supports": "F20, HSE-57"
+  },
+  {
+   "id": "E123",
+   "cached_path": "~/.claude/skills/adversarial-audit/SKILL.md",
+   "source_url": "local:adversarial-audit",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "would a reader say \"so much text,\" notice the same sentence or image twice, or lose the one number that matters",
+   "supports": "F20, HSE-57"
+  },
+  {
+   "id": "E124",
+   "cached_path": "~/.claude/skills/adversarial-audit/SKILL.md",
+   "source_url": "local:adversarial-audit",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "one additional agent writes the strongest opposing piece from the same data and sources",
+   "supports": "F20, HSE-57"
+  },
+  {
+   "id": "E125",
+   "cached_path": "~/.claude/skills/adversarial-audit/SKILL.md",
+   "source_url": "local:adversarial-audit",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "every finding needs a direct quote, not a paraphrase",
+   "supports": "F20, audit method"
+  },
+  {
+   "id": "E126",
+   "cached_path": "~/.claude/skills/adversarial-audit/verification.md",
+   "source_url": "local:adversarial-audit/verification",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Costly findings reduce effectiveness without blocking. Cosmetic findings are optional polish.",
+   "supports": "F20, audit method"
+  },
+  {
+   "id": "E127",
+   "cached_path": "~/.claude/skills/adversarial-audit/failure_modes.md",
+   "source_url": "local:adversarial-audit/failure_modes",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "State the rule. Severity tag. No softening verbs.",
+   "supports": "F20, audit method"
+  },
+  {
+   "id": "E128",
+   "cached_path": "~/.claude/skills/adversarial-audit/verification.md",
+   "source_url": "local:adversarial-audit/verification",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Structural checks (tsc, page-loads, grep) alone do not pass this gate.",
+   "supports": "F16, HSE-48"
+  },
+  {
+   "id": "E129",
+   "cached_path": "~/.claude/skills/source-freezer/SKILL.md",
+   "source_url": "local:source-freezer",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A snippet earns a fetch, never a citation.",
+   "supports": "F17, HSE-51"
+  },
+  {
+   "id": "E130",
+   "cached_path": "~/.claude/skills/source-freezer/SKILL.md",
+   "source_url": "local:source-freezer",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A finding without an anchor quote is a paraphrase awaiting verification; do not log it as a finding.",
+   "supports": "F17, HSE-51"
+  },
+  {
+   "id": "E131",
+   "cached_path": "~/.claude/skills/researching-with-confidence/SKILL.md",
+   "source_url": "local:researching-with-confidence",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Freshness binds to the *deliverable ship date*, not to when a figure was first checked.",
+   "supports": "F17, HSE-53"
+  },
+  {
+   "id": "E132",
+   "cached_path": "~/.claude/skills/researching-with-confidence/SKILL.md",
+   "source_url": "local:researching-with-confidence",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Two outlets citing the same upstream study count as one source.",
+   "supports": "F17, HSE-51"
+  },
+  {
+   "id": "E133",
+   "cached_path": "~/.claude/skills/researching-with-confidence/SKILL.md",
+   "source_url": "local:researching-with-confidence",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "\"The research shows\" is a banned phrase. Specify WHICH research, from WHEN, studying WHOM.",
+   "supports": "F1, HSE-10"
+  },
+  {
+   "id": "E134",
+   "cached_path": "~/.claude/skills/researching-with-confidence/SKILL.md",
+   "source_url": "local:researching-with-confidence",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Do not conflate correlation with causation in findings.",
+   "supports": "F2, HSE-18"
+  },
+  {
+   "id": "E135",
+   "cached_path": "~/.claude/skills/verification-ledger/SKILL.md",
+   "source_url": "local:verification-ledger",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Quote-level or it isn't verified: the anchor cell holds the source's words, not a paraphrase.",
+   "supports": "F17, HSE-51"
+  },
+  {
+   "id": "E136",
+   "cached_path": "~/.claude/skills/verification-ledger/SKILL.md",
+   "source_url": "local:verification-ledger",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Roundings are stated as roundings",
+   "supports": "F2, HSE-11"
+  },
+  {
+   "id": "E137",
+   "cached_path": "~/.claude/skills/provenance-gate/SKILL.md",
+   "source_url": "local:provenance-gate",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "verifying a figure against A receipt instead of THE NEWEST receipt.",
+   "supports": "F17, HSE-53"
+  },
+  {
+   "id": "E138",
+   "cached_path": "~/.claude/skills/provenance-gate/SKILL.md",
+   "source_url": "local:provenance-gate",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Anchor patterns to full constructs, never bare numbers",
+   "supports": "F17, HSE-54"
+  },
+  {
+   "id": "E139",
+   "cached_path": "~/.claude/skills/provenance-gate/SKILL.md",
+   "source_url": "local:provenance-gate",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The gate never loosens to pass.",
+   "supports": "F16, HSE-54"
+  },
+  {
+   "id": "E140",
+   "cached_path": "~/.claude/skills/apa-citations/SKILL.md",
+   "source_url": "local:apa-citations",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The same source takes the identical form everywhere in the artifact.",
+   "supports": "F19, HSE-55"
+  },
+  {
+   "id": "E141",
+   "cached_path": "~/.claude/skills/apa-citations/SKILL.md",
+   "source_url": "local:apa-citations",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Never invent initials, article titles, page numbers, DOIs, or URLs.",
+   "supports": "F19, HSE-55"
+  },
+  {
+   "id": "E142",
+   "cached_path": "~/.claude/skills/apa-citations/SKILL.md",
+   "source_url": "local:apa-citations",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "One alphabetized full APA entry per source cited in-text, each with a link.",
+   "supports": "F19, HSE-55"
+  },
+  {
+   "id": "E143",
+   "cached_path": "~/.claude/skills/apa-citations/SKILL.md",
+   "source_url": "local:apa-citations",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "On web artifacts the References block is collapsible at page end",
+   "supports": "F19, HSE-55"
+  },
+  {
+   "id": "E144",
+   "cached_path": "~/.claude/skills/apa-citations/SKILL.md",
+   "source_url": "local:apa-citations",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Methodological detail (n, representativeness, design) goes in source notes near the chart or claim, never inside the citation parenthetical.",
+   "supports": "F19, HSE-55"
+  },
+  {
+   "id": "E145",
+   "cached_path": "~/.claude/skills/board-graphics/SKILL.md",
+   "source_url": "local:board-graphics",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Title = the measure and population, no verdict.",
+   "supports": "F13, HSE-36"
+  },
+  {
+   "id": "E146",
+   "cached_path": "~/.claude/skills/board-graphics/SKILL.md",
+   "source_url": "local:board-graphics",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Never let two colors compete for \"look here.\"",
+   "supports": "F13, HSE-37"
+  },
+  {
+   "id": "E147",
+   "cached_path": "~/.claude/skills/board-graphics/SKILL.md",
+   "source_url": "local:board-graphics",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Never a gauge, meter, or speedometer.",
+   "supports": "F13, HSE-39"
+  },
+  {
+   "id": "E148",
+   "cached_path": "~/.claude/skills/board-graphics/SKILL.md",
+   "source_url": "local:board-graphics",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Use a table when the reader looks up individual values or reads across units of measure.",
+   "supports": "F13, HSE-39"
+  },
+  {
+   "id": "E149",
+   "cached_path": "~/.claude/skills/board-graphics/SKILL.md",
+   "source_url": "local:board-graphics",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "A chart that cannot answer it is decoration.",
+   "supports": "F13, HSE-38"
+  },
+  {
+   "id": "E150",
+   "cached_path": "~/.claude/skills/board-graphics/learnings.md",
+   "source_url": "local:board-graphics/learnings",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Round once, at display, from the unrounded value.",
+   "supports": "F13, HSE-41"
+  },
+  {
+   "id": "E151",
+   "cached_path": "~/.claude/skills/board-graphics/SKILL.md",
+   "source_url": "local:board-graphics",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "No legend; label the line at its right end.",
+   "supports": "F13, HSE-40"
+  },
+  {
+   "id": "E152",
+   "cached_path": "~/.claude/skills/board-graphics/references/tufte_knaflic_few_board_png.md",
+   "source_url": "local:board-graphics/tufte_knaflic_few",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Erase non-data-ink: decorative borders, 3D, gradient fills, drop shadows, redundant gridlines",
+   "supports": "F13, HSE-40"
+  },
+  {
+   "id": "E153",
+   "cached_path": "~/.claude/skills/feature-from-ruling/SKILL.md",
+   "source_url": "local:feature-from-ruling",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "When a figure is missing, show a plain one-line note naming the source's limit; never a silent gap, never a substitute metric",
+   "supports": "F18, HSE-56"
+  },
+  {
+   "id": "E154",
+   "cached_path": "~/.claude/skills/feature-from-ruling/SKILL.md",
+   "source_url": "local:feature-from-ruling",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Every sentence of the ruling becomes a class-wide test before any implementation.",
+   "supports": "F22, HSE-47"
+  },
+  {
+   "id": "E155",
+   "cached_path": "~/.claude/skills/feature-from-ruling/SKILL.md",
+   "source_url": "local:feature-from-ruling",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Retake after every copy or order change; a stale screenshot is a false claim.",
+   "supports": "F16, HSE-48"
+  },
+  {
+   "id": "E156",
+   "cached_path": "~/.claude/skills/feature-from-ruling/SKILL.md",
+   "source_url": "local:feature-from-ruling",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "≤2 primary actions, one dominant; ≤7 data points above the fold at 375px; every button ≥44px",
+   "supports": "F12, HSE-32"
+  },
+  {
+   "id": "E157",
+   "cached_path": "~/.claude/skills/ship-release/SKILL.md",
+   "source_url": "local:ship-release",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Wait for all three verdicts before any fix.",
+   "supports": "F22, HSE-60"
+  },
+  {
+   "id": "E158",
+   "cached_path": "~/.claude/skills/ship-release/SKILL.md",
+   "source_url": "local:ship-release",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "one commit per finding, each with a class-wide test (fix every instance of the class, test the class)",
+   "supports": "F22, HSE-60"
+  },
+  {
+   "id": "E159",
+   "cached_path": "~/.claude/skills/ship-release/SKILL.md",
+   "source_url": "local:ship-release",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Routine gates get run, never menued.",
+   "supports": "F22, HSE-60"
+  },
+  {
+   "id": "E160",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-BRAIN/memory/feedback_harvest_before_build.md",
+   "source_url": "local:memory/harvest-before-build",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The question to ask upfront is not \"what should we build?\" but \"what already exists and where?\"",
+   "supports": "F23, HSE-58"
+  },
+  {
+   "id": "E161",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-ai-governance/memory/eyeline-design-standard.md",
+   "source_url": "local:memory/eyeline-design-standard",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "No scroll position shows >6 lines of continuous prose.",
+   "supports": "F12, HSE-14"
+  },
+  {
+   "id": "E162",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-ai-governance/memory/eyeline-design-standard.md",
+   "source_url": "local:memory/eyeline-design-standard",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Body paragraphs ≤2 sentences, one idea.",
+   "supports": "F12, HSE-14"
+  },
+  {
+   "id": "E163",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-Product-Build/memory/card-ui-conventions.md",
+   "source_url": "local:memory/card-ui-conventions",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "a number without a reference point is noise.",
+   "supports": "F2, HSE-12"
+  },
+  {
+   "id": "E164",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-Product-Build/memory/card-ui-conventions.md",
+   "source_url": "local:memory/card-ui-conventions",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "any new metric on a card earns its place only if it changes the top-3 decision",
+   "supports": "F12, HSE-32"
+  },
+  {
+   "id": "E165",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-Product-Build/memory/card-ui-conventions.md",
+   "source_url": "local:memory/card-ui-conventions",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "must NEVER share a scale with BLS occupation wages (different population + dollar vintage).",
+   "supports": "F13, HSE-42"
+  },
+  {
+   "id": "E166",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-Product-Build/memory/aid-data-honesty-rules.md",
+   "source_url": "local:memory/aid-data-honesty-rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "every number must trace to a source a family can click.",
+   "supports": "F18, HSE-50"
+  },
+  {
+   "id": "E167",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-Financial-Planning-Tool/memory/finplan-modernization.md",
+   "source_url": "local:memory/finplan-modernization",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "drop the glow/textShadow and the 5-color step rainbow",
+   "supports": "F8, HSE-24, HSE-25"
+  },
+  {
+   "id": "E168",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-Financial-Planning-Tool/memory/finplan-modernization.md",
+   "source_url": "local:memory/finplan-modernization",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "calm, confident, restrained.",
+   "supports": "F7, F8"
+  },
+  {
+   "id": "E169",
+   "cached_path": "~/.claude/projects/-Users-prestonmagouirk-Desktop-ai-governance/memory/panel-review-before-golive.md",
+   "source_url": "local:memory/panel-review-before-golive",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "no AI one-liners (staccato fragments, abstract-noun subjects, personification)",
+   "supports": "F6, HSE-21"
+  },
+  {
+   "id": "E170",
+   "cached_path": "~/Desktop/BRAIN/FRAMEWORK.md",
+   "source_url": "local:BRAIN/FRAMEWORK.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Avoid em-dashes. Use commas, periods, or colons.",
+   "supports": "Conflicts C9"
+  },
+  {
+   "id": "E171",
+   "cached_path": "~/Desktop/BRAIN/FRAMEWORK.md",
+   "source_url": "local:BRAIN/FRAMEWORK.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "Lead with the direct answer. Strategic context follows the answer, never precedes it.",
+   "supports": "F4, HSE-13"
+  },
+  {
+   "id": "E172",
+   "cached_path": "~/Desktop/BRAIN/FRAMEWORK.md",
+   "source_url": "local:BRAIN/FRAMEWORK.md",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "The verification step should be cheaper than the production step.",
+   "supports": "F22"
+  },
+  {
+   "id": "E173",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "\"To be clear\" / \"Make no mistake\" | Cut. The statement should be clear on its own.",
+   "supports": "F1, lexicon"
+  },
+  {
+   "id": "E174",
+   "cached_path": "~/.claude/skills/preston-writing/reference/anti_ai_rules.md",
+   "source_url": "local:preston-writing/anti_ai_rules",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "\"It's worth noting that\" / \"It's important to recognize\" | Cut. Just note it. Just recognize it.",
+   "supports": "F1, lexicon"
+  },
+  {
+   "id": "E175",
+   "cached_path": "~/.claude/skills/preston-writing/SKILL.md",
+   "source_url": "local:preston-writing",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "\"that's the real story,\" \"what most people miss,\" \"this is where it gets interesting,\" \"it's not about ___, it's about ___,\"",
+   "supports": "F1, HSE-01, lexicon"
+  },
+  {
+   "id": "E176",
+   "cached_path": "~/.claude/skills/preston-writing/lint/voice_lint.py",
+   "source_url": "local:preston-writing/voice_lint.py",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "\"load-bearing\", \"deep dive\", \"game-chang\", \"at the end of the day\",",
+   "supports": "HSE-01, lexicon"
+  },
+  {
+   "id": "E177",
+   "cached_path": "~/.claude/skills/preston-writing/lint/voice_lint.py",
+   "source_url": "local:preston-writing/voice_lint.py",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "\"in today's\", \"as someone who\",",
+   "supports": "HSE-01, lexicon"
+  },
+  {
+   "id": "E178",
+   "cached_path": "~/.claude/skills/preston-writing/lint/voice_lint.py",
+   "source_url": "local:preston-writing/voice_lint.py",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "robust(?:ly|ness)?|ecosystem|equity|equitable)\\b\"",
+   "supports": "HSE-02, lexicon, Conflicts C8"
+  },
+  {
+   "id": "E179",
+   "cached_path": "~/.claude/skills/preston-writing/lint/voice_lint.py",
+   "source_url": "local:preston-writing/voice_lint.py",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "ABSTRACT_SUBJECTS = r\"^\\s*(Clarity|Accountability|Leadership|Strategy|Alignment|Momentum|Culture|Innovation|Execution|Success|Change|Trust|Impact)",
+   "supports": "HSE-08, lexicon"
+  },
+  {
+   "id": "E180",
+   "cached_path": "~/.claude/skills/preston-writing/lint/voice_lint.py",
+   "source_url": "local:preston-writing/voice_lint.py",
+   "fetched_at": "2026-12-01",
+   "tier": 1,
+   "level": "full-text",
+   "quote": "NUM = r\"(?:one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\"",
+   "supports": "HSE-09, lexicon"
+  }
+ ]
+}

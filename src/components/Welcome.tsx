@@ -21,6 +21,7 @@ const pillars = [
   {
     pill: 'Conscious Spending',
     pillColor: '#3b82f6',
+    arrowColor: '#60a5fa',
     author: 'Ramit Sethi',
     book: 'I Will Teach You To Be Rich',
     url: 'https://www.iwillteachyoutoberich.com',
@@ -30,14 +31,16 @@ const pillars = [
   {
     pill: 'Simple Investing',
     pillColor: '#10b981',
+    arrowColor: '#10b981',
     author: 'JL Collins',
     book: 'The Simple Path to Wealth',
     url: 'https://jlcollinsnh.com',
-    insight: 'Low-cost index funds + time + consistency beats clever strategies every time.',
+    insight: 'Low-cost index funds, time and consistency tend to beat clever strategies.',
   },
   {
     pill: 'Behavioral Wisdom',
-    pillColor: '#8b5cf6',
+    pillColor: '#8b5cf6', // 3px rule only (non-text, 4.19:1 on Paper); the arrow glyph uses arrowColor
+    arrowColor: '#a78bfa', // violet as text: 6.52:1 on Paper
     author: 'Morgan Housel',
     book: 'The Psychology of Money',
     url: 'https://www.morganhousel.com',
@@ -46,7 +49,8 @@ const pillars = [
 ];
 
 const stats = [
-  { count: 4, format: (n: number) => `${Math.round(n)}%`, label: 'Proven since 1994' },
+  // Bengen (1994) is the research behind the 4% starting withdrawal (canonical §1).
+  { count: 4, format: (n: number) => `${Math.round(n)}%`, label: 'From 1994 research' },
   { count: 25, format: (n: number) => `${Math.round(n)}x`, label: 'Portfolio multiplier' },
   { count: 0, format: (n: number) => `${Math.round(n)}`, label: 'Data leaves your browser' },
   { count: 5, format: (n: number) => `${Math.round(n)} Steps`, label: 'Start to finish' },
@@ -80,16 +84,16 @@ export function Welcome({ onStart }: WelcomeProps) {
           </div>
         </Reveal>
 
-        {/* Main headline */}
+        {/* Main headline. An h2: the view's one h1 is "Welcome" in the banner. */}
         <Reveal delay={0.08}>
-          <h1
+          <h2
             className="text-5xl font-bold text-white tracking-tight leading-tight"
             style={{ position: 'relative' }}
           >
             Find Your
             <br />
             <span style={{ color: '#3b82f6' }}>Retirement Number.</span>
-          </h1>
+          </h2>
         </Reveal>
 
         {/* Sub-headline */}
@@ -100,7 +104,7 @@ export function Welcome({ onStart }: WelcomeProps) {
           >
             Five steps. No accounts. No data leaving your browser.
             <br />
-            Built on battle-tested financial research.
+            Built on published financial research.
           </p>
         </Reveal>
 
@@ -118,6 +122,8 @@ export function Welcome({ onStart }: WelcomeProps) {
             {onStart ? (
               <button
                 onClick={onStart}
+                type="button"
+                className="bg-accent-primary-strong hover:bg-accent-primary-hover"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -125,19 +131,12 @@ export function Welcome({ onStart }: WelcomeProps) {
                   padding: '14px 32px',
                   borderRadius: '10px',
                   border: 'none',
-                  background: '#3b82f6',
                   color: '#ffffff',
                   fontSize: '1rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   transition: 'background 0.2s',
                   letterSpacing: '0.01em',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = '#2563eb';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = '#3b82f6';
                 }}
               >
                 Get Started{' '}
@@ -414,13 +413,13 @@ export function Welcome({ onStart }: WelcomeProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${pillar.author}'s website (opens in a new tab)`}
-                      className="inline-flex items-center gap-1 font-semibold text-white hover:underline"
+                      className="inline-flex min-h-6 items-center gap-1 font-semibold text-white hover:underline"
                       style={{ fontSize: '0.9rem' }}
                     >
                       {pillar.author}
                       <span
                         aria-hidden="true"
-                        style={{ color: pillar.pillColor, fontSize: '0.8rem' }}
+                        style={{ color: pillar.arrowColor, fontSize: '0.8rem' }}
                       >
                         ↗
                       </span>

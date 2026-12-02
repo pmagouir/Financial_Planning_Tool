@@ -1,0 +1,2885 @@
+{
+  "domain": "us-rules-taxes-accounts-social-security",
+  "anchors": [
+    {
+      "id": "E1a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the amount individuals can contribute to their 401(k) plans in 2027 has increased to $25,500, up from $24,500 for 2026",
+      "supports": "F1, P-table elective deferral, TAX-01"
+    },
+    {
+      "id": "E1b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The limit on annual contributions to an Individual Retirement Account remains $7,500.",
+      "supports": "F1, P-table IRA limit 2027"
+    },
+    {
+      "id": "E1c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For 2027, this higher catch-up contribution limit is $11,750 instead of the $8,500 noted above.",
+      "supports": "F1, P-table catch-up 50+ and 60-63 for 2027"
+    },
+    {
+      "id": "E1d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "is increased to between $158,000 and $173,000 for singles and heads of household, up from between $153,000 and $168,000 for 2026",
+      "supports": "F1, P-table Roth IRA phase-out single 2026 and 2027"
+    },
+    {
+      "id": "E1e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For married couples filing jointly, the income phase-out range is increased to between $250,000 and $260,000, up from between $242,000 and $252,000 for 2026.",
+      "supports": "F1, P-table Roth IRA phase-out MFJ 2026 and 2027"
+    },
+    {
+      "id": "E1f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the phase-out range is increased to between $83,000 and $93,000, up from between $81,000 and $91,000 for 2026",
+      "supports": "F1, P-table traditional IRA deduction phase-out single"
+    },
+    {
+      "id": "E1g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the phase-out range is increased to between $133,000 and $153,000, up from between $129,000 and $149,000 for 2026",
+      "supports": "F1, P-table traditional IRA deduction phase-out MFJ"
+    },
+    {
+      "id": "E1h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The amount individuals can generally contribute to their SIMPLE retirement accounts is increased to $17,500, up from $17,000 for 2026.",
+      "supports": "F1, P-table SIMPLE"
+    },
+    {
+      "id": "E1i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "is $83,000 for married couples filing jointly, up from $80,500 for 2026",
+      "supports": "F1, P-table Saver's Credit income limit"
+    },
+    {
+      "id": "E1j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The IRA catch‑up contribution limit for individuals aged 50 and over",
+      "supports": "P-table IRA catch-up 2027 remains 1,100"
+    },
+    {
+      "id": "E2a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "must be designated as Roth contributions, is increased from $150,000 to $155,000",
+      "supports": "F2, P-table Roth catch-up wage threshold, TAX-03"
+    },
+    {
+      "id": "E2b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2027 from $72,000 to $75,000.",
+      "supports": "P-table 415(c) / SEP dollar limit"
+    },
+    {
+      "id": "E2c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "in gross income under section 408(d)(8)(A) is increased from $111,000 to $114,000",
+      "supports": "P-table QCD limit 2026 and 2027"
+    },
+    {
+      "id": "E2d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Saver’s Match contributions under section 6433 will replace the Saver’s Credit under section 25B with respect to elective contributions made to qualifying retirement plans",
+      "supports": "F3, P-table Saver's Match start, TAX-04"
+    },
+    {
+      "id": "E2e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "age 60, 61, 62, or 63 in 2027 increases from $11,250 to $11,750",
+      "supports": "P-table ages 60-63 catch-up"
+    },
+    {
+      "id": "E2f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "408(k)(3)(C), and 408(k)(6)(D)(ii) is increased from $360,000 to $375,000",
+      "supports": "P-table compensation limit / SEP"
+    },
+    {
+      "id": "E2g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the Saver’s Credit for married taxpayers filing a joint return is increased from $48,500 to $50,000",
+      "supports": "P-table Saver's Credit 50 percent tier MFJ"
+    },
+    {
+      "id": "E2h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "elective deferrals made to the Thrift Savings Plan, is increased from $24,500 to $25,500",
+      "supports": "P-table elective deferral 402(g) incl. TSP"
+    },
+    {
+      "id": "E2i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-26-66.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "fetched_at": "2026-12-01T15:48:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the Saver’s Credit continues to be available after December 31, 2026, with respect to contributions made to ABLE accounts",
+      "supports": "F3 Saver's Credit residual for ABLE"
+    },
+    {
+      "id": "E3a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "fetched_at": "2026-12-01T15:41:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The limit on annual contributions to an IRA is increased to $7,500 from $7,000.",
+      "supports": "F1, P-table IRA limit 2026"
+    },
+    {
+      "id": "E3b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "fetched_at": "2026-12-01T15:41:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "is increased to $8,000, up from $7,500 for 2025",
+      "supports": "P-table catch-up 50+ 2026"
+    },
+    {
+      "id": "E3c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "fetched_at": "2026-12-01T15:41:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For 2026, this higher catch-up contribution limit remains $11,250 instead of the $8,000 noted above.",
+      "supports": "P-table ages 60-63 catch-up 2026"
+    },
+    {
+      "id": "E3d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "fetched_at": "2026-12-01T15:41:32+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "is increased to $1,100, up from $1,000 for 2025",
+      "supports": "P-table IRA catch-up 2026"
+    },
+    {
+      "id": "E4a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-25-67.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+      "fetched_at": "2026-12-01T15:48:08+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "designated as Roth contributions, is increased from $145,000 to $150,000",
+      "supports": "F2, P-table Roth catch-up wage threshold for 2026 contributions"
+    },
+    {
+      "id": "E4b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-25-67.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+      "fetched_at": "2026-12-01T15:48:08+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The limitation for defined contribution plans under section 415(c)(1)(A) is increased in 2026 from $70,000 to $72,000.",
+      "supports": "P-table 415(c) / SEP dollar limit 2026"
+    },
+    {
+      "id": "E4c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-n-25-67.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+      "fetched_at": "2026-12-01T15:48:08+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "in gross income under section 408(d)(8)(A) is increased from $108,000 to $111,000",
+      "supports": "P-table QCD limit 2026"
+    },
+    {
+      "id": "E5a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the standard deduction increases to $33,200 for married couples filing jointly, up $1,000 from 2026",
+      "supports": "F4, P-table standard deduction 2027"
+    },
+    {
+      "id": "E5b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the standard deduction rises to $16,600 for tax year 2027, and for heads of households, the standard deduction will be $24,925",
+      "supports": "F4, P-table standard deduction 2027"
+    },
+    {
+      "id": "E5c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the top tax rate remains 37% for individual single taxpayers with incomes greater than $661,375 ($793,650 for married couples filing jointly)",
+      "supports": "F4, P-table brackets 2027"
+    },
+    {
+      "id": "E5d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The maximum amount of the child tax credit for 2027 is $2,300, an increase of $100 from 2026.",
+      "supports": "F4, P-table child tax credit 2027"
+    },
+    {
+      "id": "E5e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Estates of decedents who die during 2027 have a basic exclusion amount of $15,480,000",
+      "supports": "P-table estate exclusion 2027"
+    },
+    {
+      "id": "E5f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For calendar year 2027, the annual exclusion for gifts increases to $20,000, up from $19,000 for calendar year 2026.",
+      "supports": "P-table gift annual exclusion; 529 gift rule"
+    },
+    {
+      "id": "E5g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "contributions to health flexible spending arrangements increases to $3,500, up $100 from the prior year",
+      "supports": "P-table health FSA 2027"
+    },
+    {
+      "id": "E5h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The tax year 2027 adjustments described below generally apply to tax returns filed in 2028.",
+      "supports": "F25 vintage labeling, TAX-01"
+    },
+    {
+      "id": "E5i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "22% for incomes over $52,025 ($104,050 for married couples filing jointly)",
+      "supports": "P-table brackets 2027"
+    },
+    {
+      "id": "E5j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "12% for incomes over $12,800 ($25,600 for married couples filing jointly)",
+      "supports": "P-table brackets 2027"
+    },
+    {
+      "id": "E5k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "24% for incomes over $109,125 ($218,250 for married couples filing jointly)",
+      "supports": "P-table brackets 2027"
+    },
+    {
+      "id": "E5l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "IR-2026-133, Nov. 5, 2026",
+      "supports": "F25 release calendar (IRS inflation adjustments date)"
+    },
+    {
+      "id": "E6a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "deduction amount under § 63(f) for the aged or the blind is $1,700",
+      "supports": "P-table additional standard deduction age 65 2027"
+    },
+    {
+      "id": "E6b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "standard deduction amount is increased to $2,100 if the individual is also unmarried and not a surviving spouse",
+      "supports": "P-table additional standard deduction age 65 unmarried 2027"
+    },
+    {
+      "id": "E6c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Married Individuals Filing Joint Returns and Surviving Spouse $102,100 $633,600",
+      "supports": "P-table LTCG thresholds 2027 MFJ"
+    },
+    {
+      "id": "E6d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "All Other Individuals $51,050 $563,200",
+      "supports": "P-table LTCG thresholds 2027 single"
+    },
+    {
+      "id": "E6e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "determine the amount of the credit under § 24 that may be refundable is $1,800",
+      "supports": "P-table CTC refundable 2027"
+    },
+    {
+      "id": "E6f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Over $25,600 but not over $104,050 $2,560.00 plus 12% of the excess over $25,600",
+      "supports": "P-table brackets 2027 MFJ"
+    },
+    {
+      "id": "E6g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Heads of Households $68,350 $598,400",
+      "supports": "P-table LTCG thresholds 2027 HoH"
+    },
+    {
+      "id": "E6h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Over $18,250 but not over $69,650 $1,825.00 plus 12% of the excess over $18,250",
+      "supports": "P-table brackets 2027 HoH"
+    },
+    {
+      "id": "E6i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Over $109,100 but not over $208,300 $16,672.00 plus 24% of the excess over $109,100",
+      "supports": "P-table brackets 2027 HoH"
+    },
+    {
+      "id": "E6j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For calendar year 2027, the first $20,000 of gifts to any person",
+      "supports": "P-table gift annual exclusion 2027"
+    },
+    {
+      "id": "E7a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the standard deduction increases to $32,200 for married couples filing jointly",
+      "supports": "F4, P-table standard deduction 2026"
+    },
+    {
+      "id": "E7b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the standard deduction rises to $16,100 for tax year 2026, and for heads of households, the standard deduction will be $24,150",
+      "supports": "F4, P-table standard deduction 2026"
+    },
+    {
+      "id": "E7c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the top tax rate remains 37% for individual single taxpayers with incomes greater than $640,600 ($768,700 for married couples filing jointly)",
+      "supports": "P-table brackets 2026"
+    },
+    {
+      "id": "E7d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Estates of decedents who die during 2026 have a basic exclusion amount of $15,000,000",
+      "supports": "P-table estate exclusion 2026"
+    },
+    {
+      "id": "E7e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "For tax year 2026, the annual exclusion for gifts remains at $19,000.",
+      "supports": "P-table gift annual exclusion 2026"
+    },
+    {
+      "id": "E7f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "contributions to health flexible spending arrangements increases to $3,400, up $100 from prior year",
+      "supports": "P-table health FSA 2026"
+    },
+    {
+      "id": "E7g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The elimination of the personal exemption was a provision in the Tax Cuts and Jobs Act of 2017 and was made permanent by OBBB.",
+      "supports": "F18 OBBBA permanence"
+    },
+    {
+      "id": "E7h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "22% for incomes over $50,400 ($100,800 for married couples filing jointly)",
+      "supports": "P-table brackets 2026"
+    },
+    {
+      "id": "E7i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "12% for incomes over $12,400 ($24,800 for married couples filing jointly)",
+      "supports": "P-table brackets 2026"
+    },
+    {
+      "id": "E7j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "24% for incomes over $105,700 ($211,400 for married couples filing jointly)",
+      "supports": "P-table brackets 2026"
+    },
+    {
+      "id": "E7k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "IR-2025-103, Oct. 9, 2025",
+      "supports": "F25 release calendar"
+    },
+    {
+      "id": "E8a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "to make the tax rate tables that were effective for taxable years beginning after December 31, 2017, and before January 1, 2026, permanent",
+      "supports": "F18 OBBBA rate permanence, TAX-20"
+    },
+    {
+      "id": "E8b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "maximum amount of the credit allowed under § 24(a) is $2,200",
+      "supports": "P-table CTC 2026"
+    },
+    {
+      "id": "E8c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "determine the amount of the credit under § 24 that may be refundable is $1,700",
+      "supports": "P-table CTC refundable 2026"
+    },
+    {
+      "id": "E8d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "deduction amount under § 63(f) for the aged or the blind is $1,650",
+      "supports": "P-table additional standard deduction age 65 2026"
+    },
+    {
+      "id": "E8e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "standard deduction amount is increased to $2,050 if the individual is also unmarried and not a surviving spouse",
+      "supports": "P-table additional standard deduction age 65 unmarried 2026"
+    },
+    {
+      "id": "E8f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Surviving Spouse $98,900 $613,700",
+      "supports": "P-table LTCG thresholds 2026 MFJ"
+    },
+    {
+      "id": "E8g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "All Other Individuals $49,450 $545,500",
+      "supports": "P-table LTCG thresholds 2026 single"
+    },
+    {
+      "id": "E8h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "removes § 36B(f)(2)(B), which limited the tax increase from excess advance payments for certain households, effective for taxable years beginning after December 31, 2025",
+      "supports": "F22 ACA repayment cap removed, TAX-24"
+    },
+    {
+      "id": "E8i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "increasing the basic exclusion amount to $15,000,000 for calendar year 2026",
+      "supports": "F18 estate exclusion OBBBA sec. 70106"
+    },
+    {
+      "id": "E8j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Heads of Household $66,200 $579,600",
+      "supports": "P-table LTCG thresholds 2026 HoH"
+    },
+    {
+      "id": "E8k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "make the temporary increases of the basic standard deduction amounts provided in § 63(c)(2)",
+      "supports": "F18 standard deduction permanence (sec. 70102)"
+    },
+    {
+      "id": "E8l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-32.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "fetched_at": "2026-12-01T15:48:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "to make the increased and expanded child tax credit under § 24(h)",
+      "supports": "F18 CTC permanence (sec. 70104)"
+    },
+    {
+      "id": "E6k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-35.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "fetched_at": "2026-12-01T15:48:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "for taxpayers with modified adjusted gross income in excess of $90,000 ($180,000 for joint returns)",
+      "supports": "cross-domain note: student loan interest deduction phase-out 2027"
+    },
+    {
+      "id": "E9a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Social Security beneficiaries and Supplemental Security Income (SSI) recipients will receive a 3.6 percent COLA for 2027",
+      "supports": "F5, P-table COLA 2027"
+    },
+    {
+      "id": "E9b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Social Security (OASDI only) | $184,500 | $192,300",
+      "supports": "F5, P-table wage base 2026 and 2027"
+    },
+    {
+      "id": "E9c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "All Retired Workers | $2,095 | $2,170",
+      "supports": "F6, F9, P-table average retired-worker benefit, TAX-08"
+    },
+    {
+      "id": "E9d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Under full retirement age | $24,480/yr. ($2,040/mo.) | $25,560/yr. ($2,130/mo.)",
+      "supports": "P-table earnings test 2026 and 2027"
+    },
+    {
+      "id": "E9e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Maximum Social Security Benefit: Worker Retiring at Full Retirement Age | | | | | $4,152/mo. | $4,188/mo.",
+      "supports": "P-table maximum benefit at FRA 2026 and 2027"
+    },
+    {
+      "id": "E9f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Aged Couple, Both Receiving Benefits | $3,238 | $3,355",
+      "supports": "F9, P-table average aged couple benefit"
+    },
+    {
+      "id": "E9g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The year an individual reaches full retirement age | $65,160/yr. ($5,430/mo.) | $67,920/yr. ($5,660/mo.)",
+      "supports": "P-table earnings test (FRA year)"
+    },
+    {
+      "id": "E9h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119163312-https-www.ssa.gov-cola-factsheets-2027.html.md",
+      "source_url": "https://www.ssa.gov/cola/factsheets/2027.html",
+      "fetched_at": "2026-12-01T15:51:51+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Aged Widow(er) Alone | $1,936 | $2,005",
+      "supports": "P-table average aged widow(er) benefit"
+    },
+    {
+      "id": "E10a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261128183922-https-www.ssa.gov-cola.md",
+      "source_url": "https://www.ssa.gov/cola/",
+      "fetched_at": "2026-12-01T15:51:54+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "It is based on the percentage increase in the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W)",
+      "supports": "F10 COLA mechanics; canonical sec. 2 confirmation"
+    },
+    {
+      "id": "E10b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261128183922-https-www.ssa.gov-cola.md",
+      "source_url": "https://www.ssa.gov/cola/",
+      "fetched_at": "2026-12-01T15:51:54+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "If there is no increase, there can be no COLA.",
+      "supports": "F10 COLA floor at zero"
+    },
+    {
+      "id": "E10c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261128183922-https-www.ssa.gov-cola.md",
+      "source_url": "https://www.ssa.gov/cola/",
+      "fetched_at": "2026-12-01T15:51:54+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "January 2026 -- 2.8%",
+      "supports": "P-table COLA 2026"
+    },
+    {
+      "id": "E10d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261128183922-https-www.ssa.gov-cola.md",
+      "source_url": "https://www.ssa.gov/cola/",
+      "fetched_at": "2026-12-01T15:51:54+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "to ensure that the purchasing power of Social Security and Supplemental Security Income (SSI) benefits is not eroded by inflation",
+      "supports": "F10; canonical sec. 2 (SS grows with CPI) confirmation"
+    },
+    {
+      "id": "E10e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261128183922-https-www.ssa.gov-cola.md",
+      "source_url": "https://www.ssa.gov/cola/",
+      "fetched_at": "2026-12-01T15:51:54+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "you may have to pay a late enrollment penalty for as long as you have Part B",
+      "supports": "F21 Medicare Part B late enrollment penalty"
+    },
+    {
+      "id": "E11a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123091530-https-www.ssa.gov-oact-cola-bendpoints.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/bendpoints.html",
+      "fetched_at": "2026-12-01T15:51:57+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "2026 | 1,286 | 7,749",
+      "supports": "P-table PIA bend points 2026"
+    },
+    {
+      "id": "E11b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261123091530-https-www.ssa.gov-oact-cola-bendpoints.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/bendpoints.html",
+      "fetched_at": "2026-12-01T15:51:57+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "2027 | 1,340 | 8,077",
+      "supports": "P-table PIA bend points 2027"
+    },
+    {
+      "id": "E12a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261125122423-https-www.ssa.gov-oact-cola-piaformula.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/piaformula.html",
+      "fetched_at": "2026-12-01T15:52:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "90 percent of the first $1,340 of his/her average indexed monthly earnings, plus",
+      "supports": "F7 PIA formula"
+    },
+    {
+      "id": "E12b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261125122423-https-www.ssa.gov-oact-cola-piaformula.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/piaformula.html",
+      "fetched_at": "2026-12-01T15:52:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "32 percent of his/her average indexed monthly earnings over $1,340 and through $8,077, plus (c) 15 percent of his/her average indexed monthly earnings over $8,077",
+      "supports": "F7 PIA formula"
+    },
+    {
+      "id": "E12c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261125122423-https-www.ssa.gov-oact-cola-piaformula.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/piaformula.html",
+      "fetched_at": "2026-12-01T15:52:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The PIA is the sum of three separate percentages of portions of average indexed monthly earnings",
+      "supports": "F7 PIA formula, TAX-09"
+    },
+    {
+      "id": "E12d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261125122423-https-www.ssa.gov-oact-cola-piaformula.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/piaformula.html",
+      "fetched_at": "2026-12-01T15:52:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "benefit is neither reduced for early retirement nor increased for delayed retirement",
+      "supports": "F7 PIA definition"
+    },
+    {
+      "id": "E13a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261122140855-https-www.ssa.gov-oact-quickcalc-early_late.html.md",
+      "source_url": "https://www.ssa.gov/oact/quickcalc/early_late.html",
+      "fetched_at": "2026-12-01T15:52:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "a benefit is reduced 5/9 of one percent for each month before normal retirement age, up to 36 months",
+      "supports": "F8 claiming-age reduction, TAX-10"
+    },
+    {
+      "id": "E13b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261122140855-https-www.ssa.gov-oact-quickcalc-early_late.html.md",
+      "source_url": "https://www.ssa.gov/oact/quickcalc/early_late.html",
+      "fetched_at": "2026-12-01T15:52:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A worker can choose to retire as early as age 62, but doing so may result in a reduction of as much as 30 percent.",
+      "supports": "F8 claiming at 62, TAX-10"
+    },
+    {
+      "id": "E13c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261122140855-https-www.ssa.gov-oact-quickcalc-early_late.html.md",
+      "source_url": "https://www.ssa.gov/oact/quickcalc/early_late.html",
+      "fetched_at": "2026-12-01T15:52:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1943 and later | 8.0%",
+      "supports": "F8 delayed retirement credit 8 percent per year"
+    },
+    {
+      "id": "E13d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261122140855-https-www.ssa.gov-oact-quickcalc-early_late.html.md",
+      "source_url": "https://www.ssa.gov/oact/quickcalc/early_late.html",
+      "fetched_at": "2026-12-01T15:52:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "a person can receive his or her largest benefit by retiring at age 70",
+      "supports": "F8 claiming at 70"
+    },
+    {
+      "id": "E13e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261122140855-https-www.ssa.gov-oact-quickcalc-early_late.html.md",
+      "source_url": "https://www.ssa.gov/oact/quickcalc/early_late.html",
+      "fetched_at": "2026-12-01T15:52:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "If the number of months exceeds 36, then the benefit is further reduced 5/12 of one percent per month.",
+      "supports": "F8 claiming-age reduction beyond 36 months"
+    },
+    {
+      "id": "E14a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261128213725-https-www.ssa.gov-oact-cola-rtea.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/rtea.html",
+      "fetched_at": "2026-12-01T15:52:08+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Once you reach NRA, your monthly benefit will be increased permanently to account for the months in which benefits were withheld.",
+      "supports": "F8 earnings test is a deferral"
+    },
+    {
+      "id": "E14b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261128213725-https-www.ssa.gov-oact-cola-rtea.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/rtea.html",
+      "fetched_at": "2026-12-01T15:52:08+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "2026 | 24,480 | 65,160",
+      "supports": "P-table earnings test 2026"
+    },
+    {
+      "id": "E15a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129121423-https-www.ssa.gov-oact-cola-cbb.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/cbb.html",
+      "fetched_at": "2026-12-01T15:52:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "an individual with wages equal to or larger than $192,300 would contribute $11,922.60 to the OASDI program in 2027",
+      "supports": "P-table wage base 2027"
+    },
+    {
+      "id": "E15b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129121423-https-www.ssa.gov-oact-cola-cbb.html.md",
+      "source_url": "https://www.ssa.gov/oact/cola/cbb.html",
+      "fetched_at": "2026-12-01T15:52:11+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "2026 | 184,500",
+      "supports": "P-table wage base 2026"
+    },
+    {
+      "id": "E16a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "will be able to pay 100 percent of total scheduled benefits until the fourth quarter of 2032, one quarter earlier than projected last year",
+      "supports": "F11 OASI depletion, TAX-11"
+    },
+    {
+      "id": "E16b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "continuing program income will be sufficient to pay 78 percent of total scheduled benefits",
+      "supports": "F11 OASI payable share, TAX-11"
+    },
+    {
+      "id": "E16c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "would be able to pay 100 percent of total scheduled benefits until the third quarter of 2034, unchanged from last year’s report",
+      "supports": "F11 combined OASDI depletion"
+    },
+    {
+      "id": "E16d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "83 percent of scheduled Social Security benefits would be payable at that time, declining to 65 percent by 2100",
+      "supports": "F11 combined OASDI payable share, TAX-11"
+    },
+    {
+      "id": "E16e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Social Security beneficiaries with incomes above $25,000 for individuals (or $32,000 for married couples filing jointly) include up to 50 percent of their benefits",
+      "supports": "F12 taxation of benefits thresholds, TAX-12"
+    },
+    {
+      "id": "E16f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "with those whose incomes are above $34,000 (or $44,000 for married couples filing jointly) including up to 85 percent of their benefits",
+      "supports": "F12 taxation of benefits 85 percent tier, TAX-12"
+    },
+    {
+      "id": "E16g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The income thresholds are not indexed for inflation.",
+      "supports": "F12 thresholds unindexed"
+    },
+    {
+      "id": "E16h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The OBBBA also adds a temporary additional standard deduction for taxpayers over age 65.",
+      "supports": "F12, F19 senior deduction is temporary; benefits remain taxable"
+    },
+    {
+      "id": "E16i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the OASI and DI Trust Funds will receive lower levels of revenue in the future from income taxation of Social Security benefits",
+      "supports": "F12 OBBBA effect on benefit-tax revenue"
+    },
+    {
+      "id": "E16j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "these programs are not allowed to pay any benefits beyond what is available from annual income and trust fund reserves, and they cannot borrow",
+      "supports": "F11 why depletion implies a benefit cut under current law"
+    },
+    {
+      "id": "E16k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "averting trust fund depletion under current-law financing is extremely unlikely",
+      "supports": "F11"
+    },
+    {
+      "id": "E16l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261129184811-https-www.ssa.gov-oact-trsum.md",
+      "source_url": "https://www.ssa.gov/oact/trsum/",
+      "fetched_at": "2026-12-01T15:52:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The Hospital Insurance (HI) Trust Fund will be able to pay 100 percent of total scheduled benefits until the second quarter of 2033",
+      "supports": "F11 Medicare HI depletion"
+    },
+    {
+      "id": "E17a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The standard monthly premium for Medicare Part B enrollees will be $209.40 for 2027, an increase of $6.50 from $202.90 in 2026.",
+      "supports": "F13, P-table Part B premium 2026 and 2027"
+    },
+    {
+      "id": "E17b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The annual deductible for all Medicare Part B beneficiaries will be $292 in 2027, an increase of $9 from the annual deductible of $283",
+      "supports": "P-table Part B deductible 2026 and 2027"
+    },
+    {
+      "id": "E17c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Greater than $112,000 and less than or equal to $141,000 | Greater than $224,000 and less than or equal to $282,000 | $83.70 | $293.10",
+      "supports": "P-table IRMAA tier 1 2027"
+    },
+    {
+      "id": "E17d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Less than or equal to $112,000 | Less than or equal to $224,000 | $0.00 | $209.40",
+      "supports": "P-table IRMAA threshold 2027"
+    },
+    {
+      "id": "E17e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Greater than or equal to $500,000 | Greater than or equal to $750,000 | $502.40 | $711.80",
+      "supports": "P-table IRMAA top tier 2027"
+    },
+    {
+      "id": "E17f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "These income-related monthly adjustment amounts affect roughly 9% of people with Medicare Part B.",
+      "supports": "F13 IRMAA share affected"
+    },
+    {
+      "id": "E17g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The Medicare Part A inpatient hospital deductible that beneficiaries pay if admitted to the hospital will be $1,776 in 2027",
+      "supports": "P-table Part A deductible 2027"
+    },
+    {
+      "id": "E17h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Approximately 99% of Medicare beneficiaries do not have a Part A premium since they have at least 40 quarters of Medicare-covered employment",
+      "supports": "F13 Part A premium-free"
+    },
+    {
+      "id": "E17i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "On November 17, 2026, the Centers for Medicare & Medicaid Services (CMS) released the 2027 Medicare Part A and Part B programs premiums",
+      "supports": "F25 release calendar (CMS date)"
+    },
+    {
+      "id": "E17j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2027-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Greater than $141,000 and less than or equal to $177,000 | Greater than $282,000 and less than or equal to $354,000 | $209.40 | $418.80",
+      "supports": "P-table IRMAA tier 2 2027"
+    },
+    {
+      "id": "E18a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2026-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The standard monthly premium for Medicare Part B enrollees will be $202.90 for 2026, an increase of $17.90 from $185.00 in 2025.",
+      "supports": "P-table Part B premium 2026"
+    },
+    {
+      "id": "E18b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2026-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Less than or equal to $109,000 | Less than or equal to $218,000 | $0.00 | $202.90",
+      "supports": "P-table IRMAA threshold 2026"
+    },
+    {
+      "id": "E18c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2026-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Greater than $109,000 and less than or equal to $137,000 | Greater than $218,000 and less than or equal to $274,000 | $81.20 | $284.10",
+      "supports": "P-table IRMAA tier 1 2026"
+    },
+    {
+      "id": "E18d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2026-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "On November 14, 2025, the Centers for Medicare & Medicaid Services (CMS) released the 2026 premiums",
+      "supports": "F25 release calendar (CMS date)"
+    },
+    {
+      "id": "E18e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2026-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Greater than or equal to $500,000 | Greater than or equal to $750,000 | $487.00 | $689.90",
+      "supports": "P-table IRMAA top tier 2026"
+    },
+    {
+      "id": "E18f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cms.gov/newsroom-fact-sheets-2026-medicare-parts-b-premiums-deductibles.md",
+      "source_url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+      "fetched_at": "2026-12-01T15:51:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The Medicare Part A inpatient hospital deductible that beneficiaries pay if admitted to the hospital will be $1,736 in 2026",
+      "supports": "P-table Part A deductible 2026"
+    },
+    {
+      "id": "E19a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-24.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+      "fetched_at": "2026-12-01T15:54:58+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "an individual with self-only coverage under a high deductible health plan is $4,500",
+      "supports": "P-table HSA self-only 2027"
+    },
+    {
+      "id": "E19b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-24.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+      "fetched_at": "2026-12-01T15:54:58+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "an individual with family coverage under a high deductible health plan is $9,000",
+      "supports": "P-table HSA family 2027"
+    },
+    {
+      "id": "E19c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-26-24.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+      "fetched_at": "2026-12-01T15:54:58+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "that is not less than $1,750 for self-only coverage or $3,500 for family coverage",
+      "supports": "P-table HDHP minimum deductible 2027"
+    },
+    {
+      "id": "E20a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-19.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "fetched_at": "2026-12-01T15:54:59+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "deductible health plan is $4,400",
+      "supports": "P-table HSA self-only 2026"
+    },
+    {
+      "id": "E20b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-19.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "fetched_at": "2026-12-01T15:54:59+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "an individual with family coverage under a high deductible health plan is $8,750",
+      "supports": "P-table HSA family 2026"
+    },
+    {
+      "id": "E20c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/pub-irs-drop-rp-25-19.pdf.md",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "fetched_at": "2026-12-01T15:54:59+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "not less than $1,700 for self-only coverage or $3,400 for family coverage",
+      "supports": "P-table HDHP minimum deductible 2026"
+    },
+    {
+      "id": "E21a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-guidance-on-trump-accounts-established-under-the-wor-4e19586f.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations",
+      "fetched_at": "2026-12-01T15:55:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Contributions to Trump Accounts cannot be made before July 4, 2026.",
+      "supports": "F20 Trump accounts start date, TAX-22"
+    },
+    {
+      "id": "E21b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-guidance-on-trump-accounts-established-under-the-wor-4e19586f.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations",
+      "fetched_at": "2026-12-01T15:55:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Other persons are also able to make contributions up to an aggregate limit of $5,000 per year.",
+      "supports": "F20 Trump accounts annual limit"
+    },
+    {
+      "id": "E21c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-guidance-on-trump-accounts-established-under-the-wor-4e19586f.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations",
+      "fetched_at": "2026-12-01T15:55:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The annual contribution limits are indexed to inflation and will adjust starting after 2027.",
+      "supports": "F20 Trump accounts indexing"
+    },
+    {
+      "id": "E21d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-guidance-on-trump-accounts-established-under-the-wor-4e19586f.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations",
+      "fetched_at": "2026-12-01T15:55:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "who is a U.S. citizen and who is born on or after Jan. 1, 2025, through Dec. 31, 2028",
+      "supports": "F20 pilot contribution eligibility"
+    },
+    {
+      "id": "E21e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-guidance-on-trump-accounts-established-under-the-wor-4e19586f.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations",
+      "fetched_at": "2026-12-01T15:55:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "After that point, the account generally is treated as a traditional IRA and generally is subject to the same rules as other traditional IRAs.",
+      "supports": "F20 Trump accounts after age 18"
+    },
+    {
+      "id": "E21f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-guidance-on-trump-accounts-established-under-the-wor-4e19586f.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations",
+      "fetched_at": "2026-12-01T15:55:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "must be invested in certain mutual funds or exchange-traded funds that track the S&P 500 or another index of primarily American equities",
+      "supports": "F20 Trump accounts eligible investments"
+    },
+    {
+      "id": "E22a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-proposed-regulations-for-trump-accounts-contribution-6ec4b7d7.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-proposed-regulations-for-trump-accounts-contribution-pilot-program-treasury-department-to-deposit-1000-into-the-account-of-each-eligible-child",
+      "fetched_at": "2026-12-01T15:55:01+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "today issued proposed regulations providing guidance regarding the contribution pilot program for Trump Accounts",
+      "supports": "F20 implementation status: pilot program regs proposed March 6 2026"
+    },
+    {
+      "id": "E23a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-proposed-regulations-on-employer-contributions-to-tr-b1b689bc.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-proposed-regulations-on-employer-contributions-to-trump-accounts-under-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:02+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "today issued proposed regulations providing guidance to employers that choose to make contributions to Trump Accounts for employees or their dependents",
+      "supports": "F20 implementation status: employer regs proposed Aug 11 2026"
+    },
+    {
+      "id": "E23b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-issue-proposed-regulations-on-employer-contributions-to-tr-b1b689bc.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-issue-proposed-regulations-on-employer-contributions-to-trump-accounts-under-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:02+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A public hearing on the proposed regulations has been scheduled for Oct. 15, 2026.",
+      "supports": "F20 implementation status (regs not final as of hearing date)"
+    },
+    {
+      "id": "E24a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-treasury-irs-provide-safe-harbor-for-certain-contributions-to-trump-acc-42276337.md",
+      "source_url": "https://www.irs.gov/newsroom/treasury-irs-provide-safe-harbor-for-certain-contributions-to-trump-accounts-under-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "contributions made by individual donors to Trump accounts in a given year will not be subject to gift tax reporting requirements for that year",
+      "supports": "F20 gift-tax reporting safe harbor (Rev. Proc. 2026-25)"
+    },
+    {
+      "id": "E25a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/instructions-i4547.md",
+      "source_url": "https://www.irs.gov/instructions/i4547",
+      "fetched_at": "2026-12-01T15:55:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "No deduction is allowed by an individual under section 219 for any contribution to a Trump account; and",
+      "supports": "F20 Trump account contributions are not deductible, TAX-22"
+    },
+    {
+      "id": "E25b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/instructions-i4547.md",
+      "source_url": "https://www.irs.gov/instructions/i4547",
+      "fetched_at": "2026-12-01T15:55:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "are subject to an annual limit of $5,000 (subject to cost-of-living adjustments after 2027)",
+      "supports": "P-table Trump account limit 2026 and 2027"
+    },
+    {
+      "id": "E25c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/instructions-i4547.md",
+      "source_url": "https://www.irs.gov/instructions/i4547",
+      "fetched_at": "2026-12-01T15:55:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Contributions from other sources during the growth period create basis in the Trump account.",
+      "supports": "F20 after-tax basis"
+    },
+    {
+      "id": "E25d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/instructions-i4547.md",
+      "source_url": "https://www.irs.gov/instructions/i4547",
+      "fetched_at": "2026-12-01T15:55:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "distributions from the Trump account could be subject to the section 72(t) 10% additional tax on early distributions, unless an exception applies",
+      "supports": "F20 withdrawals after 18 follow traditional IRA rules"
+    },
+    {
+      "id": "E25e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/instructions-i4547.md",
+      "source_url": "https://www.irs.gov/instructions/i4547",
+      "fetched_at": "2026-12-01T15:55:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "During the growth period, section 128 employer contributions are subject to a $2,500 limit (subject to cost-of-living adjustments after 2027).",
+      "supports": "P-table Trump account employer limit"
+    },
+    {
+      "id": "E26a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Contributions began on July 4, 2026",
+      "supports": "F20 Trump accounts are live as of Dec 2026"
+    },
+    {
+      "id": "E26b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "individuals who do not itemize may deduct up to $1,000 of cash contributions made to eligible charitable organizations ($2,000 for married taxpayers filing jointly)",
+      "supports": "F19 charitable deduction for non-itemizers from 2026, P-table"
+    },
+    {
+      "id": "E26c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Starting Jan. 1, 2026, bronze and catastrophic health insurance plans are treated as HSA-compatible",
+      "supports": "F16, F19 HSA eligibility expansion"
+    },
+    {
+      "id": "E26d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Removal of limitations on repayment of excess advance payment of the premium tax credit for tax years beginning after Dec. 31, 2025",
+      "supports": "F22 APTC repayment caps removed"
+    },
+    {
+      "id": "E26e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:55:05+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Beginning with tax year 2026, the maximum credit rate increases from 35% to 50% of qualifying expenses",
+      "supports": "F19 child and dependent care credit change (cross-domain)"
+    },
+    {
+      "id": "E27a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors",
+      "fetched_at": "2026-12-01T15:55:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Effective for 2025 through 2028, individuals who are age 65 and older may claim an additional deduction of $6,000.",
+      "supports": "F19 senior deduction and sunset, P-table, TAX-21"
+    },
+    {
+      "id": "E27b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors",
+      "fetched_at": "2026-12-01T15:55:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Deduction phases out for taxpayers with modified adjusted gross income over $75,000 ($150,000 for joint filers).",
+      "supports": "F19 senior deduction phase-out"
+    },
+    {
+      "id": "E27c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors",
+      "fetched_at": "2026-12-01T15:55:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This new deduction is in addition to the current additional standard deduction for seniors under existing law.",
+      "supports": "F19 senior deduction stacks on the age-65 addition"
+    },
+    {
+      "id": "E28a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kff.org/elections-midterm-election-update-the-affordable-care-act-marketplaces.md",
+      "source_url": "https://www.kff.org/elections/midterm-election-update-the-affordable-care-act-marketplaces/",
+      "fetched_at": "2026-12-01T15:55:07+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "The expiration of those temporary tax credits at the end of 2025 sharply increased what people have to pay out of pocket toward premiums.",
+      "supports": "F22 enhanced PTC expired end of 2025"
+    },
+    {
+      "id": "E28b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kff.org/elections-midterm-election-update-the-affordable-care-act-marketplaces.md",
+      "source_url": "https://www.kff.org/elections/midterm-election-update-the-affordable-care-act-marketplaces/",
+      "fetched_at": "2026-12-01T15:55:07+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "The reconciliation law enacted in July 2025 did not address the expiring enhanced premium tax credits.",
+      "supports": "F22"
+    },
+    {
+      "id": "E28c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kff.org/elections-midterm-election-update-the-affordable-care-act-marketplaces.md",
+      "source_url": "https://www.kff.org/elections/midterm-election-update-the-affordable-care-act-marketplaces/",
+      "fetched_at": "2026-12-01T15:55:07+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "those with higher incomes who are no longer eligible for financial assistance would have to pay the full costs",
+      "supports": "F22 cliff effect in 2027"
+    },
+    {
+      "id": "E28d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kff.org/elections-midterm-election-update-the-affordable-care-act-marketplaces.md",
+      "source_url": "https://www.kff.org/elections/midterm-election-update-the-affordable-care-act-marketplaces/",
+      "fetched_at": "2026-12-01T15:55:07+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "required enrollees who underestimated their incomes at the start of the year to fully repay any excess tax credits",
+      "supports": "F22 full repayment of excess APTC"
+    },
+    {
+      "id": "E29a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Contributions, other than employer contributions, are deductible on the eligible individual’s return whether or not the individual itemizes deductions.",
+      "supports": "F16 HSA triple tax advantage, TAX-17"
+    },
+    {
+      "id": "E29b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The interest or other earnings on the assets in the account are tax free.",
+      "supports": "F16 HSA triple tax advantage"
+    },
+    {
+      "id": "E29c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Distributions from an HSA that are used to pay qualified medical expenses aren’t taxed.",
+      "supports": "F16 HSA triple tax advantage"
+    },
+    {
+      "id": "E29d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Beginning with the first month you are enrolled in Medicare, your contribution limit is zero.",
+      "supports": "F23 HSA after 65 / Medicare, TAX-25"
+    },
+    {
+      "id": "E29e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "There is no additional tax on distributions made after the date you are disabled, reach age 65, or die.",
+      "supports": "F23 HSA after 65"
+    },
+    {
+      "id": "E29f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "There is an additional 20% tax on the part of your distributions not used for qualified medical expenses.",
+      "supports": "F23 HSA non-medical withdrawals before 65"
+    },
+    {
+      "id": "E29g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "who is age 55 or older at the end of your tax year, your contribution limit is increased by $1,000",
+      "supports": "P-table HSA catch-up age 55"
+    },
+    {
+      "id": "E29h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Medicare and other health care coverage if you were 65 or older (other than premiums for a Medicare supplemental policy, such as Medigap).",
+      "supports": "F23 HSA can pay Medicare premiums after 65"
+    },
+    {
+      "id": "E29i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p969.md",
+      "source_url": "https://www.irs.gov/publications/p969",
+      "fetched_at": "2026-12-01T15:57:17+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This rule applies to periods of retroactive Medicare coverage.",
+      "supports": "F23 retroactive Medicare coverage trap"
+    },
+    {
+      "id": "E30a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts-individuals-and-workers.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers",
+      "fetched_at": "2026-12-01T15:57:14+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Applies per eligible individual (or $12,000 for a married couple if both spouses qualify)",
+      "supports": "F19 senior deduction per person"
+    },
+    {
+      "id": "E30b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-working-families-tax-cuts-individuals-and-workers.md",
+      "source_url": "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers",
+      "fetched_at": "2026-12-01T15:57:14+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Effective 2025 through 2028, individuals age 65 and older may claim an additional $6,000 deduction",
+      "supports": "F19 senior deduction sunset after 2028"
+    },
+    {
+      "id": "E31b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/affordable-care-act-individuals-and-families-eligibility-for-the-premium-tax-credit.md",
+      "source_url": "https://www.irs.gov/affordable-care-act/individuals-and-families/eligibility-for-the-premium-tax-credit",
+      "fetched_at": "2026-12-01T15:57:15+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "you are not allowed a premium tax credit and will have to repay all of the advance credit payments made on behalf of you",
+      "supports": "F22 cliff: full repayment above 400 percent"
+    },
+    {
+      "id": "E32a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-retirement-plan-and-ira-required-minimum-distributions-faqs.md",
+      "source_url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+      "fetched_at": "2026-12-01T15:57:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "You generally must start taking withdrawals from your traditional IRA, SEP IRA, SIMPLE IRA, and retirement plan accounts when you reach age 73.",
+      "supports": "F15 RMD starting age, TAX-16"
+    },
+    {
+      "id": "E32b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-retirement-plan-and-ira-required-minimum-distributions-faqs.md",
+      "source_url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+      "fetched_at": "2026-12-01T15:57:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The RMD rules do not apply to Roth IRAs or Designated Roth accounts while the owner is alive.",
+      "supports": "F15 no lifetime RMD on Roth accounts"
+    },
+    {
+      "id": "E32c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-retirement-plan-and-ira-required-minimum-distributions-faqs.md",
+      "source_url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+      "fetched_at": "2026-12-01T15:57:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "dividing the prior December 31 balance of that IRA or retirement plan account by a life expectancy factor that the IRS publishes",
+      "supports": "F15 RMD calculation, TAX-16"
+    },
+    {
+      "id": "E32d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-retirement-plan-and-ira-required-minimum-distributions-faqs.md",
+      "source_url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+      "fetched_at": "2026-12-01T15:57:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the amount not withdrawn may be subject to an excise tax of 25%, 10% if the RMD is timely corrected within two years",
+      "supports": "F15 RMD penalty"
+    },
+    {
+      "id": "E32e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-retirement-plan-and-ira-required-minimum-distributions-faqs.md",
+      "source_url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+      "fetched_at": "2026-12-01T15:57:16+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The account owner is taxed at their income tax rate on the amount of the withdrawn RMD.",
+      "supports": "F14, F15 pre-tax withdrawals are ordinary income"
+    },
+    {
+      "id": "E33a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/faqs-social-security-income.md",
+      "source_url": "https://www.irs.gov/faqs/social-security-income",
+      "fetched_at": "2026-12-01T15:57:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Your benefits may be taxable if the total of (1) one-half of your benefits, plus (2) all of your other income, including tax-exempt interest",
+      "supports": "F12 provisional income definition, TAX-12"
+    },
+    {
+      "id": "E33b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/faqs-social-security-income.md",
+      "source_url": "https://www.irs.gov/faqs/social-security-income",
+      "fetched_at": "2026-12-01T15:57:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "$32,000 if you're married filing jointly,",
+      "supports": "F12 base amount MFJ"
+    },
+    {
+      "id": "E33c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/faqs-social-security-income.md",
+      "source_url": "https://www.irs.gov/faqs/social-security-income",
+      "fetched_at": "2026-12-01T15:57:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "$25,000 if you're single, head of household, or qualifying surviving spouse,",
+      "supports": "F12 base amount single"
+    },
+    {
+      "id": "E34a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-plan-participant-employee-retirement-topics-catch-up-contributions.md",
+      "source_url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions",
+      "fetched_at": "2026-12-01T15:57:19+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "must make catch-up contributions on a Roth basis if prior-year wages with the plan sponsor exceeded $150,000 (for 2026)",
+      "supports": "F2 Roth catch-up requirement begins 2026, TAX-03"
+    },
+    {
+      "id": "E34b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-plan-participant-employee-retirement-topics-catch-up-contributions.md",
+      "source_url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions",
+      "fetched_at": "2026-12-01T15:57:19+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "a higher catch-up contribution limit applies for employees who turn 60, 61, 62, and 63 in a calendar year starting in 2025",
+      "supports": "F2 ages 60-63 catch-up"
+    },
+    {
+      "id": "E35b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-roth-comparison-chart.md",
+      "source_url": "https://www.irs.gov/retirement-plans/roth-comparison-chart",
+      "fetched_at": "2026-12-01T15:57:19+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Withdrawals of contributions and earnings are subject to federal and most state income taxes.",
+      "supports": "F14, F17 pre-tax 401(k) withdrawals taxed; state tax applies too, TAX-13"
+    },
+    {
+      "id": "E35c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-roth-comparison-chart.md",
+      "source_url": "https://www.irs.gov/retirement-plans/roth-comparison-chart",
+      "fetched_at": "2026-12-01T15:57:19+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Distributions must begin no later than age 72 (age 70 ½ if reached age 70 ½ before January 1, 2020)",
+      "supports": "F25 staleness hazard: an official IRS page still shows a superseded RMD age"
+    },
+    {
+      "id": "E36a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/taxtopics-tc559.md",
+      "source_url": "https://www.irs.gov/taxtopics/tc559",
+      "fetched_at": "2026-12-01T15:57:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A 3.8 percent net investment income tax (NIIT) applies to individuals, estates, and trusts that have net investment income above applicable threshold amounts.",
+      "supports": "P-table NIIT"
+    },
+    {
+      "id": "E36b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/taxtopics-tc559.md",
+      "source_url": "https://www.irs.gov/taxtopics/tc559",
+      "fetched_at": "2026-12-01T15:57:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "$250,000 for married filing jointly or qualifying surviving spouse",
+      "supports": "P-table NIIT threshold MFJ"
+    },
+    {
+      "id": "E36c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/taxtopics-tc559.md",
+      "source_url": "https://www.irs.gov/taxtopics/tc559",
+      "fetched_at": "2026-12-01T15:57:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "$200,000 for single or head of household",
+      "supports": "P-table NIIT threshold single"
+    },
+    {
+      "id": "E36d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/individuals-net-investment-income-tax.md",
+      "source_url": "https://www.irs.gov/individuals/net-investment-income-tax",
+      "fetched_at": "2026-12-01T15:57:20+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The statutory threshold amounts are:",
+      "supports": "P-table NIIT thresholds are statutory (not indexed)"
+    },
+    {
+      "id": "E31a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/affordable-care-act-individuals-and-families-eligibility-for-the-premium-tax-credit.md",
+      "source_url": "https://www.irs.gov/affordable-care-act/individuals-and-families/eligibility-for-the-premium-tax-credit",
+      "fetched_at": "2026-12-01T15:57:15+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "for years other than 2021 and 2022, no more than 400 percent of the federal poverty line for your family size",
+      "supports": "F22 400 percent of poverty limit is the permanent-law rule, TAX-24"
+    },
+    {
+      "id": "E35a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-roth-comparison-chart.md",
+      "source_url": "https://www.irs.gov/retirement-plans/roth-comparison-chart",
+      "fetched_at": "2026-12-01T15:57:19+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Roth IRA contributions are made with after-tax dollars",
+      "supports": "F17 Roth tax treatment"
+    },
+    {
+      "id": "E35d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/retirement-plans-roth-comparison-chart.md",
+      "source_url": "https://www.irs.gov/retirement-plans/roth-comparison-chart",
+      "fetched_at": "2026-12-01T15:57:19+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Withdrawals of contributions and earnings are not taxed",
+      "supports": "F17 Roth qualified withdrawals untaxed"
+    },
+    {
+      "id": "E37a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "The limitation in tax year 2025 is set to $40,000 ($20,000 for married individuals filing separately)",
+      "supports": "F19 SALT cap, P-table SALT"
+    },
+    {
+      "id": "E37b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "in each subsequent year through tax year 2029, the limitation increases by 1% from its value the previous year",
+      "supports": "F19 SALT cap 2026-2029, P-table SALT 2026 and 2027"
+    },
+    {
+      "id": "E37c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "The limitation reverts to $10,000 ($5,000 for married individuals filing separately) in tax year 2030 and in subsequent years.",
+      "supports": "F19 SALT cap reverts in 2030, TAX-21"
+    },
+    {
+      "id": "E37d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "This provision raises the maximum exclusion to $7,500 ($3,750 for those married filing separately; not adjusted for inflation).",
+      "supports": "F19 dependent-care FSA limit from 2026, P-table"
+    },
+    {
+      "id": "E37e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "The provision also increases the limitation on amounts claimed from $10,000 to $20,000.",
+      "supports": "F19 529 K-12 withdrawal limit from 2026 (cross-domain)"
+    },
+    {
+      "id": "E37f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "This provision creates a floor on charitable contributions of 0.5% of the taxpayer’s adjusted gross income",
+      "supports": "F19 charitable deduction floor for itemizers"
+    },
+    {
+      "id": "E37g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "This amount is reduced by 6% of a taxpayer’s modified adjusted gross income above $75,000 ($150,000 for those married filing jointly).",
+      "supports": "F19 senior deduction phase-out rate"
+    },
+    {
+      "id": "E37h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "This provision makes permanent the individual income tax rates that the TCJA instituted through 2025.",
+      "supports": "F18 rate permanence"
+    },
+    {
+      "id": "E37i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Pretax contributions, including from employers, charities, and the government, are taxable as ordinary income.",
+      "supports": "F20 Trump account withdrawal taxation"
+    },
+    {
+      "id": "E37j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Investment returns on any contribution are subject to tax.",
+      "supports": "F20 Trump account earnings taxable at withdrawal"
+    },
+    {
+      "id": "E37k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "from 2027 onward only contributions to ABLE accounts by ABLE account designated beneficiaries will qualify for the Saver's Credit",
+      "supports": "F3 Saver's Credit ends for retirement contributions after 2026"
+    },
+    {
+      "id": "E37l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "This provision allows student loan payments made after December 31, 2025, to qualify as an eligible education assistance expense.",
+      "supports": "cross-domain: employer student-loan payments exclusion made permanent"
+    },
+    {
+      "id": "E37m",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "expands the list of eligible expenses to include qualified postsecondary credentialing expenses",
+      "supports": "F19 529 expansion to credentialing (cross-domain)"
+    },
+    {
+      "id": "E37n",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.congress.gov/crs_external_products-R-PDF-R48611-R48611.2.pdf.md",
+      "source_url": "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.2.pdf",
+      "fetched_at": "2026-12-01T15:58:56+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "permanently raises the maximum credit to $2,200 per child (adjusted for inflation)",
+      "supports": "F18 child tax credit"
+    },
+    {
+      "id": "E38a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.everycrsreport.com/reports-IF12750.html.md",
+      "source_url": "https://www.everycrsreport.com/reports/IF12750.html",
+      "fetched_at": "2026-12-01T15:58:57+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "to 75 for individuals who turn age 73 after December 31, 2032.",
+      "supports": "F15 RMD age rises to 75, TAX-16"
+    },
+    {
+      "id": "E38b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.everycrsreport.com/reports-IF12750.html.md",
+      "source_url": "https://www.everycrsreport.com/reports/IF12750.html",
+      "fetched_at": "2026-12-01T15:58:57+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "On or after January 1, 1960 75",
+      "supports": "F15 RMD age by birth year"
+    },
+    {
+      "id": "E38c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.everycrsreport.com/reports-IF12750.html.md",
+      "source_url": "https://www.everycrsreport.com/reports/IF12750.html",
+      "fetched_at": "2026-12-01T15:58:57+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "would use IRS’s Uniform Lifetime Table to determine a distribution period of 25.5",
+      "supports": "F15 Uniform Lifetime Table example (age 74)"
+    },
+    {
+      "id": "E38d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.everycrsreport.com/reports-IF12750.html.md",
+      "source_url": "https://www.everycrsreport.com/reports/IF12750.html",
+      "fetched_at": "2026-12-01T15:58:57+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "removed the RMD requirement for Designated Roth Accounts, effective as of 2024",
+      "supports": "F15 no RMD on Roth 401(k) since 2024"
+    },
+    {
+      "id": "E39a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.law.cornell.edu/uscode-text-26-151.md",
+      "source_url": "https://www.law.cornell.edu/uscode/text/26/151",
+      "fetched_at": "2026-12-01T15:59:50+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "taxable year beginning before January 1, 2029, there shall be allowed a deduction in an amount equal to $6,000 for each qualified individual",
+      "supports": "F19 senior deduction statute (26 USC 151(d)(5)(C)), TAX-21"
+    },
+    {
+      "id": "E39b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.law.cornell.edu/uscode-text-26-129.md",
+      "source_url": "https://www.law.cornell.edu/uscode/text/26/129",
+      "fetched_at": "2026-12-01T15:59:49+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "shall not exceed $7,500 ($3,750 in the case of a separate return by a married individual)",
+      "supports": "P-table dependent-care assistance exclusion statute (26 USC 129)"
+    },
+    {
+      "id": "E39c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.law.cornell.edu/uscode-text-26-164.md",
+      "source_url": "https://www.law.cornell.edu/uscode/text/26/164",
+      "fetched_at": "2026-12-01T15:59:48+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "in the case of any taxable year beginning before January 1, 2030, the applicable limitation amount shall be reduced by 30 percent of the excess",
+      "supports": "F19 SALT cap phase-down statute (26 USC 164(b)(7))"
+    },
+    {
+      "id": "E39d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.law.cornell.edu/uscode-text-26-530A.md",
+      "source_url": "https://www.law.cornell.edu/uscode/text/26/530A",
+      "fetched_at": "2026-12-01T15:59:50+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "No deduction shall be allowed under section 219 for any contribution which is made before the first day of the calendar year",
+      "supports": "F20 Trump account statute: contributions not deductible"
+    },
+    {
+      "id": "E39e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.law.cornell.edu/uscode-text-26-530A.md",
+      "source_url": "https://www.law.cornell.edu/uscode/text/26/530A",
+      "fetched_at": "2026-12-01T15:59:50+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "for such calendar year shall not exceed $5,000",
+      "supports": "P-table Trump account limit statute (26 USC 530A(c)(2)(A))"
+    },
+    {
+      "id": "E40a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.everycrsreport.com/files-2025-07-10_IN12585_83f5a79a172705231b75d890153b8a2566f1a59b.html.md",
+      "source_url": "https://www.everycrsreport.com/files/2025-07-10_IN12585_83f5a79a172705231b75d890153b8a2566f1a59b.html",
+      "fetched_at": "2026-12-01T15:57:59+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "[eliminates Grad PLUS Loans] and retains all other Direct Loan types.",
+      "supports": "cross-domain note (03 family finance): federal student loan limits under P.L. 119-21"
+    },
+    {
+      "id": "E40b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.everycrsreport.com/files-2025-07-31_IF13075_d08bd35bed70265ba5facbc55c4135b864a1f534.html.md",
+      "source_url": "https://www.everycrsreport.com/files/2025-07-31_IF13075_d08bd35bed70265ba5facbc55c4135b864a1f534.html",
+      "fetched_at": "2026-12-01T15:57:58+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the RAP will be the only IDR plan available to borrowers of new Direct Loans (made on or after July 1, 2026)",
+      "supports": "cross-domain note (03 family finance): Repayment Assistance Plan"
+    },
+    {
+      "id": "E41a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261120015205-https-www.ssa.gov-policy-docs-quickfacts-stat_snapshot.md",
+      "source_url": "https://www.ssa.gov/policy/docs/quickfacts/stat_snapshot/",
+      "fetched_at": "2026-12-01T16:02:15+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Retired workers | 55,213 | 76.9 | 115,514 | 2,092.17",
+      "supports": "F9 average retired-worker benefit October 2026, TAX-08"
+    },
+    {
+      "id": "E41b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261120015205-https-www.ssa.gov-policy-docs-quickfacts-stat_snapshot.md",
+      "source_url": "https://www.ssa.gov/policy/docs/quickfacts/stat_snapshot/",
+      "fetched_at": "2026-12-01T16:02:15+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Spouses of retired workers | 2,100 | 2.9 | 2,075 | 988.19",
+      "supports": "F9 average spousal benefit October 2026"
+    },
+    {
+      "id": "E42a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "level is about 25 percent, 45 percent, 100 percent, and 160 percent of the AWI, respectively",
+      "supports": "F9 SSA hypothetical earner definitions, TAX-09"
+    },
+    {
+      "id": "E42b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1960 2027 67:0 30,842 41.0 30,842 41.0 30,101 30,101",
+      "supports": "F9 medium earner at NRA 67: 30,842 dollars a year, 41.0 percent replacement"
+    },
+    {
+      "id": "E42c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1960 2027 67:0 18,638 55.0 18,638 55.0 18,190 18,190",
+      "supports": "F9 low earner at NRA 67: 18,638 dollars a year, 55.0 percent replacement"
+    },
+    {
+      "id": "E42d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1964 2026 21,865 30.5 21,865 30.5 21,865 21,865",
+      "supports": "F9 medium earner claiming at 62 in 2026: 21,865 dollars a year, 30.5 percent"
+    },
+    {
+      "id": "E42e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1970 2037 67:0 30,333 40.2 24,783 32.8 34,975 28,576",
+      "supports": "F11 payable-benefit scenario: medium earner born 1970, scheduled 30,333 vs payable 24,783"
+    },
+    {
+      "id": "E42f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the tables include “payable benefits”, where scheduled benefits are reduced such that current-law income is sufficient to pay benefits for that year",
+      "supports": "F11 SSA itself presents scheduled and payable benefits side by side, TAX-11"
+    },
+    {
+      "id": "E42g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1960 2027 67:0 40,605 33.7 40,605 33.7 39,629 39,629",
+      "supports": "F9 high earner at NRA 67"
+    },
+    {
+      "id": "E42h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1960 2027 67:0 49,912 26.9 49,912 26.9 48,713 48,713",
+      "supports": "F9 steady maximum earner at NRA 67"
+    },
+    {
+      "id": "E42i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1960 2027 67:0 $14,201 75.5 $14,201 75.5 $13,860 $13,860",
+      "supports": "F9 very low earner at NRA 67"
+    },
+    {
+      "id": "E42j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "$75,247, and $120,395, respectively, for 2026",
+      "supports": "F9 career-average earnings levels for 2026 (medium = 75,247)"
+    },
+    {
+      "id": "E43a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121082113-https-www.ssa.gov-oact-ProgData-nra.html.md",
+      "source_url": "https://www.ssa.gov/oact/ProgData/nra.html",
+      "fetched_at": "2026-12-01T16:01:52+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1960 and later 67",
+      "supports": "P-table full retirement age, F8"
+    },
+    {
+      "id": "E44a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261130113338-https-www.ssa.gov-benefits-retirement-planner-agereduction.html.md",
+      "source_url": "https://www.ssa.gov/benefits/retirement/planner/agereduction.html",
+      "fetched_at": "2026-12-01T16:01:58+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "1960 and later | 67 | 60 | $700 | 30.00% | $325 | 35.00%",
+      "supports": "F8 claiming at 62: worker -30 percent, spouse -35 percent"
+    },
+    {
+      "id": "E44b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261130113338-https-www.ssa.gov-benefits-retirement-planner-agereduction.html.md",
+      "source_url": "https://www.ssa.gov/benefits/retirement/planner/agereduction.html",
+      "fetched_at": "2026-12-01T16:01:58+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The maximum benefit for the spouse is 50% of the benefit the worker would receive at full retirement age.",
+      "supports": "F8 spousal benefit maximum"
+    },
+    {
+      "id": "E45a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261120155225-https-www.ssa.gov-oact-quickcalc-spouse.html.md",
+      "source_url": "https://www.ssa.gov/oact/quickcalc/spouse.html",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "if that benefit is higher than the spousal benefit, then we pay the retirement benefit",
+      "supports": "F8 spousal benefit is paid only when it exceeds own benefit"
+    },
+    {
+      "id": "E46a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261116225647-https-www.ssa.gov-myaccount-statement.html.md",
+      "source_url": "https://www.ssa.gov/myaccount/statement.html",
+      "fetched_at": "2026-12-01T16:02:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "includes a bar graph displaying your personalized retirement benefit estimates at nine different ages",
+      "supports": "F9 my Social Security Statement is the authoritative personal estimate, TAX-07"
+    },
+    {
+      "id": "E46b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261116225647-https-www.ssa.gov-myaccount-statement.html.md",
+      "source_url": "https://www.ssa.gov/myaccount/statement.html",
+      "fetched_at": "2026-12-01T16:02:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "We encourage you to review your Statement annually.",
+      "supports": "F9, TAX-07"
+    },
+    {
+      "id": "E47a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261119223409-https-www.ssa.gov-news-en-press-releases-2026-10-14.html.md",
+      "source_url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html",
+      "fetched_at": "2026-12-01T16:02:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The Social Security Administration (SSA) today announced a 3.6 percent benefit increase for 2027.",
+      "supports": "F25 release calendar: SSA COLA release dated 2026-10-14 (date in the release URL)"
+    },
+    {
+      "id": "E48a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121105059-https-www.ssa.gov-OACT-quickcalc.md",
+      "source_url": "https://www.ssa.gov/OACT/quickcalc/",
+      "fetched_at": "2026-12-01T15:56:30+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "So benefit estimates made by the Quick Calculator are rough.",
+      "supports": "F9 SSA Quick Calculator is a rough estimate"
+    },
+    {
+      "id": "E49a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121123600-https-www.ssa.gov-OACT-COLA-Benefits.html.md",
+      "source_url": "https://www.ssa.gov/OACT/COLA/Benefits.html",
+      "fetched_at": "2026-12-01T16:02:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This average summarizes up to 35 years of a worker's indexed earnings.",
+      "supports": "F7 AIME definition"
+    },
+    {
+      "id": "E49b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121123600-https-www.ssa.gov-OACT-COLA-Benefits.html.md",
+      "source_url": "https://www.ssa.gov/OACT/COLA/Benefits.html",
+      "fetched_at": "2026-12-01T16:02:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "In the case of a person retiring at exactly age 62 in 2027, the benefit will be 30 percent less than the person's PIA.",
+      "supports": "F8 claiming at 62 in 2027"
+    },
+    {
+      "id": "E50a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261124194744-https-www.ssa.gov-benefits-medicare-medicare-premiums.html.md",
+      "source_url": "https://www.ssa.gov/benefits/medicare/medicare-premiums.html",
+      "fetched_at": "2026-12-01T16:02:13+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Generally, this information is from a tax return filed in 2025 for tax year 2024.",
+      "supports": "F13 IRMAA two-year lookback, TAX-15"
+    },
+    {
+      "id": "E50b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261124194744-https-www.ssa.gov-benefits-medicare-medicare-premiums.html.md",
+      "source_url": "https://www.ssa.gov/benefits/medicare/medicare-premiums.html",
+      "fetched_at": "2026-12-01T16:02:13+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Your MAGI is your total adjusted gross income and tax-exempt interest income.",
+      "supports": "F13 IRMAA MAGI definition"
+    },
+    {
+      "id": "E51a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.medicare.gov/basics-costs-medicare-costs-avoid-penalties.md",
+      "source_url": "https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties",
+      "fetched_at": "2026-12-01T16:03:30+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "You’ll pay an extra 10% for each year you could have signed up for Part B, but didn’t.",
+      "supports": "F21 Part B late enrollment penalty, TAX-23"
+    },
+    {
+      "id": "E51b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.medicare.gov/basics-costs-medicare-costs-avoid-penalties.md",
+      "source_url": "https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties",
+      "fetched_at": "2026-12-01T16:03:30+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Are usually charged for as long as you have that type of coverage (for most people, that’s a lifetime penalty).",
+      "supports": "F21 penalty is lifelong"
+    },
+    {
+      "id": "E51c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.medicare.gov/basics-costs-medicare-costs-avoid-penalties.md",
+      "source_url": "https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties",
+      "fetched_at": "2026-12-01T16:03:30+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Go 63 days or more without creditable drug coverage.",
+      "supports": "F21 Part D penalty trigger"
+    },
+    {
+      "id": "E52a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261124072921-https-www.medicare.gov-basics-get-started-with-medicare-sign--c6cfe3a0.md",
+      "source_url": "https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start",
+      "fetched_at": "2026-12-01T16:03:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "It lasts for 7 months, starting 3 months before you turn 65, and ending 3 months after the month you turn 65.",
+      "supports": "F21 Medicare Initial Enrollment Period, TAX-23"
+    },
+    {
+      "id": "E52b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261124072921-https-www.medicare.gov-basics-get-started-with-medicare-sign--c6cfe3a0.md",
+      "source_url": "https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start",
+      "fetched_at": "2026-12-01T16:03:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Your Part A coverage starts 6 months back from when you sign up or when you apply for benefits from Social Security",
+      "supports": "F23 Part A six-month retroactivity (HSA contribution trap)"
+    },
+    {
+      "id": "E52c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261124072921-https-www.medicare.gov-basics-get-started-with-medicare-sign--c6cfe3a0.md",
+      "source_url": "https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start",
+      "fetched_at": "2026-12-01T16:03:33+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "8 months after the group health plan coverage or the employment ends, whichever happens first",
+      "supports": "F21 Special Enrollment Period after employer coverage ends"
+    },
+    {
+      "id": "E53a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/trumpaccounts.gov/index.md",
+      "source_url": "https://trumpaccounts.gov/",
+      "fetched_at": "2026-12-01T16:03:30+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Get tax-advantaged investment accounts for U.S. citizens under 18 by downloading the official Trump Accounts app on the App Store or Google Play.",
+      "supports": "F20 implementation status Dec 2026: official app live"
+    },
+    {
+      "id": "E54a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20240528105229-https-www.ssa.gov-benefits-survivors-ifyou.html.md",
+      "source_url": "https://www.ssa.gov/benefits/survivors/ifyou.html",
+      "fetched_at": "2026-12-01T16:03:50+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "or older — 100% of the deceased worker's benefit amount.",
+      "supports": "F8 survivor benefit at full retirement age (2024 snapshot of SSA page)"
+    },
+    {
+      "id": "E54b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20240528105229-https-www.ssa.gov-benefits-survivors-ifyou.html.md",
+      "source_url": "https://www.ssa.gov/benefits/survivors/ifyou.html",
+      "fetched_at": "2026-12-01T16:03:50+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Receive reduced benefits as early as age 60.",
+      "supports": "F8 survivor benefits from age 60"
+    },
+    {
+      "id": "E49c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121123600-https-www.ssa.gov-OACT-COLA-Benefits.html.md",
+      "source_url": "https://www.ssa.gov/OACT/COLA/Benefits.html",
+      "fetched_at": "2026-12-01T16:02:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The formula used to compute the PIA reflects changes in general wage levels",
+      "supports": "F9, TAX-07; canonical disagreement D2"
+    },
+    {
+      "id": "E49d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121123600-https-www.ssa.gov-OACT-COLA-Benefits.html.md",
+      "source_url": "https://www.ssa.gov/OACT/COLA/Benefits.html",
+      "fetched_at": "2026-12-01T16:02:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "the dollar amounts in the formula change annually with changes in the national average wage index",
+      "supports": "F9, D2"
+    },
+    {
+      "id": "E49e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261121123600-https-www.ssa.gov-OACT-COLA-Benefits.html.md",
+      "source_url": "https://www.ssa.gov/OACT/COLA/Benefits.html",
+      "fetched_at": "2026-12-01T16:02:18+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Such indexation ensures that a worker's future benefits reflect the general rise in the standard of living that occurred during his or her working lifetime.",
+      "supports": "F9, D2"
+    },
+    {
+      "id": "E55a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250804105944-https-www.bogleheads.org-wiki-Prioritizing_investments.md",
+      "source_url": "http://web.archive.org/web/20250804105944/https://www.bogleheads.org/wiki/Prioritizing_investments",
+      "fetched_at": "2026-12-01T15:57:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Not getting a match is like letting your employer keep part of your salary.",
+      "supports": "F20, TAX-17"
+    },
+    {
+      "id": "E55b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250804105944-https-www.bogleheads.org-wiki-Prioritizing_investments.md",
+      "source_url": "http://web.archive.org/web/20250804105944/https://www.bogleheads.org/wiki/Prioritizing_investments",
+      "fetched_at": "2026-12-01T15:57:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "HSAs offer tax-free contributions, growth, and withdrawals when used for qualified medical expenses.",
+      "supports": "F20, TAX-17"
+    },
+    {
+      "id": "E55c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250804105944-https-www.bogleheads.org-wiki-Prioritizing_investments.md",
+      "source_url": "http://web.archive.org/web/20250804105944/https://www.bogleheads.org/wiki/Prioritizing_investments",
+      "fetched_at": "2026-12-01T15:57:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "After age 65, the HSA can also be used for non-medical expenses, with such withdrawals taxed at your regular tax rate.",
+      "supports": "F20, F23"
+    },
+    {
+      "id": "E55d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250804105944-https-www.bogleheads.org-wiki-Prioritizing_investments.md",
+      "source_url": "http://web.archive.org/web/20250804105944/https://www.bogleheads.org/wiki/Prioritizing_investments",
+      "fetched_at": "2026-12-01T15:57:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "those subject to higher marginal tax rates should consider higher contributions to a tax-deferred plan",
+      "supports": "F21"
+    },
+    {
+      "id": "E55e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250804105944-https-www.bogleheads.org-wiki-Prioritizing_investments.md",
+      "source_url": "http://web.archive.org/web/20250804105944/https://www.bogleheads.org/wiki/Prioritizing_investments",
+      "fetched_at": "2026-12-01T15:57:21+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "It is important to realize that these steps are not cast in stone.",
+      "supports": "F20, TAX-17"
+    },
+    {
+      "id": "E56a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "prefer traditional when your current marginal rate is higher than that estimate, and prefer Roth when your current marginal rate is lower than the estimate.",
+      "supports": "F21, TAX-18"
+    },
+    {
+      "id": "E56b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Most investors will find that traditional contributions are better during their normal working career, for two reasons:",
+      "supports": "F21"
+    },
+    {
+      "id": "E56c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "contribute to Roth accounts today at 12% or less, it is usually a good idea as this is a historically low tax rate",
+      "supports": "F21"
+    },
+    {
+      "id": "E56d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "you should get the maximum match before investing anywhere else.",
+      "supports": "F20, TAX-17"
+    },
+    {
+      "id": "E56e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "you may experience a marginal rate in retirement of 22.2% or 40.7% despite being in the 12% or 22% brackets.",
+      "supports": "F15"
+    },
+    {
+      "id": "E56f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "both for the state you live in and for the state you expect to retire in.",
+      "supports": "F26, TAX-21"
+    },
+    {
+      "id": "E56g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Another risk for MFJ filers is the death of one spouse, leaving the survivor with single filing status and its higher marginal rates.",
+      "supports": "F21, F14"
+    },
+    {
+      "id": "E56h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "It is uncommon (but not impossible) for retirees to itemize deductions, so assuming the standard deduction is usually safe.",
+      "supports": "F16, TAX-14"
+    },
+    {
+      "id": "E56i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20250301184653-https-www.bogleheads.org-wiki-Traditional_versus_Roth.md",
+      "source_url": "https://web.archive.org/web/20250301184653/https://www.bogleheads.org/wiki/Traditional_versus_Roth",
+      "fetched_at": "2026-12-01T16:08:35+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "either traditional or Roth, or any mix, is almost always a better choice than saving outside retirement accounts.",
+      "supports": "F21"
+    },
+    {
+      "id": "E57a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs.md",
+      "source_url": "https://www.kitces.com/blog/tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs/",
+      "fetched_at": "2026-12-01T16:05:32+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "The conventional view is that taxable investment accounts should be liquidated first, while tax-deferred accounts are allowed to continue to compound.",
+      "supports": "F18, TAX-15"
+    },
+    {
+      "id": "E57b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs.md",
+      "source_url": "https://www.kitces.com/blog/tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs/",
+      "fetched_at": "2026-12-01T16:05:32+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "where the IRA grows so large that future withdrawals (or even just RMD obligations) actually drive the retiree into higher tax brackets",
+      "supports": "F18"
+    },
+    {
+      "id": "E57c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs.md",
+      "source_url": "https://www.kitces.com/blog/tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs/",
+      "fetched_at": "2026-12-01T16:05:32+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "to take distributions from each account along the way",
+      "supports": "F18"
+    },
+    {
+      "id": "E57d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kitces.com/blog-tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs.md",
+      "source_url": "https://www.kitces.com/blog/tax-efficient-retirement-withdrawal-strategies-to-fund-retirement-spending-needs/",
+      "fetched_at": "2026-12-01T16:05:32+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "the partial Roth conversion strategy produces greater (net after-tax) wealth than any of the other scenarios.",
+      "supports": "F18"
+    },
+    {
+      "id": "E58a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/investor.vanguard.com/advice-tax-efficient-retirement-strategy.md",
+      "source_url": "https://investor.vanguard.com/advice/tax-efficient-retirement-strategy",
+      "fetched_at": "2026-12-01T16:05:32+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Following a standard withdrawal order by taking assets from taxable accounts first, followed by tax-deferred accounts and then tax-free accounts.",
+      "supports": "F18, TAX-15"
+    },
+    {
+      "id": "E58b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/investor.vanguard.com/advice-tax-efficient-retirement-strategy.md",
+      "source_url": "https://investor.vanguard.com/advice/tax-efficient-retirement-strategy",
+      "fetched_at": "2026-12-01T16:05:32+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "goes beyond standard guidance of taking assets from taxable accounts first, followed by tax-deferred and then tax-free",
+      "supports": "F18"
+    },
+    {
+      "id": "E59a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/social-security-faq-which-states-do-not-tax-benefits.md",
+      "source_url": "https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/",
+      "fetched_at": "2026-12-01T16:15:19+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Eight states also tax some residents’ Social Security income: Colorado, Connecticut, Minnesota, Montana, New Mexico, Rhode Island, Utah and Vermont.",
+      "supports": "F26, TAX-21"
+    },
+    {
+      "id": "E59b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/social-security-faq-which-states-do-not-tax-benefits.md",
+      "source_url": "https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/",
+      "fetched_at": "2026-12-01T16:15:19+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Income thresholds and deductions can change year to year, making it important to check the rules where you live.",
+      "supports": "F26, TAX-21"
+    },
+    {
+      "id": "E59c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.aarp.org/social-security-faq-which-states-do-not-tax-benefits.md",
+      "source_url": "https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/",
+      "fetched_at": "2026-12-01T16:15:19+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "For the 2026 tax year, the thresholds are $138,100 for a couple filing jointly or $110,500 for a single filer or head of household.",
+      "supports": "F26 (contradiction with E60b)"
+    },
+    {
+      "id": "E60a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kiplinger.com/taxes-states-that-tax-social-security-benefits.md",
+      "source_url": "https://www.kiplinger.com/taxes/states-that-tax-social-security-benefits",
+      "fetched_at": "2026-12-01T16:15:20+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Just eight states still tax Social Security benefits.",
+      "supports": "F26"
+    },
+    {
+      "id": "E60b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.kiplinger.com/taxes-states-that-tax-social-security-benefits.md",
+      "source_url": "https://www.kiplinger.com/taxes/states-that-tax-social-security-benefits",
+      "fetched_at": "2026-12-01T16:15:20+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "For joint filers, only those with an AGI of $133,750 or more are subject to state tax on Social Security benefits.",
+      "supports": "F26 (contradiction with E59c)"
+    },
+    {
+      "id": "E61a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p590b.md",
+      "source_url": "https://www.irs.gov/publications/p590b",
+      "fetched_at": "2026-12-01T16:15:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Justin figured his required minimum distribution of $1,313 for 2026 ($34,800 ÷ 26.5 (the applicable denominator for age 73 per Table III)).",
+      "supports": "F17, TAX-16"
+    },
+    {
+      "id": "E61b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p590b.md",
+      "source_url": "https://www.irs.gov/publications/p590b",
+      "fetched_at": "2026-12-01T16:15:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Your applicable denominator is 24.6. Your required minimum distribution for 2026 would be $4,065 ($100,000 ÷ 24.6).",
+      "supports": "F17"
+    },
+    {
+      "id": "E61c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/publications-p590b.md",
+      "source_url": "https://www.irs.gov/publications/p590b",
+      "fetched_at": "2026-12-01T16:15:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "If, in any year, you receive more than the required minimum distribution for that year, you won't receive credit for the additional amount",
+      "supports": "F17"
+    },
+    {
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "id": "E42k",
+      "quote": "column shows a general increase over time in the purchasing power of Social Security benefits",
+      "supports": "F10, D2"
+    },
+    {
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20261110025035-https-www.ssa.gov-OACT-NOTES-ran9-an2026-9.pdf.md",
+      "source_url": "https://www.ssa.gov/OACT/NOTES/ran9/an2026-9.pdf",
+      "fetched_at": "2026-12-01T16:02:07+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "id": "E42l",
+      "quote": "Because the projected date that the combined OASI and DI Trust Fund reserves become depleted is 2034",
+      "supports": "F11"
+    },
+    {
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "id": "E7l",
+      "quote": "35% for incomes over $256,225 ($512,450 for married couples filing jointly)",
+      "supports": "Parameter table"
+    },
+    {
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amen-a330fae3.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "fetched_at": "2026-12-01T15:48:09+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "id": "E7m",
+      "quote": "32% for incomes over $201,775 ($403,550 for married couples filing jointly)",
+      "supports": "Parameter table"
+    },
+    {
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "id": "E5m",
+      "quote": "32% for incomes over $208,325 ($416,650 for married couples filing jointly)",
+      "supports": "Parameter table"
+    },
+    {
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-cont-79436988.md",
+      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "fetched_at": "2026-12-01T15:48:06+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "id": "E5n",
+      "quote": "35% for incomes over $264,550 ($529,100 for married couples filing jointly)",
+      "supports": "Parameter table"
+    },
+    {
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.irs.gov/newsroom-401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500.md",
+      "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "fetched_at": "2026-12-01T15:48:04+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "id": "E1k",
+      "quote": "$41,500 for singles and married individuals filing separately, up from $40,250 for 2026",
+      "supports": "Parameter table, F4"
+    }
+  ]
+}

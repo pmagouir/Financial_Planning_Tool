@@ -18,20 +18,22 @@ The app currently computes a portfolio projection **three different ways** and t
 
 ---
 
-## 1. Withdrawal rate (Trinity Study)
+## 1. Withdrawal rate and plan horizon — RATIFIED 2026-12-01 (S2.1, S2.3, S2.5)
 
-Auto-selected by retirement duration unless the user sets a custom rate (`financialPlan.ts:94-105`):
+**Horizon.** With an age entered: `retirementAge = currentAge + yearsToRet`, `retDuration = max(1, planToAge − retirementAge)`, plan-to age default **95** (never median life expectancy: a 65-year-old reaches 95 with 8.0% / 14.4% / 21.3% probability for men / women / either of a couple, SSA 2023 period table). With no age entered, the stored `retDuration` applies, default **30 years** (Kitces: 30 years for a 65-year-old couple).
 
-| Retirement duration | Safe withdrawal rate |
-|---|---|
-| ≥ 35 years | 3.5% |
-| 25–34 years | 4.0% (the "4% rule") |
-| 15–24 years | 4.5% |
-| < 15 years | 5.0% |
+**Rate.** Unless the user sets a custom rate, a continuous curve of retirement length, linearly interpolated and flat outside 15–50 years, then lowered for fees:
 
-**Source:** Bengen, W.P. (1994), "Determining Withdrawal Rates Using Historical Data," *Journal of Financial Planning* 7(4):171-180; Cooley, Hubbard & Walz (1998), "Retirement Savings: Choosing a Withdrawal Rate That Is Sustainable," *AAII Journal* (the Trinity Study). **Confidence: high** for the 4% / 30-year anchor. **Confidence: medium** for the exact bracket cutoffs — Bengen's work centers on 30-year horizons; the ≥35→3.5% and <15→5.0% extensions are the tool's own interpolation. CFP to validate or refine the bracket edges and cite the specific basis for each.
+| Years | 15 | 20 | 25 | 30 | 35 | 40 | 50 |
+|---|---|---|---|---|---|---|---|
+| Rate before fees | 6.0% | 5.0% | 4.4% | 4.0% | 3.5% | 3.3% | 3.0% |
 
-Edge note: the bracket is a step function, so a 34-year horizon gets 4.0% and a 35-year horizon gets 3.5% (a cliff). Flagged for CFP review; a smoother curve may be more defensible.
+```
+withdrawalRate = curve(retDuration) − 0.45 × annualFee      [percentage points]
+```
+**Sources:** Morningstar (2025) 30 yr 3.9%, 35 yr 3.5%, 40 yr 3.3%, 20 yr "more than 5%"; Bengen (1994) 4% at 30 yr, (1996) 5.1% at 20 yr; Blanchett (2007) and Pfau (2012) 20 yr 5.3–5.5%, 40 yr 3.3–3.5%; Bengen 3–3.5% lasted 50+ yr. Fee drag: Kitces (2010) 0.4 and Pye (2001) 0.5 points per 1% of cost; midpoint used. **Confidence:** high for 20–40 years; moderate for the 15- and 50-year points and the interpolation (research 01, F2, F5, F24). The rates rest mainly on US history; broader samples give lower rates (F3), and the screens say so.
+
+Replaces the 2026-06 four-bracket table, whose 34→35-year cliff had no source. The steepest segment (15→20 years) falls 0.2 points a year.
 
 ## 2. The Number (required portfolio)
 
@@ -39,7 +41,7 @@ Edge note: the bracket is a step function, so a 34-year horizon gets 4.0% and a 
 inflationMult       = (1 + inflation/100) ^ yearsToRet
 annualRetSpend      = Σ(11 retirement spending categories) × 12
 futureAnnualNeed    = annualRetSpend × inflationMult
-futureIncome        = (socialSecurity + pension + otherIncome) × inflationMult
+futureIncome        = socialSecurity × inflationMult × ssShare(retYear) + (pension + otherIncome) × inflationMult
 netNeed             = max(0, futureAnnualNeed − futureIncome)
 requiredPortfolio   = netNeed / withdrawalRate
 ```
@@ -51,6 +53,26 @@ Source for `requiredPortfolio = annualNeed / withdrawalRate`: the 4% rule restat
 - **`requiredPortfolio` is unchanged** — still the year-1 net need (`netNeed`, with all income at its retirement-year value) ÷ withdrawal rate, the standard 25× heuristic. The COLA differentiation lives in the **drawdown**, where the portfolio's annual draw grows *faster* than CPI as the pension erodes (so the Monte Carlo success rate, not `requiredPortfolio`, carries the honest consequence).
 - **Drawdown (per year t of retirement):** `withdrawal_t = max(0, inflatingNet × (1+inflation)^(t−1) − flatIncome)`, where `inflatingNet = futureAnnualNeed − ssRet` (spending minus COLA'd SS, both grow with CPI) and `flatIncome = (pension + other) × inflationMult` (held flat). Applies to BOTH the deterministic net-worth path and the §10 Monte Carlo. At t=1 this equals `netNeed` (consistent with `requiredPortfolio`).
 
+**Pension cost-of-living option — RATIFIED 2026-12-01 (S2.12).** Optional, off by default. When on, the pension grows with CPI through retirement like Social Security; "other income" stays flat. Off keeps the conservative flat treatment above (most private pensions have no COLA; many public pensions do).
+
+**Spending that declines with age — RATIFIED 2026-12-01 (option, never the default).** When on, retirement spending falls **1% a year in real terms** (Blanchett 2014, RAND HRS/CAMS: average −0.96% a year from 60 to 90). Default is constant real spending, which is conservative. Year-1 spending, and so `requiredPortfolio`, is unchanged; the option changes the drawdown and the success rate.
+
+```
+spend_t     = futureAnnualNeed × ((1 + inflation) × (1 − decline))^(t−1)      [decline = 0 or 0.01]
+indexed_t   = (SS × ssShare_t + [pension if COLA]) at retirement × (1 + inflation)^(t−1)
+flat        = ([pension if no COLA] + other) at retirement
+withdrawal_t = max(0, spend_t − indexed_t − flat)
+```
+With both options off this equals the 2026-06-07 formula.
+
+**Return label (S2.2/RET-11, 2026-12-01; no formula change).** The return input is an **average yearly (arithmetic) return before fees**. The deterministic projection compounds the net return as the mean path (E[G] = 1 + r exactly under §10.1). The Monte Carlo median compounds at the lognormal median growth `exp(ν) − 1 = (1 + r) / sqrt(1 + σ²/(1 + r)²) − 1` (§10.1), σ = 16%: 7% → **5.82%**, 6.8% (after a 0.2% fee) → **5.62%**, 9% → 7.84%, 5% → 3.80%. These sit within 0.02 points of Horizon Actuarial's general conversion `sqrt((1 + r)² − σ²) − 1` (5.80% at 7%). Both views come from one assumption; the label states both.
+
+**Social Security reduced-benefit scenario — RATIFIED 2026-12-01 (S2.8).** Optional, off by default. When on, Social Security paid in calendar year ≥ 2034 (retirement year t is paid in `retYear + t − 1`) counts at **83%** of scheduled: the 2026 Trustees Report projects the combined trust funds depleted in 2034 with about 83% payable after. The input asks for the user's own estimate from the SSA Statement first; the $18,000 default is labeled rough.
+
+**Inflation default — RATIFIED 2026-12-01 (S2.4).** Stays **3%**, labeled "cautious, above current forecasts": Philadelphia Fed SPF 10-year CPI 2.49% (2026–2035); Trustees intermediate CPI-W 2.40% (2026). 3% matches long-run history (about 3% 1926–1992, Bengen).
+
+**Health — RATIFIED 2026-12-01 (S2.7).** Once a plan has any spending, the seeded health line is at least the Medicare Part B standard premium, **$202.90/month (2026)**, $209.40 (2027), CMS. Retiring before 65 shows a coverage-gap flag (ACA marketplace ages 62–65 averaged $800–1,200/month in 2025). Long-term care is listed as unmodeled (43% of boomers incur paid care, average $242,373; Morningstar).
+
 **Tax — caveated, NOT modeled (ratified 2026-06-07).** All figures are **pre-tax**. SS is partially taxable (up to 85% via provisional income) and traditional 401(k)/IRA withdrawals are ordinary income, so real spendable income is lower than shown. A full tax engine (brackets, account types, provisional income, RMDs) is a separate future loop — a half-modeled version would be its own false-rigor risk. State the caveat; do not pretend to model it.
 
 **Display convention — RATIFIED 2026-06-07 (resolves `.learn/errors.md` row 15).** The engine computes in **nominal future dollars** (so the projected-vs-required comparison and the §10 success rate are internally consistent). But headline figures (Required, Projected, Surplus, Monthly Need) are **displayed in today's dollars** (nominal ÷ `inflationMult`) with the nominal "≈ $X in {retYear}" shown beside them. Rationale: a "what you need" figure shown only in nominal dollars *decreases* the earlier you retire (less inflation compounded to a nearer date), which is backwards and erodes trust. In today's dollars it is stable — driven by spending and retirement length, not the calendar. Charts remain nominal and are labeled "future dollars." Both denominations are always visible.
@@ -58,7 +80,8 @@ Source for `requiredPortfolio = annualNeed / withdrawalRate`: the 4% rule restat
 ## 3. Portfolio projection
 
 ```
-m           = (1 + annualReturn/100) ^ (1/12) - 1   [effective monthly rate; (1+m)^12 = 1 + annualReturn/100]
+r           = annualReturn/100 − annualFee/100       [net of the yearly investment cost — RATIFIED 2026-12-01, S2.3; default fee 0.2%]
+m           = (1 + r) ^ (1/12) - 1                   [effective monthly rate; (1+m)^12 = 1 + r]
 fvPortfolio = currentPortfolio × (1 + m) ^ (12 × yearsToRet)     [lump sum — LOCKED]
 fvContrib   = Σ_{k=1..12×yearsContributing} monthlyContrib × (1 + contribIncrease/100)^floor((k-1)/12) × (1 + m)^(monthsToRet - k)
               stopping at contribStopYear                                 [contributions end-of-month, annual step-up, stop at contribStopYear — RATIFIED & LOCKED 2026-06-06]
@@ -66,18 +89,20 @@ projectedPortfolio = fvPortfolio + fvContrib
 ```
 Both terms compound at the same effective monthly rate `m`, so the engine is one month-by-month simulation. **RATIFIED 2026-06-06 (finplan-cfp):** the stated return is an effective annual rate (so `(1+m)^12 = 1+r` and "7%" means a true 7% annual), contributions post end-of-month, raises step up once per year. The lump-sum term is unchanged and stays locked at $542,743.26. Standard return rate chips: Conservative 5% / Moderate 7% / Aggressive 9% (`Step4_InvestmentPath.tsx`). Source for the simple-index-fund return premise: Collins, *The Simple Path to Wealth*; Bogleheads. **Confidence: high** as an educational assumption; these are nominal long-run equity-heavy estimates, not guarantees.
 
+**Contribution seed composition, 2026-12-01 (finplan-cfp, classification fix; no formula or LOCKED value changes).** Until the user types a monthly contribution, `monthlyContrib` is seeded from the retirement-directed Step 1 lines only: 401(k) + employer match + IRA + HSA + taxable brokerage. Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 Investments bucket and the budget, but they are not projected as retirement assets: an emergency fund is meant to be spent, a 529 pays for education, and a premium buys cover. Counting them inflated the audit household's median by about 40% and flipped its verdict (engine verification ENG-V-08). The seed is guarded only by `hasModifiedContrib`; touching a retirement-spending slider no longer freezes it (ENG-V-09). In the same change, Step 1 "Banking Fees" joins the Misc retirement category (seed ratio 0.8), so every Step 1 spending field maps to exactly one of the 11 categories and the Step 2 "today" totals reconcile with Step 1.
+
 ## 4. Post-retirement drawdown
 
 ```
-retirementReturnRate     = max(0.04, annualReturn × 0.85)   [RATIFIED 2026-06-07 — realistic 60/40 return]
-annualWithdrawal(year)   = futureAnnualNeed × (1 + inflation/100) ^ (year − 1)
+retirementReturnRate     = max(0.04, annualReturn × 0.85) − annualFee   [RATIFIED 2026-06-07; fee net-off 2026-12-01]
+annualWithdrawal(year)   = max(0, (futureAnnualNeed − SS × ssShare) × (1 + inflation/100) ^ (year − 1) − flatIncome)   [see §2]
 netWorth(year)           = max(0, netWorth(year−1) × (1 + retirementReturnRate) − annualWithdrawal(year))
 ```
 Premise: conservative reallocation toward a ~60/40 mix in retirement (`financialPlan.ts`). **RATIFIED 2026-06-07 (Preston's call):** the multiplier changed `0.6 → 0.85` so the default 7% accumulation maps to ~5.95% nominal (~2.9% real after 3% inflation) — a realistic 60/40 retirement return, not the old ~4.2% which was a *deterministic-depletion artifact* far below any real expected return. The `4%` floor remains for very low return assumptions. **Confidence: medium** (educational). The deterministic path here is the smooth mean; the **sequence-of-returns risk and volatility now live in the Monte Carlo (§10)** — this smooth line is explicitly the "expected/mean" view, shown alongside the §10 percentile cone, never as the only story.
 
 ## 5. Reference values (LOCKED — QA asserts against these)
 
-Independently computed in WolframAlpha 2026-06-06. QA writes one test per row. Any code path that produces a different number for these inputs is a regression.
+Independently computed in WolframAlpha 2026-06-06. QA writes one test per row. All rows are **before fees** (`annualFee = 0`); the Number row is defined at a 4% rate. Added 2026-12-01: FV lump sum $100k at 7% with a 1% fee over 25 yr = 1.06^25 × $100k = **$429,187.07**; 30-yr rate with a 1% fee = **3.55%**; with the 0.2% default = **3.91%**. Any code path that produces a different number for these inputs is a regression.
 
 | Quantity | Inputs | Value | Status |
 |---|---|---|---|
@@ -181,11 +206,11 @@ Exact moment-matching: E[G] = exp(ν + s²/2) = M and Var[G] = (e^{s²} − 1)·
 These miss fat tails, regime changes, and serial correlation — disclose, never imply otherwise.
 
 ### 10.3 Algorithm
-- **Seeded** PRNG (mulberry32) seeded deterministically from the inputs → identical inputs give identical bands and success rate (reproducible, testable, no render flicker). Reproducibility is correctness for a sampled claim.
-- **N = 1,000 trials** (stable percentiles; MC standard error on a 50–95% rate at N=1000 ≈ ±1.5pp).
+- **Seeded** PRNG (mulberry32) with a fixed constant seed (`MC_SEED`), the same for every plan. Identical inputs give identical bands and success rate (reproducible, testable, no render flicker), and every plan is simulated on the same random stream (common random numbers), so a change to a dollar or rate input is compared on the same draws. A change to the years to retirement or the retirement length shifts which draw lands in which year, so those comparisons are not on matched paths (ENG-V-16). Reproducibility is correctness for a sampled claim. (Wording corrected 2026-12-01: earlier text said the seed came from the inputs; it never did.)
+- **N = 1,000 trials** (stable percentiles). ±1.5pp is one standard error of the success rate at 50% (√(p(1−p)/N)); it is about 1.4pp at 75% and 0.9pp at 90%, and a 95% interval is roughly twice that.
 - **Accumulation:** each year grow the balance by a sampled `G`, then add that year's contributions (stepped up by `contribIncrease`, stopping at `contribStopYear`).
 - **Drawdown:** each retirement year **first** apply a sampled `G`, **then** subtract the inflation-adjusted withdrawal — in that order, so a bad early sequence permanently impairs the portfolio (**sequence-of-returns risk**).
-- **Success** = balance > 0 through the entire `retDuration`. **Success probability** = fraction of the N trials that succeed.
+- **Success** = every year's withdrawal is paid in full through the entire `retDuration` (corrected 2026-12-01: a trial fails when `balance × G − withdrawal < 0`; a $0 balance asked for $0, because income covers spending, does not fail). **Success probability** = fraction of the N trials that succeed. The p10 depletion year (§10.7) is the first year by which more than 10% of trials have failed.
 - **Percentile cone** = 10th / 50th / 90th percentile of balance across trials at each year. The median (p50) **sits below** the deterministic mean path (§3) due to lognormal skew — show both; do not reconcile them.
 
 ### 10.4 Reference values
@@ -222,6 +247,10 @@ The MATH is unchanged (same sampler, same percentiles — moving the band to loo
 The i.i.d. lognormal draw has no memory, so it misses mean reversion and overstates long-horizon dispersion: at defaults (μ 7%, σ 16%) the 25-yr p10 annualizes to ≈1.9% nominal — below the worst realized 25-yr US stretch (≈5–6%; survivorship caveat: Japan post-1989 was worse). Upgrade: sample multi-year BLOCKS (5–10 yr) of actual return history (S&P 1927–2026 / 60-40 series already in §9) with wraparound, preserving serial correlation and mean reversion; long-horizon p10 lifts for honest statistical reasons. Acceptance: (1) canonical §10.1–10.4 amended with the block design + sources; (2) moment sanity vs the lognormal model documented; (3) WolframAlpha (or equivalent independent) revalidation of the textbook $1M/4%/30-yr success rate; (4) all §10.4 reference values re-locked with dates; (5) seeded + reproducible as today. Until shipped, nothing in the app may claim mean reversion is modeled.
 
 ---
+
+## 11. Parameter module (S2.9) — RATIFIED 2026-12-01
+
+Every statutory, indexed or research-derived figure (curve points, fee drag, inflation forecasts, Medicare premiums, Trustees depletion year and payable share, life-table survival, spending multipliers) lives in `src/stores/parameters.ts` with its source and `PARAMS_REVIEWED` date. Review each November when CMS, SSA and the Trustees publish. Spending multipliers there are BLS CE 2022 ratios (65–74 vs 55–64): transport **0.7** (was 0.5) and entertainment **0.86** (was 1.2) moved to the data; housing and groceries stay at 1.0 as cautious choices; childcare, other insurance, debt and personal are labeled app assumptions.
 
 ## Update protocol
 

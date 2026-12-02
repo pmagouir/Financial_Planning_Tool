@@ -1,0 +1,60 @@
+[
+ {
+  "id": "inflation8-return3",
+  "lite": true,
+  "inputs": {
+   "retHousing": 5000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2051,
+   "retDuration": 25,
+   "inflation": 8,
+   "socialSecurity": 18000,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 100000,
+   "monthlyContrib": 1000,
+   "contribIncrease": 3.0,
+   "annualReturn": 3,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  }
+ },
+ {
+  "id": "inflation8-return3-funded-now",
+  "lite": true,
+  "inputs": {
+   "retHousing": 5000,
+   "retTransport": 0,
+   "retGroceries": 0,
+   "retHealth": 0,
+   "retChild": 0,
+   "retIns": 0,
+   "retDebt": 0,
+   "retEnt": 0,
+   "retDining": 0,
+   "retPersonal": 0,
+   "retMisc": 0,
+   "retYear": 2026,
+   "retDuration": 25,
+   "inflation": 8,
+   "socialSecurity": 0,
+   "pension": 0,
+   "otherIncome": 0,
+   "currentPortfolio": 1500000,
+   "monthlyContrib": 0,
+   "contribIncrease": 3.0,
+   "annualReturn": 3,
+   "contribStopYear": 0,
+   "withdrawalRate": 0
+  }
+ }
+]

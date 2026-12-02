@@ -18,6 +18,11 @@ export default defineConfig({
   integrations: [react()],
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    build: {
+      // Emit every font as its own file instead of a base64 data: URI, so the CSP can keep
+      // font-src 'self' (no data:). Other small assets keep Vite's default inlining.
+      assetsInlineLimit: (filePath) => (/\.woff2?$/.test(filePath) ? false : undefined),
+    },
   }
 });

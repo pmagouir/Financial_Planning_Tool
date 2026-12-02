@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import {
   ComposedChart,
@@ -11,7 +11,9 @@ import {
   ReferenceLine,
   ResponsiveContainer,
 } from 'recharts';
-import { formatCurrency, formatAxis } from './format';
+import { formatCurrency, formatAxis, formatLarge } from './format';
+import { successPhrase } from './confidence';
+import { ChartDataTable } from './ChartDataTable';
 
 // The signature lifetime chart: one picture of the whole plan — accumulation up to retirement,
 // then drawdown — with the 10th–90th percentile band (the "range of likely outcomes") and the
@@ -34,6 +36,7 @@ interface LifetimeTimelineProps {
   inflation: number; // percent, e.g. 3
   retYear: number;
   currentYear: number;
+  successProbability?: number; // omitted until there is a savings trajectory to simulate
 }
 
 interface Datum {
@@ -115,7 +118,10 @@ export function LifetimeTimeline({
   inflation,
   retYear,
   currentYear,
+  successProbability,
 }: LifetimeTimelineProps) {
+  const titleId = useId();
+  const findingId = useId();
   // Charter: every animation is gated on prefers-reduced-motion; the data itself never depends on it.
   // First paint is INSTANT (full curves, no draw-in — content never waits on a frame, errors.md
   // row 10); only subsequent input changes tween, which is the premium what-if glide.
@@ -150,118 +156,156 @@ export function LifetimeTimeline({
   // above and is clipped by allowDataOverflow so the typical path stays readable (canonical §10.6).
   const yMax = Math.max(peakMedian, targetToday, 1) * 1.35;
   const lastYear = data.length ? data[data.length - 1].year : retYear;
+  const atRetirement = data.find((d) => d.year === retYear) ?? data[0];
+  const lastMedian = data.length ? data[data.length - 1].p50 : 0;
+  const odds = successProbability === undefined ? null : successPhrase(successProbability).odds;
+  const finding =
+    `The typical (median) path reaches about ${formatLarge(atRetirement?.p50 ?? 0)} at retirement in ${retYear} ` +
+    `and about ${formatLarge(lastMedian)} by ${lastYear}, in today's dollars` +
+    (targetToday > 0 ? `, against your number of about ${formatLarge(targetToday)}.` : '.') +
+    (odds
+      ? ` ${odds.charAt(0).toUpperCase()}${odds.slice(1)} simulated futures stay funded through ${lastYear}.`
+      : '');
 
   return (
-    <div
-      style={{ height: '300px' }}
-      role="img"
-      aria-label={`Lifetime portfolio projection in today's dollars, ${currentYear} to ${lastYear}: the median path and the 10th–90th percentile range, with your target marked.`}
-    >
-      <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={data} margin={{ top: 10, right: 78, left: 6, bottom: 6 }}>
-          <defs>
-            <linearGradient id="ltBand" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10b981" stopOpacity={0.22} />
-              <stop offset="100%" stopColor="#10b981" stopOpacity={0.06} />
-            </linearGradient>
-          </defs>
+    <figure aria-labelledby={titleId} aria-describedby={findingId} style={{ margin: 0 }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'baseline',
+          marginBottom: '8px',
+          gap: '12px',
+          flexWrap: 'wrap',
+        }}
+      >
+        <h3 id={titleId} style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 400 }}>
+          Your money over a lifetime, in today&apos;s dollars
+        </h3>
+        <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+          shaded band = likely range (10th–90th pct)
+        </span>
+      </div>
+      <p id={findingId} style={{ fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '10px' }}>
+        {finding}
+      </p>
+      <div style={{ height: '300px' }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={data} margin={{ top: 10, right: 78, left: 6, bottom: 6 }}>
+            <defs>
+              <linearGradient id="ltBand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#10b981" stopOpacity={0.22} />
+                <stop offset="100%" stopColor="#10b981" stopOpacity={0.06} />
+              </linearGradient>
+            </defs>
 
-          <CartesianGrid strokeDasharray="3 3" stroke="#101828" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#101828" vertical={false} />
 
-          <XAxis
-            dataKey="year"
-            type="number"
-            domain={['dataMin', 'dataMax']}
-            allowDuplicatedCategory={false}
-            tick={{ fill: '#94a3b8', fontSize: 11 }}
-            tickLine={false}
-            axisLine={{ stroke: '#1d2a44' }}
-          />
-          <YAxis
-            domain={[0, yMax]}
-            allowDataOverflow
-            tickFormatter={formatAxis}
-            tick={{ fill: '#94a3b8', fontSize: 11 }}
-            tickLine={false}
-            axisLine={false}
-            width={64}
-          />
+            <XAxis
+              dataKey="year"
+              type="number"
+              domain={['dataMin', 'dataMax']}
+              allowDuplicatedCategory={false}
+              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              tickLine={false}
+              axisLine={{ stroke: '#1d2a44' }}
+            />
+            <YAxis
+              domain={[0, yMax]}
+              allowDataOverflow
+              tickFormatter={formatAxis}
+              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              tickLine={false}
+              axisLine={false}
+              width={64}
+            />
 
-          <Tooltip content={<TimelineTooltip retYear={retYear} />} />
+            <Tooltip content={<TimelineTooltip retYear={retYear} />} />
 
-          {/* 10th–90th percentile band (stacked-area technique: transparent floor + filled span) */}
-          <Area
-            type="monotone"
-            dataKey="base"
-            stackId="band"
-            stroke="none"
-            fill="transparent"
-            dot={false}
-            isAnimationActive={tween && !reduceMotion}
-            animationDuration={400}
-            animationEasing="ease-out"
-          />
-          <Area
-            type="monotone"
-            dataKey="span"
-            stackId="band"
-            stroke="none"
-            fill="url(#ltBand)"
-            dot={false}
-            isAnimationActive={tween && !reduceMotion}
-            animationDuration={400}
-            animationEasing="ease-out"
-          />
+            {/* 10th–90th percentile band (stacked-area technique: transparent floor + filled span) */}
+            <Area
+              type="monotone"
+              dataKey="base"
+              stackId="band"
+              stroke="none"
+              fill="transparent"
+              dot={false}
+              isAnimationActive={tween && !reduceMotion}
+              animationDuration={400}
+              animationEasing="ease-out"
+            />
+            <Area
+              type="monotone"
+              dataKey="span"
+              stackId="band"
+              stroke="none"
+              fill="url(#ltBand)"
+              dot={false}
+              isAnimationActive={tween && !reduceMotion}
+              animationDuration={400}
+              animationEasing="ease-out"
+            />
 
-          {retYear > currentYear && (
-            <ReferenceLine
-              x={retYear}
+            {retYear > currentYear && (
+              <ReferenceLine
+                x={retYear}
+                stroke="#94a3b8"
+                strokeDasharray="4 4"
+                strokeWidth={1.5}
+                label={{
+                  value: `retire ${retYear}`,
+                  position: 'insideTopRight',
+                  fill: '#94a3b8',
+                  fontSize: 11,
+                }}
+              />
+            )}
+            {targetToday > 0 && (
+              <ReferenceLine
+                y={targetToday}
+                stroke="#f87171"
+                strokeDasharray="6 4"
+                strokeWidth={1.5}
+                label={{ value: 'your number', position: 'right', fill: '#f87171', fontSize: 11 }}
+              />
+            )}
+
+            {/* Downside floor (10th percentile) — dashed slate so the rough-market path is legible */}
+            <Line
+              type="monotone"
+              dataKey="p10"
               stroke="#94a3b8"
-              strokeDasharray="4 4"
               strokeWidth={1.5}
-              label={{
-                value: `retire ${retYear}`,
-                position: 'insideTopRight',
-                fill: '#94a3b8',
-                fontSize: 11,
-              }}
+              strokeDasharray="5 4"
+              dot={false}
+              isAnimationActive={tween && !reduceMotion}
+              animationDuration={400}
+              animationEasing="ease-out"
             />
-          )}
-          {targetToday > 0 && (
-            <ReferenceLine
-              y={targetToday}
-              stroke="#f87171"
-              strokeDasharray="6 4"
-              strokeWidth={1.5}
-              label={{ value: 'your number', position: 'right', fill: '#f87171', fontSize: 11 }}
+            {/* Median (typical) path — the hero line */}
+            <Line
+              type="monotone"
+              dataKey="p50"
+              stroke="#10b981"
+              strokeWidth={2.5}
+              dot={false}
+              isAnimationActive={tween && !reduceMotion}
+              animationDuration={400}
+              animationEasing="ease-out"
             />
-          )}
-
-          {/* Downside floor (10th percentile) — dashed slate so the rough-market path is legible */}
-          <Line
-            type="monotone"
-            dataKey="p10"
-            stroke="#94a3b8"
-            strokeWidth={1.5}
-            strokeDasharray="5 4"
-            dot={false}
-            isAnimationActive={tween && !reduceMotion}
-            animationDuration={400}
-            animationEasing="ease-out"
-          />
-          {/* Median (typical) path — the hero line */}
-          <Line
-            type="monotone"
-            dataKey="p50"
-            stroke="#10b981"
-            strokeWidth={2.5}
-            dot={false}
-            isAnimationActive={tween && !reduceMotion}
-            animationDuration={400}
-            animationEasing="ease-out"
-          />
-        </ComposedChart>
-      </ResponsiveContainer>
-    </div>
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+      <ChartDataTable
+        caption="Lifetime portfolio by year, today's dollars, rounded"
+        columns={['Year', 'Rough market (10th pct)', 'Median', 'Strong market (90th pct)']}
+        rows={data.map((d) => [
+          String(d.year),
+          formatLarge(d.p10),
+          formatLarge(d.p50),
+          formatLarge(d.p90),
+        ])}
+      />
+    </figure>
   );
 }

@@ -1,0 +1,3125 @@
+{
+  "domain": "web-engineering-performance-security",
+  "anchors": [
+    {
+      "id": "E1a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-astro-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/astro/dist-tags",
+      "fetched_at": "2026-12-01T15:49:24+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"7.4.13\"",
+      "supports": "F1, ENG-02"
+    },
+    {
+      "id": "E1b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-astrojs-2freact-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@astrojs%2freact/dist-tags",
+      "fetched_at": "2026-12-01T15:49:24+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"7.1.9\"",
+      "supports": "F1, ENG-02"
+    },
+    {
+      "id": "E1c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-react-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/react/dist-tags",
+      "fetched_at": "2026-12-01T15:49:24+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"19.3.1\"",
+      "supports": "F4"
+    },
+    {
+      "id": "E1d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-tailwindcss-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/tailwindcss/dist-tags",
+      "fetched_at": "2026-12-01T15:49:25+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"4.3.5\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-recharts-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/recharts/dist-tags",
+      "fetched_at": "2026-12-01T15:49:26+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"3.11.3\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-framer-motion-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/framer-motion/dist-tags",
+      "fetched_at": "2026-12-01T15:49:26+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"14.14.0\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-motion-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/motion/dist-tags",
+      "fetched_at": "2026-12-01T15:49:26+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"14.14.0\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1h",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-nanostores-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/nanostores/dist-tags",
+      "fetched_at": "2026-12-01T15:49:27+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"1.5.5\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1i",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-nanostores-2fpersistent-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@nanostores%2fpersistent/dist-tags",
+      "fetched_at": "2026-12-01T15:49:27+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"1.3.5\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1j",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-nanostores-2freact-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@nanostores%2freact/dist-tags",
+      "fetched_at": "2026-12-01T15:49:27+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"2.0.1\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1k",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-vite-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/vite/dist-tags",
+      "fetched_at": "2026-12-01T15:49:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"8.4.0\"",
+      "supports": "F5"
+    },
+    {
+      "id": "E1l",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-vitest-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/vitest/dist-tags",
+      "fetched_at": "2026-12-01T15:49:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"5.1.2\"",
+      "supports": "F5"
+    },
+    {
+      "id": "E1m",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-typescript-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/typescript/dist-tags",
+      "fetched_at": "2026-12-01T15:49:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"7.0.2\"",
+      "supports": "F3"
+    },
+    {
+      "id": "E1n",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-eslint-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/eslint/dist-tags",
+      "fetched_at": "2026-12-01T15:49:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"10.16.0\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1o",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-typescript-eslint-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/typescript-eslint/dist-tags",
+      "fetched_at": "2026-12-01T15:49:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"8.74.0\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1p",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-lucide-react-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/lucide-react/dist-tags",
+      "fetched_at": "2026-12-01T15:49:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"1.85.0\"",
+      "supports": "F6"
+    },
+    {
+      "id": "E1q",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-babel-plugin-react-compiler-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/babel-plugin-react-compiler/dist-tags",
+      "fetched_at": "2026-12-01T15:49:30+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"1.0.0\"",
+      "supports": "F4"
+    },
+    {
+      "id": "E1r",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-fast-check-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/fast-check/dist-tags",
+      "fetched_at": "2026-12-01T15:49:30+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"4.11.0\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1s",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-stryker-mutator-2fcore-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@stryker-mutator%2fcore/dist-tags",
+      "fetched_at": "2026-12-01T15:49:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"10.1.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1t",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-playwright-2ftest-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@playwright%2ftest/dist-tags",
+      "fetched_at": "2026-12-01T15:49:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"1.65.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1u",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-axe-core-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/axe-core/dist-tags",
+      "fetched_at": "2026-12-01T15:49:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"4.14.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1v",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-lhci-2fcli-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@lhci%2fcli/dist-tags",
+      "fetched_at": "2026-12-01T15:49:32+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"0.16.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1w",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-jsdom-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/jsdom/dist-tags",
+      "fetched_at": "2026-12-01T15:49:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"31.0.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1x",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-eslint-plugin-jsx-a11y-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/eslint-plugin-jsx-a11y/dist-tags",
+      "fetched_at": "2026-12-01T15:49:30+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"6.10.2\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1y",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-npm-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/npm/dist-tags",
+      "fetched_at": "2026-12-01T15:49:34+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"12.2.3\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1z",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-eslint-plugin-react-hooks-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/eslint-plugin-react-hooks/dist-tags",
+      "fetched_at": "2026-12-01T15:49:30+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"7.1.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E2a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v7.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v7/",
+      "fetched_at": "2026-12-01T15:50:08+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Astro v7.0 upgrades to Vite 8 as the development server and production bundler.",
+      "supports": "F1"
+    },
+    {
+      "id": "E2b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v7.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v7/",
+      "fetched_at": "2026-12-01T15:50:08+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Most Astro users should be able to upgrade without any changes to their project code.",
+      "supports": "F1, ENG-02"
+    },
+    {
+      "id": "E2c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v7.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v7/",
+      "fetched_at": "2026-12-01T15:50:08+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The new compiler is faster, but is also stricter about invalid HTML syntax.",
+      "supports": "F1"
+    },
+    {
+      "id": "E2d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v7.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v7/",
+      "fetched_at": "2026-12-01T15:50:08+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the default value of compressHTML has changed from true to 'jsx'",
+      "supports": "F1"
+    },
+    {
+      "id": "E3a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v6.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Node 18 reached its End of Life in March 2025 and Node 20 reached its End of Life in April 2026.",
+      "supports": "F2, ENG-01"
+    },
+    {
+      "id": "E3b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v6.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Check that both your development environment and your deployment environment are using Node 22.12.0 or higher.",
+      "supports": "F1, ENG-02"
+    },
+    {
+      "id": "E3c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v6.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Astro 6.0 removes the ability to render Astro components in Vitest client environments",
+      "supports": "F1"
+    },
+    {
+      "id": "E3d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v6.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Using Astro's getViteConfig() helper requires at least Vitest v3.2 or v4.1 beta 5.",
+      "supports": "F1"
+    },
+    {
+      "id": "E3e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v6.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Astro v6.0 upgrades to Zod 4, a major dependency update that may require changes to custom Zod schemas in your project.",
+      "supports": "F1"
+    },
+    {
+      "id": "E3f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-upgrade-to-v6.md",
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Astro v6.0 upgrades to Vite v7.0 as the development server and production bundler.",
+      "supports": "F1"
+    },
+    {
+      "id": "E4a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/astro.build/blog-astro-6.md",
+      "source_url": "https://astro.build/blog/astro-6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "downloading and caching for self-hosting, generating optimized fallbacks, and adding preload links — keeping your site fast and your users’ data private.",
+      "supports": "F10"
+    },
+    {
+      "id": "E4b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/astro.build/blog-astro-6.md",
+      "source_url": "https://astro.build/blog/astro-6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Astro’s Content Security Policy API is now stable in Astro 6.",
+      "supports": "F15"
+    },
+    {
+      "id": "E4c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/astro.build/blog-astro-6.md",
+      "source_url": "https://astro.build/blog/astro-6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "automatically hashing all scripts and styles in your pages and generating the appropriate CSP headers",
+      "supports": "F15, ENG-17"
+    },
+    {
+      "id": "E4d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/astro.build/blog-astro-6.md",
+      "source_url": "https://astro.build/blog/astro-6/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Astro 6 also now requires Node 22 or later, dropping support for Node 18 and Node 20",
+      "supports": "F1"
+    },
+    {
+      "id": "E5a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/astro.build/blog-astro-7.md",
+      "source_url": "https://astro.build/blog/astro-7/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Together with Vite 8 and its new Rolldown bundler, Astro 7 builds are 15-61% faster in our benchmarks.",
+      "supports": "F1"
+    },
+    {
+      "id": "E6a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-fonts.md",
+      "source_url": "https://docs.astro.build/en/guides/fonts/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The Fonts API focuses on performance and privacy by downloading and caching fonts so they’re served from your site.",
+      "supports": "F10, ENG-11"
+    },
+    {
+      "id": "E6b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-fonts.md",
+      "source_url": "https://docs.astro.build/en/guides/fonts/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "This can avoid sending user data to third-party sites, and also ensures that a consistent set of fonts is available to all your visitors.",
+      "supports": "F10, ENG-11"
+    },
+    {
+      "id": "E6c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-fonts.md",
+      "source_url": "https://docs.astro.build/en/guides/fonts/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "font files are copied to the `_astro/fonts` output directory, so they can benefit from HTTP caching of static assets (usually a year).",
+      "supports": "F10, ENG-11"
+    },
+    {
+      "id": "E6d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-fonts.md",
+      "source_url": "https://docs.astro.build/en/guides/fonts/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Font preloading should be done sparingly, as it can block the loading of other important resources",
+      "supports": "F10"
+    },
+    {
+      "id": "E7a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-directives-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/directives-reference/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "If no `client:*` directive is provided, its HTML is rendered onto the page without JavaScript.",
+      "supports": "F12, ENG-13"
+    },
+    {
+      "id": "E7b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-directives-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/directives-reference/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Load and hydrate the component JavaScript immediately on page load.",
+      "supports": "F12"
+    },
+    {
+      "id": "E7c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-directives-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/directives-reference/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Load and hydrate the component JavaScript once the component has entered the user’s viewport.",
+      "supports": "F12"
+    },
+    {
+      "id": "E7d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-directives-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/directives-reference/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "`client:only={string}` skips HTML server rendering, and renders only on the client.",
+      "supports": "F12"
+    },
+    {
+      "id": "E7e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-directives-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/directives-reference/",
+      "fetched_at": "2026-12-01T15:50:09+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Load and hydrate the component JavaScript once the page is done with its initial load and the `requestIdleCallback` event has fired.",
+      "supports": "F12"
+    },
+    {
+      "id": "E8a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-concepts-islands.md",
+      "source_url": "https://docs.astro.build/en/concepts/islands/",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "By default, Astro will automatically render every UI component to just HTML & CSS, stripping out all client-side JavaScript automatically.",
+      "supports": "F12, ENG-13"
+    },
+    {
+      "id": "E8b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-concepts-islands.md",
+      "source_url": "https://docs.astro.build/en/concepts/islands/",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "JavaScript is one of the slowest assets that you can load per-byte, so every byte counts.",
+      "supports": "F11, ENG-12"
+    },
+    {
+      "id": "E8c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-concepts-islands.md",
+      "source_url": "https://docs.astro.build/en/concepts/islands/",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "SPAs provide simplicity and power but suffer from page-load performance problems due to heavy client-side JavaScript usage.",
+      "supports": "F11"
+    },
+    {
+      "id": "E9a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-integrations-guide-react.md",
+      "source_url": "https://docs.astro.build/en/guides/integrations-guide/react/",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "`@astrojs/react` v7.0.0 replaces Babel with Oxc to compile JSX and enable Fast Refresh, and upgrades to `@vitejs/plugin-react` v6.",
+      "supports": "F4"
+    },
+    {
+      "id": "E9b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-integrations-guide-react.md",
+      "source_url": "https://docs.astro.build/en/guides/integrations-guide/react/",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Set `compiler: true` to automatically memoize client components and hooks with the experimental Oxc React Compiler.",
+      "supports": "F4, ENG-06"
+    },
+    {
+      "id": "E10a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-typescript.md",
+      "source_url": "https://docs.astro.build/en/guides/typescript/",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the `astro dev` and `astro build` commands will transpile your TypeScript syntax, but will not run any type checking.",
+      "supports": "F25, ENG-03"
+    },
+    {
+      "id": "E10b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-guides-typescript.md",
+      "source_url": "https://docs.astro.build/en/guides/typescript/",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Three extensible `tsconfig.json` templates are included in Astro: `base`, `strict`, and `strictest`.",
+      "supports": "F25, ENG-04"
+    },
+    {
+      "id": "E11a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nodejs-Release-main-schedule.json.md",
+      "source_url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"v20\": { \"start\": \"2023-04-18\", \"lts\": \"2023-10-24\", \"maintenance\": \"2024-10-22\", \"end\": \"2026-04-30\",",
+      "supports": "F2, ENG-01"
+    },
+    {
+      "id": "E11b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nodejs-Release-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "| [26.x][] | **Active LTS** | [Lithium][] | 2026-05-05 | 2026-10-28 | 2027-10-20 | 2029-04-30 |",
+      "supports": "F2, ENG-01"
+    },
+    {
+      "id": "E11c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nodejs-Release-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "| [22.x][] | **Maintenance LTS** | [Jod][] | 2024-04-24 | 2024-10-29 | 2025-10-21 | 2027-04-30 |",
+      "supports": "F2"
+    },
+    {
+      "id": "E11d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nodejs-Release-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "| [24.x][] | **Maintenance LTS** | [Krypton][] | 2025-05-06 | 2025-10-28 | 2026-10-20 | 2028-04-30 |",
+      "supports": "F2"
+    },
+    {
+      "id": "E11e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nodejs-Release-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md",
+      "fetched_at": "2026-12-01T15:50:10+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Every release line receives 30 months of Long Term Support, for a total of 36 months from its first Current release to End-of-Life.",
+      "supports": "F2, ENG-01"
+    },
+    {
+      "id": "E12a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/blog-2026-09-09-react-19-3.md",
+      "source_url": "https://react.dev/blog/2026/09/09/react-19-3",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "React 19.3 is now available on npm!",
+      "supports": "F4"
+    },
+    {
+      "id": "E12b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/blog-2026-09-09-react-19-3.md",
+      "source_url": "https://react.dev/blog/2026/09/09/react-19-3",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "React 19.3 integrates with the browser Trusted Types API, a security feature that helps prevent DOM-based XSS attacks.",
+      "supports": "F4"
+    },
+    {
+      "id": "E12c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/blog-2026-09-09-react-19-3.md",
+      "source_url": "https://react.dev/blog/2026/09/09/react-19-3",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "A component can call `use(browser())` to opt out of server-side rendering:",
+      "supports": "F4, F12"
+    },
+    {
+      "id": "E12d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/blog-2026-09-09-react-19-3.md",
+      "source_url": "https://react.dev/blog/2026/09/09/react-19-3",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "For example, it might depend on a browser-only API like `localStorage`, or it might read from the browser’s local timezone.",
+      "supports": "F4, F12"
+    },
+    {
+      "id": "E13a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/blog-2025-10-07-react-compiler-1.md",
+      "source_url": "https://react.dev/blog/2025/10/07/react-compiler-1",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "React Compiler 1.0 is available today.",
+      "supports": "F4, ENG-06"
+    },
+    {
+      "id": "E13b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/blog-2025-10-07-react-compiler-1.md",
+      "source_url": "https://react.dev/blog/2025/10/07/react-compiler-1",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "we recommend following the Rules of React and employing continuous end-to-end testing of your app so you can upgrade the compiler with confidence",
+      "supports": "F4, ENG-06"
+    },
+    {
+      "id": "E13c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/blog-2025-10-07-react-compiler-1.md",
+      "source_url": "https://react.dev/blog/2025/10/07/react-compiler-1",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The linter does not require the compiler to be installed, so there’s no risk in upgrading eslint-plugin-react-hooks.",
+      "supports": "F4, F7"
+    },
+    {
+      "id": "E14a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/devblogs.microsoft.com/typescript-announcing-typescript-7-0.md",
+      "source_url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Projects using Vue, MDX, Astro, Svelte, and others will need to continue using TypeScript 6.0 for now.",
+      "supports": "F3, ENG-02, ENG-05"
+    },
+    {
+      "id": "E14b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/devblogs.microsoft.com/typescript-announcing-typescript-7-0.md",
+      "source_url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "While TypeScript 7.0 is here, it does not ship with an API.",
+      "supports": "F3"
+    },
+    {
+      "id": "E14c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/devblogs.microsoft.com/typescript-announcing-typescript-7-0.md",
+      "source_url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "TypeScript 7.0 adopts 6.0’s new defaults, and provides hard errors in the face of any flags and constructs deprecated in TypeScript 6.0.",
+      "supports": "F3"
+    },
+    {
+      "id": "E14d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/devblogs.microsoft.com/typescript-announcing-typescript-7-0.md",
+      "source_url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+      "fetched_at": "2026-12-01T15:52:16+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "We encourage developers to adopt TypeScript 6.0 to make the transition to TypeScript 7.0 easier",
+      "supports": "F3, ENG-05"
+    },
+    {
+      "id": "E15a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vite.dev/blog-announcing-vite8.md",
+      "source_url": "https://vite.dev/blog/announcing-vite8",
+      "fetched_at": "2026-12-01T15:52:17+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Vite 8 ships with Rolldown as its single, unified, Rust-based bundler",
+      "supports": "F5"
+    },
+    {
+      "id": "E15b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vite.dev/blog-announcing-vite8.md",
+      "source_url": "https://vite.dev/blog/announcing-vite8",
+      "fetched_at": "2026-12-01T15:52:17+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Vite 8 requires Node.js 20.19+, 22.12+, the same requirements as Vite 7.",
+      "supports": "F5"
+    },
+    {
+      "id": "E15c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vite.dev/blog-announcing-vite8.md",
+      "source_url": "https://vite.dev/blog/announcing-vite8",
+      "fetched_at": "2026-12-01T15:52:17+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "We built a compatibility layer that auto-converts existing `esbuild` and `rollupOptions` configuration to their Rolldown and Oxc equivalents",
+      "supports": "F5"
+    },
+    {
+      "id": "E16a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vitest.dev/blog-vitest-5.md",
+      "source_url": "https://vitest.dev/blog/vitest-5",
+      "fetched_at": "2026-12-01T15:52:18+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Vitest 5 requires Vite >= 6.4.0 and Node.js >= 22.12.0.",
+      "supports": "F5"
+    },
+    {
+      "id": "E16b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vitest.dev/blog-vitest-5.md",
+      "source_url": "https://vitest.dev/blog/vitest-5",
+      "fetched_at": "2026-12-01T15:52:18+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Asynchronous assertions like `resolves`, `rejects`, and `toMatchFileSnapshot` now fail the test when they are not awaited.",
+      "supports": "F5"
+    },
+    {
+      "id": "E16c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vitest.dev/blog-vitest-5.md",
+      "source_url": "https://vitest.dev/blog/vitest-5",
+      "fetched_at": "2026-12-01T15:52:18+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Vitest calls `vi.clearAllMocks()` before every test",
+      "supports": "F5"
+    },
+    {
+      "id": "E17a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/typescript-eslint.io/users-dependency-versions.md",
+      "source_url": "https://typescript-eslint.io/users/dependency-versions/",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The version range of TypeScript currently supported is `>=4.8.4 <6.1.0`.",
+      "supports": "F3, ENG-05"
+    },
+    {
+      "id": "E17b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/typescript-eslint.io/users-dependency-versions.md",
+      "source_url": "https://typescript-eslint.io/users/dependency-versions/",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The version range of ESLint currently supported is `^8.57.0 || ^9.0.0 || ^10.0.0`.",
+      "supports": "F3"
+    },
+    {
+      "id": "E18a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/eslint.org/blog-2026-02-eslint-v10.0.0-released.md",
+      "source_url": "https://eslint.org/blog/2026/02/eslint-v10.0.0-released/",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the eslintrc config system has been completely removed in ESLint v10.0.0.",
+      "supports": "F7"
+    },
+    {
+      "id": "E18b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/eslint.org/blog-2026-02-eslint-v10.0.0-released.md",
+      "source_url": "https://eslint.org/blog/2026/02/eslint-v10.0.0-released/",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "ESLint v10.0.0 locates `eslint.config.*` by starting from the directory of each linted file rather than the current working directory",
+      "supports": "F7"
+    },
+    {
+      "id": "E18c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/eslint.org/blog-2026-02-eslint-v10.0.0-released.md",
+      "source_url": "https://eslint.org/blog/2026/02/eslint-v10.0.0-released/",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "we are dropping support for all versions of Node.js prior to v20.19.0 as well as v21.x and v23.x.",
+      "supports": "F7"
+    },
+    {
+      "id": "E19a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/motion.dev/docs-react-upgrade-guide.md",
+      "source_url": "https://motion.dev/docs/react-upgrade-guide",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "To upgrade to Motion for React, uninstall `framer-motion` and install `motion`:",
+      "supports": "F6, ENG-07"
+    },
+    {
+      "id": "E19b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/motion.dev/docs-react-upgrade-guide.md",
+      "source_url": "https://motion.dev/docs/react-upgrade-guide",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "There are no breaking changes in Motion for React in version 12.",
+      "supports": "F6, ENG-07"
+    },
+    {
+      "id": "E19c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/motion.dev/docs-react-upgrade-guide.md",
+      "source_url": "https://motion.dev/docs/react-upgrade-guide",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "There are no breaking changes in Motion for React in version 14.",
+      "supports": "F6, ENG-07"
+    },
+    {
+      "id": "E19d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/motion.dev/docs-react-upgrade-guide.md",
+      "source_url": "https://motion.dev/docs/react-upgrade-guide",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Motion 13.0 removes `@emotion/is-prop-valid` as an optional dependency in favour of explicit injection.",
+      "supports": "F6"
+    },
+    {
+      "id": "E20a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-wiki-3.0-migration-guide.md",
+      "source_url": "https://github.com/recharts/recharts/wiki/3.0-migration-guide",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "In 2.x this prop is false by default, in 3.0 it's true by default.",
+      "supports": "F6"
+    },
+    {
+      "id": "E20b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-releases.md",
+      "source_url": "https://github.com/recharts/recharts/releases",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "For better accessibility, patterns are now available for use too",
+      "supports": "F6"
+    },
+    {
+      "id": "E20c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.com/recharts-recharts-releases.md",
+      "source_url": "https://github.com/recharts/recharts/releases",
+      "fetched_at": "2026-12-01T15:52:19+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Write one theme, store it in a context and all charts in the React tree will inherit the same look.",
+      "supports": "F6"
+    },
+    {
+      "id": "E21a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nanostores-persistent-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nanostores/persistent/main/README.md",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "There is a special key-value map store. It will keep each key in separated `localStorage` key.",
+      "supports": "F19, ENG-28"
+    },
+    {
+      "id": "E21b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nanostores-persistent-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nanostores/persistent/main/README.md",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "By default, the store changes will be synchronized between browser tabs.",
+      "supports": "F19"
+    },
+    {
+      "id": "E21c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nanostores-persistent-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nanostores/persistent/main/README.md",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "`encode` and `decode` options can be set to process a value before setting or after getting it from the persistent storage.",
+      "supports": "F19, ENG-27"
+    },
+    {
+      "id": "E22a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/lucide.dev/guide-version-1.md",
+      "source_url": "https://lucide.dev/guide/version-1",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Improved accessibility, `aria-hidden` is now set by default on icons.",
+      "supports": "F6"
+    },
+    {
+      "id": "E22b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/lucide.dev/guide-version-1.md",
+      "source_url": "https://lucide.dev/guide/version-1",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Removed UMD build, only ESM and CJS now",
+      "supports": "F6"
+    },
+    {
+      "id": "E23a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/tailwindcss.com/blog-tailwindcss-v4-3.md",
+      "source_url": "https://tailwindcss.com/blog/tailwindcss-v4-3",
+      "fetched_at": "2026-12-01T15:52:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "For common cases like tabular numbers, you should still reach for higher-level utilities like `tabular-nums` first",
+      "supports": "F6"
+    },
+    {
+      "id": "E23b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/tailwindcss.com/blog-tailwindcss-v4-3.md",
+      "source_url": "https://tailwindcss.com/blog/tailwindcss-v4-3",
+      "fetched_at": "2026-12-01T15:52:21+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The existing `start-*` and `end-*` utilities are still available, but they're now deprecated in favor of `inset-s-*` and `inset-e-*`",
+      "supports": "F6"
+    },
+    {
+      "id": "E24a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-vitals.md",
+      "source_url": "https://web.dev/articles/vitals",
+      "fetched_at": "2026-12-01T15:54:02+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "LCP should occur within**2.5 seconds** of when the page first starts loading.",
+      "supports": "F8, ENG-08"
+    },
+    {
+      "id": "E24b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-vitals.md",
+      "source_url": "https://web.dev/articles/vitals",
+      "fetched_at": "2026-12-01T15:54:02+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "pages should have a INP of**200 milliseconds** or less.",
+      "supports": "F8, ENG-08"
+    },
+    {
+      "id": "E24c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-vitals.md",
+      "source_url": "https://web.dev/articles/vitals",
+      "fetched_at": "2026-12-01T15:54:02+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "pages should maintain a CLS of**0.1.** or less.",
+      "supports": "F8, ENG-08"
+    },
+    {
+      "id": "E24d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-vitals.md",
+      "source_url": "https://web.dev/articles/vitals",
+      "fetched_at": "2026-12-01T15:54:02+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "consider a page passing if it meets the recommended targets at the 75th percentile for all three of the Core Web Vitals metrics",
+      "supports": "F8"
+    },
+    {
+      "id": "E24e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-vitals.md",
+      "source_url": "https://web.dev/articles/vitals",
+      "fetched_at": "2026-12-01T15:54:02+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "While lab measurement is an essential part of delivering great experiences, it is not a substitute for field measurement.",
+      "supports": "F8"
+    },
+    {
+      "id": "E25a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-inp.md",
+      "source_url": "https://web.dev/articles/inp",
+      "fetched_at": "2026-12-01T15:54:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "INP is a metric that assesses a page's overall responsiveness to user interactions by observing the latency of all click, tap, and keyboard interactions",
+      "supports": "F8, ENG-08"
+    },
+    {
+      "id": "E25b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-inp.md",
+      "source_url": "https://web.dev/articles/inp",
+      "fetched_at": "2026-12-01T15:54:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "may be a reasonable proxy metric for INP, but it's not a substitute for INP in and of itself.",
+      "supports": "F8, ENG-08"
+    },
+    {
+      "id": "E25c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-inp.md",
+      "source_url": "https://web.dev/articles/inp",
+      "fetched_at": "2026-12-01T15:54:03+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "An INP above **500 milliseconds** means a page has**poor responsiveness**",
+      "supports": "F8"
+    },
+    {
+      "id": "E26a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-optimize-long-tasks.md",
+      "source_url": "https://web.dev/articles/optimize-long-tasks",
+      "fetched_at": "2026-12-01T15:54:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Any task that takes longer than 50 milliseconds is a *long task*.",
+      "supports": "F9, ENG-09"
+    },
+    {
+      "id": "E26c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-optimize-long-tasks.md",
+      "source_url": "https://web.dev/articles/optimize-long-tasks",
+      "fetched_at": "2026-12-01T15:54:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "A common deadline is 50 milliseconds to try to keep tasks from becoming long tasks",
+      "supports": "F9, ENG-10"
+    },
+    {
+      "id": "E26d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-optimize-long-tasks.md",
+      "source_url": "https://web.dev/articles/optimize-long-tasks",
+      "fetched_at": "2026-12-01T15:54:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "`scheduler.yield()` is not yet supported in all browsers, so a fallback is needed.",
+      "supports": "F9, ENG-09, ENG-10"
+    },
+    {
+      "id": "E27a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-off-main-thread.md",
+      "source_url": "https://web.dev/articles/off-main-thread",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "offloading work from the main thread to web workers can reduce contention for the main thread",
+      "supports": "F9, ENG-09"
+    },
+    {
+      "id": "E27b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-off-main-thread.md",
+      "source_url": "https://web.dev/articles/off-main-thread",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the goal of OMT architecture is really about **reducing risk**—making your app more robust in the face of highly variable runtime conditions",
+      "supports": "F9, ENG-09"
+    },
+    {
+      "id": "E27c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-off-main-thread.md",
+      "source_url": "https://web.dev/articles/off-main-thread",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "You're just moving work from the main thread, not reducing the work.",
+      "supports": "F9, ENG-10"
+    },
+    {
+      "id": "E27d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-off-main-thread.md",
+      "source_url": "https://web.dev/articles/off-main-thread",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "is **almost completely unpredictable** because device capabilities have a massive effect on performance",
+      "supports": "F9, ENG-09"
+    },
+    {
+      "id": "E28a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-font-best-practices.md",
+      "source_url": "https://web.dev/articles/font-best-practices",
+      "fetched_at": "2026-12-01T15:54:04+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Particular care should be given to fonts loaded from third-party sites as downloading these font files requires separate connection setups.",
+      "supports": "F10, ENG-11"
+    },
+    {
+      "id": "E28b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-font-best-practices.md",
+      "source_url": "https://web.dev/articles/font-best-practices",
+      "fetched_at": "2026-12-01T15:54:04+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Chromium-based and Firefox browsers block text rendering for up to 3 seconds if the associated web font has not loaded.",
+      "supports": "F10"
+    },
+    {
+      "id": "E28c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-font-best-practices.md",
+      "source_url": "https://web.dev/articles/font-best-practices",
+      "fetched_at": "2026-12-01T15:54:04+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "On paper, using a self-hosted font should deliver better performance as it eliminates a third-party connection setup.",
+      "supports": "F10"
+    },
+    {
+      "id": "E28d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-font-best-practices.md",
+      "source_url": "https://web.dev/articles/font-best-practices",
+      "fetched_at": "2026-12-01T15:54:04+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "In practice, the performance differences between these two options is less clear cut.",
+      "supports": "F10"
+    },
+    {
+      "id": "E28e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-font-best-practices.md",
+      "source_url": "https://web.dev/articles/font-best-practices",
+      "fetched_at": "2026-12-01T15:54:04+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The fastest font to deliver is a font that isn't requested in the first place.",
+      "supports": "F10"
+    },
+    {
+      "id": "E28f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-font-best-practices.md",
+      "source_url": "https://web.dev/articles/font-best-practices",
+      "fetched_at": "2026-12-01T15:54:04+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Use only WOFF2 and forget about everything else.",
+      "supports": "F10, ENG-11"
+    },
+    {
+      "id": "E29a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-http-cache.md",
+      "source_url": "https://web.dev/articles/http-cache",
+      "fetched_at": "2026-12-01T15:54:06+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "and whose contents are never meant to change, add `Cache-Control: max-age=31536000` to your responses.",
+      "supports": "F13, ENG-14"
+    },
+    {
+      "id": "E29b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-http-cache.md",
+      "source_url": "https://web.dev/articles/http-cache",
+      "fetched_at": "2026-12-01T15:54:06+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "`Cache-Control: no-cache` for resources that should be revalidated with the server before every use.",
+      "supports": "F13, ENG-14"
+    },
+    {
+      "id": "E30a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-bfcache.md",
+      "source_url": "https://web.dev/articles/bfcache",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The most important way to optimize for bfcache in all browsers is to never use the `unload` event.",
+      "supports": "F13, ENG-15"
+    },
+    {
+      "id": "E30b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-bfcache.md",
+      "source_url": "https://web.dev/articles/bfcache",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it should only be set on pages that contain sensitive information where caching of any sort is never appropriate",
+      "supports": "F13, ENG-15"
+    },
+    {
+      "id": "E30c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-bfcache.md",
+      "source_url": "https://web.dev/articles/bfcache",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "If your site keeps user state—especially any sensitive user information—that data needs to be updated or cleared after a page is restored from bfcache.",
+      "supports": "F13, ENG-15"
+    },
+    {
+      "id": "E30d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-bfcache.md",
+      "source_url": "https://web.dev/articles/bfcache",
+      "fetched_at": "2026-12-01T15:54:05+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Chrome usage data shows that 1 in 10 navigations on desktop and 1 in 5 on mobile are either back or forward.",
+      "supports": "F13, ENG-15"
+    },
+    {
+      "id": "E31a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-crawling-indexing-javascript-javascript-seo-basics.md",
+      "source_url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "fetched_at": "2026-12-01T15:54:08+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "server-side or pre-rendering is still a great idea because it makes your website faster for users and crawlers, and not all bots can run JavaScript.",
+      "supports": "F12, ENG-13"
+    },
+    {
+      "id": "E31b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-crawling-indexing-javascript-javascript-seo-basics.md",
+      "source_url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "fetched_at": "2026-12-01T15:54:08+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The best way to set the canonical URL is to use HTML",
+      "supports": "F12, F32, ENG-49"
+    },
+    {
+      "id": "E31c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-crawling-indexing-javascript-javascript-seo-basics.md",
+      "source_url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "fetched_at": "2026-12-01T15:54:08+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "To ensure that Googlebot can parse and extract your URLs, don't use fragments to load different page content.",
+      "supports": "F12"
+    },
+    {
+      "id": "E32a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/almanac.httparchive.org/en-2025-page-weight.md",
+      "source_url": "https://almanac.httparchive.org/en/2025/page-weight",
+      "fetched_at": "2026-12-01T15:54:07+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "The median desktop page uses 708 KB of JavaScript. This is slightly higher than mobile’s 646 KB.",
+      "supports": "F11, ENG-12"
+    },
+    {
+      "id": "E32b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/almanac.httparchive.org/en-2025-page-weight.md",
+      "source_url": "https://almanac.httparchive.org/en/2025/page-weight",
+      "fetched_at": "2026-12-01T15:54:07+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "At the 10th percentile, desktop used 106 KB and mobile 89 KB.",
+      "supports": "F11"
+    },
+    {
+      "id": "E32c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/almanac.httparchive.org/en-2025-page-weight.md",
+      "source_url": "https://almanac.httparchive.org/en/2025/page-weight",
+      "fetched_at": "2026-12-01T15:54:07+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "It’s important to note that this data set represents bytes for compressed JavaScript files.",
+      "supports": "F11, ENG-12"
+    },
+    {
+      "id": "E32d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/almanac.httparchive.org/en-2025-page-weight.md",
+      "source_url": "https://almanac.httparchive.org/en/2025/page-weight",
+      "fetched_at": "2026-12-01T15:54:07+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Mobile home pages passed at lower score rates, with 78% of pages up to 1 MB passing",
+      "supports": "F11"
+    },
+    {
+      "id": "E26b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-optimize-long-tasks.md",
+      "source_url": "https://web.dev/articles/optimize-long-tasks",
+      "fetched_at": "2026-12-01T15:54:03+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the result of this long task is a slow and unresponsive UI",
+      "supports": "F9, ENG-09"
+    },
+    {
+      "id": "E33a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-secure-headers-project-master-ci-headers_add.json.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/secure-headers-project/master/ci/headers_add.json",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"value\": \"default-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests\"",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E33b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-secure-headers-project-master-ci-headers_add.json.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/secure-headers-project/master/ci/headers_add.json",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"name\": \"Referrer-Policy\", \"value\": \"no-referrer\"",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E33c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-secure-headers-project-master-ci-headers_add.json.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/secure-headers-project/master/ci/headers_add.json",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"name\": \"Strict-Transport-Security\", \"value\": \"max-age=63072000; includeSubDomains\"",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E33d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-secure-headers-project-master-ci-headers_add.json.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/secure-headers-project/master/ci/headers_add.json",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"name\": \"X-Content-Type-Options\", \"value\": \"nosniff\"",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E33e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-secure-headers-project-master-ci-headers_add.json.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/secure-headers-project/master/ci/headers_add.json",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"name\": \"Cross-Origin-Opener-Policy\", \"value\": \"same-origin\"",
+      "supports": "F14"
+    },
+    {
+      "id": "E33f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-secure-headers-project-master-ci-headers_add.json.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/secure-headers-project/master/ci/headers_add.json",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"last_update_utc\": \"2026-11-23 13:15:25\"",
+      "supports": "F14"
+    },
+    {
+      "id": "E33g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-secure-headers-project-master-ci-headers_add.json.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/secure-headers-project/master/ci/headers_add.json",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\"name\": \"Cache-Control\", \"value\": \"no-store, max-age=0\"",
+      "supports": "F13, ENG-15"
+    },
+    {
+      "id": "E34a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-ASVS-v5.0.0-5.0-en-0x12-V3-Web-Frontend-Security.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A maximum age of at least 1 year must be defined, and for L2 and up, the policy must apply to all subdomains as well.",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E34b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-ASVS-v5.0.0-5.0-en-0x12-V3-Web-Frontend-Security.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "a global policy must be used which includes the directives object-src 'none' and base-uri 'none'",
+      "supports": "F14, ENG-17"
+    },
+    {
+      "id": "E34c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-ASVS-v5.0.0-5.0-en-0x12-V3-Web-Frontend-Security.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Verify that all HTTP responses contain an 'X-Content-Type-Options: nosniff' header field.",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E34d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-ASVS-v5.0.0-5.0-en-0x12-V3-Web-Frontend-Security.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Verify that the application sets a referrer policy to prevent leakage of technically sensitive data to third-party services via the 'Referer' HTTP request header field.",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E34e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-ASVS-v5.0.0-5.0-en-0x12-V3-Web-Frontend-Security.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Note that the X-Frame-Options header field, although supported by browsers, is obsolete and may not be relied upon.",
+      "supports": "F14, ENG-16"
+    },
+    {
+      "id": "E34f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-ASVS-v5.0.0-5.0-en-0x12-V3-Web-Frontend-Security.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "only hosted externally (e.g., on a Content Delivery Network) if the resource is static and versioned and Subresource Integrity (SRI) is used",
+      "supports": "F17, ENG-20"
+    },
+    {
+      "id": "E34g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-ASVS-v5.0.0-5.0-en-0x12-V3-Web-Frontend-Security.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x12-V3-Web-Frontend-Security.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "is handled using safe rendering functions (such as createTextNode or textContent)",
+      "supports": "F14"
+    },
+    {
+      "id": "E35a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-HTML5_Security_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "it's recommended to avoid storing any sensitive information in local storage where authentication would be assumed.",
+      "supports": "F19"
+    },
+    {
+      "id": "E35b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-HTML5_Security_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Due to the browser's security guarantees it is appropriate to use local storage where access to the data is not assuming authentication or authorization.",
+      "supports": "F19"
+    },
+    {
+      "id": "E35c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-HTML5_Security_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "A single Cross Site Scripting can be used to steal all the data in these objects",
+      "supports": "F19"
+    },
+    {
+      "id": "E35d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-HTML5_Security_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "A single Cross Site Scripting can be used to load malicious data into these objects too, so don't consider objects in these to be trusted.",
+      "supports": "F19, ENG-27"
+    },
+    {
+      "id": "E35e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-HTML5_Security_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "any authentication your application requires can be bypassed by a user with local privileges to the machine on which the data is stored",
+      "supports": "F19, ENG-29, ENG-30"
+    },
+    {
+      "id": "E35f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-HTML5_Security_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Use the object sessionStorage instead of localStorage if persistent storage is not needed.",
+      "supports": "F19, ENG-30"
+    },
+    {
+      "id": "E35g",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-HTML5_Security_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:40+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Do not treat this attribute as protection against credential reuse on a shared computer.",
+      "supports": "F19, ENG-30"
+    },
+    {
+      "id": "E36a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-Content_Security_Policy_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Using a header is the preferred way and supports the full CSP feature set. Send it in all HTTP responses, not just the index page.",
+      "supports": "F15"
+    },
+    {
+      "id": "E36b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-Content_Security_Policy_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "However, you will not be able to use framing protections, sandboxing, or a CSP violation logging endpoint.",
+      "supports": "F15, ENG-18"
+    },
+    {
+      "id": "E36d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-Content_Security_Policy_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "on a fully static website, which does not accept any user input, a CSP can be used to enforce the use of Subresource Integrity (SRI)",
+      "supports": "F17, ENG-20"
+    },
+    {
+      "id": "E37a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-observatory-docs-tests_and_scoring.md",
+      "source_url": "https://developer.mozilla.org/en-US/observatory/docs/tests_and_scoring",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "All websites start with a baseline score of 100, which is then modified with penalties and/or bonuses resulting from the tests.",
+      "supports": "F16, ENG-19"
+    },
+    {
+      "id": "E37b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-observatory-docs-tests_and_scoring.md",
+      "source_url": "https://developer.mozilla.org/en-US/observatory/docs/tests_and_scoring",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The minimum score is 0, and the highest possible score in the HTTP Observatory is currently 145.",
+      "supports": "F16, ENG-19"
+    },
+    {
+      "id": "E37c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-observatory-docs-tests_and_scoring.md",
+      "source_url": "https://developer.mozilla.org/en-US/observatory/docs/tests_and_scoring",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "| 100+ | A+ |",
+      "supports": "F16, ENG-19"
+    },
+    {
+      "id": "E38a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-cdn-security-security-headers.md",
+      "source_url": "https://vercel.com/docs/cdn-security/security-headers",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Before enforcing a CSP, start with the `Content-Security-Policy-Report-Only` header.",
+      "supports": "F15, ENG-17"
+    },
+    {
+      "id": "E39a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cisa.gov/news-events-alerts-2025-09-23-widespread-supply-chain-compromise-impacting-npm-ecosystem.md",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+      "fetched_at": "2026-12-01T15:56:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "A self-replicating worm—publicly known as “Shai-Hulud”—has compromised over 500 packages.",
+      "supports": "F18, ENG-23"
+    },
+    {
+      "id": "E39b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cisa.gov/news-events-alerts-2025-09-23-widespread-supply-chain-compromise-impacting-npm-ecosystem.md",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+      "fetched_at": "2026-12-01T15:56:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Pin npm package dependency versions to known safe releases produced prior to Sept. 16, 2025.",
+      "supports": "F18, ENG-23"
+    },
+    {
+      "id": "E39c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cisa.gov/news-events-alerts-2025-09-23-widespread-supply-chain-compromise-impacting-npm-ecosystem.md",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+      "fetched_at": "2026-12-01T15:56:42+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Enable branch protection rules, GitHub Secret Scanning alerts, and Dependabot security updates.",
+      "supports": "F18, ENG-25"
+    },
+    {
+      "id": "E40a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.blog/security-supply-chain-security-our-plan-for-a-more-secure-npm-supply-chain.md",
+      "source_url": "https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/",
+      "fetched_at": "2026-12-01T15:56:43+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "a self-replicating worm that infiltrated the npm ecosystem via compromised maintainer accounts by injecting malicious post-install scripts into popular JavaScript packages",
+      "supports": "F18, ENG-24"
+    },
+    {
+      "id": "E40b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/github.blog/security-supply-chain-security-our-plan-for-a-more-secure-npm-supply-chain.md",
+      "source_url": "https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/",
+      "fetched_at": "2026-12-01T15:56:43+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Immediate removal of 500+ compromised packages from the npm registry to prevent further propagation of malicious software.",
+      "supports": "F18"
+    },
+    {
+      "id": "E41a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/cli-v11-using-npm-config.md",
+      "source_url": "https://docs.npmjs.com/cli/v11/using-npm/config/",
+      "fetched_at": "2026-12-01T15:56:45+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Use of `legacy-peer-deps` is not recommended, as it will not enforce the `peerDependencies` contract that meta-dependencies may rely on.",
+      "supports": "F18, ENG-22"
+    },
+    {
+      "id": "E41b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/cli-v11-using-npm-config.md",
+      "source_url": "https://docs.npmjs.com/cli/v11/using-npm/config/",
+      "fetched_at": "2026-12-01T15:56:45+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Causes npm to completely ignore `peerDependencies` when building a package tree, as in npm versions 3 through 6.",
+      "supports": "F18, ENG-22"
+    },
+    {
+      "id": "E41c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/cli-v11-using-npm-config.md",
+      "source_url": "https://docs.npmjs.com/cli/v11/using-npm/config/",
+      "fetched_at": "2026-12-01T15:56:45+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "npm will build the npm tree such that only versions that were available more than the given number of days ago will be installed.",
+      "supports": "F18, ENG-23"
+    },
+    {
+      "id": "E41d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/cli-v11-using-npm-config.md",
+      "source_url": "https://docs.npmjs.com/cli/v11/using-npm/config/",
+      "fetched_at": "2026-12-01T15:56:45+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "If true, npm does not run scripts specified in package.json files.",
+      "supports": "F18, ENG-24"
+    },
+    {
+      "id": "E42a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/cli-v11-commands-npm-ci.md",
+      "source_url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+      "fetched_at": "2026-12-01T15:56:43+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it's meant to be used in automated environments such as test platforms, continuous integration, and deployment",
+      "supports": "F18, ENG-21"
+    },
+    {
+      "id": "E42b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/cli-v11-commands-npm-ci.md",
+      "source_url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+      "fetched_at": "2026-12-01T15:56:43+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "It will never write to `package.json` or any of the package-locks: installs are essentially frozen.",
+      "supports": "F18, ENG-21"
+    },
+    {
+      "id": "E42c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/cli-v11-commands-npm-ci.md",
+      "source_url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+      "fetched_at": "2026-12-01T15:56:43+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "you *must* provide the same flags to `npm ci` or you are likely to encounter errors.",
+      "supports": "F18, ENG-22"
+    },
+    {
+      "id": "E43a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/generating-provenance-statements.md",
+      "source_url": "https://docs.npmjs.com/generating-provenance-statements/",
+      "fetched_at": "2026-12-01T15:56:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "You can verify the provenance attestations of downloaded packages with the following `audit` command:",
+      "supports": "F18, ENG-26"
+    },
+    {
+      "id": "E43b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.npmjs.com/generating-provenance-statements.md",
+      "source_url": "https://docs.npmjs.com/generating-provenance-statements/",
+      "fetched_at": "2026-12-01T15:56:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When a package in the npm registry has established provenance, it does not guarantee the package has no malicious code.",
+      "supports": "F18, ENG-26"
+    },
+    {
+      "id": "E44a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.github.com/en-actions-reference-security-secure-use.md",
+      "source_url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "fetched_at": "2026-12-01T15:56:44+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "This is the strongest protection available, and supersedes SHA pinning for repositories that adopt it.",
+      "supports": "F18, ENG-25"
+    },
+    {
+      "id": "E44b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.github.com/en-actions-reference-security-secure-use.md",
+      "source_url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "fetched_at": "2026-12-01T15:56:44+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Pin references to actions to a commit SHA in your workflow files.",
+      "supports": "F18, ENG-25"
+    },
+    {
+      "id": "E44c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.github.com/en-actions-reference-security-secure-use.md",
+      "source_url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "fetched_at": "2026-12-01T15:56:44+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "because a tag can be moved or deleted if a bad actor gains access to the repository storing the action",
+      "supports": "F18, ENG-25"
+    },
+    {
+      "id": "E44d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.github.com/en-actions-reference-security-secure-use.md",
+      "source_url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "fetched_at": "2026-12-01T15:56:44+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "The Scorecards project runs a number of checks, including script injection attacks, token permissions, and pinned actions.",
+      "supports": "F18, ENG-25"
+    },
+    {
+      "id": "E44e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.github.com/en-actions-reference-security-secure-use.md",
+      "source_url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "fetched_at": "2026-12-01T15:56:44+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "The permissions can then be increased, as required, for individual jobs within the workflow file.",
+      "supports": "F18, ENG-25"
+    },
+    {
+      "id": "E36c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/OWASP-CheatSheetSeries-master-cheatsheets-Content_Security_Policy_Cheat_Sheet.md.md",
+      "source_url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+      "fetched_at": "2026-12-01T15:56:41+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "current leading practice is to create a \"Strict\" CSP which is much easier to deploy and more secure",
+      "supports": "F15, ENG-17"
+    },
+    {
+      "id": "E45a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gesetze-bayern.de/Content-Document-Y-300-Z-GRURRS-B-2022-N-612.md",
+      "source_url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-GRURRS-B-2022-N-612",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Google Fonts kann durch die Beklagte auch genutzt werden, ohne dass beim Aufruf der Webseite eine Verbindung zu einem Google-Server hergestellt wird",
+      "supports": "F20"
+    },
+    {
+      "id": "E45b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gesetze-bayern.de/Content-Document-Y-300-Z-GRURRS-B-2022-N-612.md",
+      "source_url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-GRURRS-B-2022-N-612",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Die Beklagte wird verurteilt, an den Kläger 100,00 € zuzüglich Zinsen hieraus in Höhe von 5 Prozentpunkten über dem Basiszinssatz seit dem 28.01.2021 zu bezahlen.",
+      "supports": "F20"
+    },
+    {
+      "id": "E45c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gesetze-bayern.de/Content-Document-Y-300-Z-GRURRS-B-2022-N-612.md",
+      "source_url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-GRURRS-B-2022-N-612",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Die dynamische IP-Adresse stellt für einen Webseitenbetreiber ein personenbezogenes Datum dar",
+      "supports": "F20"
+    },
+    {
+      "id": "E45d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.gesetze-bayern.de/Content-Document-Y-300-Z-GRURRS-B-2022-N-612.md",
+      "source_url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-GRURRS-B-2022-N-612",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Die automatische Weitergabe der IP-Adresse durch die Beklagte an Google war ein nach dem Datenschutzrecht unzulässiger Eingriff in das allgemeine Persönlichkeitsrecht des Klägers",
+      "supports": "F20, ENG-11, ENG-31"
+    },
+    {
+      "id": "E46a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.bundestag.de/resource-blob-944580-WD-10-038-22-pdf.pdf.md",
+      "source_url": "https://www.bundestag.de/resource/blob/944580/WD-10-038-22-pdf.pdf",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "LG München I, Urteil v. 20. Januar 2022 – 3 O 17493/20, ZD 2022, 290, 290.",
+      "supports": "F20"
+    },
+    {
+      "id": "E46b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.bundestag.de/resource-blob-944580-WD-10-038-22-pdf.pdf.md",
+      "source_url": "https://www.bundestag.de/resource/blob/944580/WD-10-038-22-pdf.pdf",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "Bei dieser Nutzungsform betreten Besucher der Website lediglich die Internetseite und stellen hierbei keine Verbindung zu Google-Servern her",
+      "supports": "F20"
+    },
+    {
+      "id": "E46c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.bundestag.de/resource-blob-944580-WD-10-038-22-pdf.pdf.md",
+      "source_url": "https://www.bundestag.de/resource/blob/944580/WD-10-038-22-pdf.pdf",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 4,
+      "level": "full-text",
+      "quote": "die verwendeten Schriften nicht vom Google-Server abrufen, sondern einfach lokal einbinden.",
+      "supports": "F20"
+    },
+    {
+      "id": "E47a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260704140434-https-developers.google.com-fonts-faq-privacy.md",
+      "source_url": "https://developers.google.com/fonts/faq/privacy",
+      "fetched_at": "2026-12-01T16:00:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Such HTTP requests include (1) the IP address used by the respective user to access the Internet, (2) the requested URL on the Google server",
+      "supports": "F20, ENG-31"
+    },
+    {
+      "id": "E47b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.archive.org/web-20260704140434-https-developers.google.com-fonts-faq-privacy.md",
+      "source_url": "https://developers.google.com/fonts/faq/privacy",
+      "fetched_at": "2026-12-01T16:00:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When a font is loaded from the website operator’s servers, Google does not receive any kind of data related to the visits to the website.",
+      "supports": "F20, ENG-11"
+    },
+    {
+      "id": "E48a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cnil.fr/en-sheet-ndeg16-use-analytics-your-websites-and-applications.md",
+      "source_url": "https://www.cnil.fr/en/sheet-ndeg16-use-analytics-your-websites-and-applications",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Most large audience measurement offerings do not fall within the scope of the exemption, regardless of their configuration",
+      "supports": "F21, ENG-32"
+    },
+    {
+      "id": "E48b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cnil.fr/en-sheet-ndeg16-use-analytics-your-websites-and-applications.md",
+      "source_url": "https://www.cnil.fr/en/sheet-ndeg16-use-analytics-your-websites-and-applications",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "To truncate the last byte of the IP address;",
+      "supports": "F21"
+    },
+    {
+      "id": "E48c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.cnil.fr/en-sheet-ndeg16-use-analytics-your-websites-and-applications.md",
+      "source_url": "https://www.cnil.fr/en/sheet-ndeg16-use-analytics-your-websites-and-applications",
+      "fetched_at": "2026-12-01T15:59:28+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Using cookies, they are subject to the rule of consent, except in one particular case.",
+      "supports": "F21"
+    },
+    {
+      "id": "E49a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-analytics-privacy-policy.md",
+      "source_url": "https://vercel.com/docs/analytics/privacy-policy",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "the script will begin transmitting page view data to Vercel's servers.",
+      "supports": "F21, ENG-32"
+    },
+    {
+      "id": "E49b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-analytics-privacy-policy.md",
+      "source_url": "https://vercel.com/docs/analytics/privacy-policy",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "end users are identified by a hash created from the incoming request.",
+      "supports": "F21"
+    },
+    {
+      "id": "E49c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-analytics-privacy-policy.md",
+      "source_url": "https://vercel.com/docs/analytics/privacy-policy",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Some URLs and query parameters can include sensitive data and personal information",
+      "supports": "F21, F31, ENG-32, ENG-46"
+    },
+    {
+      "id": "E50a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.inkandswitch.com/essay-local-first.md",
+      "source_url": "https://www.inkandswitch.com/essay/local-first/",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "we treat the copy of the data on your local device — your laptop, tablet, or phone — as the primary copy.",
+      "supports": "F23"
+    },
+    {
+      "id": "E50b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.inkandswitch.com/essay-local-first.md",
+      "source_url": "https://www.inkandswitch.com/essay/local-first/",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "your work should continue to be accessible indefinitely, even after the company that produced the software is gone.",
+      "supports": "F23, ENG-28"
+    },
+    {
+      "id": "E50c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.inkandswitch.com/essay-local-first.md",
+      "source_url": "https://www.inkandswitch.com/essay/local-first/",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "Your local devices store only your own data, avoiding the centralized cloud database holding everybody’s data.",
+      "supports": "F23"
+    },
+    {
+      "id": "E50d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.inkandswitch.com/essay-local-first.md",
+      "source_url": "https://www.inkandswitch.com/essay/local-first/",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "With data ownership comes responsibility: maintaining backups or other preventative measures against data loss",
+      "supports": "F23, ENG-29"
+    },
+    {
+      "id": "E50e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.inkandswitch.com/essay-local-first.md",
+      "source_url": "https://www.inkandswitch.com/essay/local-first/",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "the user can read and write this data anytime, even while offline",
+      "supports": "F23"
+    },
+    {
+      "id": "E50f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.inkandswitch.com/essay-local-first.md",
+      "source_url": "https://www.inkandswitch.com/essay/local-first/",
+      "fetched_at": "2026-12-01T15:59:29+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "You should be able to copy and modify data in any way",
+      "supports": "F23, ENG-28, ENG-29"
+    },
+    {
+      "id": "E51a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webkit.org/blog-10218-full-third-party-cookie-blocking-and-more.md",
+      "source_url": "https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "deleting all of a website’s script-writable storage after seven days of Safari use without user interaction on the site.",
+      "supports": "F23, ENG-29, ENG-33"
+    },
+    {
+      "id": "E51b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/webkit.org/blog-10218-full-third-party-cookie-blocking-and-more.md",
+      "source_url": "https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Web applications added to the home screen are not part of Safari and thus have their own counter of days of use.",
+      "supports": "F23, F30, ENG-33, ENG-45"
+    },
+    {
+      "id": "E52a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-API-Storage_API-Storage_quotas_and_eviction_criteria.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "has no user interaction, such as click or tap, in the last seven days of browser use, its data created from script will be deleted.",
+      "supports": "F23, ENG-29, ENG-33"
+    },
+    {
+      "id": "E52b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-API-Storage_API-Storage_quotas_and_eviction_criteria.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The data stored in the browser by an origin is best-effort by default.",
+      "supports": "F23, ENG-29"
+    },
+    {
+      "id": "E52c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-API-Storage_API-Storage_quotas_and_eviction_criteria.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Data stored this way is only evicted, or deleted, if the user chooses to, by using their browser's settings.",
+      "supports": "F23, ENG-33"
+    },
+    {
+      "id": "E52d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-API-Storage_API-Storage_quotas_and_eviction_criteria.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Browsers can store up to 5 MiB of local storage, and 5 MiB of session storage per origin.",
+      "supports": "F23"
+    },
+    {
+      "id": "E52e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-API-Storage_API-Storage_quotas_and_eviction_criteria.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "stored data is usually deleted when the private browsing mode ends.",
+      "supports": "F23"
+    },
+    {
+      "id": "E52f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-API-Storage_API-Storage_quotas_and_eviction_criteria.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Once this limit is reached, browsers throw a `QuotaExceededError` exception",
+      "supports": "F23"
+    },
+    {
+      "id": "E53a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-network.md",
+      "source_url": "https://playwright.dev/docs/network",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Any requests that a page does, including XHRs and fetch requests, can be tracked, modified and handled.",
+      "supports": "F22, ENG-31"
+    },
+    {
+      "id": "E53b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-network.md",
+      "source_url": "https://playwright.dev/docs/network",
+      "fetched_at": "2026-12-01T15:59:31+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "You can monitor all the Requests and Responses:",
+      "supports": "F22, ENG-31"
+    },
+    {
+      "id": "E54a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/fast-check.dev/docs-introduction-what-is-property-based-testing.md",
+      "source_url": "https://fast-check.dev/docs/introduction/what-is-property-based-testing/",
+      "fetched_at": "2026-12-01T16:01:58+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "A \"property\" is an assertion of a relationship between a code's input and output which should hold for **all** sets of inputs.",
+      "supports": "F24, ENG-34"
+    },
+    {
+      "id": "E54b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/fast-check.dev/docs-introduction-what-is-property-based-testing.md",
+      "source_url": "https://fast-check.dev/docs/introduction/what-is-property-based-testing/",
+      "fetched_at": "2026-12-01T16:01:58+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "fast-check will sample 100 inputs per test by default.",
+      "supports": "F24, ENG-34"
+    },
+    {
+      "id": "E54c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/fast-check.dev/docs-introduction-what-is-property-based-testing.md",
+      "source_url": "https://fast-check.dev/docs/introduction/what-is-property-based-testing/",
+      "fetched_at": "2026-12-01T16:01:58+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "providing a seed can ensure that they are still deterministic and repeatable.",
+      "supports": "F24, ENG-34"
+    },
+    {
+      "id": "E54d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/fast-check.dev/docs-introduction-what-is-property-based-testing.md",
+      "source_url": "https://fast-check.dev/docs/introduction/what-is-property-based-testing/",
+      "fetched_at": "2026-12-01T16:01:58+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "fast-check will attempt to make sure this counterexample is as small as possible.",
+      "supports": "F24, ENG-34"
+    },
+    {
+      "id": "E55a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/stryker-mutator.io/docs.md",
+      "source_url": "https://stryker-mutator.io/docs/",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "If your tests *fail* then the mutant is *killed*. If your tests passed, the mutant *survived*.",
+      "supports": "F24, ENG-35"
+    },
+    {
+      "id": "E55b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/stryker-mutator.io/docs.md",
+      "source_url": "https://stryker-mutator.io/docs/",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "code coverage doesn't tell you everything about the effectiveness of your tests.",
+      "supports": "F24, ENG-35"
+    },
+    {
+      "id": "E55c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/stryker-mutator.io/docs-mutation-testing-elements-mutant-states-and-metrics.md",
+      "source_url": "https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The total percentage of mutants that were detected. The higher, the better!",
+      "supports": "F24, ENG-35"
+    },
+    {
+      "id": "E56a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-accessibility-testing.md",
+      "source_url": "https://playwright.dev/docs/accessibility-testing",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "But many accessibility problems can only be discovered through manual testing.",
+      "supports": "F24, ENG-36"
+    },
+    {
+      "id": "E56b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-accessibility-testing.md",
+      "source_url": "https://playwright.dev/docs/accessibility-testing",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "We recommend using a combination of automated testing, manual accessibility assessments, and inclusive user testing.",
+      "supports": "F24, ENG-36"
+    },
+    {
+      "id": "E56c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-accessibility-testing.md",
+      "source_url": "https://playwright.dev/docs/accessibility-testing",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Note that automated testing cannot detect all types of WCAG violations.",
+      "supports": "F24, ENG-36"
+    },
+    {
+      "id": "E57a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-test-snapshots.md",
+      "source_url": "https://playwright.dev/docs/test-snapshots",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "On first execution, Playwright test will generate reference screenshots. Subsequent runs will compare against the reference.",
+      "supports": "F24, ENG-38"
+    },
+    {
+      "id": "E57b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/playwright.dev/docs-test-snapshots.md",
+      "source_url": "https://playwright.dev/docs/test-snapshots",
+      "fetched_at": "2026-12-01T16:02:00+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "For consistent screenshots, run tests in the same environment where the baseline screenshots were generated.",
+      "supports": "F24, ENG-38"
+    },
+    {
+      "id": "E58a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/dequelabs-axe-core-develop-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/dequelabs/axe-core/develop/README.md",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "With axe-core, you can find **on average 57% of WCAG issues automatically**.",
+      "supports": "F24, ENG-36"
+    },
+    {
+      "id": "E58b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/dequelabs-axe-core-develop-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/dequelabs/axe-core/develop/README.md",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Currently the `color-contrast` rule is known not to work with JSDOM.",
+      "supports": "F24, ENG-36"
+    },
+    {
+      "id": "E58c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/dequelabs-axe-core-develop-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/dequelabs/axe-core/develop/README.md",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Axe-core has different types of rules, for WCAG 2.0, 2.1, 2.2 on level A, AA and AAA",
+      "supports": "F24, ENG-36"
+    },
+    {
+      "id": "E59a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/GoogleChrome-lighthouse-ci-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/README.md",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Prevent regressions in accessibility, SEO, offline support, and performance best practices.",
+      "supports": "F24, ENG-08"
+    },
+    {
+      "id": "E59b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/GoogleChrome-lighthouse-ci-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/README.md",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Set and keep performance budgets on scripts and images.",
+      "supports": "F11, F24, ENG-12"
+    },
+    {
+      "id": "E59c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/GoogleChrome-lighthouse-ci-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/README.md",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Run Lighthouse many times to reduce variance.",
+      "supports": "F24, ENG-08"
+    },
+    {
+      "id": "E60a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.typescriptlang.org/tsconfig-noUncheckedIndexedAccess.html.md",
+      "source_url": "https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Turning on `noUncheckedIndexedAccess` will add `undefined` to any un-declared field in the type.",
+      "supports": "F25, ENG-04"
+    },
+    {
+      "id": "E60b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.typescriptlang.org/tsconfig-exactOptionalPropertyTypes.html.md",
+      "source_url": "https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "TypeScript applies stricter rules around how it handles properties on `type` or `interfaces` which have a `?` prefix.",
+      "supports": "F25, ENG-04"
+    },
+    {
+      "id": "E60c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/withastro-astro-main-packages-astro-tsconfigs-strictest.json.md",
+      "source_url": "https://raw.githubusercontent.com/withastro/astro/main/packages/astro/tsconfigs/strictest.json",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"noUncheckedIndexedAccess\": true,",
+      "supports": "F25, ENG-04"
+    },
+    {
+      "id": "E61a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-JavaScript-Reference-Global_Objects-Number-isFinite.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it checks that a given value is a number, and the number is neither positive `Infinity`, negative `Infinity`, nor `NaN`.",
+      "supports": "F26, ENG-27, ENG-40"
+    },
+    {
+      "id": "E61b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-JavaScript-Reference-Global_Objects-Number-MAX_SAFE_INTEGER.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"Safe\" in this context refers to the ability to represent integers exactly and to compare them correctly.",
+      "supports": "F26, ENG-40"
+    },
+    {
+      "id": "E61c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-JavaScript-Reference-Global_Objects-Number-MAX_SAFE_INTEGER.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER",
+      "fetched_at": "2026-12-01T16:02:01+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "`9007199254740991` (9,007,199,254,740,991, or ~9 quadrillion).",
+      "supports": "F26"
+    },
+    {
+      "id": "E62a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vitest.dev/guide-coverage.md",
+      "source_url": "https://vitest.dev/guide/coverage",
+      "fetched_at": "2026-12-01T16:02:02+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "By default Vitest will show only files that were imported during test run.",
+      "supports": "F24, ENG-37"
+    },
+    {
+      "id": "E62b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vitest.dev/guide-coverage.md",
+      "source_url": "https://vitest.dev/guide/coverage",
+      "fetched_at": "2026-12-01T16:02:02+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "By default Vitest uses `'v8'` coverage provider.",
+      "supports": "F24, ENG-37"
+    },
+    {
+      "id": "E63a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/reference-react-Component.md",
+      "source_url": "https://react.dev/reference/react/Component",
+      "fetched_at": "2026-12-01T16:02:03+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "By default, if your application throws an error during rendering, React will remove its UI from the screen.",
+      "supports": "F26, ENG-40"
+    },
+    {
+      "id": "E63b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/react.dev/reference-react-Component.md",
+      "source_url": "https://react.dev/reference/react/Component",
+      "fetched_at": "2026-12-01T16:02:03+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "An Error Boundary is a special component that lets you display some fallback UI instead of the part that crashed",
+      "supports": "F26, F34, ENG-40"
+    },
+    {
+      "id": "E64a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.pcg-random.org/index.md",
+      "source_url": "https://www.pcg-random.org/",
+      "fetched_at": "2026-12-01T16:03:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "PCG is a family of simple fast space-efficient statistically good algorithms for random number generation.",
+      "supports": "F27"
+    },
+    {
+      "id": "E64b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.pcg-random.org/index.md",
+      "source_url": "https://www.pcg-random.org/",
+      "fetched_at": "2026-12-01T16:03:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "yet many RNGs fail statistical tests for randomness.",
+      "supports": "F27, ENG-41"
+    },
+    {
+      "id": "E64c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.pcg-random.org/index.md",
+      "source_url": "https://www.pcg-random.org/",
+      "fetched_at": "2026-12-01T16:03:36+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "| XorShift 32 | Many Issues | Trivial | Yes | No | Small 2 <sup>32</sup> |",
+      "supports": "F27"
+    },
+    {
+      "id": "E65a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/prng.di.unimi.it/index.md",
+      "source_url": "https://prng.di.unimi.it/",
+      "fetched_at": "2026-12-01T16:03:37+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "`xoshiro128++` and `MWC128X/32` are **32-bit** all-purpose generators.",
+      "supports": "F27, ENG-41"
+    },
+    {
+      "id": "E65b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/prng.di.unimi.it/index.md",
+      "source_url": "https://prng.di.unimi.it/",
+      "fetched_at": "2026-12-01T16:03:37+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "We suggest to use SplitMix to initialize the state of a generator starting from a 64-bit seed.",
+      "supports": "F27, ENG-41"
+    },
+    {
+      "id": "E65c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/prng.di.unimi.it/index.md",
+      "source_url": "https://prng.di.unimi.it/",
+      "fetched_at": "2026-12-01T16:03:37+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "find the fastest non-cryptographic PRNG of good statistical quality that satisfies your needs.",
+      "supports": "F27"
+    },
+    {
+      "id": "E66a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/bryc-code-master-jshash-PRNGs.md.md",
+      "source_url": "https://raw.githubusercontent.com/bryc/code/master/jshash/PRNGs.md",
+      "fetched_at": "2026-12-01T16:03:37+00:00",
+      "tier": 5,
+      "level": "section-read",
+      "quote": "this generator appears to skip a third of all 32-bit values.",
+      "supports": "F27, ENG-41"
+    },
+    {
+      "id": "E66b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/bryc-code-master-jshash-PRNGs.md.md",
+      "source_url": "https://raw.githubusercontent.com/bryc/code/master/jshash/PRNGs.md",
+      "fetched_at": "2026-12-01T16:03:37+00:00",
+      "tier": 5,
+      "level": "section-read",
+      "quote": "This is not necessarily a fatal issue, but it may be advisable to skip it for serious applications.",
+      "supports": "F27, ENG-41"
+    },
+    {
+      "id": "E66c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/bryc-code-master-jshash-PRNGs.md.md",
+      "source_url": "https://raw.githubusercontent.com/bryc/code/master/jshash/PRNGs.md",
+      "fetched_at": "2026-12-01T16:03:37+00:00",
+      "tier": 5,
+      "level": "section-read",
+      "quote": "It passes PractRand, as well as Crush/BigCrush (TestU01).",
+      "supports": "F27, ENG-41"
+    },
+    {
+      "id": "E66d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/bryc-code-master-jshash-PRNGs.md.md",
+      "source_url": "https://raw.githubusercontent.com/bryc/code/master/jshash/PRNGs.md",
+      "fetched_at": "2026-12-01T16:03:37+00:00",
+      "tier": 5,
+      "level": "section-read",
+      "quote": "| mulberry32 | 32-bit | 10,440,286 | very fast and passes gjrand. best 2^32 state JS PRNG. |",
+      "supports": "F27"
+    },
+    {
+      "id": "E67a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/numpy.org/doc-stable-reference-generated-numpy.percentile.html.md",
+      "source_url": "https://numpy.org/doc/stable/reference/generated/numpy.percentile.html",
+      "fetched_at": "2026-12-01T16:03:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "‘linear’ (default)",
+      "supports": "F28, ENG-42"
+    },
+    {
+      "id": "E67b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/numpy.org/doc-stable-reference-generated-numpy.percentile.html.md",
+      "source_url": "https://numpy.org/doc/stable/reference/generated/numpy.percentile.html",
+      "fetched_at": "2026-12-01T16:03:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The first three methods are discontinuous.",
+      "supports": "F28"
+    },
+    {
+      "id": "E68a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.itl.nist.gov/div898-handbook-prc-section2-prc262.htm.md",
+      "source_url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "fetched_at": "2026-12-01T16:03:39+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "This is method R7 of Hyndman and Fan. This is the method used by Excel and is the default method for R",
+      "supports": "F28, ENG-42"
+    },
+    {
+      "id": "E68b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.itl.nist.gov/div898-handbook-prc-section2-prc262.htm.md",
+      "source_url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "fetched_at": "2026-12-01T16:03:39+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "One of R6, R7, or R8 would typically be preferred to this method.",
+      "supports": "F28, ENG-42"
+    },
+    {
+      "id": "E68c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.itl.nist.gov/div898-handbook-prc-section2-prc262.htm.md",
+      "source_url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "fetched_at": "2026-12-01T16:03:39+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "The R6, R7, and R8 methods give fairly similar, but not exactly the same (particularly for small samples), results.",
+      "supports": "F28"
+    },
+    {
+      "id": "E69a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.itl.nist.gov/div898-handbook-prc-section2-prc241.htm.md",
+      "source_url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "fetched_at": "2026-12-01T16:03:39+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "Another advantage is that the lower limit cannot be negative. That is not true for the confidence expression most frequently used:",
+      "supports": "F29, ENG-43"
+    },
+    {
+      "id": "E69b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/www.itl.nist.gov/div898-handbook-prc-section2-prc241.htm.md",
+      "source_url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "fetched_at": "2026-12-01T16:03:39+00:00",
+      "tier": 2,
+      "level": "full-text",
+      "quote": "\\hat{p} \\pm z_{1-\\alpha/2}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n} }",
+      "supports": "F29, ENG-43"
+    },
+    {
+      "id": "E70a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/artowen.su.domains/mc-Ch-var-basic.pdf.md",
+      "source_url": "https://artowen.su.domains/mc/Ch-var-basic.pdf",
+      "fetched_at": "2026-12-01T16:03:43+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "Monte Carlo integration typically has an error variance of the form σ2/n.",
+      "supports": "F29, ENG-43"
+    },
+    {
+      "id": "E70b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/artowen.su.domains/mc-Ch-var-basic.pdf.md",
+      "source_url": "https://artowen.su.domains/mc/Ch-var-basic.pdf",
+      "fetched_at": "2026-12-01T16:03:43+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "We get a better answer by sampling with a larger value of n, but the computing time grows with n.",
+      "supports": "F29"
+    },
+    {
+      "id": "E70c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/artowen.su.domains/mc-Ch-var-basic.pdf.md",
+      "source_url": "https://artowen.su.domains/mc/Ch-var-basic.pdf",
+      "fetched_at": "2026-12-01T16:03:43+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "When ρ > 0 we are better off using common random numbers.",
+      "supports": "F29, ENG-44"
+    },
+    {
+      "id": "E70d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/artowen.su.domains/mc-Ch-var-basic.pdf.md",
+      "source_url": "https://artowen.su.domains/mc/Ch-var-basic.pdf",
+      "fetched_at": "2026-12-01T16:03:43+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "When f and g compute similar quantities then we anticipate that ρ> 0",
+      "supports": "F29, ENG-44"
+    },
+    {
+      "id": "E70e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/artowen.su.domains/mc-Ch-var-basic.pdf.md",
+      "source_url": "https://artowen.su.domains/mc/Ch-var-basic.pdf",
+      "fetched_at": "2026-12-01T16:03:43+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "if f is monotone then we’re sure antithetic sampling will reduce the variance.",
+      "supports": "F29, ENG-44"
+    },
+    {
+      "id": "E70f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/artowen.su.domains/mc-Ch-var-basic.pdf.md",
+      "source_url": "https://artowen.su.domains/mc/Ch-var-basic.pdf",
+      "fetched_at": "2026-12-01T16:03:43+00:00",
+      "tier": 4,
+      "level": "section-read",
+      "quote": "In the best case, antithetic sampling gives the exact answer from just one pair of function evaluations. In the worst case it doubles the variance.",
+      "supports": "F29, ENG-44"
+    },
+    {
+      "id": "E1aa",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-zod-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/zod/dist-tags",
+      "fetched_at": "2026-12-01T15:49:32+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"4.6.7\"",
+      "supports": "F19"
+    },
+    {
+      "id": "E1ab",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-valibot-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/valibot/dist-tags",
+      "fetched_at": "2026-12-01T15:49:33+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"1.5.0\"",
+      "supports": "F19"
+    },
+    {
+      "id": "E1ac",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-vite-pwa-2fastro-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@vite-pwa%2fastro/dist-tags",
+      "fetched_at": "2026-12-01T15:49:33+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"2.0.5\"",
+      "supports": "F30"
+    },
+    {
+      "id": "E1ad",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-astrojs-2fcheck-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@astrojs%2fcheck/dist-tags",
+      "fetched_at": "2026-12-01T15:49:33+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"0.9.12\"",
+      "supports": "F7, F25, ENG-03"
+    },
+    {
+      "id": "E1ae",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-astrojs-2fsitemap-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@astrojs%2fsitemap/dist-tags",
+      "fetched_at": "2026-12-01T15:49:33+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"3.7.6\"",
+      "supports": "F32, ENG-49"
+    },
+    {
+      "id": "E1af",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-axe-core-2fplaywright-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/@axe-core%2fplaywright/dist-tags",
+      "fetched_at": "2026-12-01T15:49:32+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"4.14.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1ag",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-prettier-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/prettier/dist-tags",
+      "fetched_at": "2026-12-01T15:49:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"latest\":\"3.10.1\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1ah",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-vitest-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/vitest/dist-tags",
+      "fetched_at": "2026-12-01T15:49:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"V4\":\"4.1.12\"",
+      "supports": "F5"
+    },
+    {
+      "id": "E1ai",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-eslint-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/eslint/dist-tags",
+      "fetched_at": "2026-12-01T15:49:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"maintenance\":\"9.39.5\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E1aj",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/registry.npmjs.org/package-react-dist-tags.md",
+      "source_url": "https://registry.npmjs.org/-/package/react/dist-tags",
+      "fetched_at": "2026-12-01T15:49:24+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "\"backport\":\"19.1.10\"",
+      "supports": "F7"
+    },
+    {
+      "id": "E71a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Progressive_web_apps-Guides-Making_PWAs_installable.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable",
+      "fetched_at": "2026-12-01T16:05:36+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "While not a requirement for a PWA to be installable, many PWAs use service workers to provide an offline experience.",
+      "supports": "F30, ENG-45"
+    },
+    {
+      "id": "E71b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Progressive_web_apps-Guides-Making_PWAs_installable.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable",
+      "fetched_at": "2026-12-01T16:05:36+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "`icons` must contain a 192px and a 512px icon",
+      "supports": "F30, ENG-45"
+    },
+    {
+      "id": "E71c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Progressive_web_apps-Guides-Making_PWAs_installable.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable",
+      "fetched_at": "2026-12-01T16:05:36+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "On iOS 16.4 and later, PWAs can be installed from the Share menu in Safari, Chrome, Edge, Firefox, and Orion.",
+      "supports": "F30, ENG-45"
+    },
+    {
+      "id": "E71d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-Progressive_web_apps-Guides-Making_PWAs_installable.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable",
+      "fetched_at": "2026-12-01T16:05:36+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Firefox does not support installing PWAs using a manifest file.",
+      "supports": "F30, ENG-45"
+    },
+    {
+      "id": "E72a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-URI-Reference-Fragment.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+      "fetched_at": "2026-12-01T16:05:36+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "The fragment is not sent to the server when the URI is requested; it is processed by the client",
+      "supports": "F31, ENG-46"
+    },
+    {
+      "id": "E73a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-CSS-Guides-Media_queries-Printing.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing",
+      "fetched_at": "2026-12-01T16:05:36+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "to set different styles for your webpage when it is printed on paper or as a PDF versus when it is displayed on the screen",
+      "supports": "F31, ENG-47"
+    },
+    {
+      "id": "E74a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-fundamentals-creating-helpful-content.md",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "fetched_at": "2026-12-01T16:05:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "topics that could significantly impact the health, financial stability, or safety of people, or the welfare or well-being of society",
+      "supports": "F32"
+    },
+    {
+      "id": "E74b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-fundamentals-creating-helpful-content.md",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "fetched_at": "2026-12-01T16:05:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "For topics that could significantly impact people's lives or well-being (YMYL topics), the content must be highly accurate and consistent with established expert consensus.",
+      "supports": "F32, ENG-48"
+    },
+    {
+      "id": "E74c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-fundamentals-creating-helpful-content.md",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "fetched_at": "2026-12-01T16:05:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Is it self-evident to your visitors who authored your content?",
+      "supports": "F32, ENG-48"
+    },
+    {
+      "id": "E74d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-fundamentals-creating-helpful-content.md",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "fetched_at": "2026-12-01T16:05:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "**Interactive features:** Built-in functionality such as calculators, online tools, games, or search functionality.",
+      "supports": "F32"
+    },
+    {
+      "id": "E74e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-fundamentals-creating-helpful-content.md",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "fetched_at": "2026-12-01T16:05:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Are you changing the date of pages to make them seem fresh when the content has not substantially changed?",
+      "supports": "F32, ENG-48"
+    },
+    {
+      "id": "E74f",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developers.google.com/search-docs-fundamentals-creating-helpful-content.md",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "fetched_at": "2026-12-01T16:05:38+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Of these aspects, trust is most important.",
+      "supports": "F32"
+    },
+    {
+      "id": "E75a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/static.googleusercontent.com/media-guidelines.raterhub.com-en-searchqualityevaluatorguidelines.pdf.md",
+      "source_url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "YMYL Financial Security : Topics that could damage a person's ability to support themselves and their families.",
+      "supports": "F32, ENG-48"
+    },
+    {
+      "id": "E75b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/static.googleusercontent.com/media-guidelines.raterhub.com-en-searchqualityevaluatorguidelines.pdf.md",
+      "source_url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Pages on clear YMYL topics require the most scrutiny for Page Quality rating.",
+      "supports": "F32"
+    },
+    {
+      "id": "E75c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/static.googleusercontent.com/media-guidelines.raterhub.com-en-searchqualityevaluatorguidelines.pdf.md",
+      "source_url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Who (what individuals, company, business, organization, government agency, etc.) is responsible for the website.",
+      "supports": "F32, ENG-48"
+    },
+    {
+      "id": "E75d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/static.googleusercontent.com/media-guidelines.raterhub.com-en-searchqualityevaluatorguidelines.pdf.md",
+      "source_url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "Most websites have “contact us” or “about us” or “about” pages that provide information about who owns the site.",
+      "supports": "F32, ENG-48"
+    },
+    {
+      "id": "E75e",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/static.googleusercontent.com/media-guidelines.raterhub.com-en-searchqualityevaluatorguidelines.pdf.md",
+      "source_url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 2,
+      "level": "section-read",
+      "quote": "General Guidelines September 11, 2025",
+      "supports": "F32"
+    },
+    {
+      "id": "E76a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-functions-runtimes-node-js-node-js-versions.md",
+      "source_url": "https://vercel.com/docs/functions/runtimes/node-js/node-js-versions",
+      "fetched_at": "2026-12-01T16:05:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "By default, a new project uses the latest Node.js LTS version available on Vercel.",
+      "supports": "F2, F33"
+    },
+    {
+      "id": "E76b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-functions-runtimes-node-js-node-js-versions.md",
+      "source_url": "https://vercel.com/docs/functions/runtimes/node-js/node-js-versions",
+      "fetched_at": "2026-12-01T16:05:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "26.x (default)",
+      "supports": "F2, F33"
+    },
+    {
+      "id": "E76c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-functions-runtimes-node-js-node-js-versions.md",
+      "source_url": "https://vercel.com/docs/functions/runtimes/node-js/node-js-versions",
+      "fetched_at": "2026-12-01T16:05:44+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "You can define the major Node.js version in the `engines#node` section of the `package.json`",
+      "supports": "F2, F33, ENG-01"
+    },
+    {
+      "id": "E77a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-builds-configure-a-build.md",
+      "source_url": "https://vercel.com/docs/builds/configure-a-build",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Vercel auto-detects the install command during the build step.",
+      "supports": "F18, F33, ENG-21"
+    },
+    {
+      "id": "E78a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-caching-cache-control-headers.md",
+      "source_url": "https://vercel.com/docs/caching/cache-control-headers",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "| Immutable static assets (hashed JS, CSS, fonts) | `max-age=31536000, immutable` | Content-hashed assets. Frameworks like Next.js set this automatically. |",
+      "supports": "F13, F33, ENG-14"
+    },
+    {
+      "id": "E78b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-caching-cache-control-headers.md",
+      "source_url": "https://vercel.com/docs/caching/cache-control-headers",
+      "fetched_at": "2026-12-01T16:05:43+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "The default value is `cache-control: public, max-age=0, must-revalidate` which instructs both the CDN and the browser not to cache.",
+      "supports": "F13, F33, ENG-14"
+    },
+    {
+      "id": "E79a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-deployments-environments.md",
+      "source_url": "https://vercel.com/docs/deployments/environments",
+      "fetched_at": "2026-12-01T16:05:44+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Vercel adds an `X-Robots-Tag: noindex` response header to preview deployments",
+      "supports": "F32, F33, ENG-49"
+    },
+    {
+      "id": "E79b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-deployments-environments.md",
+      "source_url": "https://vercel.com/docs/deployments/environments",
+      "fetched_at": "2026-12-01T16:05:44+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Preview environments allow you to deploy and test changes in a live setting, without affecting your production site.",
+      "supports": "F33"
+    },
+    {
+      "id": "E80a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vercel.com/docs-headers.md",
+      "source_url": "https://vercel.com/docs/headers",
+      "fetched_at": "2026-12-01T16:05:46+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "You can also use custom headers in your `vercel.json` file to add metadata specific to your application.",
+      "supports": "F14, F33, ENG-16"
+    },
+    {
+      "id": "E81a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.sentry.io/platforms-javascript-data-management-data-collected.md",
+      "source_url": "https://docs.sentry.io/platforms/javascript/data-management/data-collected/",
+      "fetched_at": "2026-12-01T16:05:46+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "you allow it to collect data and send it to Sentry during the runtime and build time of your application.",
+      "supports": "F21, F34, ENG-50"
+    },
+    {
+      "id": "E81b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.sentry.io/platforms-javascript-data-management-data-collected.md",
+      "source_url": "https://docs.sentry.io/platforms/javascript/data-management/data-collected/",
+      "fetched_at": "2026-12-01T16:05:46+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "By default, the SDK sends the user's IP address.",
+      "supports": "F21, F34, ENG-32, ENG-50"
+    },
+    {
+      "id": "E81c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.sentry.io/platforms-javascript-data-management-data-collected.md",
+      "source_url": "https://docs.sentry.io/platforms/javascript/data-management/data-collected/",
+      "fetched_at": "2026-12-01T16:05:46+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "By default, the full request query string of outgoing and incoming HTTP requests is sent to Sentry.",
+      "supports": "F21, F34, ENG-32, ENG-50"
+    },
+    {
+      "id": "E82a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-configuration-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/configuration-reference/",
+      "fetched_at": "2026-12-01T16:06:49+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "When enabled, Astro will add a `<meta>` element inside the `<head>` element of each page.",
+      "supports": "F15, ENG-18"
+    },
+    {
+      "id": "E82b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-configuration-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/configuration-reference/",
+      "fetched_at": "2026-12-01T16:06:49+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "Due to the nature of the Vite dev server, this feature isn’t supported while working in `dev` mode.",
+      "supports": "F15"
+    },
+    {
+      "id": "E83a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-strict-csp.md",
+      "source_url": "https://web.dev/articles/strict-csp",
+      "fetched_at": "2026-12-01T16:14:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "Use a hash-based CSP for HTML pages served statically, or pages that need to be cached.",
+      "supports": "F15, ENG-17"
+    },
+    {
+      "id": "E83b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-strict-csp.md",
+      "source_url": "https://web.dev/articles/strict-csp",
+      "fetched_at": "2026-12-01T16:14:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "you'll need to set it as a header, because CSP meta tags don't support report-only mode.",
+      "supports": "F15, ENG-18"
+    },
+    {
+      "id": "E83c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/web.dev/articles-strict-csp.md",
+      "source_url": "https://web.dev/articles/strict-csp",
+      "fetched_at": "2026-12-01T16:14:29+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "attackers who find HTML injection flaws generally can't use them to force the browser to execute malicious scripts in a vulnerable document",
+      "supports": "F15, ENG-17"
+    },
+    {
+      "id": "E84a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/developer.mozilla.org/en-US-docs-Web-JavaScript-Reference-Global_Objects-JSON-parse.md",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "fetched_at": "2026-12-01T16:14:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "When `JSON.parse` receives a string that does not conform to the JSON grammar, it throws a `SyntaxError`.",
+      "supports": "F19, ENG-27"
+    },
+    {
+      "id": "E85a",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vitest.dev/guide-browser.md",
+      "source_url": "https://vitest.dev/guide/browser/",
+      "fetched_at": "2026-12-01T16:14:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "which allows you to run your tests in the browser natively, providing access to browser globals like window and document.",
+      "supports": "F5, F24, ENG-39"
+    },
+    {
+      "id": "E85b",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/vitest.dev/guide-browser.md",
+      "source_url": "https://vitest.dev/guide/browser/",
+      "fetched_at": "2026-12-01T16:14:28+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "it relies on simulating events instead of using Chrome DevTools Protocol.",
+      "supports": "F5, F24, ENG-39"
+    },
+    {
+      "id": "E82c",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/docs.astro.build/en-reference-configuration-reference.md",
+      "source_url": "https://docs.astro.build/en/reference/configuration-reference/",
+      "fetched_at": "2026-12-01T16:06:49+00:00",
+      "tier": 3,
+      "level": "section-read",
+      "quote": "External scripts and external styles are not supported out of the box, but you can",
+      "supports": "F15"
+    },
+    {
+      "id": "E21d",
+      "cached_path": "~/Desktop/BRAIN/.webread_cache/raw.githubusercontent.com/nanostores-persistent-main-README.md.md",
+      "source_url": "https://raw.githubusercontent.com/nanostores/persistent/main/README.md",
+      "fetched_at": "2026-12-01T15:52:20+00:00",
+      "tier": 3,
+      "level": "full-text",
+      "quote": "There is a `listen` option to disable synchronization.",
+      "supports": "F19"
+    }
+  ]
+}

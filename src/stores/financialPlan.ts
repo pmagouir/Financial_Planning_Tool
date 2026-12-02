@@ -94,7 +94,7 @@ const CATEGORY_FIELDS: readonly Omit<SpendingCategory, 'seedRatio'>[] = [
   { key: 'debt', label: 'Debt Payments', retKey: 'retDebt', fields: ['debtMin'] },
   {
     key: 'ent',
-    label: 'Entertainment',
+    label: 'Travel & entertainment',
     retKey: 'retEnt',
     fields: ['ent', 'travel', 'hobbies'],
   },

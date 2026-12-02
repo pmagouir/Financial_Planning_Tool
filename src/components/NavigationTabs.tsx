@@ -29,6 +29,7 @@ import { inputs, results } from '../stores/financialPlan';
 import { resetPlan } from '../stores/planData';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { ThemeToggle } from './ui/ThemeToggle';
+import { PlanTracker } from './results/PlanTracker';
 import { usePlanData, PlanDataList } from './ui/PlanData';
 
 // Recharts is the heaviest dependency (~370 kB). The four chart-bearing screens are
@@ -470,6 +471,7 @@ export function NavigationTabs() {
                 )}
               </div>
             </div>
+            {activeTab !== 'welcome' && <PlanTracker />}
           </header>
 
           <div className="main-content-area relative min-h-[calc(100vh-72px)] p-8">

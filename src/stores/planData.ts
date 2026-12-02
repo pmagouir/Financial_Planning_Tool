@@ -1,7 +1,11 @@
 import { inputs, results } from './financialPlan';
+import { CARD_APR } from './parameters';
+import type { Debt } from './debt';
 import {
+  DEBT_NAME_MAX,
   DEFAULTS,
   INPUT_KEYS,
+  MAX_DEBTS,
   SCHEMA_VERSION,
   checkValue,
   clearStoredPlan,
@@ -75,7 +79,7 @@ export function importPlan(text: string): ImportResult {
 
   const currentYear = new Date().getFullYear();
   const next = { ...DEFAULTS };
-  const target = next as unknown as Record<InputKey, number | boolean>;
+  const target = next as unknown as Record<InputKey, unknown>;
   const source = saved as Record<string, unknown>;
   for (const key of INPUT_KEYS) {
     if (!(key in source)) continue;
@@ -135,4 +139,48 @@ export function restoreStep1Contribution(): void {
   inputs.setKey('hasModifiedContrib', false);
   // The seed writes only when the total is above zero, so a zero total is applied here.
   if (results.get().retirementContribMonthly === 0) inputs.setKey('monthlyContrib', 0);
+}
+
+// ── Debt list (canonical §13). Every write replaces the array, so the store sees a change. ──
+
+export { MAX_DEBTS };
+
+let debtSeq = 0;
+const newDebtId = (): string => `d${Date.now().toString(36)}${(debtSeq++).toString(36)}`;
+
+/**
+ * Add a debt. The first one is named for the most common case, a credit card, and every new
+ * entry starts at the Fed G.19 card APR (parameters.ts) for the user to replace.
+ * Returns the new id, or null when the list is full.
+ */
+export function addDebt(): string | null {
+  const list = inputs.get().debts;
+  if (list.length >= MAX_DEBTS) return null;
+  const id = newDebtId();
+  const debt: Debt = {
+    id,
+    name: list.length === 0 ? 'Credit card' : `Debt ${list.length + 1}`,
+    balance: 0,
+    apr: CARD_APR.assessedInterestPct,
+    minPayment: 0,
+  };
+  inputs.setKey('debts', [...list, debt]);
+  return id;
+}
+
+/** Change one debt's fields. A name is trimmed to the stored limit. */
+export function updateDebt(id: string, patch: Partial<Omit<Debt, 'id'>>): void {
+  const next = { ...patch };
+  if (next.name !== undefined) next.name = next.name.slice(0, DEBT_NAME_MAX);
+  inputs.setKey(
+    'debts',
+    inputs.get().debts.map((d) => (d.id === id ? { ...d, ...next } : d))
+  );
+}
+
+export function removeDebt(id: string): void {
+  inputs.setKey(
+    'debts',
+    inputs.get().debts.filter((d) => d.id !== id)
+  );
 }

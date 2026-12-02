@@ -16,7 +16,7 @@ import {
   formatPercent,
 } from './results/format';
 import { confidenceZone, successPhrase } from './results/confidence';
-import { CardDebtFlag } from './safety/CardDebtFlag';
+import { DebtFlag } from './safety/DebtFlag';
 import {
   ComposedChart,
   Line,
@@ -171,8 +171,8 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
 
   return (
     <div className="space-y-8">
-      {/* FAM-09: high-rate card debt is flagged before any investment projection. */}
-      <CardDebtFlag />
+      {/* FAM-09: high-rate debt is flagged before any investment projection. */}
+      <DebtFlag />
 
       {/* ── Inputs ──────────────────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

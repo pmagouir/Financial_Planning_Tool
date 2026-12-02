@@ -18,8 +18,9 @@ import {
   curveRatePct,
 } from './parameters';
 import { projectAccumulation } from './compound';
+import { minBelowInterest, simulatePayoff, type Debt, type PayoffOrder } from './debt';
 
-export type { FinancialInputs };
+export type { FinancialInputs, Debt, PayoffOrder };
 
 /** Steps of the "next best dollar" sequence (canonical §12), in order. */
 export type OrderStepId =
@@ -584,14 +585,47 @@ export const results = computed(inputs, (raw) => {
   };
   const starterMet = i.cashSavings >= starterTarget;
   const fullMet = fullTarget !== null && i.cashSavings >= fullTarget;
-  const highRateCardDebt = i.cardDebt > 0 && i.cardApr >= HIGH_RATE_DEBT_PCT;
+
+  // J. Debt payoff (canonical §13, FAM-10, FAM-11). The debt list is the one source of debt
+  // truth: it drives both orders' amortization, the high-rate flag and the checklist step.
+  const openDebts = i.debts.filter((d) => d.balance > 0);
+  const avalanche = simulatePayoff(openDebts, i.debtExtra, 'avalanche');
+  const snowball = simulatePayoff(openDebts, i.debtExtra, 'snowball');
+  const highRate = openDebts.filter((d) => d.apr >= HIGH_RATE_DEBT_PCT);
+  const highRateDebt = highRate.length > 0;
+  const bothPayOff = avalanche.months !== null && snowball.months !== null;
+  const debt = {
+    debts: openDebts, // entries with a balance, in list order (payoff months follow this order)
+    count: openDebts.length,
+    totalBalance: openDebts.reduce((acc, d) => acc + d.balance, 0),
+    totalMinimums: openDebts.reduce((acc, d) => acc + d.minPayment, 0),
+    extra: i.debtExtra,
+    order: (i.debtSnowball ? 'snowball' : 'avalanche') as PayoffOrder,
+    avalanche,
+    snowball,
+    // Snowball minus avalanche: dollars of extra interest and months later (null if either
+    // never pays off). Avalanche is never worse on interest for a fixed budget.
+    snowballExtraInterest: bothPayOff
+      ? Math.max(0, (snowball.totalInterest ?? 0) - (avalanche.totalInterest ?? 0))
+      : null,
+    snowballExtraMonths: bothPayOff ? (snowball.months ?? 0) - (avalanche.months ?? 0) : null,
+    // Ids of debts whose minimum does not cover a month of interest (canonical §13).
+    minBelowInterestIds: openDebts.filter(minBelowInterest).map((d) => d.id),
+    neverPaysOff: avalanche.months === null,
+    // FAM-09 flag, from the list: any balance at or above the threshold.
+    highRateDebt,
+    highRateBalance: highRate.reduce((acc, d) => acc + d.balance, 0),
+    highRateTopApr: highRate.reduce((acc, d) => Math.max(acc, d.apr), 0),
+    // "about": ignores payments and monthly compounding (canonical §12, §13)
+    highRateYearlyInterest: highRate.reduce((acc, d) => acc + (d.balance * d.apr) / 100, 0),
+  };
 
   // "Next best dollar" (canonical §12 table): done is true, false, or null when the app cannot
-  // tell. Stage 4.3 extends highRateDebt to its debt list; keep the ids stable.
+  // tell. The highRateDebt step reads the debt list (§13).
   const orderOfOperations: { id: OrderStepId; done: boolean | null }[] = [
     { id: 'starter', done: starterMet },
     { id: 'match', done: null },
-    { id: 'highRateDebt', done: !highRateCardDebt },
+    { id: 'highRateDebt', done: !highRateDebt },
     { id: 'fullBuffer', done: essentialsKnown ? fullMet : null },
     { id: 'retirement', done: null },
     { id: 'otherGoals', done: null },
@@ -616,11 +650,6 @@ export const results = computed(inputs, (raw) => {
     ),
     orderOfOperations,
     nextStep,
-    // FAM-09: card debt at or above the threshold. Paying it earns its APR with no risk.
-    highRateCardDebt,
-    cardDebt: i.cardDebt,
-    cardApr: i.cardApr,
-    cardYearlyInterest: (i.cardDebt * i.cardApr) / 100, // "about": ignores payments, compounding
   };
 
   // G. Monte Carlo (canonical §10) — the real probability layer. Seeded, so the same
@@ -741,7 +770,8 @@ export const results = computed(inputs, (raw) => {
     // The 11 retirement categories, today vs retirement (one mapping, read by Step 2 and Step 5)
     categoryBreakdown,
     currentMonthlySpend, // Fixed Costs + Guilt-Free Spending, monthly
-    safetyNet, // emergency fund, order of operations, card-debt flag (canonical §12)
+    safetyNet, // emergency fund and order of operations (canonical §12)
+    debt, // debt list, both payoff orders, high-rate flag (canonical §13)
     netWorthData,
     yearsContributing,
     starter100FV,

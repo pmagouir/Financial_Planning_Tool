@@ -85,7 +85,7 @@ describe('load: corrupted values never stop the store from loading', () => {
 
   it('writes the schema version', async () => {
     await freshStore();
-    expect(localStorage.getItem('finplan:schemaVersion')).toBe('3');
+    expect(localStorage.getItem('finplan:schemaVersion')).toBe('4');
   });
 });
 
@@ -173,7 +173,7 @@ describe('export, import, reset', () => {
     const before = s.inputs.get();
     const text = s.exportPlan();
     const parsed = JSON.parse(text);
-    expect(parsed.schemaVersion).toBe(3);
+    expect(parsed.schemaVersion).toBe(4);
     expect(typeof parsed.exportedAt).toBe('string');
     expect(Object.keys(parsed.inputs)).toHaveLength(Object.keys(before).length);
 
@@ -198,7 +198,7 @@ describe('export, import, reset', () => {
   it.each([
     ['not JSON', 'hello'],
     ['no version', JSON.stringify({ inputs: { rent: 1 } })],
-    ['newer version', JSON.stringify({ schemaVersion: 4, inputs: { rent: 1 } })],
+    ['newer version', JSON.stringify({ schemaVersion: 5, inputs: { rent: 1 } })],
     ['inputs missing', JSON.stringify({ schemaVersion: 1 })],
     ['a bad value', JSON.stringify({ schemaVersion: 1, inputs: { rent: 'abc' } })],
     ['an out-of-range value', JSON.stringify({ schemaVersion: 1, inputs: { annualReturn: 50 } })],
@@ -234,8 +234,88 @@ describe('export, import, reset', () => {
     expect(v.rent).toBe(1500);
     expect(v.cashSavings).toBe(0);
     expect(v.incomeVaries).toBe(false);
-    expect(v.cardDebt).toBe(0);
-    expect(v.cardApr).toBe(22.36);
+    expect(v.debts).toEqual([]);
+    expect(v.debtExtra).toBe(0);
+    expect(v.debtSnowball).toBe(false);
     expect(v.shortTermGoals).toBe(0);
+  });
+});
+
+// ── Debt list (canonical §13): each stored entry is validated ──
+describe('debts: stored entries are validated one by one', () => {
+  const good = { id: 'card', name: 'Card', balance: 3000, apr: 24, minPayment: 90 };
+
+  it('a good list loads unchanged', async () => {
+    localStorage.setItem('finplan:debts', JSON.stringify([good]));
+    const s = await freshStore();
+    expect(s.inputs.get().debts).toEqual([good]);
+    expect(s.lastLoadRepairs()).toEqual([]);
+  });
+
+  it.each([
+    ['a negative balance', { ...good, balance: -1 }],
+    ['an APR above 60', { ...good, apr: 61 }],
+    ['a string minimum', { ...good, minPayment: '90' }],
+    ['a missing id', { name: 'X', balance: 1, apr: 1, minPayment: 1 }],
+    ['a bad id', { ...good, id: 'has space' }],
+    ['a long name', { ...good, name: 'x'.repeat(61) }],
+    ['null', null],
+    ['an array', [1, 2]],
+  ])('drops %s and keeps the good entries (a repair)', async (_label, bad) => {
+    localStorage.setItem('finplan:debts', JSON.stringify([good, bad]));
+    const s = await freshStore();
+    expect(s.inputs.get().debts).toEqual([good]);
+    expect(s.lastLoadRepairs()).toEqual(['debts']);
+    expect(JSON.parse(localStorage.getItem('finplan:debts')!)).toEqual([good]);
+  });
+
+  it('drops repeated ids and anything past 20 entries', async () => {
+    const many = Array.from({ length: 25 }, (_, k) => ({ ...good, id: `d${k}` }));
+    localStorage.setItem('finplan:debts', JSON.stringify([good, good, ...many]));
+    const s = await freshStore();
+    expect(s.inputs.get().debts).toHaveLength(20);
+    expect(s.inputs.get().debts.filter((d) => d.id === 'card')).toHaveLength(1);
+  });
+
+  it('a list that is not an array falls back to no debts', async () => {
+    localStorage.setItem('finplan:debts', JSON.stringify({ card: good }));
+    const s = await freshStore();
+    expect(s.inputs.get().debts).toEqual([]);
+    expect(s.lastLoadRepairs()).toEqual(['debts']);
+  });
+
+  it('import rejects a debts value that is not a list, and round-trips a good one', async () => {
+    const s = await freshStore();
+    const bad = s.importPlan(JSON.stringify({ schemaVersion: 4, inputs: { debts: 'card' } }));
+    expect(bad.ok).toBe(false);
+    s.inputs.setKey('debts', [good]);
+    s.inputs.setKey('debtExtra', 200);
+    const text = s.exportPlan();
+    s.resetPlan();
+    expect(s.importPlan(text)).toEqual({ ok: true });
+    expect(s.inputs.get().debts).toEqual([good]);
+    expect(s.inputs.get().debtExtra).toBe(200);
+  });
+
+  it('add, update and remove write a new list each time', async () => {
+    const s = await freshStore();
+    const id = s.addDebt()!;
+    expect(s.inputs.get().debts).toEqual([
+      { id, name: 'Credit card', balance: 0, apr: 22.36, minPayment: 0 },
+    ]);
+    s.updateDebt(id, { balance: 1500, name: 'Visa' });
+    expect(s.inputs.get().debts[0]).toMatchObject({ name: 'Visa', balance: 1500 });
+    expect(JSON.parse(localStorage.getItem('finplan:debts')!)[0].balance).toBe(1500);
+    const second = s.addDebt()!;
+    expect(s.inputs.get().debts[1].name).toBe('Debt 2');
+    s.removeDebt(id);
+    expect(s.inputs.get().debts.map((d) => d.id)).toEqual([second]);
+  });
+
+  it('the engine survives a wrongly typed debts value written straight to the map', async () => {
+    const s = await freshStore();
+    s.inputs.setKey('debts', 'oops' as never);
+    expect(s.results.get().debt.count).toBe(0);
+    expect(s.results.get().resultsValid).toBe(true);
   });
 });

@@ -20,7 +20,7 @@ The app currently computes a portfolio projection **three different ways** and t
 
 ## 1. Withdrawal rate and plan horizon — RATIFIED 2026-12-01 (S2.1, S2.3, S2.5)
 
-**Horizon.** With an age entered: `retirementAge = currentAge + yearsToRet`, `retDuration = max(1, planToAge − retirementAge)`, plan-to age default **95** (never median life expectancy: a 65-year-old reaches 95 with 8.0% / 14.4% / 21.3% probability for men / women / either of a couple, SSA 2023 period table). With no age entered, the stored `retDuration` applies, default **30 years** (Kitces: 30 years for a 65-year-old couple).
+**Horizon.** With an age entered: `retirementAge = currentAge + yearsToRet`, `retDuration = max(1, planToAge − retirementAge)`, plan-to age default **95** (never median life expectancy: a 65-year-old reaches 95 with 8.0% / 14.4% / 21.3% probability for men / women / either of a couple, SSA 2023 period table). With no age entered, the stored `retDuration` applies, default **30 years** (Kitces: 30 years for a 65-year-old couple). With a partner entered (§14), the horizon runs to the younger partner's plan-to age.
 
 **Rate.** Unless the user sets a custom rate, a continuous curve of retirement length, linearly interpolated and flat outside 15–50 years, then lowered for fees:
 
@@ -64,6 +64,8 @@ flat        = ([pension if no COLA] + other) at retirement
 withdrawal_t = max(0, spend_t − indexed_t − flat)
 ```
 With both options off this equals the 2026-06-07 formula.
+
+With a partner (§14), `SS × ssShare_t` becomes the household benefit `ssIncome_t`: both benefits until the survivor year, the larger one after.
 
 **Return label (S2.2/RET-11, 2026-12-01; no formula change).** The return input is an **average yearly (arithmetic) return before fees**. The deterministic projection compounds the net return as the mean path (E[G] = 1 + r exactly under §10.1). The Monte Carlo median compounds at the lognormal median growth `exp(ν) − 1 = (1 + r) / sqrt(1 + σ²/(1 + r)²) − 1` (§10.1), σ = 16%: 7% → **5.82%**, 6.8% (after a 0.2% fee) → **5.62%**, 9% → 7.84%, 5% → 3.80%. These sit within 0.02 points of Horizon Actuarial's general conversion `sqrt((1 + r)² − σ²) − 1` (5.80% at 7%). Both views come from one assumption; the label states both.
 
@@ -367,6 +369,61 @@ Month 1 by hand: interest 60.00 + 40.00 + 15.00 = **$115.00**. After minimums: 2
 Unrounded totals are $1,217.1957 and $1,267.2418, so snowball costs **$50.05** more (rounded from the exact difference, $50.0461) and finishes **1** month later. Same debts with no extra: both orders finish in month 46 with $3,035.52 interest (the rollover alone).
 
 Minimums below interest: $10,000 at 24% (interest $200/mo), minimum $150, no extra → does not pay off (capped at 600 months, reported `null`). Same debt with $100 extra → paid off in month **82**, $10,318.98 interest. Zero debts → 0 months, $0 interest, no flag.
+
+## 14. Two-person household and the survivor case (Stage 4.4, FAM-14, FAM-15) — RATIFIED 2026-12-02
+
+A couple is two lives: two ages, two retirement years, two Social Security benefits, and a year in which one benefit stops (research 03, F12; research 02, TAX-14). Off by default. With no partner, every formula in §1 to §4 and every §5 reference value is unchanged.
+
+**Inputs.** `hasPartner` (bool, default off); `partnerAge` (18–100, 0 = not entered); `partnerRetYear` (calendar year, 0 = the same year as yours); `partnerSocialSecurity` (today's dollars, default $0: the app does not invent a second benefit); `survivorYear` (calendar year, 0 = the default below). The household model is **active** only when `hasPartner` is on and **both** ages are entered; otherwise the engine runs the one-person model and the screen asks for both ages.
+
+**Whose retirement year.** The portfolio stops growing from contributions and starts paying in **your** `retYear`, as today. Your benefit starts then. The partner's benefit starts in `partnerStart = max(retYear, partnerRetYear)`. A partner who retires after you keeps working in the gap, but that pay is not counted (cautious; Step 1 already holds the household's take-home pay).
+
+**Horizon (§1 extended).** The plan runs to the **younger** partner's plan-to age:
+```
+youngerAge     = min(currentAge, partnerAge)
+retirementAge  = youngerAge + yearsToRet        [the younger partner's age in your retirement year]
+retDuration    = max(1, planToAge − retirementAge)
+```
+The withdrawal-rate curve (§1) reads this longer `retDuration`. Joint survival is the reason: either partner of a 65-year-old couple reaches 95 with 21.3% probability against 8.0% / 14.4% for a man / woman alone (SSA 2023 period table, research 01, F20).
+
+**Survivor rule (SSA; research 03, F12; FAM-15).** At the first death the surviving spouse receives the larger of their own benefit and the deceased's, so the household keeps the larger of the two benefits and loses the smaller. Who dies first does not change the household figure, so the app does not ask. For retirement year t, paid in calendar year `c = retYear + t − 1`, in retirement-year dollars:
+```
+yours_t     = SS × inflationMult
+partner_t   = partnerSS × inflationMult         if c ≥ partnerStart, else 0
+household_t = yours_t + partner_t                if c < survivorYear
+            = max(yours_t, partner_t)            if c ≥ survivorYear
+ssIncome_t  = household_t × ssShare(t)           [the reduced-benefit scenario (§2) applies to both]
+```
+`ssIncome_t × (1 + inflation)^(t−1)` replaces `SS × ssShare_t` in the §2 drawdown formula; everything else in `withdrawal_t` (spending, pension, other income, both options) is unchanged. The deterministic path (§4) and the Monte Carlo (§10) read the same `withdrawals` array.
+
+**Survivor year default: an app assumption for illustration.** It is not a life expectancy. The year the **older** partner turns 85: `survivorYear = currentYear + max(0, 85 − max(currentAge, partnerAge))`. Context: life expectancy at 65 is 18.1 years for men and 20.7 for women (to about 83 and 86), and either partner of a couple reaches 90 with 50.6% probability (SSA 2023 period table, research 01, F20). Nobody knows the year; the user moves it to see the effect. A survivor year at or before your retirement year means one benefit from the first year; a year after the plan ends means no drop inside the plan, and the screen says so.
+
+**Spending after the first death: held constant (conservative).** Spending stays one household figure for the whole plan. Programs disagree on what a survivor needs (one assumes 62.5% of the couple's spending, another 80%; research 04, F5), and housing, the largest line, rarely halves. Holding it constant overstates the survivor's need, so the plan errs toward saving more. Stated on the screen.
+
+**`requiredPortfolio` stays a year-1 figure (§2).** `futureIncome = ssIncome_1 + (pension + other) × inflationMult`. A partner who retires later is not in year 1 (cautious); a survivor year at or before retirement leaves only the larger benefit in year 1. A later drop is carried by the drawdown and the success rate, exactly as the flat pension is (§2).
+
+**Not computed in v1 (stated in copy).** The spousal benefit: up to 50% of the worker's full-retirement-age benefit, as low as 32.5% if claimed at 62 (SSA; research 03, F12). Survivor benefits for a spouse caring for a child under 16 or for children under 18. Claiming-age rules: each benefit starts in that partner's retirement year as entered, so a retirement before 62 should enter the benefit expected at claiming. Taxes (§2).
+
+**Income drop line (Step 3).** In today's dollars: `dropToday = min(SS, partnerSS) × ssShare(survivorYear)`; before = `(SS + partnerSS) × share`, after = `max(SS, partnerSS) × share`.
+
+**Reference values (QA asserts these; hand-checked 2026-12-02 with an independent decimal loop):**
+
+FAM-15: benefits $24,000 and $14,000 → before the first death $38,000; after, **$24,000** (the $14,000 stops). Same at 3% inflation in any year: both grow by the same factor, so the ratio holds.
+
+Full drawdown (inflation 0%, fee 0, return 7% so the retirement return is 5.95%, retire this year with $600,000; spending $60,000 a year; you 65 with $24,000, partner 62 with $14,000, both retire this year, plan to 95):
+| Quantity | Value |
+|---|---|
+| retDuration (younger partner 62 → 95) | **33** years (30 alone) |
+| Withdrawal rate, curve(33) | **3.7%** |
+| Default survivor year | you turn 85: this year + 20, retirement year **t = 21** |
+| withdrawal_t, t = 1..20 | 60,000 − 38,000 = **$22,000** |
+| withdrawal_t, t = 21..33 | 60,000 − 24,000 = **$36,000** |
+| requiredPortfolio | 22,000 / 0.037 = **$594,594.59** |
+| Deterministic balance after year 33 | **$1,656,972.21** |
+| Partner retires 3 years later instead (t = 1..3 draw $36,000) | **$1,404,703.99** |
+| One person alone (30 years at $36,000) | **$576,490.24** |
+
+No-partner identity: `hasPartner` off, or on with either age missing, reproduces every §5 and §10 value and every snapshot exactly.
 
 ## Update protocol
 

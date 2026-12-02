@@ -83,9 +83,31 @@ describe('load: corrupted values never stop the store from loading', () => {
     expect(s.lastLoadRepairs()).toEqual(['retYear']);
   });
 
+  it('a chosen survivor year that has passed moves to this year (Stage 4.4)', async () => {
+    localStorage.setItem('finplan:survivorYear', String(CURRENT_YEAR - 3));
+    localStorage.setItem('finplan:hasPartner', 'true');
+    localStorage.setItem('finplan:partnerAge', '62');
+    localStorage.setItem('finplan:partnerSocialSecurity', '14000');
+    const s = await freshStore();
+    const v = s.inputs.get();
+    expect(v.survivorYear).toBe(CURRENT_YEAR);
+    expect(v.hasPartner).toBe(true);
+    expect(v.partnerAge).toBe(62);
+    expect(v.partnerSocialSecurity).toBe(14000);
+    expect(s.lastLoadRepairs()).toEqual(['survivorYear']);
+  });
+
+  it('partner fields out of range fall back to their defaults', async () => {
+    localStorage.setItem('finplan:partnerAge', '7');
+    localStorage.setItem('finplan:survivorYear', '2026.5');
+    const s = await freshStore();
+    expect(s.inputs.get().partnerAge).toBe(0);
+    expect(s.inputs.get().survivorYear).toBe(0);
+  });
+
   it('writes the schema version', async () => {
     await freshStore();
-    expect(localStorage.getItem('finplan:schemaVersion')).toBe('4');
+    expect(localStorage.getItem('finplan:schemaVersion')).toBe('5');
   });
 });
 
@@ -173,7 +195,7 @@ describe('export, import, reset', () => {
     const before = s.inputs.get();
     const text = s.exportPlan();
     const parsed = JSON.parse(text);
-    expect(parsed.schemaVersion).toBe(4);
+    expect(parsed.schemaVersion).toBe(5);
     expect(typeof parsed.exportedAt).toBe('string');
     expect(Object.keys(parsed.inputs)).toHaveLength(Object.keys(before).length);
 
@@ -198,7 +220,7 @@ describe('export, import, reset', () => {
   it.each([
     ['not JSON', 'hello'],
     ['no version', JSON.stringify({ inputs: { rent: 1 } })],
-    ['newer version', JSON.stringify({ schemaVersion: 5, inputs: { rent: 1 } })],
+    ['newer version', JSON.stringify({ schemaVersion: 6, inputs: { rent: 1 } })],
     ['inputs missing', JSON.stringify({ schemaVersion: 1 })],
     ['a bad value', JSON.stringify({ schemaVersion: 1, inputs: { rent: 'abc' } })],
     ['an out-of-range value', JSON.stringify({ schemaVersion: 1, inputs: { annualReturn: 50 } })],

@@ -10,6 +10,7 @@ import {
   EMERGENCY_FUND,
   FEE_DRAG_PER_POINT,
   HIGH_RATE_DEBT_PCT,
+  HOUSEHOLD,
   MEDICARE,
   MULTIPLIER_SOURCES,
   SOCIAL_SECURITY,
@@ -378,8 +379,13 @@ export const results = computed(inputs, (raw) => {
   // A0. Plan horizon (canonical §1, ratified 2026-12-01, S2.5). With an age entered, retirement
   // lasts from the retirement age to the plan-to age (default 95), never to median life
   // expectancy. Without an age, the stored retDuration applies (default 30 years).
+  // Two-person household (canonical §14): active only with a partner and both ages entered. The
+  // plan then runs to the YOUNGER partner's plan-to age, so retirementAge is the younger
+  // partner's age in your retirement year.
   const ageEntered = i.currentAge > 0;
-  const retirementAge = ageEntered ? i.currentAge + yearsToRet : null;
+  const couple = i.hasPartner && ageEntered && i.partnerAge > 0;
+  const youngerAge = couple ? Math.min(i.currentAge, i.partnerAge) : i.currentAge;
+  const retirementAge = ageEntered ? youngerAge + yearsToRet : null;
   const retDuration =
     retirementAge !== null ? Math.max(1, i.planToAge - retirementAge) : i.retDuration;
   const planToAgeTooLow = retirementAge !== null && i.planToAge <= retirementAge;
@@ -422,12 +428,60 @@ export const results = computed(inputs, (raw) => {
       ? SOCIAL_SECURITY.payableShare
       : 1;
   const ssRet = i.socialSecurity * inflationMult; // scheduled, at its retirement-year value
-  const futureIncome = ssRet * ssShare(1) + (i.pension + i.otherIncome) * inflationMult;
+
+  // Survivor rule (canonical §14, SSA; FAM-15). Your benefit starts in your retirement year, the
+  // partner's in the later of that year and theirs. From the survivor year on, the household keeps
+  // the larger benefit and loses the smaller. Who dies first does not change the household figure.
+  const partnerSsRet = i.partnerSocialSecurity * inflationMult;
+  const partnerStart = Math.max(i.retYear, i.partnerRetYear > 0 ? i.partnerRetYear : i.retYear);
+  const olderAge = Math.max(i.currentAge, i.partnerAge);
+  const survivorYear =
+    i.survivorYear > 0
+      ? i.survivorYear
+      : currentYear + Math.max(0, HOUSEHOLD.defaultSurvivorAge - olderAge);
+  // Each benefit's share of household Social Security in retirement year t, at its
+  // retirement-year value (before the reduced-benefit share and the CPI growth through
+  // retirement). With no partner this is just your benefit.
+  const ssParts = (t: number): { yours: number; partner: number } => {
+    if (!couple) return { yours: ssRet, partner: 0 };
+    const year = i.retYear + t - 1;
+    const partner = year >= partnerStart ? partnerSsRet : 0;
+    if (year < survivorYear) return { yours: ssRet, partner };
+    // After the first death only the larger benefit is paid (ties keep yours).
+    return partner > ssRet ? { yours: 0, partner } : { yours: ssRet, partner: 0 };
+  };
+  const ssIncome = (t: number): number => {
+    const p = ssParts(t);
+    return (p.yours + p.partner) * ssShare(t);
+  };
+  const ssYear1 = ssParts(1);
+
+  const futureIncome = ssIncome(1) + (i.pension + i.otherIncome) * inflationMult;
   const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
   // Per-source guaranteed income at its retirement-year value, for the Step 5 table. Social
-  // Security carries the reduced-benefit share, so the rows sum to futureIncome (Pattern 1).
+  // Security carries the reduced-benefit share and the survivor rule, so the rows sum to
+  // futureIncome (Pattern 1).
   const incomeRows = [
-    { label: 'Social Security', today: i.socialSecurity, atRetirement: ssRet * ssShare(1) },
+    ...(couple
+      ? [
+          {
+            label: 'Your Social Security',
+            today: i.socialSecurity,
+            atRetirement: ssYear1.yours * ssShare(1),
+          },
+          {
+            label: "Partner's Social Security",
+            today: i.partnerSocialSecurity,
+            atRetirement: ssYear1.partner * ssShare(1),
+          },
+        ]
+      : [
+          {
+            label: 'Social Security',
+            today: i.socialSecurity,
+            atRetirement: ssYear1.yours * ssShare(1),
+          },
+        ]),
     { label: 'Pension', today: i.pension, atRetirement: i.pension * inflationMult },
     { label: 'Other Income', today: i.otherIncome, atRetirement: i.otherIncome * inflationMult },
   ];
@@ -440,7 +494,8 @@ export const results = computed(inputs, (raw) => {
 
   // The portfolio's draw for each retirement year, shared by the deterministic path and the
   // Monte Carlo: spending minus Social Security grows with CPI; flat income is netted off.
-  // At t = 1 the draw equals netNeed.
+  // At t = 1 the draw equals netNeed. Household Social Security follows the survivor rule (§14);
+  // spending stays one household figure after the first death (held constant, conservative).
   // Options (canonical §2, 2026-12-01): a pension with a cost-of-living raise grows with CPI
   // like Social Security; spending that declines with age falls 1% a year in real terms. With both
   // off this is the 2026-06-07 formula.
@@ -451,10 +506,32 @@ export const results = computed(inputs, (raw) => {
   const withdrawals: number[] = [0];
   for (let t = 1; t <= retDuration; t++) {
     const spend = futureAnnualNeed * Math.pow(cpi * (1 - decline), t - 1);
-    const indexed = (ssRet * ssShare(t) + (i.pensionCola ? pensionRet : 0)) * Math.pow(cpi, t - 1);
+    const indexed = (ssIncome(t) + (i.pensionCola ? pensionRet : 0)) * Math.pow(cpi, t - 1);
     const flat = (i.pensionCola ? 0 : pensionRet) + otherRet;
     withdrawals.push(Math.max(0, spend - indexed - flat));
   }
+
+  // Household summary for the screens (canonical §14). The income-drop line is in today's dollars:
+  // both benefits grow with CPI, so the drop is the smaller benefit at the survivor year's share.
+  const survivorShare = ssShare(survivorYear - i.retYear + 1);
+  const lastPlanYear = i.retYear + retDuration - 1;
+  const household = {
+    active: couple, // a partner is on AND both ages are entered
+    needsAges: i.hasPartner && !couple, // partner on, but an age is missing: one-person model runs
+    youngerAge: couple ? youngerAge : null,
+    olderAge: couple ? olderAge : null,
+    partnerStartYear: partnerStart, // the partner's benefit starts this calendar year
+    partnerStartsLater: couple && partnerStart > i.retYear,
+    survivorYear,
+    survivorIsDefault: i.survivorYear === 0,
+    olderAgeAtSurvivor: olderAge + (survivorYear - currentYear),
+    survivorAtOrBeforeRetirement: couple && survivorYear <= i.retYear,
+    survivorAfterPlan: couple && survivorYear > lastPlanYear,
+    lastPlanYear,
+    benefitsBeforeToday: (i.socialSecurity + i.partnerSocialSecurity) * survivorShare,
+    benefitAfterToday: Math.max(i.socialSecurity, i.partnerSocialSecurity) * survivorShare,
+    incomeDropToday: Math.min(i.socialSecurity, i.partnerSocialSecurity) * survivorShare,
+  };
 
   // C. Projection — single canonical engine (canonical §3)
   // Returns are net of the yearly investment cost (S2.3): the stated return is before fees.
@@ -734,10 +811,12 @@ export const results = computed(inputs, (raw) => {
       (1 + r) / Math.sqrt(1 + (SIGMA_ACCUM * SIGMA_ACCUM) / ((1 + r) * (1 + r))) - 1,
     // Horizon (S2.5) and model settings the screens describe
     retDuration,
-    retirementAge, // null until the user enters an age
+    retirementAge, // null until the user enters an age; with a partner, the YOUNGER one's age
+    yourRetirementAge: ageEntered ? i.currentAge + yearsToRet : null,
     planToAgeTooLow,
     yearsBeforeMedicare,
     usingFallbackHorizon: !ageEntered,
+    household, // two-person household and survivor case (canonical §14)
     ssReducedShare: i.ssReduced ? ssShare(1) : 1,
     healthBelowMedicareFloor: annualRetSpend > 0 && i.retHealth < MEDICARE.partBMonthly,
     futureAnnualNeed,

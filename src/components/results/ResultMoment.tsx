@@ -217,7 +217,9 @@ export function ResultMoment() {
               <span>{downside}</span>
             </div>
             {p75Today > 0 && (
-              <div style={{ ...detailText, display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+              <div
+                style={{ ...detailText, display: 'flex', gap: '10px', alignItems: 'flex-start' }}
+              >
                 <TrendingUp
                   size={18}
                   aria-hidden="true"
@@ -252,9 +254,9 @@ export function ResultMoment() {
           inflation to {i.retYear}, minus your guaranteed income once it has all started, divided by
           a {formatPercent(res.withdrawalRate * 100)} safe withdrawal rate set by the length of your
           retirement (Bengen, 1994; Morningstar, 2025). If Social Security, a pension or Medicare
-          starts after you retire, the savings that cover those years are added on top. The odds come
-          from 1,000 simulations that vary market returns year by year, including the order they
-          arrive in (sequence-of-returns risk). These are estimates, so revisit them each year.
+          starts after you retire, the savings that cover those years are added on top. The odds
+          come from 1,000 simulations that vary market returns year by year, including the order
+          they arrive in (sequence-of-returns risk). These are estimates, so revisit them each year.
         </p>
       </details>
     </section>

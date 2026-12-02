@@ -52,10 +52,9 @@ Source: `studio/audits/proxy-users_v1.md`. Preston approved Tiers 1–3 in order
 - The headline unit is today's dollars on every screen. The future-dollar figure is secondary.
 
 ### R8. Life insurance amount (Tier 2)
-- A needs-based estimate, simplified from the DIME method (Debt, Income, Mortgage, Education; LIMRA/Life Happens).
-- Inputs: the debt list total, plus years of income to replace × yearly take-home, plus an education goal, minus investments and cash.
-- Years default to 10. The other inputs are optional.
-- Shown as a range ("about"), labeled an estimate, not advice.
+- The needs approach the Insurance Information Institute describes: what dependents would need, minus savings. Simplified to four parts: the debt list total, years of take-home pay to replace (default 10), a mortgage to pay off, and education to fund. Investments and cash are subtracted.
+- Shown as "about this much cover", rounded to $1,000, and labeled an educational estimate.
+- Existing cover through work and survivor benefits are named as things that would lower it; they are not modeled.
 
 ### R9. Next moves (Tier 2)
 - Up to three moves, in order:
@@ -65,3 +64,9 @@ Source: `studio/audits/proxy-users_v1.md`. Preston approved Tiers 1–3 in order
     - claim Social Security at 70;
     - spend 10% less in retirement.
 - A contribution ask is shown only if it fits within the unallocated budget plus the Safety Net's extra payment. Otherwise it is flagged as more than the budget allows.
+
+## Tier 3 decisions made while building
+- The Step 1 "status lags one edit" finding is the screen-reader sentence. It waits 0.7 s on purpose so it does not announce every keystroke; the visible figures update at once. No change.
+- An empty debt list is "not known yet" on the Safety Net ladder, never "done".
+- Auto insurance becomes its own checklist item, shown when Step 1 has any car cost.
+- The Monte Carlo draws saving years and retirement years from separate seeded streams. The snapshot was re-recorded and still passes the independent 1,000,000-trial check.

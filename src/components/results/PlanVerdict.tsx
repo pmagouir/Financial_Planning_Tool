@@ -46,7 +46,8 @@ function useMoves(): Move[] {
           : 'Set aside a little each month in Step 1. It keeps a surprise bill off a credit card.',
     });
   }
-  if (res.employerMatchMonthly === 0) {
+  // Only when nothing is being invested yet: someone already investing has likely seen to it.
+  if (res.employerMatchMonthly === 0 && i.monthlyContrib === 0) {
     moves.push({
       key: 'match',
       title: 'Get any employer 401(k) match',
@@ -178,7 +179,10 @@ export function PlanVerdict() {
 
   return (
     <div>
-      <div className="grid gap-x-8 gap-y-5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+      <div
+        className="grid gap-x-8 gap-y-5"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}
+      >
         <div>
           <div className="text-sm font-semibold text-text-primary">Your number</div>
           <div className="text-[0.8rem] text-text-secondary mb-1.5">

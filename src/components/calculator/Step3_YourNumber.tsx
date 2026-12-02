@@ -51,7 +51,9 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
   const netAnnualNeed = res.netNeed;
   // R3: the steady part of the number, before the bridge for income that starts later.
   const steadyPortfolio = res.requiredPortfolio - res.bridge;
-  const laterIncome = res.incomeBreakdown.filter((r) => r.atRetirement > 0 && r.startYear > i.retYear);
+  const laterIncome = res.incomeBreakdown.filter(
+    (r) => r.atRetirement > 0 && r.startYear > i.retYear
+  );
   const incomeStartNote =
     laterIncome.length > 0
       ? `${laterIncome.map((r) => `${r.label} starts in ${r.startYear}`).join('; ')}.`
@@ -254,7 +256,10 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
               {[
                 { label: 'Monthly in retirement', value: formatCurrency(monthlyNeedToday) },
                 { label: 'Withdrawal rate', value: formatPercent(res.withdrawalRate * 100) },
-                { label: 'Years to grow', value: `${res.yearsToRet} yrs` },
+                {
+                  label: 'Years to grow',
+                  value: `${res.yearsToRet} ${res.yearsToRet === 1 ? 'year' : 'years'}`,
+                },
               ].map((stat, idx) => (
                 <div
                   key={stat.label}
@@ -407,7 +412,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 },
                 {
                   step: '03',
-                  label: `× Inflation adjustment (${res.yearsToRet} yrs at ${formatPercent(i.inflation)} = ${res.inflationMult.toFixed(2)}×)`,
+                  label: `× Inflation adjustment (${res.yearsToRet} ${res.yearsToRet === 1 ? 'year' : 'years'} at ${formatPercent(i.inflation)} = ${res.inflationMult.toFixed(2)}×)`,
                   value: formatCurrency(res.futureAnnualNeed),
                   note: `What ${formatCurrency(res.annualRetSpend)} a year of today's spending costs in ${i.retYear}`,
                 },
@@ -581,7 +586,9 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                   min={i.currentAge}
                   max={Math.max(i.currentAge, 80)}
                   step={1}
-                  formatValue={(val) => `${Math.round(val)} (in ${CURRENT_YEAR + Math.round(val) - i.currentAge})`}
+                  formatValue={(val) =>
+                    `${Math.round(val)} (in ${CURRENT_YEAR + Math.round(val) - i.currentAge})`
+                  }
                   helperText={
                     i.hasSetRetYear
                       ? 'The age you plan to stop working.'
@@ -740,9 +747,10 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 <p className="mt-1 text-sm text-text-secondary">
                   Medicare starts at {MEDICARE.eligibilityAge}. Before then you pay for your own
                   cover. Marketplace plans at ages 62–65 averaged{' '}
-                  {formatCurrency(PRE_MEDICARE_MONTHLY.low)}–{formatCurrency(PRE_MEDICARE_MONTHLY.high)}{' '}
-                  a month per person in {PRE_MEDICARE_MONTHLY.year}; we start from the low end. It
-                  stops at 65, when your Step 2 health line (Medicare) takes over.
+                  {formatCurrency(PRE_MEDICARE_MONTHLY.low)}–
+                  {formatCurrency(PRE_MEDICARE_MONTHLY.high)} a month per person in{' '}
+                  {PRE_MEDICARE_MONTHLY.year}; we start from the low end. It stops at 65, when your
+                  Step 2 health line (Medicare) takes over.
                 </p>
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
                   {res.preMedicare.you.gapYears > 0 && (

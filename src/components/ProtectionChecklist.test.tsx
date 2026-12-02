@@ -38,7 +38,8 @@ describe('ProtectionChecklist: copy', () => {
 
   it('states the SSA disability figure with its source and year (FAM-17)', () => {
     const { text } = render();
-    expect(text).toContain('was 20 in 2025 has a 24% chance of becoming disabled');
+    expect(text).toContain('about 24% of workers become disabled before full retirement age');
+    expect(text).toContain('for workers who were 20 in 2025');
     expect(text).toContain('Actuarial Note 2025.6');
   });
 

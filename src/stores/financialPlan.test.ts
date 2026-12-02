@@ -1112,9 +1112,10 @@ describe('ENG-40: non-finite or malformed inputs never reach a headline number',
 });
 
 // ── Seeded Monte Carlo snapshot (M04, M15, M16, M18, M19, M20, M25, M27, M38 and the floor) ──
-// Values are the engine output recorded by the 2026-12-01 engine verification
-// (studio/audits/artifacts/engine-verification/engine_plans_mc.jsonl, engine year 2026), each
-// within sampling error of a 1,000,000-trial independent simulation (mc_summary.json). Years are
+// Values were recorded by the 2026-12-01 engine verification (studio/audits/artifacts/
+// engine-verification/engine_plans_mc.jsonl) and re-recorded on 2026-12-02 when saving years and
+// retirement years moved to separate seeded streams (proxy audit). Each stays within sampling error
+// of a 1,000,000-trial independent simulation (mc_summary.json), checked below. Years are
 // stored as offsets from the current year, so the snapshot does not age.
 describe('seeded Monte Carlo snapshot (canonical §10)', () => {
   const plans = [
@@ -1127,14 +1128,14 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
         currentPortfolio: 100000,
         monthlyContrib: 1000,
       },
-      success: 0.514,
-      median: 1071323.3821133743,
-      p10: 579260.5511723417,
-      p90: 2076071.4881334,
-      p75: 1526997.178003299,
+      success: 0.516,
+      median: 1129358.0228158399,
+      p10: 587429.5313988186,
+      p90: 2210349.7880048826,
+      p75: 1588624.5826990556,
       dep: 35,
-      shortfall: 618.0382797860863,
-      lastP50: 70330.29021798237,
+      shortfall: 530.3137305757313,
+      lastP50: 108901.71836675037,
     },
     {
       id: '06-pension',
@@ -1149,14 +1150,14 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
         currentPortfolio: 150000,
         monthlyContrib: 1000,
       },
-      success: 0.71,
-      median: 1503116.7482253755,
-      p10: 785078.2616545531,
-      p90: 3170592.580243887,
-      p75: 2223902.374187833,
-      dep: 42,
+      success: 0.719,
+      median: 1512321.0983194825,
+      p10: 763358.0858349695,
+      p90: 3157720.8476798567,
+      p75: 2240772.6935576587,
+      dep: 41,
       shortfall: 0,
-      lastP50: 1543129.6379154178,
+      lastP50: 1533998.9246301875,
     },
     {
       id: '07-textbook',
@@ -1168,14 +1169,14 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
         currentPortfolio: 1_000_000,
         monthlyContrib: 0,
       },
-      success: 0.719,
-      median: 1_000_000,
-      p10: 1_000_000,
-      p90: 1_000_000,
-      p75: 1_000_000,
-      dep: 24,
+      success: 0.759,
+      median: 1000000,
+      p10: 1000000,
+      p90: 1000000,
+      p75: 1000000,
+      dep: 25,
       shortfall: 0,
-      lastP50: 860487.1289202105,
+      lastP50: 832543.4530327831,
     },
     {
       id: '11-low-return-floor',
@@ -1187,14 +1188,14 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
         monthlyContrib: 1500,
         annualReturn: 4,
       },
-      success: 0.636,
-      median: 1401562.0419198354,
-      p10: 773620.7310553745,
-      p90: 2897168.582069154,
-      p75: 2040078.859971276,
-      dep: 41,
+      success: 0.64,
+      median: 1406167.0824206108,
+      p10: 764351.7964210046,
+      p90: 2895781.832600975,
+      p75: 2067374.618002265,
+      dep: 40,
       shortfall: 0,
-      lastP50: 564738.7696536613,
+      lastP50: 615773.8115422433,
     },
     {
       id: '13-stop-early',
@@ -1206,14 +1207,14 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
         monthlyContrib: 2000,
         contribStopYear: 10,
       },
-      success: 0.702,
-      median: 1668143.0364766233,
-      p10: 727683.6501345542,
-      p90: 3923902.5874190754,
-      p75: 2701446.3836226314,
+      success: 0.706,
+      median: 1683825.084324855,
+      p10: 666153.440441787,
+      p90: 3921850.8651659084,
+      p75: 2689507.0357991387,
       dep: 38,
       shortfall: 0,
-      lastP50: 1843259.0481707517,
+      lastP50: 1821103.0180555086,
     },
   ];
 
@@ -1740,10 +1741,11 @@ describe('high-rate debt flag and the next best dollar (FAM-08, FAM-09)', () => 
     inputs.setKey('cashSavings', 9000);
     expect(sn().nextStep).toBe('retirement');
     const done = Object.fromEntries(sn().orderOfOperations.map((s) => [s.id, s.done]));
+    // An empty debt list is not yet known, so the debt step is never shown as done (proxy audit).
     expect(done).toEqual({
       starter: true,
       match: null,
-      highRateDebt: true,
+      highRateDebt: null,
       fullBuffer: true,
       retirement: null,
       otherGoals: null,
@@ -1836,7 +1838,7 @@ describe('Stage 4.4 two-person household (canonical §14)', () => {
     path.forEach((v, idx) => expect(v, `year ${idx + 1}`).toBeCloseTo(expected[idx], 4));
   });
 
-  it("a partner who claims at 70 starts at 70 with 124% of their benefit (R1)", () => {
+  it('a partner who claims at 70 starts at 70 with 124% of their benefit (R1)', () => {
     applyPlan({ ...couple, partnerSsClaimAge: 70 });
     const r = results.get();
     expect(r.household.partnerStartYear).toBe(CURRENT_YEAR + 8);
@@ -2100,6 +2102,50 @@ describe('proxy fixes: income timing, the bridge, the retirement-age default and
     const r = results.get();
     expect(r.outsideTakeHomeMonthly).toBe(1_600);
     expect(r.totalAllocated).toBe(500);
+  });
+
+  it('R8: life insurance need = debts + years of income + mortgage + education − savings', () => {
+    applyPlan({
+      takeHomePay: 6_000,
+      lifeIncomeYears: 10,
+      lifeMortgage: 250_000,
+      lifeEducation: 80_000,
+      currentPortfolio: 120_000,
+      cashSavings: 10_000,
+      debts: [{ id: 'car', name: 'Car', balance: 18_000, apr: 6.5, minPayment: 450 }],
+    });
+    const li = results.get().lifeInsurance;
+    expect(li.income).toBe(720_000);
+    expect(li.need).toBe(18_000 + 720_000 + 250_000 + 80_000 - 130_000);
+  });
+
+  it("the Safety Net's extra debt payment is part of the take-home budget", () => {
+    inputs.setKey('rent', 1_000);
+    const before = results.get().unallocated;
+    inputs.setKey('debtExtra', 300);
+    expect(results.get().unallocated).toBe(before - 300);
+  });
+
+  it('Step 2 suggests $0 for debt payments when the debt list is paid off before retirement', () => {
+    inputs.setKey('currentAge', 30);
+    inputs.setKey('debtMin', 200);
+    expect(inputs.get().retDebt).toBeGreaterThan(0);
+    inputs.setKey('debts', [{ id: 'cc', name: 'Card', balance: 5_000, apr: 22, minPayment: 200 }]);
+    expect(inputs.get().retDebt).toBe(0);
+  });
+
+  it('the plan-to age never moves the projection at retirement (separate seeded streams)', () => {
+    const plan = {
+      currentAge: 34,
+      retYear: CURRENT_YEAR + 11,
+      currentPortfolio: 780_000,
+      monthlyContrib: 9_970,
+      retHousing: 5_833,
+    };
+    applyPlan({ ...plan, planToAge: 80 });
+    const at80 = results.get().medianPortfolio;
+    applyPlan({ ...plan, planToAge: 110 });
+    expect(results.get().medianPortfolio).toBe(at80);
   });
 
   it('R9: levers re-run the same engine; none when the odds already reach 80%', () => {

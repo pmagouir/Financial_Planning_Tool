@@ -28,12 +28,7 @@ export type { FinancialInputs, Debt, PayoffOrder };
 
 /** Steps of the "next best dollar" sequence (canonical §12), in order. */
 export type OrderStepId =
-  | 'starter'
-  | 'match'
-  | 'highRateDebt'
-  | 'fullBuffer'
-  | 'retirement'
-  | 'otherGoals';
+  'starter' | 'match' | 'highRateDebt' | 'fullBuffer' | 'retirement' | 'otherGoals';
 
 // 1. STATE: All inputs, persisted to localStorage so a refresh never wipes progress (errors.md
 // row 3). Every stored value is decoded in try/catch and validated against the input schema at
@@ -146,6 +141,21 @@ const savedFromTakeHome = (i: FinancialInputs): number =>
 const unitemizedSpending = (i: FinancialInputs): number =>
   i.currentAge > 0 && !hasSpending(i) ? Math.max(0, i.takeHomePay - savedFromTakeHome(i)) : 0;
 
+// The listed debts are paid off before retirement (proxy audit Tier 3): the list covers the Step 1
+// minimums and the chosen payoff order finishes by the retirement year. Step 2 then suggests $0.
+const debtFreeByRetirement = (i: FinancialInputs, currentYear: number): boolean => {
+  const open = i.debts.filter((d) => d.balance > 0);
+  if (open.length === 0) return false;
+  const listMinimums = open.reduce((acc, d) => acc + d.minPayment, 0);
+  if (listMinimums < i.debtMin) return false;
+  const months = simulatePayoff(
+    open,
+    i.debtExtra,
+    i.debtSnowball ? 'snowball' : 'avalanche'
+  ).months;
+  return months !== null && currentYear + Math.ceil(months / 12) <= i.retYear;
+};
+
 // The suggested retirement amount for one category. The Medicare Part B premium is the health
 // floor (S2.7), applied only once the plan has spending, so a blank plan stays blank (row 16).
 // With the quick-start seed, the floor is carved out of the same total, the rest lands in Misc, and
@@ -154,8 +164,10 @@ const suggestedFor = (
   cat: SpendingCategory,
   i: FinancialInputs,
   anySpending: boolean,
-  fromTakeHome: number
+  fromTakeHome: number,
+  debtFree: boolean
 ): number => {
+  if (cat.retKey === 'retDebt' && debtFree) return 0;
   if (fromTakeHome > 0) {
     const health = Math.min(fromTakeHome, Math.round(MEDICARE.partBMonthly));
     if (cat.retKey === 'retHealth') return health;
@@ -191,8 +203,9 @@ inputs.subscribe((raw) => {
   if (!val.hasModifiedRetirement) {
     const anySpending = hasSpending(val);
     const fromTakeHome = unitemizedSpending(val);
+    const debtFree = debtFreeByRetirement(val, currentYear);
     for (const cat of SPENDING_CATEGORIES) {
-      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending, fromTakeHome));
+      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending, fromTakeHome, debtFree));
     }
   }
 
@@ -213,6 +226,7 @@ inputs.subscribe((raw) => {
 // (reproducible, testable, no render flicker — canonical §10.3).
 const MC_TRIALS = 1000;
 const MC_SEED = 0x9e3779b9;
+const MC_SEED_RET = 0x85ebca6b;
 const SIGMA_ACCUM = 0.16; // canonical §10.2 (S&P long-run σ, trimmed)
 const SIGMA_RET = 0.1; // canonical §10.2 (60/40 σ)
 
@@ -280,8 +294,10 @@ function runMonteCarlo(
   currentYear: number
 ): MonteCarloResult {
   const retDuration = withdrawals.length - 1;
-  const rand = mulberry32(MC_SEED);
-  const normal = makeNormal(rand);
+  // Two seeded streams (proxy audit, Sam): saving years and retirement years draw from separate
+  // sequences, so changing the length of retirement can never move the projection at retirement.
+  const normal = makeNormal(mulberry32(MC_SEED));
+  const normalRet = makeNormal(mulberry32(MC_SEED_RET));
   const accumP = lognormalParams(annualReturn, SIGMA_ACCUM);
   const retP = lognormalParams(retReturn, SIGMA_RET);
   const annualContrib = monthlyContrib * 12;
@@ -310,7 +326,7 @@ function runMonteCarlo(
     let survived = true;
     let earlyGrowth = 1;
     for (let y = 1; y <= retDuration; y++) {
-      const growth = Math.exp(retP.nu + retP.s * normal());
+      const growth = Math.exp(retP.nu + retP.s * normalRet());
       if (y <= 5) earlyGrowth *= growth;
       // A plan fails only when a withdrawal cannot be paid. A $0 portfolio that is asked for
       // nothing (income covers spending) has not run out (ENG-V-01 follow-up).
@@ -569,7 +585,8 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     const grow = Math.pow(cpi, t - 1);
     const spend = futureAnnualNeed * Math.pow(cpi * (1 - decline), t - 1) + healthReal(t) * grow;
     const ss = ssParts(t);
-    const income = (ss.yours + ss.partner) * ssShare(t) * grow + pensionInYear(calYear(t)) + otherRet;
+    const income =
+      (ss.yours + ss.partner) * ssShare(t) * grow + pensionInYear(calYear(t)) + otherRet;
     withdrawals.push(Math.max(0, spend - income));
   }
 
@@ -683,8 +700,9 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     i.homeImp +
     i.subscriptions +
     i.misc;
+  // The Safety Net's extra debt payment comes out of take-home pay too (proxy audit Tier 3).
   const totalAllocated =
-    currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree;
+    currentFixed + i.debtExtra + currentInvestFromTakeHome + currentSavings + currentGuiltFree;
   const unallocated = i.takeHomePay - totalAllocated;
 
   const anySpending = hasSpending(i);
@@ -701,7 +719,13 @@ function computePlan(i: FinancialInputs, currentYear: number) {
           : cat.label,
       retKey: cat.retKey,
       todayMonthly,
-      suggestedMonthly: suggestedFor(cat, i, anySpending, fromTakeHome),
+      suggestedMonthly: suggestedFor(
+        cat,
+        i,
+        anySpending,
+        fromTakeHome,
+        debtFreeByRetirement(i, currentYear)
+      ),
       retirementMonthly: i[cat.retKey],
     };
   });
@@ -762,12 +786,26 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     highRateYearlyInterest: highRate.reduce((acc, d) => acc + (d.balance * d.apr) / 100, 0),
   };
 
+  // K. Life insurance estimate (proxy-fixes R8): a simplified DIME need (Debt, Income, Mortgage,
+  // Education; Life Happens / LIMRA), less savings already in place. An estimate, not advice.
+  const lifeIncome = i.lifeIncomeYears * i.takeHomePay * 12;
+  const lifeGross = debt.totalBalance + lifeIncome + i.lifeMortgage + i.lifeEducation;
+  const lifeSaved = i.currentPortfolio + i.cashSavings;
+  const lifeInsurance = {
+    debts: debt.totalBalance,
+    income: lifeIncome,
+    mortgage: i.lifeMortgage,
+    education: i.lifeEducation,
+    saved: lifeSaved,
+    need: Math.max(0, lifeGross - lifeSaved),
+  };
+
   // "Next best dollar" (canonical §12 table): done is true, false, or null when the app cannot
   // tell. The highRateDebt step reads the debt list (§13).
   const orderOfOperations: { id: OrderStepId; done: boolean | null }[] = [
     { id: 'starter', done: starterMet },
     { id: 'match', done: null },
-    { id: 'highRateDebt', done: !highRateDebt },
+    { id: 'highRateDebt', done: openDebts.length === 0 ? null : !highRateDebt },
     { id: 'fullBuffer', done: essentialsKnown ? fullMet : null },
     { id: 'retirement', done: null },
     { id: 'otherGoals', done: null },
@@ -889,7 +927,10 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     netNeed, // max(0, futureAnnualNeed − futureIncome): the steady draw once all income has started
     bridge, // R3: income not yet paid + health before Medicare, over the years before each starts
     preMedicare, // R5: per person, gap years and the monthly figure used (suggested or typed)
-    ssStart: { you: Math.max(i.retYear, yourSsStart), partner: Math.max(i.retYear, partnerSsStart) },
+    ssStart: {
+      you: Math.max(i.retYear, yourSsStart),
+      partner: Math.max(i.retYear, partnerSsStart),
+    },
     ssClaimFactor: { you: yourSsFactor, partner: partnerSsFactor },
     pensionStartYear: pensionStart,
     claimAgePlaced: ageEntered, // false: no age, so Social Security is counted from retirement
@@ -923,6 +964,7 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     currentMonthlySpend, // Fixed Costs + Guilt-Free Spending, monthly
     safetyNet, // emergency fund and order of operations (canonical §12)
     debt, // debt list, both payoff orders, high-rate flag (canonical §13)
+    lifeInsurance, // R8: simplified DIME estimate, less savings
     netWorthData,
     yearsContributing,
     starter100FV,
@@ -952,7 +994,8 @@ const SPEND_CUT = 0.1;
 const RET_KEYS: readonly RetKey[] = SPENDING_CATEGORIES.map((c) => c.retKey);
 
 function computeLevers(i: FinancialInputs, currentYear: number, plan: Plan) {
-  const live = plan.planReady && plan.resultsValid && (i.currentPortfolio > 0 || i.monthlyContrib > 0);
+  const live =
+    plan.planReady && plan.resultsValid && (i.currentPortfolio > 0 || i.monthlyContrib > 0);
   if (!live || plan.successProbability >= LEVER_TARGET) return null;
   const oddsWith = (change: Partial<FinancialInputs>): number =>
     computePlan({ ...i, ...change }, currentYear).successProbability;

@@ -160,7 +160,7 @@ export function SafetyNet({ onNext }: SafetyNetProps) {
       <FintechCard variant="warning">
         <DebtPayoff />
         <div className="mt-4">
-          <DebtFlag />
+          <DebtFlag here />
         </div>
       </FintechCard>
 

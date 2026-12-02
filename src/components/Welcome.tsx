@@ -12,10 +12,12 @@ interface WelcomeProps {
 // treatment (emerald numerals on a neutral bubble) instead of the old five-color rainbow.
 const steps = [
   { num: '01', title: 'Current Reality', desc: 'Map where your money actually goes today.' },
-  { num: '02', title: 'Retirement Design', desc: 'Envision the lifestyle you want in retirement.' },
-  { num: '03', title: 'Your Number', desc: 'Calculate the exact portfolio you need.' },
-  { num: '04', title: 'Investment Path', desc: "See if you're on track — and what to do if not." },
-  { num: '05', title: 'Summary', desc: 'Your complete retirement plan at a glance.' },
+  { num: '02', title: 'Safety Net', desc: 'An emergency fund and a plan for your debts.' },
+  { num: '03', title: 'Retirement Design', desc: 'Picture the life you want in retirement.' },
+  { num: '04', title: 'Your Number', desc: 'What you need saved, and when income starts.' },
+  { num: '05', title: 'Investment Path', desc: "See if you're on track, and what to do if not." },
+  { num: '06', title: 'Summary', desc: 'Your plan and your next moves at a glance.' },
+  { num: '07', title: 'Protect', desc: 'Insurance and documents for the people who rely on you.' },
 ];
 
 const pillars = [
@@ -50,11 +52,14 @@ const pillars = [
 ];
 
 const stats = [
-  // Bengen (1994) is the research behind the 4% starting withdrawal (canonical §1).
-  { count: 4, format: (n: number) => `${Math.round(n)}%`, label: 'From 1994 research' },
-  { count: 25, format: (n: number) => `${Math.round(n)}x`, label: 'Portfolio multiplier' },
+  { count: 7, format: (n: number) => `${Math.round(n)} steps`, label: 'Start to finish' },
+  {
+    count: 1000,
+    format: (n: number) => Math.round(n).toLocaleString('en-US'),
+    label: 'Simulated markets per plan',
+  },
   { count: 0, format: (n: number) => `${Math.round(n)}`, label: 'Data leaves your browser' },
-  { count: 6, format: (n: number) => `${Math.round(n)} Steps`, label: 'Start to finish' },
+  { count: 0, format: (n: number) => `$${Math.round(n)}`, label: 'Cost, with no upsells' },
 ];
 
 export function Welcome({ onStart }: WelcomeProps) {
@@ -240,7 +245,7 @@ export function Welcome({ onStart }: WelcomeProps) {
           <div className="text-center space-y-1">
             <h2 className="text-xl font-semibold text-text-primary">How it works</h2>
             <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)' }}>
-              A guided five-step process, start to finish.
+              Seven short steps, start to finish. Each one saves as you go.
             </p>
           </div>
 
@@ -248,7 +253,7 @@ export function Welcome({ onStart }: WelcomeProps) {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(5, 1fr)',
+              gridTemplateColumns: 'repeat(7, 1fr)',
               gap: '0',
               position: 'relative',
             }}
@@ -475,9 +480,9 @@ export function Welcome({ onStart }: WelcomeProps) {
         <span style={{ color: 'var(--c-muted)', fontWeight: 600 }}>Educational use only.</span> This
         tool provides estimates to help you think about retirement planning — it is not personalized
         financial advice. Projections run a 1,000-trial Monte Carlo simulation that varies market
-        returns each year, so volatility and sequence-of-returns risk are modeled; figures are
-        pre-tax and do not model taxes or fees. Consider consulting a Certified Financial Planner
-        (CFP) before making major financial decisions.{' '}
+        returns each year, so volatility and sequence-of-returns risk are modeled. Investment fees
+        are included through your yearly cost setting; income taxes are not modeled. Consider
+        consulting a Certified Financial Planner (CFP) before making major financial decisions.{' '}
         <span style={{ color: 'var(--c-muted)' }}>
           Your data stays private. Everything is calculated locally in your browser.
         </span>

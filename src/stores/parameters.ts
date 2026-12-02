@@ -92,7 +92,12 @@ export const SOCIAL_SECURITY = {
  * early retirement" (ssa.gov/oact/quickcalc/earlyretire.html) and "Delayed retirement credits"
  * (ssa.gov/benefits/retirement/planner/delayret.html).
  */
-export const SS_CLAIM = { fullRetirementAge: 67, earliest: 62, latest: 70, defaultAge: 67 } as const;
+export const SS_CLAIM = {
+  fullRetirementAge: 67,
+  earliest: 62,
+  latest: 70,
+  defaultAge: 67,
+} as const;
 
 /** Share of the full-retirement-age benefit paid when claiming at `age` (whole years). */
 export function ssClaimFactor(age: number): number {

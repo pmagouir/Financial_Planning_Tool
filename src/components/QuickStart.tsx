@@ -196,8 +196,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
                 : 'add nothing more to savings, '}
               retire in {i.retYear} at {retireAge}, and claim about{' '}
               {formatCurrency(i.socialSecurity)} a year from Social Security at {i.ssClaimAge}.
-              Before tax, with a{' '}
-              {i.annualReturn}% average yearly return. Treat it as an estimate.
+              Before tax, with a {i.annualReturn}% average yearly return. Treat it as an estimate.
             </p>
           </div>
         )}

@@ -92,13 +92,18 @@ export interface FinancialInputs {
   hasDisabilityCover: boolean;
   hasLifeCover: boolean;
   hasHealthCover: boolean;
-  hasPropertyCover: boolean;
+  hasPropertyCover: boolean; // home or renters
+  hasAutoCover: boolean;
   hasUmbrellaCover: boolean;
   hasWill: boolean;
   hasGuardian: boolean;
   hasBeneficiaries: boolean;
   hasFinancialPoa: boolean;
   hasHealthDirective: boolean;
+  // Life insurance estimate (proxy-fixes R8, simplified DIME)
+  lifeIncomeYears: number; // years of take-home pay to replace
+  lifeMortgage: number; // mortgage balance to pay off
+  lifeEducation: number; // education to fund, today's dollars
   socialSecurity: number;
   // Two-person household (canonical §14): modeled only when hasPartner is on and both ages are set
   hasPartner: boolean;
@@ -199,12 +204,16 @@ export const DEFAULTS: FinancialInputs = {
   hasLifeCover: false,
   hasHealthCover: false,
   hasPropertyCover: false,
+  hasAutoCover: false,
   hasUmbrellaCover: false,
   hasWill: false,
   hasGuardian: false,
   hasBeneficiaries: false,
   hasFinancialPoa: false,
   hasHealthDirective: false,
+  lifeIncomeYears: 10,
+  lifeMortgage: 0,
+  lifeEducation: 0,
   socialSecurity: 18000,
   hasPartner: false,
   partnerAge: 0,
@@ -238,6 +247,8 @@ export const STORAGE_PREFIX = 'finplan:';
 // 7: proxy fixes. Adds ssClaimAge, partnerSsClaimAge, pensionStartAge, preMedicareHealth,
 //    partnerPreMedicareHealth, preMedicareSet, hasSetRetYear, k401Payroll; retires partnerRetYear.
 //    A pre-7 plan with a retirement year other than the old default keeps it (hasSetRetYear).
+//    Also lifeIncomeYears, lifeMortgage, lifeEducation (the life insurance estimate) and
+//    hasAutoCover (auto split from home or renters insurance).
 export const SCHEMA_VERSION = 7;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
@@ -351,12 +362,16 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   hasLifeCover: BOOL,
   hasHealthCover: BOOL,
   hasPropertyCover: BOOL,
+  hasAutoCover: BOOL,
   hasUmbrellaCover: BOOL,
   hasWill: BOOL,
   hasGuardian: BOOL,
   hasBeneficiaries: BOOL,
   hasFinancialPoa: BOOL,
   hasHealthDirective: BOOL,
+  lifeIncomeYears: { kind: 'number', range: () => [0, 40], integer: true },
+  lifeMortgage: money(BALANCE_MAX),
+  lifeEducation: money(BALANCE_MAX),
   socialSecurity: money(ANNUAL_MAX),
   hasPartner: BOOL,
   partnerAge: { kind: 'number', range: () => [18, 100], integer: true, zeroAllowed: true },

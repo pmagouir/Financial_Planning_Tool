@@ -158,7 +158,11 @@ function BucketHeader({
 
 const HOUSING: Field[] = [
   { key: 'rent', label: 'Rent/Mortgage' },
-  { key: 'propTax', label: 'Property Tax', helper: 'Monthly: your annual bill ÷ 12' },
+  {
+    key: 'propTax',
+    label: 'Property tax & home insurance',
+    helper: 'Monthly: your yearly bills ÷ 12. Renters insurance goes under Other Insurance.',
+  },
   { key: 'utilities', label: 'Utilities' },
   { key: 'internet', label: 'Internet' },
   { key: 'phone', label: 'Phone', helper: 'Cell plan plus any device payment, monthly' },
@@ -206,7 +210,8 @@ const INVESTMENTS: Field[] = [
   {
     key: 'k401',
     label: '401(k) from take-home',
-    helper: 'Only if you pay into a 401(k) or 403(b) from take-home pay. Most people leave this at $0.',
+    helper:
+      'Only if you pay into a 401(k) or 403(b) from take-home pay. Most people leave this at $0.',
   },
   {
     key: 'employerMatch',
@@ -279,7 +284,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
   const takeHome = i.takeHomePay;
   // Shares of take-home pay for display. The invested bucket counts only money paid from
   // take-home; the employer match sits outside it.
-  const fixedShare = share(res.currentFixed, takeHome);
+  const fixedShare = share(res.currentFixed + res.debt.extra, takeHome);
   const investShare = share(res.currentInvestFromTakeHome, takeHome);
   const savingsShare = share(res.currentSavings, takeHome);
   const guiltShare = share(res.currentGuiltFree, takeHome);
@@ -297,7 +302,8 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
       key: 'fixed',
       label: 'Fixed Costs',
       swatch: 'var(--c-interactive)',
-      value: res.currentFixed,
+      // Includes the Safety Net's extra debt payment, which also comes out of take-home pay.
+      value: res.currentFixed + res.debt.extra,
       share: fixedShare,
       range: 'Sethi’s reference range: 50–60%',
     },

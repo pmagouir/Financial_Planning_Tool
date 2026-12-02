@@ -11,7 +11,12 @@ export type DependentKey = (typeof DEPENDENT_KEYS)[number];
 
 export type InsuranceKey = Extract<
   InputKey,
-  'hasDisabilityCover' | 'hasLifeCover' | 'hasHealthCover' | 'hasPropertyCover' | 'hasUmbrellaCover'
+  | 'hasDisabilityCover'
+  | 'hasLifeCover'
+  | 'hasHealthCover'
+  | 'hasPropertyCover'
+  | 'hasAutoCover'
+  | 'hasUmbrellaCover'
 >;
 export type EstateKey = Extract<
   InputKey,
@@ -31,7 +36,7 @@ export interface ChecklistView {
   total: number;
 }
 
-type ChecklistInputs = Pick<FinancialInputs, DependentKey | ChecklistKey>;
+type ChecklistInputs = Pick<FinancialInputs, DependentKey | ChecklistKey> & { drives: boolean };
 
 export function checklistFor(i: ChecklistInputs): ChecklistView {
   const hasDependents = DEPENDENT_KEYS.some((k) => i[k]);
@@ -40,6 +45,7 @@ export function checklistFor(i: ChecklistInputs): ChecklistView {
     ...(hasDependents ? (['hasLifeCover'] as const) : []), // only with dependents (FAM-16, Triple-I)
     'hasHealthCover',
     'hasPropertyCover',
+    ...(i.drives ? (['hasAutoCover'] as const) : []), // only for a household with a car
     'hasUmbrellaCover',
   ];
   const estate: EstateKey[] = [

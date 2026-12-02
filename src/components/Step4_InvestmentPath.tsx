@@ -8,12 +8,7 @@ import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { RangeSlider } from './ui/RangeSlider';
 import { ChartDataTable } from './results/ChartDataTable';
-import {
-  formatAxis,
-  formatCurrency,
-  formatLarge,
-  formatPercent,
-} from './results/format';
+import { formatAxis, formatCurrency, formatLarge, formatPercent } from './results/format';
 import { confidenceZone, successPhrase } from './results/confidence';
 import { NextMoves, PlanVerdict } from './results/PlanVerdict';
 import { DebtFlag } from './safety/DebtFlag';
@@ -218,7 +213,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             label="Monthly Investment Contribution"
             helperText={
               i.hasModifiedContrib
-                ? "Your own figure. Include 401(k) money taken from your paycheck and any employer match."
+                ? 'Your own figure. Include 401(k) money taken from your paycheck and any employer match.'
                 : `From Step 1: paycheck 401(k), match, IRA, HSA and brokerage. Type a different amount to override it.`
             }
             value={i.monthlyContrib}

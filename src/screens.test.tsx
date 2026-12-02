@@ -343,8 +343,9 @@ describe('Welcome — one h1 per view and true claims', () => {
 
   it('stats show their real values on first render (no "0%")', async () => {
     await render(<Welcome />);
-    expect(host.textContent).toContain('4%');
-    expect(host.textContent).toContain('25x');
+    // The stats state real facts about the app (proxy audit: the old 4% / 25x read as the plan's own).
+    expect(host.textContent).toContain('7 steps');
+    expect(host.textContent).toContain('1,000');
   });
 });
 

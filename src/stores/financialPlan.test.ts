@@ -1727,3 +1727,17 @@ describe('card-debt flag and the next best dollar (FAM-08, FAM-09)', () => {
     expect(full?.done).toBeNull();
   });
 });
+
+describe('quick-start seed after the Stage 4.2 Savings bucket', () => {
+  it('money in the Savings bucket comes out of unitemized spending', () => {
+    applyPlan({
+      hasModifiedRetirement: false,
+      currentAge: 35,
+      takeHomePay: 5000,
+      k401: 300,
+      shortTermGoals: 200,
+    });
+    // 5,000 − (300 invested + 200 saved) = 4,500 a month spent, all carried into retirement
+    expect(results.get().retirementMonthlySpend).toBeCloseTo(4500, 6);
+  });
+});

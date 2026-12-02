@@ -1,5 +1,6 @@
 import { map } from 'nanostores';
 import type { MapStore } from 'nanostores';
+import { CARD_APR } from './parameters';
 
 // ── Input schema, defaults, validation and browser persistence ────────────────────────────────
 // One schema serves three readers: the load from localStorage, plan import, and the engine's
@@ -36,6 +37,13 @@ export interface FinancialInputs {
   emergency: number;
   edu529: number;
   lifeIns: number;
+  // Savings (Sethi's fourth bucket, with emergency and edu529)
+  shortTermGoals: number; // monthly toward a down payment, a trip, a car: not projected
+  // Safety net (canonical §12)
+  cashSavings: number; // balance in cash savings today, apart from currentPortfolio
+  incomeVaries: boolean; // full emergency target 6 months instead of 3
+  cardDebt: number; // credit-card balance carried month to month
+  cardApr: number; // its APR, percent; defaults to the Fed G.19 reference
   // Guilt-Free
   dining: number;
   ent: number;
@@ -113,6 +121,11 @@ export const DEFAULTS: FinancialInputs = {
   emergency: 0,
   edu529: 0,
   lifeIns: 0,
+  shortTermGoals: 0,
+  cashSavings: 0,
+  incomeVaries: false,
+  cardDebt: 0,
+  cardApr: CARD_APR.assessedInterestPct,
   dining: 0,
   ent: 0,
   travel: 0,
@@ -161,7 +174,9 @@ export const DEFAULTS: FinancialInputs = {
 export const INPUT_KEYS = Object.keys(DEFAULTS) as InputKey[];
 
 export const STORAGE_PREFIX = 'finplan:';
-export const SCHEMA_VERSION = 2; // 2: currentAge, planToAge, annualFee, ssReduced, pensionCola, spendingDecline
+// 2: currentAge, planToAge, annualFee, ssReduced, pensionCola, spendingDecline
+// 3: shortTermGoals, cashSavings, incomeVaries, cardDebt, cardApr (Stage 4.2)
+export const SCHEMA_VERSION = 3;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -221,6 +236,11 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   emergency: MONTHLY,
   edu529: MONTHLY,
   lifeIns: MONTHLY,
+  shortTermGoals: MONTHLY,
+  cashSavings: money(BALANCE_MAX),
+  incomeVaries: BOOL,
+  cardDebt: money(BALANCE_MAX),
+  cardApr: rate(0, 60),
   dining: MONTHLY,
   ent: MONTHLY,
   travel: MONTHLY,

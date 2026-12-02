@@ -588,6 +588,7 @@ const INVEST_FIELDS = [
   'emergency',
   'edu529',
   'lifeIns',
+  'shortTermGoals',
 ] as const;
 const RET_KEYS = [
   'retHousing',
@@ -629,7 +630,7 @@ describe('ENG-V-08: the contribution seed counts retirement-directed accounts on
     for (const f of INVEST_FIELDS) {
       inputs.set({ ...BASE });
       inputs.setKey(f, 100);
-      const expected = ['emergency', 'edu529', 'lifeIns'].includes(f) ? 0 : 100;
+      const expected = ['emergency', 'edu529', 'lifeIns', 'shortTermGoals'].includes(f) ? 0 : 100;
       expect(inputs.get().monthlyContrib, f).toBe(expected);
     }
   });
@@ -749,7 +750,7 @@ describe('smart-default seed ratios (M41–M43)', () => {
 });
 
 describe('budget identity (Step 1 "Allocated")', () => {
-  it('allocated = fixed + investments from take-home + guilt-free; the match is reported apart', () => {
+  it('allocated = fixed + investments + savings + guilt-free; the match is reported apart', () => {
     [...FIXED_FIELDS].forEach((f) => inputs.setKey(f, 10));
     [...GUILT_FREE_FIELDS].forEach((f) => inputs.setKey(f, 20));
     [...INVEST_FIELDS].forEach((f) => inputs.setKey(f, 30));
@@ -757,12 +758,17 @@ describe('budget identity (Step 1 "Allocated")', () => {
     const r = results.get();
     expect(r.currentFixed).toBe(170);
     expect(r.currentGuiltFree).toBe(240);
-    expect(r.currentInvestFromTakeHome).toBe(7 * 30);
+    // Investments from take-home: 401(k), IRA, HSA, taxable, life insurance.
+    expect(r.currentInvestFromTakeHome).toBe(5 * 30);
+    // Savings (Sethi's fourth bucket): emergency, 529, short-term goals.
+    expect(r.currentSavings).toBe(3 * 30);
     expect(r.employerMatchMonthly).toBe(400);
     expect(r.currentInvest).toBe(r.currentInvestFromTakeHome + r.employerMatchMonthly);
-    expect(r.retirementContribMonthly + r.otherSavingsMonthly).toBe(r.currentInvest);
-    expect(r.totalAllocated).toBe(170 + 210 + 240);
-    expect(r.unallocated).toBe(5000 - 620);
+    expect(r.retirementContribMonthly + r.otherSavingsMonthly).toBe(
+      r.currentInvest + r.currentSavings
+    );
+    expect(r.totalAllocated).toBe(170 + 150 + 90 + 240);
+    expect(r.unallocated).toBe(5000 - 650);
   });
 
   it('an employer match alone allocates nothing from take-home pay (M45)', () => {
@@ -1571,5 +1577,167 @@ describe('a $0 portfolio whose income covers every year has not run out', () => 
       socialSecurity: 0,
     });
     expect(results.get().successProbability).toBe(0);
+  });
+});
+
+// ── Safety net (canonical §12, Stage 4.2, FAM-05 to FAM-09) ──────────────────────────────────
+describe('emergency fund: two-stage target from essential expenses (FAM-05, FAM-06)', () => {
+  const sn = () => results.get().safetyNet;
+
+  it('essentials $3,000/mo → starter $2,000, full $9,000; income varies → $18,000', () => {
+    inputs.setKey('rent', 3000);
+    expect(sn().essentialsMonthly).toBe(3000);
+    expect(sn().starterTarget).toBe(2000);
+    expect(sn().fullMonths).toBe(3);
+    expect(sn().fullTarget).toBe(9000);
+    inputs.setKey('incomeVaries', true);
+    expect(sn().starterTarget).toBe(2000);
+    expect(sn().fullMonths).toBe(6);
+    expect(sn().fullTarget).toBe(18000);
+  });
+
+  it('essentials $5,000/mo → starter $2,500, full $15,000', () => {
+    inputs.setKey('rent', 2000);
+    inputs.setKey('groceries', 1000);
+    inputs.setKey('childcare', 2000);
+    expect(sn().starterTarget).toBe(2500);
+    expect(sn().fullTarget).toBe(15000);
+  });
+
+  it('essentials are Step 1 fixed costs only (savings, investing and guilt-free are left out)', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('dining', 800);
+    inputs.setKey('emergency', 300);
+    inputs.setKey('k401', 500);
+    expect(sn().essentialsMonthly).toBe(results.get().currentFixed);
+    expect(sn().essentialsMonthly).toBe(3000);
+  });
+
+  it('no fixed costs → starter is the $2,000 floor and the full target is unknown', () => {
+    expect(sn().essentialsKnown).toBe(false);
+    expect(sn().starterTarget).toBe(2000);
+    expect(sn().fullTarget).toBeNull();
+    expect(sn().monthsToFull).toBeNull();
+  });
+});
+
+describe('emergency fund: months to each stage from the Step 1 deposit', () => {
+  const sn = () => results.get().safetyNet;
+
+  it('essentials $3,000, cash $500, $300/mo → starter in 5 months, full in 29', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('cashSavings', 500);
+    inputs.setKey('emergency', 300);
+    expect(sn().monthsToStarter).toBe(5);
+    expect(sn().monthsToFull).toBe(29);
+    expect(sn().progress).toBeCloseTo(0.25, 10); // $500 of the $2,000 starter
+  });
+
+  it('a target already met is 0 months; progress then tracks the full target', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('cashSavings', 4500);
+    expect(sn().starterMet).toBe(true);
+    expect(sn().monthsToStarter).toBe(0);
+    expect(sn().progress).toBeCloseTo(0.5, 10); // $4,500 of $9,000
+    inputs.setKey('cashSavings', 20000);
+    expect(sn().fullMet).toBe(true);
+    expect(sn().monthsToFull).toBe(0);
+    expect(sn().progress).toBe(1);
+  });
+
+  it('no deposit and a target not met → null (not reached at this rate), never Infinity', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('cashSavings', 100);
+    expect(sn().monthsToStarter).toBeNull();
+    expect(sn().monthsToFull).toBeNull();
+  });
+
+  it('cash savings never enter the retirement projection', () => {
+    const before = results.get().projectedPortfolio;
+    inputs.setKey('cashSavings', 50000);
+    expect(results.get().projectedPortfolio).toBe(before);
+  });
+
+  it('the emergency deposit never moves the contribution seed', () => {
+    inputs.setKey('emergency', 400);
+    inputs.setKey('shortTermGoals', 250);
+    expect(inputs.get().monthlyContrib).toBe(BASE.monthlyContrib);
+  });
+});
+
+describe('card-debt flag and the next best dollar (FAM-08, FAM-09)', () => {
+  const sn = () => results.get().safetyNet;
+
+  it('the APR defaults to the Fed G.19 reference, 22.36%', () => {
+    expect(inputs.get().cardApr).toBe(22.36);
+  });
+
+  it('$5,000 at 22% → flag on, about $1,100 a year in interest', () => {
+    inputs.setKey('cardDebt', 5000);
+    inputs.setKey('cardApr', 22);
+    expect(sn().highRateCardDebt).toBe(true);
+    expect(sn().cardYearlyInterest).toBeCloseTo(1100, 10);
+  });
+
+  it('the threshold is 8%: 7.99% is off, 8% is on, and no balance is off', () => {
+    inputs.setKey('cardDebt', 5000);
+    inputs.setKey('cardApr', 7.99);
+    expect(sn().highRateCardDebt).toBe(false);
+    inputs.setKey('cardApr', 8);
+    expect(sn().highRateCardDebt).toBe(true);
+    inputs.setKey('cardDebt', 0);
+    expect(sn().highRateCardDebt).toBe(false);
+  });
+
+  it('the sequence is starter, match, high-rate debt, full buffer, retirement, other goals', () => {
+    expect(sn().orderOfOperations.map((s) => s.id)).toEqual([
+      'starter',
+      'match',
+      'highRateDebt',
+      'fullBuffer',
+      'retirement',
+      'otherGoals',
+    ]);
+  });
+
+  it('the next step is the first unmet one the app can see', () => {
+    inputs.setKey('rent', 3000);
+    expect(sn().nextStep).toBe('starter');
+    inputs.setKey('cashSavings', 2000);
+    expect(sn().nextStep).toBe('fullBuffer'); // match is the user's to check, so it is skipped
+    inputs.setKey('cardDebt', 3000);
+    expect(sn().nextStep).toBe('highRateDebt');
+    inputs.setKey('cardDebt', 0);
+    inputs.setKey('cashSavings', 9000);
+    expect(sn().nextStep).toBe('retirement');
+    const done = Object.fromEntries(sn().orderOfOperations.map((s) => [s.id, s.done]));
+    expect(done).toEqual({
+      starter: true,
+      match: null,
+      highRateDebt: true,
+      fullBuffer: true,
+      retirement: null,
+      otherGoals: null,
+    });
+  });
+
+  it('without fixed costs the full-buffer step is unknown, never done', () => {
+    inputs.setKey('cashSavings', 5000);
+    const full = sn().orderOfOperations.find((s) => s.id === 'fullBuffer');
+    expect(full?.done).toBeNull();
+  });
+});
+
+describe('quick-start seed after the Stage 4.2 Savings bucket', () => {
+  it('money in the Savings bucket comes out of unitemized spending', () => {
+    applyPlan({
+      hasModifiedRetirement: false,
+      currentAge: 35,
+      takeHomePay: 5000,
+      k401: 300,
+      shortTermGoals: 200,
+    });
+    // 5,000 − (300 invested + 200 saved) = 4,500 a month spent, all carried into retirement
+    expect(results.get().retirementMonthlySpend).toBeCloseTo(4500, 6);
   });
 });

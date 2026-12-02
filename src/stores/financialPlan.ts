@@ -7,7 +7,9 @@ import {
   type InputKey,
 } from './storage';
 import {
+  EMERGENCY_FUND,
   FEE_DRAG_PER_POINT,
+  HIGH_RATE_DEBT_PCT,
   MEDICARE,
   MULTIPLIER_SOURCES,
   SOCIAL_SECURITY,
@@ -18,6 +20,15 @@ import {
 import { projectAccumulation } from './compound';
 
 export type { FinancialInputs };
+
+/** Steps of the "next best dollar" sequence (canonical §12), in order. */
+export type OrderStepId =
+  | 'starter'
+  | 'match'
+  | 'highRateDebt'
+  | 'fullBuffer'
+  | 'retirement'
+  | 'otherGoals';
 
 // 1. STATE: All inputs, persisted to localStorage so a refresh never wipes progress (errors.md
 // row 3). Every stored value is decoded in try/catch and validated against the input schema at
@@ -114,9 +125,10 @@ const seedValue = (today: number, ratio: number): number =>
 const hasSpending = (i: FinancialInputs): boolean =>
   SPENDING_CATEGORIES.some((cat) => sumFields(i, cat.fields) > 0);
 
-// Investment lines paid from take-home pay (the employer match is not part of take-home).
+// Everything set aside from take-home pay: the Investments and Savings buckets (Stage 4.2 split
+// emergency, 529 and short-term goals into Savings). The employer match is not part of take-home.
 const investFromTakeHome = (i: FinancialInputs): number =>
-  i.k401 + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
+  i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns + i.emergency + i.edu529 + i.shortTermGoals;
 
 // Money saved from take-home pay. Once any Step 1 investment line is itemized, those lines; before
 // that, the monthly contribution (the quick start's fourth answer, or a Step 4 entry).
@@ -152,8 +164,8 @@ const suggestedFor = (
 };
 
 // Contribution seed (canonical §3 note, 2026-12-01): retirement-directed accounts only.
-// Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 Investments
-// bucket but are not projected as retirement assets (ENG-V-08).
+// The Savings bucket (emergency, 529, short-term goals) and cash-value life-insurance premiums
+// stay in the Step 1 budget but are not projected as retirement assets (ENG-V-08).
 const retirementContribution = (i: FinancialInputs): number =>
   i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable;
 
@@ -486,10 +498,11 @@ export const results = computed(inputs, (raw) => {
     portfolioAtRetirement = netWorth;
   }
 
-  // F. Step 1 buckets (Sethi: Fixed Costs / Investments / Guilt-Free Spending) and the
-  // per-category breakdown. Budget identity: totalAllocated = currentFixed +
-  // currentInvestFromTakeHome + currentGuiltFree. The employer match is invested for the user
-  // but is not part of take-home pay, so it is reported on its own (employerMatchMonthly).
+  // F. Step 1 buckets (Sethi's Conscious Spending Plan: Fixed Costs / Investments / Savings /
+  // Guilt-Free Spending, canonical §12, FAM-21) and the per-category breakdown. Budget identity:
+  // totalAllocated = currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree.
+  // The employer match is invested for the user but is not part of take-home pay, so it is
+  // reported on its own (employerMatchMonthly).
   const currentFixed =
     i.rent +
     i.propTax +
@@ -508,12 +521,12 @@ export const results = computed(inputs, (raw) => {
     i.debtMin +
     i.childcare +
     i.banking;
-  const currentInvest =
-    i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
-  const currentInvestFromTakeHome = investFromTakeHome(i);
+  const currentInvestFromTakeHome = i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns;
+  const currentInvest = currentInvestFromTakeHome + i.employerMatch;
+  const currentSavings = i.emergency + i.edu529 + i.shortTermGoals;
   const employerMatchMonthly = i.employerMatch;
   const retirementContribMonthly = retirementContribution(i);
-  const otherSavingsMonthly = i.emergency + i.edu529 + i.lifeIns;
+  const otherSavingsMonthly = currentSavings + i.lifeIns;
   const currentGuiltFree =
     i.dining +
     i.ent +
@@ -527,7 +540,8 @@ export const results = computed(inputs, (raw) => {
     i.homeImp +
     i.subscriptions +
     i.misc;
-  const totalAllocated = currentFixed + currentInvestFromTakeHome + currentGuiltFree;
+  const totalAllocated =
+    currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree;
   const unallocated = i.takeHomePay - totalAllocated;
 
   const anySpending = hasSpending(i);
@@ -549,6 +563,65 @@ export const results = computed(inputs, (raw) => {
     };
   });
   const currentMonthlySpend = categoryBreakdown.reduce((acc, c) => acc + c.todayMonthly, 0);
+
+  // I. Safety net (canonical §12, FAM-05 to FAM-09). A guideline from essential expenses (Step 1
+  // Fixed Costs). Cash savings sit apart from the portfolio and earn nothing here (cautious).
+  const essentialsMonthly = currentFixed;
+  const essentialsKnown = essentialsMonthly > 0;
+  const starterTarget = Math.max(
+    EMERGENCY_FUND.starterFloor,
+    EMERGENCY_FUND.starterMonths * essentialsMonthly
+  );
+  const fullMonths = i.incomeVaries
+    ? EMERGENCY_FUND.fullMonthsIncomeVaries
+    : EMERGENCY_FUND.fullMonths;
+  const fullTarget = essentialsKnown ? fullMonths * essentialsMonthly : null;
+  // Months of deposits at the Step 1 emergency contribution; null = not reached at this rate.
+  const monthsTo = (target: number): number | null => {
+    const remaining = target - i.cashSavings;
+    if (remaining <= 0) return 0;
+    return i.emergency > 0 ? Math.ceil(remaining / i.emergency) : null;
+  };
+  const starterMet = i.cashSavings >= starterTarget;
+  const fullMet = fullTarget !== null && i.cashSavings >= fullTarget;
+  const highRateCardDebt = i.cardDebt > 0 && i.cardApr >= HIGH_RATE_DEBT_PCT;
+
+  // "Next best dollar" (canonical §12 table): done is true, false, or null when the app cannot
+  // tell. Stage 4.3 extends highRateDebt to its debt list; keep the ids stable.
+  const orderOfOperations: { id: OrderStepId; done: boolean | null }[] = [
+    { id: 'starter', done: starterMet },
+    { id: 'match', done: null },
+    { id: 'highRateDebt', done: !highRateCardDebt },
+    { id: 'fullBuffer', done: essentialsKnown ? fullMet : null },
+    { id: 'retirement', done: null },
+    { id: 'otherGoals', done: null },
+  ];
+  const nextStep: OrderStepId = orderOfOperations.find((s) => s.done === false)?.id ?? 'retirement';
+  const safetyNet = {
+    essentialsMonthly,
+    essentialsKnown,
+    cashSavings: i.cashSavings,
+    monthlyDeposit: i.emergency,
+    starterTarget,
+    fullMonths,
+    fullTarget,
+    monthsToStarter: monthsTo(starterTarget),
+    monthsToFull: fullTarget !== null ? monthsTo(fullTarget) : null,
+    starterMet,
+    fullMet,
+    // Share of the next unmet target, 0 to 1, for the progress bar.
+    progress: Math.min(
+      1,
+      i.cashSavings / (starterMet && fullTarget !== null ? fullTarget : starterTarget)
+    ),
+    orderOfOperations,
+    nextStep,
+    // FAM-09: card debt at or above the threshold. Paying it earns its APR with no risk.
+    highRateCardDebt,
+    cardDebt: i.cardDebt,
+    cardApr: i.cardApr,
+    cardYearlyInterest: (i.cardDebt * i.cardApr) / 100, // "about": ignores payments, compounding
+  };
 
   // G. Monte Carlo (canonical §10) — the real probability layer. Seeded, so the same
   // plan always yields the same success rate and percentile cone. The deterministic
@@ -656,17 +729,19 @@ export const results = computed(inputs, (raw) => {
     incomeCoversOnlyEarlyYears,
     // Step 1 buckets (budget identity above)
     currentFixed,
-    currentInvest, // all eight investment lines incl. employer match
+    currentInvest, // investments from take-home plus the employer match
     currentInvestFromTakeHome, // investments paid from take-home pay (excludes the match)
     employerMatchMonthly,
     retirementContribMonthly, // 401(k) + match + IRA + HSA + taxable: the contribution seed
-    otherSavingsMonthly, // emergency + 529 + life insurance: in the budget, not projected
+    otherSavingsMonthly, // Savings bucket + life insurance: in the budget, not projected
+    currentSavings, // Sethi's Savings bucket: emergency + 529 + short-term goals
     currentGuiltFree,
     totalAllocated,
     unallocated,
     // The 11 retirement categories, today vs retirement (one mapping, read by Step 2 and Step 5)
     categoryBreakdown,
     currentMonthlySpend, // Fixed Costs + Guilt-Free Spending, monthly
+    safetyNet, // emergency fund, order of operations, card-debt flag (canonical §12)
     netWorthData,
     yearsContributing,
     starter100FV,

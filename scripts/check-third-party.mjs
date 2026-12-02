@@ -32,6 +32,8 @@ const NAVIGATION_HOSTS = new Set([
   'jlcollinsnh.com', // JL Collins
   'www.morganhousel.com', // Morgan Housel
   'www.amazon.com', // Resources page book links
+  'www.bogleheads.org', // Safety Net: order-of-operations source (canonical §12)
+  'www.consumerfinance.gov', // Safety Net: CFPB emergency-fund guide (canonical §12)
   'github.com',
 ]);
 

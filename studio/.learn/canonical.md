@@ -84,6 +84,7 @@ retMisc            = unitemizedSpending − retHealth                     (label
 all other ret*     = 0          → annualRetSpend = unitemizedSpending × 12 exactly
 ```
 - **Basis.** Seeding retirement spending from actual current spending beats a flat replacement ratio, and default cuts should be modest: Ameriks, Caplin and Leahy via Blanchett (2014). Workers expect an 11.3% drop; retirees recall 4.6%. Vanguard's 79%-of-salary ratio is itself an assumption (research 01, F17; anchors E28h, E34c). The carry-forward ratio is therefore **1.0** (`TAKE_HOME_SEED` in parameters.ts), the same cautious choice the app makes for housing and groceries.
+- **Saved from take-home (merged with Stage 4.2, 2026-12-02).** `savedFromTakeHome` is the Investments bucket paid from take-home pay plus the Savings bucket (emergency, 529, short-term goals) once any of those lines is itemized; before that, the quick start's fourth answer.
 - **The fourth answer does two jobs.** The quick start writes it to `monthlyContrib` without setting `hasModifiedContrib`. So the projection credits the saving, and the same dollars are taken out of spending: the estimate neither counts saving as spending nor assumes saving the user has not stated. The contribution seed (§3) leaves it alone while no Step 1 investment line is entered; once one is, the itemized lines replace it in both places, unless the user has typed a Step 4 contribution (`hasModifiedContrib`), which always wins. Saving is treated as retirement-directed; emergency or 529 saving entered here is counted toward retirement until Step 1 separates it.
 - **Scope guards.** Age entered (`currentAge > 0`) keeps a blank plan blank (errors.md row 16): the default plan has no age. The seed stops the moment any Step 1 spending field is non-zero (itemized seeding takes over) or the user edits Step 2 (`hasModifiedRetirement`). It is not a second engine: it only writes inputs the main engine already reads, so the quick start and the full flow give the same number for the same inputs (Step 1 take-home, Step 3 age, Step 4 savings and monthly contribution).
 - **Reference (hand-checked 2026-12-01).** Take-home $5,000/mo, saving $500/mo, age 35, savings $20,000, retirement 23 years out, every other input default: retirement age 58 → 37-year horizon → curve rate 3.5 − 0.2 × 2/5 = **3.42%**, less 0.45 × 0.2 fee = **3.33%**. Spending $5,000 − $500 = $4,500/mo = $54,000/yr, less $18,000 Social Security = $36,000 net need (today's dollars) → required portfolio **$1,081,081.08 in today's dollars** (36,000 / 0.0333), × 1.03²³ nominal. Monthly contribution $500.
@@ -266,6 +267,55 @@ The i.i.d. lognormal draw has no memory, so it misses mean reversion and oversta
 ## 11. Parameter module (S2.9) — RATIFIED 2026-12-01
 
 Every statutory, indexed or research-derived figure (curve points, fee drag, inflation forecasts, Medicare premiums, Trustees depletion year and payable share, life-table survival, spending multipliers) lives in `src/stores/parameters.ts` with its source and `PARAMS_REVIEWED` date. Review each November when CMS, SSA and the Trustees publish. Spending multipliers there are BLS CE 2022 ratios (65–74 vs 55–64): transport **0.7** (was 0.5) and entertainment **0.86** (was 1.2) moved to the data; housing and groceries stay at 1.0 as cautious choices; childcare, other insurance, debt and personal are labeled app assumptions.
+
+## 12. Emergency fund and order of operations (Stage 4.2, FAM-05 to FAM-09) — RATIFIED 2026-12-01
+
+A guideline, never a rule: the CFPB says the right amount "depends on your situation" and gives no months figure (research 03, F5, E12b). The screen says so.
+
+**Essential expenses.** `essentials = currentFixed` (Step 1 Fixed Costs, which Sethi defines as the non-negotiables; F6). Savings, investments and guilt-free spending are left out.
+
+**Two-stage target (F5, F6; FAM-05, FAM-06):**
+```
+starterTarget = max(2000, 0.5 × essentials)
+fullMonths    = incomeVaries ? 6 : 3
+fullTarget    = fullMonths × essentials          (only when essentials > 0)
+```
+Sources: Vanguard (2025), n = 12,443: at least $2,000 in emergency savings was associated with 21% higher CFPB well-being, most of the effect coming from the first $2,000; it recommends the larger of $2,000 or half a month of expenses, then three to six months (E16b, E16c, E15a, E15b). JPMorgan Chase Institute (2019; 6 million families): income dips every 9 months and spending spikes every 4 months on average, so volatile income needs a larger buffer (E14a, E14e). 36% of NFCS respondents say their income varies (E7j). **Confidence:** moderate. The staging is convergent across sources; the months figure is convention (Bogleheads says 3–12 months, Sethi 3–6).
+
+**Progress (from the existing Step 1 `emergency` contribution, monthly):**
+```
+monthsTo(target) = 0                                      if cashSavings ≥ target
+                 = ceil((target − cashSavings) / emergency)  if emergency > 0
+                 = null ("not at this rate")              otherwise
+```
+No interest is credited on the cash (cautious; a savings account's yield is small against the deposits). Cash savings are not part of `currentPortfolio` and are never projected at the investment return.
+
+**"Next best dollar" checklist (F7; FAM-08).** Labeled a general sequence that depends on interest rates. Sources: Bogleheads wiki "Prioritizing investments" (E22a, E22c, E22f), Sethi (E29i), CFPB (E12c).
+
+| # | Step id | Done when | App can tell? |
+|---|---|---|---|
+| 1 | `starter` | cashSavings ≥ starterTarget | yes |
+| 2 | `match` | the full employer match is captured | no: the user checks (the app has no match formula) |
+| 3 | `highRateDebt` | no card debt at or above the threshold | yes for cards (Stage 4.3 adds other debts) |
+| 4 | `fullBuffer` | cashSavings ≥ fullTarget | yes once essentials > 0 |
+| 5 | `retirement` | ongoing | no |
+| 6 | `otherGoals` | ongoing | no |
+
+`nextStep` = the first step whose done-state is `false`; when none is `false`, `retirement`.
+
+**High-rate card-debt flag (F4, F9; FAM-09).** Threshold **8%**, the low end of the Bogleheads "about 8–10%" band (E22b, E49a). Flag on when `cardDebt > 0 and cardApr ≥ 8`. Copy: paying the card earns a guaranteed return equal to its APR, which a 7% expected stock return does not match. Shown on the Safety net step and above the Step 4 projection. The APR defaults to the Federal Reserve G.19 reference, **22.36%** on accounts assessed interest, August 2026 (E28b), dated in `parameters.ts` and reused by Stage 4.3. Yearly interest shown as `cardDebt × cardApr / 100`, labeled "about" (it ignores payments and monthly compounding).
+
+**Reference values (QA asserts these; hand-checked 2026-12-01):**
+| essentials | incomeVaries | starter | full |
+|---|---|---|---|
+| $3,000 | no | $2,000 | $9,000 |
+| $3,000 | yes | $2,000 | $18,000 |
+| $5,000 | no | $2,500 | $15,000 |
+| $0 | no | $2,000 | n/a |
+
+Progress: essentials $3,000, cash $500, emergency $300/mo → starter in ceil(1,500 / 300) = **5** months, full ($9,000) in ceil(8,500 / 300) = 28.33 → **29** months. Flag: $5,000 at 22% → on, about **$1,100** a year in interest; at 7.99% → off; at exactly 8% → on.
+
+**Step 1 four buckets (FAM-20, FAM-21).** Sethi's Conscious Spending Plan: Fixed Costs 50–60%, Investments about 10%, Savings 5–10%, Guilt-Free 20–35% of take-home pay (E29a–E29d, E29m; "Conscious Spending Basics", December 2024). Savings = emergency + 529 + short-term goals. Investments from take-home = 401(k) + IRA + HSA + taxable + cash-value life insurance; the employer match is reported apart. Budget identity: `totalAllocated = currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree`. The contribution seed (401(k) + match + IRA + HSA + taxable) is unchanged.
 
 ## Update protocol
 

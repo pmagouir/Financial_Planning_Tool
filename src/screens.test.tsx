@@ -7,6 +7,8 @@ import { NavigationTabs } from './components/NavigationTabs';
 import { Step1_CurrentReality } from './components/Step1_CurrentReality';
 import { Step2_RetirementDesign } from './components/Step2_RetirementDesign';
 import { Welcome } from './components/Welcome';
+import { SafetyNet } from './components/SafetyNet';
+import { Step4_InvestmentPath } from './components/Step4_InvestmentPath';
 
 // Rendered behavior of the shared navigation and Steps 1–2 (gap-closure Stage 1 items 3, 4, 6 and
 // Stage 2 items 10–13). Each test starts from a blank plan.
@@ -208,11 +210,13 @@ describe('Step 1 — budget identity and Sethi ranges', () => {
     });
   });
 
-  it('"Allocated" equals the sum of the three visible bucket totals; the match is shown apart', async () => {
+  it('"Allocated" equals the sum of the four visible bucket totals; the match is shown apart', async () => {
     await render(<Step1_CurrentReality />);
     const read = (key: string) =>
       money(host.querySelector(`[data-bucket-total="${key}"]`)!.textContent!);
-    const sum = read('fixed') + read('invest') + read('guiltFree');
+    expect(read('invest')).toBe(1000);
+    expect(read('savings')).toBe(350); // emergency $200 + 529 $150 (FAM-21)
+    const sum = read('fixed') + read('invest') + read('savings') + read('guiltFree');
     expect(money(host.querySelector('[data-budget="allocated"]')!.textContent!)).toBe(sum);
     expect(sum).toBe(results.get().totalAllocated);
     expect(host.textContent).toMatch(/\$300\/mo employer match/);
@@ -341,5 +345,105 @@ describe('Welcome — one h1 per view and true claims', () => {
     await render(<Welcome />);
     expect(host.textContent).toContain('4%');
     expect(host.textContent).toContain('25x');
+  });
+});
+
+// ── Safety Net (Stage 4.2, canonical §12) ──────────────────────────────────────────────────────
+const BANNED = /\b(?:genuinely|honestly|straightforward|proven|guarantees?|ensures)\b/i;
+const NOT_PATTERN = /, not (?!personalized financial advice)/;
+
+describe('Safety Net — emergency fund, checklist and card flag', () => {
+  it('sits after Step 1 and before the retirement steps, and Next walks into it', async () => {
+    await render(<NavigationTabs />);
+    const ids = [
+      ...host.querySelectorAll('[role="tablist"][aria-orientation="vertical"] [role="tab"]'),
+    ].map((t) => t.id.replace('tab-d-', ''));
+    expect(ids.indexOf('safety')).toBe(ids.indexOf('step1') + 1);
+    expect(ids.indexOf('safety')).toBeLessThan(ids.indexOf('step2'));
+    await click(host.querySelector('#tab-d-step1')!);
+    await click(byText('button', /Next Step/)!);
+    expect(host.querySelector('h1')!.textContent).toBe('Safety Net');
+    expect(host.querySelector('#tab-m-safety')).not.toBeNull();
+  });
+
+  it('shows the spec reference targets: $3,000 essentials → $2,000 and $9,000, then $18,000', async () => {
+    set({ rent: 3000, cashSavings: 500, emergency: 300 });
+    await render(<SafetyNet />);
+    const target = (k: string) => host.querySelector(`[data-target="${k}"]`)!.textContent;
+    expect(target('starter')).toBe('$2,000');
+    expect(target('full')).toBe('$9,000');
+    expect(host.textContent).toMatch(/In 5 months at \$300\/mo/);
+    expect(host.textContent).toMatch(/In 29 months \(about 2\.4 years\)/);
+    const bar = host.querySelector('[role="progressbar"]')!;
+    expect(bar.getAttribute('aria-valuenow')).toBe('25');
+    await click(byText('label', /My income varies/)!.querySelector('input')!);
+    expect(target('full')).toBe('$18,000');
+  });
+
+  it('$5,000 essentials → starter $2,500', async () => {
+    set({ rent: 5000 });
+    await render(<SafetyNet />);
+    expect(host.querySelector('[data-target="starter"]')!.textContent).toBe('$2,500');
+  });
+
+  it('labels the target a guideline and the checklist a general sequence (FAM-07, FAM-08)', async () => {
+    await render(<SafetyNet />);
+    const text = host.textContent!;
+    expect(text).toMatch(/guideline/);
+    expect(text).toMatch(/depends on your situation/);
+    expect(text).toMatch(/A general sequence\. The right order depends on your interest rates/);
+    for (const href of ['bogleheads.org', 'iwillteachyoutoberich.com', 'consumerfinance.gov'])
+      expect(host.innerHTML).toContain(href);
+    expect(text).not.toMatch(BANNED);
+    expect(text).not.toMatch(NOT_PATTERN);
+  });
+
+  it('marks exactly one step as next, and it moves as the plan changes', async () => {
+    set({ rent: 3000 });
+    await render(<SafetyNet />);
+    const current = () => [...host.querySelectorAll('[aria-current="step"]')];
+    expect(current().map((el) => el.getAttribute('data-step'))).toEqual(['starter']);
+    set({ cashSavings: 2500, cardDebt: 4000 });
+    expect(current().map((el) => el.getAttribute('data-step'))).toEqual(['highRateDebt']);
+  });
+
+  it('$5,000 card debt at 22% shows the flag on Safety Net and above the Step 4 projection (FAM-09)', async () => {
+    set({ cardDebt: 5000, cardApr: 22 });
+    await render(<SafetyNet />);
+    const flag = host.querySelector('[data-flag="card-debt"]')!;
+    expect(flag.textContent).toMatch(/guaranteed return equal to its APR/);
+    expect(flag.textContent).toMatch(/22%/);
+    expect(flag.textContent).toMatch(/about \$1,100 a year/);
+    await render(<Step4_InvestmentPath />);
+    const step4Flag = host.querySelector('[data-flag="card-debt"]');
+    expect(step4Flag).not.toBeNull();
+    // Before the projection: the flag is the first thing on the screen.
+    expect(host.firstElementChild!.firstElementChild).toBe(step4Flag);
+  });
+
+  it('no card debt, or a low rate, shows no flag', async () => {
+    set({ cardDebt: 5000, cardApr: 6 });
+    await render(<SafetyNet />);
+    expect(host.querySelector('[data-flag="card-debt"]')).toBeNull();
+  });
+
+  it('with no fixed costs the full target asks for Step 1, and no raw float appears', async () => {
+    set({ cashSavings: 1234.567, emergency: 33.3 });
+    await render(<SafetyNet />);
+    expect(host.querySelector('[data-target="full"]')!.textContent).toBe('Needs Step 1');
+    expect(host.textContent).not.toMatch(/\d\.\d{3,}|NaN|Infinity|undefined/);
+  });
+
+  it('uses h2 card headings under the banner h1 (no level skip)', async () => {
+    await render(<SafetyNet />);
+    expect(host.querySelector('h1')).toBeNull();
+    expect(host.querySelector('h3')).toBeNull();
+    expect(host.querySelectorAll('h2').length).toBe(3);
+  });
+
+  it('Step 1 copy avoids banned words and the "X, not Y" construction', async () => {
+    await render(<Step1_CurrentReality />);
+    expect(host.textContent).not.toMatch(BANNED);
+    expect(host.textContent).not.toMatch(NOT_PATTERN);
   });
 });

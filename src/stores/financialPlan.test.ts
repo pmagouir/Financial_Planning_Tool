@@ -1665,28 +1665,46 @@ describe('emergency fund: months to each stage from the Step 1 deposit', () => {
   });
 });
 
-describe('card-debt flag and the next best dollar (FAM-08, FAM-09)', () => {
-  const sn = () => results.get().safetyNet;
+// Stage 4.3 retired the single card balance into the debt list (canonical §13): the flag and the
+// highRateDebt step now read results.debt. The §12 reference values are unchanged.
+const card = (balance: number, apr: number, minPayment = 0) => ({
+  id: 'card',
+  name: 'Card',
+  balance,
+  apr,
+  minPayment,
+});
 
-  it('the APR defaults to the Fed G.19 reference, 22.36%', () => {
-    expect(inputs.get().cardApr).toBe(22.36);
-  });
+describe('high-rate debt flag and the next best dollar (FAM-08, FAM-09)', () => {
+  const sn = () => results.get().safetyNet;
+  const dt = () => results.get().debt;
 
   it('$5,000 at 22% → flag on, about $1,100 a year in interest', () => {
-    inputs.setKey('cardDebt', 5000);
-    inputs.setKey('cardApr', 22);
-    expect(sn().highRateCardDebt).toBe(true);
-    expect(sn().cardYearlyInterest).toBeCloseTo(1100, 10);
+    inputs.setKey('debts', [card(5000, 22)]);
+    expect(dt().highRateDebt).toBe(true);
+    expect(dt().highRateTopApr).toBe(22);
+    expect(dt().highRateBalance).toBe(5000);
+    expect(dt().highRateYearlyInterest).toBeCloseTo(1100, 10);
   });
 
   it('the threshold is 8%: 7.99% is off, 8% is on, and no balance is off', () => {
-    inputs.setKey('cardDebt', 5000);
-    inputs.setKey('cardApr', 7.99);
-    expect(sn().highRateCardDebt).toBe(false);
-    inputs.setKey('cardApr', 8);
-    expect(sn().highRateCardDebt).toBe(true);
-    inputs.setKey('cardDebt', 0);
-    expect(sn().highRateCardDebt).toBe(false);
+    inputs.setKey('debts', [card(5000, 7.99)]);
+    expect(dt().highRateDebt).toBe(false);
+    inputs.setKey('debts', [card(5000, 8)]);
+    expect(dt().highRateDebt).toBe(true);
+    inputs.setKey('debts', [card(0, 8)]);
+    expect(dt().highRateDebt).toBe(false);
+  });
+
+  it('only the high-rate debts count toward the flag', () => {
+    inputs.setKey('debts', [
+      card(2000, 24),
+      { id: 'car', name: 'Car', balance: 9000, apr: 6, minPayment: 200 },
+      { id: 'store', name: 'Store', balance: 1000, apr: 18, minPayment: 40 },
+    ]);
+    expect(dt().highRateBalance).toBe(3000);
+    expect(dt().highRateTopApr).toBe(24);
+    expect(dt().highRateYearlyInterest).toBeCloseTo(480 + 180, 10);
   });
 
   it('the sequence is starter, match, high-rate debt, full buffer, retirement, other goals', () => {
@@ -1705,9 +1723,9 @@ describe('card-debt flag and the next best dollar (FAM-08, FAM-09)', () => {
     expect(sn().nextStep).toBe('starter');
     inputs.setKey('cashSavings', 2000);
     expect(sn().nextStep).toBe('fullBuffer'); // match is the user's to check, so it is skipped
-    inputs.setKey('cardDebt', 3000);
+    inputs.setKey('debts', [card(3000, 22.36)]);
     expect(sn().nextStep).toBe('highRateDebt');
-    inputs.setKey('cardDebt', 0);
+    inputs.setKey('debts', []);
     inputs.setKey('cashSavings', 9000);
     expect(sn().nextStep).toBe('retirement');
     const done = Object.fromEntries(sn().orderOfOperations.map((s) => [s.id, s.done]));

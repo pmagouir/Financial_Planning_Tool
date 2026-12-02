@@ -280,14 +280,14 @@ No interest is credited on the cash (cautious; a savings account's yield is smal
 |---|---|---|---|
 | 1 | `starter` | cashSavings ≥ starterTarget | yes |
 | 2 | `match` | the full employer match is captured | no: the user checks (the app has no match formula) |
-| 3 | `highRateDebt` | no card debt at or above the threshold | yes for cards (Stage 4.3 adds other debts) |
+| 3 | `highRateDebt` | no listed debt at or above the threshold (§13) | yes |
 | 4 | `fullBuffer` | cashSavings ≥ fullTarget | yes once essentials > 0 |
 | 5 | `retirement` | ongoing | no |
 | 6 | `otherGoals` | ongoing | no |
 
 `nextStep` = the first step whose done-state is `false`; when none is `false`, `retirement`.
 
-**High-rate card-debt flag (F4, F9; FAM-09).** Threshold **8%**, the low end of the Bogleheads "about 8–10%" band (E22b, E49a). Flag on when `cardDebt > 0 and cardApr ≥ 8`. Copy: paying the card earns a guaranteed return equal to its APR, which a 7% expected stock return does not match. Shown on the Safety net step and above the Step 4 projection. The APR defaults to the Federal Reserve G.19 reference, **22.36%** on accounts assessed interest, August 2026 (E28b), dated in `parameters.ts` and reused by Stage 4.3. Yearly interest shown as `cardDebt × cardApr / 100`, labeled "about" (it ignores payments and monthly compounding).
+**High-rate card-debt flag (F4, F9; FAM-09).** Threshold **8%**, the low end of the Bogleheads "about 8–10%" band (E22b, E49a). Flag on when `cardDebt > 0 and cardApr ≥ 8`; since Stage 4.3 it reads the debt list instead (§13). Copy: paying the card earns a guaranteed return equal to its APR, which a 7% expected stock return does not match. Shown on the Safety net step and above the Step 4 projection. The APR defaults to the Federal Reserve G.19 reference, **22.36%** on accounts assessed interest, August 2026 (E28b), dated in `parameters.ts` and reused by Stage 4.3. Yearly interest shown as `cardDebt × cardApr / 100`, labeled "about" (it ignores payments and monthly compounding).
 
 **Reference values (QA asserts these; hand-checked 2026-12-01):**
 | essentials | incomeVaries | starter | full |
@@ -300,6 +300,57 @@ No interest is credited on the cash (cautious; a savings account's yield is smal
 Progress: essentials $3,000, cash $500, emergency $300/mo → starter in ceil(1,500 / 300) = **5** months, full ($9,000) in ceil(8,500 / 300) = 28.33 → **29** months. Flag: $5,000 at 22% → on, about **$1,100** a year in interest; at 7.99% → off; at exactly 8% → on.
 
 **Step 1 four buckets (FAM-20, FAM-21).** Sethi's Conscious Spending Plan: Fixed Costs 50–60%, Investments about 10%, Savings 5–10%, Guilt-Free 20–35% of take-home pay (E29a–E29d, E29m; "Conscious Spending Basics", December 2024). Savings = emergency + 529 + short-term goals. Investments from take-home = 401(k) + IRA + HSA + taxable + cash-value life insurance; the employer match is reported apart. Budget identity: `totalAllocated = currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree`. The contribution seed (401(k) + match + IRA + HSA + taxable) is unchanged.
+
+## 13. Debt payoff (Stage 4.3, FAM-10, FAM-11) — RATIFIED 2026-12-02
+
+One source of debt truth: the Safety net step's debt list. It replaces the single card balance and APR from §12 (`cardDebt`, `cardApr` are retired in schema 4). The §12 flag and the `highRateDebt` step now read the list.
+
+**Inputs.** `debts`: up to 20 entries, each `{ id, name, balance, apr, minPayment }` (balance ≥ 0, APR 0–60%, minimum ≥ 0). `debtExtra`: one extra monthly amount. `debtSnowball`: the user's chosen order (false = highest rate first, the default).
+
+**Month-by-month amortization (both orders, the same loop; F8; FAM-10).**
+```
+budget = Σ minPayment (of debts with a balance) + debtExtra     fixed for the whole run
+each month t = 1, 2, … (cap 600):
+  1. interest: every open balance grows by balance × APR / 12 / 100
+  2. minimums: every open debt is paid min(minPayment, balance)
+  3. target:   what is left of the budget goes to open debts in priority order,
+               each paid min(left, balance), cascading within the month
+  4. a balance at or below $0.000001 is closed; its payoff month is t
+done = the first month every balance is closed
+```
+The rollover is implicit: the budget never shrinks, so a closed debt's minimum joins the extra amount on the next target. Priority is set once, from the starting list:
+- **Highest rate first (avalanche, default):** APR descending; ties by smaller balance, then list order.
+- **Smallest balance first (snowball):** starting balance ascending; ties by higher APR, then list order.
+
+**When the payments never catch up.** A debt whose minimum is at or below its first month's interest is flagged (`minBelowInterest`). If any balance is still open after **600 months** (50 years), the run stops: payoff month and total interest are reported as `null` ("does not pay off at these payments"), never a number. No loop runs past the cap.
+
+**Comparison shown.** Both orders' total interest and payoff month side by side; the difference is `snowball − avalanche` in dollars and months (avalanche is never worse on interest for a fixed budget; months can tie). The user picks; copy never calls either choice wrong. Sources: CFPB "How to reduce your debt" (highest rate saves money; snowball gives quick wins, may cost more; E8a–E8d); Amar et al. (2011), normative rule is highest rate first and "debt account aversion" (E19a–E19c); Gal and McShane (2012), accounts closed predicted finishing a program (E17a–E17d); Kettle et al. (2016) (E21a, E21b). **Confidence:** moderate (F8).
+
+**High-rate debt (replaces §12's card test).** `highRateDebt = any debt with balance > 0 and APR ≥ 8` (`HIGH_RATE_DEBT_PCT`). The flag shows the highest such APR, the sum of those balances, and "about" `Σ balance × APR / 100` a year in interest (ignores payments and monthly compounding, as in §12). `highRateDebt` step done = no such debt.
+
+**Pay down or invest (F9; FAM-11).** Paying a debt early earns its rate with no market risk, so the fair comparison is a safe bond's yield, not the plan's expected stock return. Reference yield: **4.6%**, J.P. Morgan 2027 Long-Term Capital Market Assumptions (October 2026), US intermediate Treasuries (research 01, F11), dated in `parameters.ts` as `SAFE_BOND_YIELD`. Bands for the explanation (Bogleheads "Paying down loans versus investing", E49a, E49b; "Prioritizing investments", E22b, E22g):
+| APR | Band |
+|---|---|
+| ≥ 8% | usually paid down before investing beyond the match |
+| ≥ 4.6% and < 8% | a closer call: paying it down beats the safe-bond yield |
+| < 4.6% | below the safe-bond yield: many people pay the minimum and invest |
+
+The copy notes that deductible interest (some mortgages and student loans) has a lower after-tax rate.
+
+**Reference values (QA asserts these; hand-checked 2026-12-02 with an independent decimal implementation, month 1 by hand):**
+
+Debts: Card $3,000 at 24%, min $90; Car loan $8,000 at 6%, min $200; Store card $1,000 at 18%, min $40. Extra $200, so budget = $530.
+
+Month 1 by hand: interest 60.00 + 40.00 + 15.00 = **$115.00**. After minimums: 2,970.00 / 7,840.00 / 975.00. Avalanche puts $200 on the card → **2,770.00**; snowball puts it on the store card → **775.00**.
+
+| Order | Priority | Payoff months (card, car, store) | Debt-free month | Total interest |
+|---|---|---|---|---|
+| Highest rate first | card, store, car | 12, 25, 14 | **25** | **$1,217.20** |
+| Smallest balance first | store, card, car | 14, 26, 5 | **26** | **$1,267.24** |
+
+Unrounded totals are $1,217.1957 and $1,267.2418, so snowball costs **$50.05** more (rounded from the exact difference, $50.0461) and finishes **1** month later. Same debts with no extra: both orders finish in month 46 with $3,035.52 interest (the rollover alone).
+
+Minimums below interest: $10,000 at 24% (interest $200/mo), minimum $150, no extra → does not pay off (capped at 600 months, reported `null`). Same debt with $100 extra → paid off in month **82**, $10,318.98 interest. Zero debts → 0 months, $0 interest, no flag.
 
 ## Update protocol
 

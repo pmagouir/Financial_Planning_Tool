@@ -5,12 +5,14 @@ import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { formatCurrency, formatMonthly } from './results/format';
-import { CardDebtFlag } from './safety/CardDebtFlag';
+import { DebtFlag } from './safety/DebtFlag';
+import { DebtPayoff } from './safety/DebtPayoff';
 import { NextDollarChecklist } from './safety/NextDollarChecklist';
 
-// The Safety Net step (Stage 4.2, canonical §12, FAM-05 to FAM-09): an emergency-fund target
-// from Step 1 fixed costs, months to reach it from the Step 1 emergency deposit, the "next best
-// dollar" checklist, and the card-debt flag. Every number comes from results.safetyNet.
+// The Safety Net step (Stages 4.2 and 4.3, canonical §12, §13, FAM-05 to FAM-11): an
+// emergency-fund target from Step 1 fixed costs, months to reach it from the Step 1 emergency
+// deposit, debt payoff, the high-rate debt flag and the "next best dollar" checklist. Every
+// number comes from results.safetyNet and results.debt.
 
 function monthsText(months: number | null, met: boolean, deposit: number): string {
   if (met) return 'Reached';
@@ -152,28 +154,9 @@ export function SafetyNet({ onNext }: SafetyNetProps) {
       </FintechCard>
 
       <FintechCard variant="warning">
-        <h2 className="text-lg font-semibold text-text-primary">Credit-card debt</h2>
-        <p className="mt-1 text-sm text-text-secondary">
-          A balance you carry from month to month. Leave it at 0 if you pay cards in full.
-        </p>
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <MoneyInput
-            label="Card Balance"
-            helperText="Total carried across all cards"
-            value={i.cardDebt}
-            onChange={(value) => inputs.setKey('cardDebt', value)}
-          />
-          <MoneyInput
-            label="Card APR (%)"
-            helperText="From your statement. Starts at the national average for cards charged interest."
-            currency={false}
-            max={60}
-            value={i.cardApr}
-            onChange={(value) => inputs.setKey('cardApr', value)}
-          />
-        </div>
+        <DebtPayoff />
         <div className="mt-4">
-          <CardDebtFlag />
+          <DebtFlag />
         </div>
       </FintechCard>
 

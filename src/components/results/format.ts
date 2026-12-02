@@ -66,3 +66,11 @@ export const formatAxis = (value: number): string => {
   if (a < 999_950_000) return `${sign(value)}$${(a / 1_000_000).toFixed(1)}M`;
   return `${sign(value)}$${(a / 1_000_000_000).toFixed(1)}B`;
 };
+
+const monthYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+
+/** The calendar month `months` from `from`: 3 from December 2026 → "March 2027". */
+export const formatMonthsFromNow = (months: number, from: Date = new Date()): string => {
+  if (!Number.isFinite(months)) return NOT_AVAILABLE;
+  return monthYear.format(new Date(from.getFullYear(), from.getMonth() + Math.round(months), 1));
+};

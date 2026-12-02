@@ -149,3 +149,15 @@ export const CARD_APR = {
  * Debt at or above this rate is paid down before investing beyond the employer match.
  */
 export const HIGH_RATE_DEBT_PCT = 8;
+
+/**
+ * Safe-bond yield for the pay-down-or-invest comparison (canonical §13, FAM-11; research 03, F9,
+ * E49a, E49b). Paying a debt early earns its rate with no market risk, so it is compared with a
+ * safe bond, never the plan's expected stock return. J.P. Morgan 2027 Long-Term Capital Market
+ * Assumptions, US intermediate Treasuries (research 01, F11). Refresh with each annual edition.
+ */
+export const SAFE_BOND_YIELD = {
+  pct: 4.6,
+  asOf: 'October 2026',
+  source: 'J.P. Morgan 2027 Long-Term Capital Market Assumptions, US intermediate Treasuries',
+} as const;

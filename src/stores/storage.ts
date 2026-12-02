@@ -1,6 +1,6 @@
 import { map } from 'nanostores';
 import type { MapStore } from 'nanostores';
-import { CARD_APR } from './parameters';
+import type { Debt } from './debt';
 
 // ── Input schema, defaults, validation and browser persistence ────────────────────────────────
 // One schema serves three readers: the load from localStorage, plan import, and the engine's
@@ -42,8 +42,10 @@ export interface FinancialInputs {
   // Safety net (canonical §12)
   cashSavings: number; // balance in cash savings today, apart from currentPortfolio
   incomeVaries: boolean; // full emergency target 6 months instead of 3
-  cardDebt: number; // credit-card balance carried month to month
-  cardApr: number; // its APR, percent; defaults to the Fed G.19 reference
+  // Debt payoff (canonical §13): the one source of debt truth for the flag and the checklist
+  debts: Debt[]; // up to MAX_DEBTS entries, each validated on load and import
+  debtExtra: number; // one extra monthly amount on top of every minimum
+  debtSnowball: boolean; // false = highest rate first (default), true = smallest balance first
   // Guilt-Free
   dining: number;
   ent: number;
@@ -124,8 +126,9 @@ export const DEFAULTS: FinancialInputs = {
   shortTermGoals: 0,
   cashSavings: 0,
   incomeVaries: false,
-  cardDebt: 0,
-  cardApr: CARD_APR.assessedInterestPct,
+  debts: [],
+  debtExtra: 0,
+  debtSnowball: false,
   dining: 0,
   ent: 0,
   travel: 0,
@@ -176,7 +179,8 @@ export const INPUT_KEYS = Object.keys(DEFAULTS) as InputKey[];
 export const STORAGE_PREFIX = 'finplan:';
 // 2: currentAge, planToAge, annualFee, ssReduced, pensionCola, spendingDecline
 // 3: shortTermGoals, cashSavings, incomeVaries, cardDebt, cardApr (Stage 4.2)
-export const SCHEMA_VERSION = 3;
+// 4: debts, debtExtra, debtSnowball (Stage 4.3); cardDebt and cardApr retired into the debt list
+export const SCHEMA_VERSION = 4;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -196,7 +200,11 @@ interface NumberSpec {
 interface BoolSpec {
   kind: 'bool';
 }
-type FieldSpec = NumberSpec | BoolSpec;
+interface DebtsSpec {
+  kind: 'debts';
+}
+type FieldSpec = NumberSpec | BoolSpec | DebtsSpec;
+type StoredValue = number | boolean | Debt[];
 
 const money = (max: number): NumberSpec => ({ kind: 'number', range: () => [0, max] });
 const rate = (lo: number, hi: number, zeroAllowed = false): NumberSpec => ({
@@ -239,8 +247,9 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   shortTermGoals: MONTHLY,
   cashSavings: money(BALANCE_MAX),
   incomeVaries: BOOL,
-  cardDebt: money(BALANCE_MAX),
-  cardApr: rate(0, 60),
+  debts: { kind: 'debts' },
+  debtExtra: MONTHLY,
+  debtSnowball: BOOL,
   dining: MONTHLY,
   ent: MONTHLY,
   travel: MONTHLY,
@@ -292,15 +301,52 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
 };
 
 export type CheckResult =
-  | { status: 'ok'; value: number | boolean }
-  | { status: 'repaired'; value: number | boolean } // usable after a safe correction
+  | { status: 'ok'; value: StoredValue }
+  | { status: 'repaired'; value: StoredValue } // usable after a safe correction
   | { status: 'invalid' };
+
+// ── Debt entries (canonical §13) ──
+export const MAX_DEBTS = 20;
+export const DEBT_NAME_MAX = 60;
+const DEBT_APR_MAX = 60;
+const DEBT_ID = /^[A-Za-z0-9_-]{1,40}$/;
+
+const inRange = (v: unknown, hi: number): v is number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= hi;
+
+// One stored debt, or null when any field is the wrong type or out of range.
+function checkDebt(raw: unknown): Debt | null {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null;
+  const d = raw as Record<string, unknown>;
+  if (typeof d.id !== 'string' || !DEBT_ID.test(d.id)) return null;
+  if (typeof d.name !== 'string' || d.name.length > DEBT_NAME_MAX) return null;
+  if (!inRange(d.balance, BALANCE_MAX)) return null;
+  if (!inRange(d.apr, DEBT_APR_MAX)) return null;
+  if (!inRange(d.minPayment, MONTHLY_MAX)) return null;
+  return { id: d.id, name: d.name, balance: d.balance, apr: d.apr, minPayment: d.minPayment };
+}
+
+// A list that is not an array is invalid. Bad entries, repeated ids and entries past MAX_DEBTS
+// are dropped, which counts as a repair, so one corrupt entry never costs the others.
+function checkDebts(raw: unknown): CheckResult {
+  if (!Array.isArray(raw)) return { status: 'invalid' };
+  const out: Debt[] = [];
+  const seen = new Set<string>();
+  for (const entry of raw) {
+    const d = checkDebt(entry);
+    if (!d || seen.has(d.id) || out.length >= MAX_DEBTS) continue;
+    seen.add(d.id);
+    out.push(d);
+  }
+  return { status: out.length === raw.length ? 'ok' : 'repaired', value: out };
+}
 
 // Strict check used by the storage load and plan import. Wrong type, non-finite, a fractional year,
 // or an out-of-range number is invalid. One correction is allowed: a retirement year that has
 // passed (a plan saved last year) moves to the current year instead of being thrown away.
 export function checkValue(key: InputKey, raw: unknown, currentYear: number): CheckResult {
   const spec = SCHEMA[key];
+  if (spec.kind === 'debts') return checkDebts(raw);
   if (spec.kind === 'bool') {
     return typeof raw === 'boolean' ? { status: 'ok', value: raw } : { status: 'invalid' };
   }
@@ -318,10 +364,15 @@ export function checkValue(key: InputKey, raw: unknown, currentYear: number): Ch
 // a finite number is rounded (years) and clamped to its range.
 export function sanitizeInputs(raw: Partial<Record<InputKey, unknown>>, currentYear: number) {
   const out = { ...DEFAULTS };
-  const target = out as unknown as Record<InputKey, number | boolean>;
+  const target = out as unknown as Record<InputKey, StoredValue>;
   for (const key of INPUT_KEYS) {
     const spec = SCHEMA[key];
     const v = raw[key];
+    if (spec.kind === 'debts') {
+      const check = checkDebts(v);
+      if (check.status !== 'invalid') target[key] = check.value;
+      continue;
+    }
     if (spec.kind === 'bool') {
       if (typeof v === 'boolean') target[key] = v;
       continue;
@@ -402,7 +453,7 @@ export function clearStoredPlan(): void {
 
 function readStoredPlan(currentYear: number): FinancialInputs {
   const data = { ...DEFAULTS };
-  const target = data as unknown as Record<InputKey, number | boolean>;
+  const target = data as unknown as Record<InputKey, StoredValue>;
   const repairs: InputKey[] = [];
   const storage = getStorage();
   if (storage) {

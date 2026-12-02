@@ -5,8 +5,8 @@ import { formatCurrency, formatMonthly, formatPercent } from '../results/format'
 
 // The "next best dollar" checklist (canonical §12, FAM-08), labeled a general sequence that
 // depends on rates. The engine owns each step's done-state (true, false, or null when the app
-// cannot tell) and the next step; this component owns only the words. Stage 4.3 reuses it and
-// adds its debt list to the highRateDebt step.
+// cannot tell) and the next step; this component owns only the words. The highRateDebt step
+// reads the Stage 4.3 debt list (canonical §13).
 
 const ORDER_SOURCES = [
   {
@@ -43,7 +43,11 @@ export function NextDollarChecklist() {
     },
     highRateDebt: {
       title: `Debt above about ${HIGH_RATE_DEBT_PCT}–10% interest`,
-      detail: `Credit cards usually belong here: the average card APR was ${formatPercent(CARD_APR.assessedInterestPct, 2)} on accounts charged interest (${CARD_APR.source}, ${CARD_APR.asOf}).`,
+      detail: `${
+        res.debt.highRateDebt
+          ? `You listed ${formatCurrency(res.debt.highRateBalance)} at ${HIGH_RATE_DEBT_PCT}% or more. `
+          : ''
+      }Credit cards usually belong here: the average card APR was ${formatPercent(CARD_APR.assessedInterestPct, 2)} on accounts charged interest (${CARD_APR.source}, ${CARD_APR.asOf}).`,
       unknown: '',
     },
     fullBuffer: {

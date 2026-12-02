@@ -4,13 +4,10 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
-// Canonical origin for absolute URLs (og:image, og:url, canonical).
-// Vercel injects VERCEL_PROJECT_PRODUCTION_URL at build time so this stays
-// correct across deploys (and any future custom domain); the fallback covers
-// local builds and previews.
-const site = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'https://financial-planning-tool-theta.vercel.app';
+// Canonical origin for absolute URLs (og:image, og:url, canonical). Fixed to the
+// custom domain the site is served from (enoughplan.com redirects here), so every
+// build, including previews, points crawlers and link previews at one address.
+const site = 'https://www.enoughplan.com';
 
 // https://astro.build/config
 export default defineConfig({

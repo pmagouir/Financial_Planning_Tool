@@ -32,8 +32,10 @@ const NAVIGATION_HOSTS = new Set([
   'jlcollinsnh.com', // JL Collins
   'www.morganhousel.com', // Morgan Housel
   'www.amazon.com', // Resources page book links
+  'www.bogleheads.org', // Safety Net: order-of-operations source (canonical §12)
+  'www.consumerfinance.gov', // Safety Net: CFPB emergency-fund guide (canonical §12)
   'github.com',
-  // Insurance and estate checklist source links (Stage 4.5, canonical §12)
+  // Insurance and estate checklist source links (Stage 4.5, canonical §15)
   'www.ssa.gov', // SSA Actuarial Note 2025.6 (disability risk)
   'www.iii.org', // Insurance Information Institute (life insurance need, umbrella liability)
   'www.pewresearch.org', // Pew 2025 estate-planning survey (will prevalence)

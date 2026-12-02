@@ -20,7 +20,7 @@ The app currently computes a portfolio projection **three different ways** and t
 
 ## 1. Withdrawal rate and plan horizon — RATIFIED 2026-12-01 (S2.1, S2.3, S2.5)
 
-**Horizon.** With an age entered: `retirementAge = currentAge + yearsToRet`, `retDuration = max(1, planToAge − retirementAge)`, plan-to age default **95** (never median life expectancy: a 65-year-old reaches 95 with 8.0% / 14.4% / 21.3% probability for men / women / either of a couple, SSA 2023 period table). With no age entered, the stored `retDuration` applies, default **30 years** (Kitces: 30 years for a 65-year-old couple).
+**Horizon.** With an age entered: `retirementAge = currentAge + yearsToRet`, `retDuration = max(1, planToAge − retirementAge)`, plan-to age default **95** (never median life expectancy: a 65-year-old reaches 95 with 8.0% / 14.4% / 21.3% probability for men / women / either of a couple, SSA 2023 period table). With no age entered, the stored `retDuration` applies, default **30 years** (Kitces: 30 years for a 65-year-old couple). With a partner entered (§14), the horizon runs to the younger partner's plan-to age.
 
 **Rate.** Unless the user sets a custom rate, a continuous curve of retirement length, linearly interpolated and flat outside 15–50 years, then lowered for fees:
 
@@ -65,6 +65,8 @@ withdrawal_t = max(0, spend_t − indexed_t − flat)
 ```
 With both options off this equals the 2026-06-07 formula.
 
+With a partner (§14), `SS × ssShare_t` becomes the household benefit `ssIncome_t`: both benefits until the survivor year, the larger one after.
+
 **Return label (S2.2/RET-11, 2026-12-01; no formula change).** The return input is an **average yearly (arithmetic) return before fees**. The deterministic projection compounds the net return as the mean path (E[G] = 1 + r exactly under §10.1). The Monte Carlo median compounds at the lognormal median growth `exp(ν) − 1 = (1 + r) / sqrt(1 + σ²/(1 + r)²) − 1` (§10.1), σ = 16%: 7% → **5.82%**, 6.8% (after a 0.2% fee) → **5.62%**, 9% → 7.84%, 5% → 3.80%. These sit within 0.02 points of Horizon Actuarial's general conversion `sqrt((1 + r)² − σ²) − 1` (5.80% at 7%). Both views come from one assumption; the label states both.
 
 **Social Security reduced-benefit scenario — RATIFIED 2026-12-01 (S2.8).** Optional, off by default. When on, Social Security paid in calendar year ≥ 2034 (retirement year t is paid in `retYear + t − 1`) counts at **83%** of scheduled: the 2026 Trustees Report projects the combined trust funds depleted in 2034 with about 83% payable after. The input asks for the user's own estimate from the SSA Statement first; the $18,000 default is labeled rough.
@@ -72,6 +74,22 @@ With both options off this equals the 2026-06-07 formula.
 **Inflation default — RATIFIED 2026-12-01 (S2.4).** Stays **3%**, labeled "cautious, above current forecasts": Philadelphia Fed SPF 10-year CPI 2.49% (2026–2035); Trustees intermediate CPI-W 2.40% (2026). 3% matches long-run history (about 3% 1926–1992, Bengen).
 
 **Health — RATIFIED 2026-12-01 (S2.7).** Once a plan has any spending, the seeded health line is at least the Medicare Part B standard premium, **$202.90/month (2026)**, $209.40 (2027), CMS. Retiring before 65 shows a coverage-gap flag (ACA marketplace ages 62–65 averaged $800–1,200/month in 2025). Long-term care is listed as unmodeled (43% of boomers incur paid care, average $242,373; Morningstar).
+
+**Quick-start spending seed — RATIFIED 2026-12-01 by the owner (Stage 4.1; finplan-cfp; owner chose "Add a 4th question").** The Welcome quick start asks four questions: age, monthly take-home pay, monthly saving or investing (money taken from take-home pay), and current savings. No replacement ratio is introduced. The seed is the app's own Step 1 budget identity (take-home pay = spending + money saved from take-home), solved for spending:
+
+```
+savedFromTakeHome  = currentInvestFromTakeHome   if any Step 1 investment line (or the match) is non-zero
+                   = monthlyContrib              otherwise (the quick start's fourth answer, or a Step 4 entry)
+unitemizedSpending = max(0, takeHomePay − savedFromTakeHome)   [only while ALL Step 1 spending fields are 0 AND currentAge > 0]
+retHealth          = min(unitemizedSpending, round(Medicare Part B))   (the ratified S2.7 floor, carved out of the same total)
+retMisc            = unitemizedSpending − retHealth                     (labeled "Take-home pay, not itemized")
+all other ret*     = 0          → annualRetSpend = unitemizedSpending × 12 exactly
+```
+- **Basis.** Seeding retirement spending from actual current spending beats a flat replacement ratio, and default cuts should be modest: Ameriks, Caplin and Leahy via Blanchett (2014). Workers expect an 11.3% drop; retirees recall 4.6%. Vanguard's 79%-of-salary ratio is itself an assumption (research 01, F17; anchors E28h, E34c). The carry-forward ratio is therefore **1.0** (`TAKE_HOME_SEED` in parameters.ts), the same cautious choice the app makes for housing and groceries.
+- **Saved from take-home (merged with Stage 4.2, 2026-12-02).** `savedFromTakeHome` is the Investments bucket paid from take-home pay plus the Savings bucket (emergency, 529, short-term goals) once any of those lines is itemized; before that, the quick start's fourth answer.
+- **The fourth answer does two jobs.** The quick start writes it to `monthlyContrib` without setting `hasModifiedContrib`. So the projection credits the saving, and the same dollars are taken out of spending: the estimate neither counts saving as spending nor assumes saving the user has not stated. The contribution seed (§3) leaves it alone while no Step 1 investment line is entered; once one is, the itemized lines replace it in both places, unless the user has typed a Step 4 contribution (`hasModifiedContrib`), which always wins. Saving is treated as retirement-directed; emergency or 529 saving entered here is counted toward retirement until Step 1 separates it.
+- **Scope guards.** Age entered (`currentAge > 0`) keeps a blank plan blank (errors.md row 16): the default plan has no age. The seed stops the moment any Step 1 spending field is non-zero (itemized seeding takes over) or the user edits Step 2 (`hasModifiedRetirement`). It is not a second engine: it only writes inputs the main engine already reads, so the quick start and the full flow give the same number for the same inputs (Step 1 take-home, Step 3 age, Step 4 savings and monthly contribution).
+- **Reference (hand-checked 2026-12-01).** Take-home $5,000/mo, saving $500/mo, age 35, savings $20,000, retirement 23 years out, every other input default: retirement age 58 → 37-year horizon → curve rate 3.5 − 0.2 × 2/5 = **3.42%**, less 0.45 × 0.2 fee = **3.33%**. Spending $5,000 − $500 = $4,500/mo = $54,000/yr, less $18,000 Social Security = $36,000 net need (today's dollars) → required portfolio **$1,081,081.08 in today's dollars** (36,000 / 0.0333), × 1.03²³ nominal. Monthly contribution $500.
 
 **Tax — caveated, NOT modeled (ratified 2026-06-07).** All figures are **pre-tax**. SS is partially taxable (up to 85% via provisional income) and traditional 401(k)/IRA withdrawals are ordinary income, so real spendable income is lower than shown. A full tax engine (brackets, account types, provisional income, RMDs) is a separate future loop — a half-modeled version would be its own false-rigor risk. State the caveat; do not pretend to model it.
 
@@ -252,7 +270,162 @@ The i.i.d. lognormal draw has no memory, so it misses mean reversion and oversta
 
 Every statutory, indexed or research-derived figure (curve points, fee drag, inflation forecasts, Medicare premiums, Trustees depletion year and payable share, life-table survival, spending multipliers) lives in `src/stores/parameters.ts` with its source and `PARAMS_REVIEWED` date. Review each November when CMS, SSA and the Trustees publish. Spending multipliers there are BLS CE 2022 ratios (65–74 vs 55–64): transport **0.7** (was 0.5) and entertainment **0.86** (was 1.2) moved to the data; housing and groceries stay at 1.0 as cautious choices; childcare, other insurance, debt and personal are labeled app assumptions.
 
-## 12. Insurance and estate checklist (Stage 4.5) — 2026-12-01
+## 12. Emergency fund and order of operations (Stage 4.2, FAM-05 to FAM-09) — RATIFIED 2026-12-01
+
+A guideline, never a rule: the CFPB says the right amount "depends on your situation" and gives no months figure (research 03, F5, E12b). The screen says so.
+
+**Essential expenses.** `essentials = currentFixed` (Step 1 Fixed Costs, which Sethi defines as the non-negotiables; F6). Savings, investments and guilt-free spending are left out.
+
+**Two-stage target (F5, F6; FAM-05, FAM-06):**
+```
+starterTarget = max(2000, 0.5 × essentials)
+fullMonths    = incomeVaries ? 6 : 3
+fullTarget    = fullMonths × essentials          (only when essentials > 0)
+```
+Sources: Vanguard (2025), n = 12,443: at least $2,000 in emergency savings was associated with 21% higher CFPB well-being, most of the effect coming from the first $2,000; it recommends the larger of $2,000 or half a month of expenses, then three to six months (E16b, E16c, E15a, E15b). JPMorgan Chase Institute (2019; 6 million families): income dips every 9 months and spending spikes every 4 months on average, so volatile income needs a larger buffer (E14a, E14e). 36% of NFCS respondents say their income varies (E7j). **Confidence:** moderate. The staging is convergent across sources; the months figure is convention (Bogleheads says 3–12 months, Sethi 3–6).
+
+**Progress (from the existing Step 1 `emergency` contribution, monthly):**
+```
+monthsTo(target) = 0                                      if cashSavings ≥ target
+                 = ceil((target − cashSavings) / emergency)  if emergency > 0
+                 = null ("not at this rate")              otherwise
+```
+No interest is credited on the cash (cautious; a savings account's yield is small against the deposits). Cash savings are not part of `currentPortfolio` and are never projected at the investment return.
+
+**"Next best dollar" checklist (F7; FAM-08).** Labeled a general sequence that depends on interest rates. Sources: Bogleheads wiki "Prioritizing investments" (E22a, E22c, E22f), Sethi (E29i), CFPB (E12c).
+
+| # | Step id | Done when | App can tell? |
+|---|---|---|---|
+| 1 | `starter` | cashSavings ≥ starterTarget | yes |
+| 2 | `match` | the full employer match is captured | no: the user checks (the app has no match formula) |
+| 3 | `highRateDebt` | no listed debt at or above the threshold (§13) | yes |
+| 4 | `fullBuffer` | cashSavings ≥ fullTarget | yes once essentials > 0 |
+| 5 | `retirement` | ongoing | no |
+| 6 | `otherGoals` | ongoing | no |
+
+`nextStep` = the first step whose done-state is `false`; when none is `false`, `retirement`.
+
+**High-rate card-debt flag (F4, F9; FAM-09).** Threshold **8%**, the low end of the Bogleheads "about 8–10%" band (E22b, E49a). Flag on when `cardDebt > 0 and cardApr ≥ 8`; since Stage 4.3 it reads the debt list instead (§13). Copy: paying the card earns a guaranteed return equal to its APR, which a 7% expected stock return does not match. Shown on the Safety net step and above the Step 4 projection. The APR defaults to the Federal Reserve G.19 reference, **22.36%** on accounts assessed interest, August 2026 (E28b), dated in `parameters.ts` and reused by Stage 4.3. Yearly interest shown as `cardDebt × cardApr / 100`, labeled "about" (it ignores payments and monthly compounding).
+
+**Reference values (QA asserts these; hand-checked 2026-12-01):**
+| essentials | incomeVaries | starter | full |
+|---|---|---|---|
+| $3,000 | no | $2,000 | $9,000 |
+| $3,000 | yes | $2,000 | $18,000 |
+| $5,000 | no | $2,500 | $15,000 |
+| $0 | no | $2,000 | n/a |
+
+Progress: essentials $3,000, cash $500, emergency $300/mo → starter in ceil(1,500 / 300) = **5** months, full ($9,000) in ceil(8,500 / 300) = 28.33 → **29** months. Flag: $5,000 at 22% → on, about **$1,100** a year in interest; at 7.99% → off; at exactly 8% → on.
+
+**Step 1 four buckets (FAM-20, FAM-21).** Sethi's Conscious Spending Plan: Fixed Costs 50–60%, Investments about 10%, Savings 5–10%, Guilt-Free 20–35% of take-home pay (E29a–E29d, E29m; "Conscious Spending Basics", December 2024). Savings = emergency + 529 + short-term goals. Investments from take-home = 401(k) + IRA + HSA + taxable + cash-value life insurance; the employer match is reported apart. Budget identity: `totalAllocated = currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree`. The contribution seed (401(k) + match + IRA + HSA + taxable) is unchanged.
+
+## 13. Debt payoff (Stage 4.3, FAM-10, FAM-11) — RATIFIED 2026-12-02
+
+One source of debt truth: the Safety net step's debt list. It replaces the single card balance and APR from §12 (`cardDebt`, `cardApr` are retired in schema 4). The §12 flag and the `highRateDebt` step now read the list.
+
+**Inputs.** `debts`: up to 20 entries, each `{ id, name, balance, apr, minPayment }` (balance ≥ 0, APR 0–60%, minimum ≥ 0). `debtExtra`: one extra monthly amount. `debtSnowball`: the user's chosen order (false = highest rate first, the default).
+
+**Month-by-month amortization (both orders, the same loop; F8; FAM-10).**
+```
+budget = Σ minPayment (of debts with a balance) + debtExtra     fixed for the whole run
+each month t = 1, 2, … (cap 600):
+  1. interest: every open balance grows by balance × APR / 12 / 100
+  2. minimums: every open debt is paid min(minPayment, balance)
+  3. target:   what is left of the budget goes to open debts in priority order,
+               each paid min(left, balance), cascading within the month
+  4. a balance at or below $0.000001 is closed; its payoff month is t
+done = the first month every balance is closed
+```
+The rollover is implicit: the budget never shrinks, so a closed debt's minimum joins the extra amount on the next target. Priority is set once, from the starting list:
+- **Highest rate first (avalanche, default):** APR descending; ties by smaller balance, then list order.
+- **Smallest balance first (snowball):** starting balance ascending; ties by higher APR, then list order.
+
+**When the payments never catch up.** A debt whose minimum is at or below its first month's interest is flagged (`minBelowInterest`). If any balance is still open after **600 months** (50 years), the run stops: payoff month and total interest are reported as `null` ("does not pay off at these payments"), never a number. No loop runs past the cap.
+
+**Comparison shown.** Both orders' total interest and payoff month side by side; the difference is `snowball − avalanche` in dollars and months (avalanche is never worse on interest for a fixed budget; months can tie). The user picks; copy never calls either choice wrong. Sources: CFPB "How to reduce your debt" (highest rate saves money; snowball gives quick wins, may cost more; E8a–E8d); Amar et al. (2011), normative rule is highest rate first and "debt account aversion" (E19a–E19c); Gal and McShane (2012), accounts closed predicted finishing a program (E17a–E17d); Kettle et al. (2016) (E21a, E21b). **Confidence:** moderate (F8).
+
+**High-rate debt (replaces §12's card test).** `highRateDebt = any debt with balance > 0 and APR ≥ 8` (`HIGH_RATE_DEBT_PCT`). The flag shows the highest such APR, the sum of those balances, and "about" `Σ balance × APR / 100` a year in interest (ignores payments and monthly compounding, as in §12). `highRateDebt` step done = no such debt.
+
+**Pay down or invest (F9; FAM-11).** Paying a debt early earns its rate with no market risk, so the fair comparison is a safe bond's yield, not the plan's expected stock return. Reference yield: **4.6%**, J.P. Morgan 2027 Long-Term Capital Market Assumptions (October 2026), US intermediate Treasuries (research 01, F11), dated in `parameters.ts` as `SAFE_BOND_YIELD`. Bands for the explanation (Bogleheads "Paying down loans versus investing", E49a, E49b; "Prioritizing investments", E22b, E22g):
+| APR | Band |
+|---|---|
+| ≥ 8% | usually paid down before investing beyond the match |
+| ≥ 4.6% and < 8% | a closer call: paying it down beats the safe-bond yield |
+| < 4.6% | below the safe-bond yield: many people pay the minimum and invest |
+
+The copy notes that deductible interest (some mortgages and student loans) has a lower after-tax rate.
+
+**Reference values (QA asserts these; hand-checked 2026-12-02 with an independent decimal implementation, month 1 by hand):**
+
+Debts: Card $3,000 at 24%, min $90; Car loan $8,000 at 6%, min $200; Store card $1,000 at 18%, min $40. Extra $200, so budget = $530.
+
+Month 1 by hand: interest 60.00 + 40.00 + 15.00 = **$115.00**. After minimums: 2,970.00 / 7,840.00 / 975.00. Avalanche puts $200 on the card → **2,770.00**; snowball puts it on the store card → **775.00**.
+
+| Order | Priority | Payoff months (card, car, store) | Debt-free month | Total interest |
+|---|---|---|---|---|
+| Highest rate first | card, store, car | 12, 25, 14 | **25** | **$1,217.20** |
+| Smallest balance first | store, card, car | 14, 26, 5 | **26** | **$1,267.24** |
+
+Unrounded totals are $1,217.1957 and $1,267.2418, so snowball costs **$50.05** more (rounded from the exact difference, $50.0461) and finishes **1** month later. Same debts with no extra: both orders finish in month 46 with $3,035.52 interest (the rollover alone).
+
+Minimums below interest: $10,000 at 24% (interest $200/mo), minimum $150, no extra → does not pay off (capped at 600 months, reported `null`). Same debt with $100 extra → paid off in month **82**, $10,318.98 interest. Zero debts → 0 months, $0 interest, no flag.
+
+## 14. Two-person household and the survivor case (Stage 4.4, FAM-14, FAM-15) — RATIFIED 2026-12-02
+
+A couple is two lives: two ages, two retirement years, two Social Security benefits, and a year in which one benefit stops (research 03, F12; research 02, TAX-14). Off by default. With no partner, every formula in §1 to §4 and every §5 reference value is unchanged.
+
+**Inputs.** `hasPartner` (bool, default off); `partnerAge` (18–100, 0 = not entered); `partnerRetYear` (calendar year, 0 = the same year as yours); `partnerSocialSecurity` (today's dollars, default $0: the app does not invent a second benefit); `survivorYear` (calendar year, 0 = the default below). The household model is **active** only when `hasPartner` is on and **both** ages are entered; otherwise the engine runs the one-person model and the screen asks for both ages.
+
+**Whose retirement year.** The portfolio stops growing from contributions and starts paying in **your** `retYear`, as today. Your benefit starts then. The partner's benefit starts in `partnerStart = max(retYear, partnerRetYear)`. A partner who retires after you keeps working in the gap, but that pay is not counted (cautious; Step 1 already holds the household's take-home pay).
+
+**Horizon (§1 extended).** The plan runs to the **younger** partner's plan-to age:
+```
+youngerAge     = min(currentAge, partnerAge)
+retirementAge  = youngerAge + yearsToRet        [the younger partner's age in your retirement year]
+retDuration    = max(1, planToAge − retirementAge)
+```
+The withdrawal-rate curve (§1) reads this longer `retDuration`. Joint survival is the reason: either partner of a 65-year-old couple reaches 95 with 21.3% probability against 8.0% / 14.4% for a man / woman alone (SSA 2023 period table, research 01, F20).
+
+**Survivor rule (SSA; research 03, F12; FAM-15).** At the first death the surviving spouse receives the larger of their own benefit and the deceased's, so the household keeps the larger of the two benefits and loses the smaller. Who dies first does not change the household figure, so the app does not ask. For retirement year t, paid in calendar year `c = retYear + t − 1`, in retirement-year dollars:
+```
+yours_t     = SS × inflationMult
+partner_t   = partnerSS × inflationMult         if c ≥ partnerStart, else 0
+household_t = yours_t + partner_t                if c < survivorYear
+            = max(yours_t, partner_t)            if c ≥ survivorYear
+ssIncome_t  = household_t × ssShare(t)           [the reduced-benefit scenario (§2) applies to both]
+```
+`ssIncome_t × (1 + inflation)^(t−1)` replaces `SS × ssShare_t` in the §2 drawdown formula; everything else in `withdrawal_t` (spending, pension, other income, both options) is unchanged. The deterministic path (§4) and the Monte Carlo (§10) read the same `withdrawals` array.
+
+**Survivor year default: an app assumption for illustration.** It is not a life expectancy. The year the **older** partner turns 85: `survivorYear = currentYear + max(0, 85 − max(currentAge, partnerAge))`. Context: life expectancy at 65 is 18.1 years for men and 20.7 for women (to about 83 and 86), and either partner of a couple reaches 90 with 50.6% probability (SSA 2023 period table, research 01, F20). Nobody knows the year; the user moves it to see the effect. A survivor year at or before your retirement year means one benefit from the first year; a year after the plan ends means no drop inside the plan, and the screen says so.
+
+**Spending after the first death: held constant (conservative).** Spending stays one household figure for the whole plan. Programs disagree on what a survivor needs (one assumes 62.5% of the couple's spending, another 80%; research 04, F5), and housing, the largest line, rarely halves. Holding it constant overstates the survivor's need, so the plan errs toward saving more. Stated on the screen.
+
+**`requiredPortfolio` stays a year-1 figure (§2).** `futureIncome = ssIncome_1 + (pension + other) × inflationMult`. A partner who retires later is not in year 1 (cautious); a survivor year at or before retirement leaves only the larger benefit in year 1. A later drop is carried by the drawdown and the success rate, exactly as the flat pension is (§2).
+
+**Not computed in v1 (stated in copy).** The spousal benefit: up to 50% of the worker's full-retirement-age benefit, as low as 32.5% if claimed at 62 (SSA; research 03, F12). Survivor benefits for a spouse caring for a child under 16 or for children under 18. Claiming-age rules: each benefit starts in that partner's retirement year as entered, so a retirement before 62 should enter the benefit expected at claiming. Taxes (§2).
+
+**Income drop line (Step 3).** In today's dollars: `dropToday = min(SS, partnerSS) × ssShare(survivorYear)`; before = `(SS + partnerSS) × share`, after = `max(SS, partnerSS) × share`.
+
+**Reference values (QA asserts these; hand-checked 2026-12-02 with an independent decimal loop):**
+
+FAM-15: benefits $24,000 and $14,000 → before the first death $38,000; after, **$24,000** (the $14,000 stops). Same at 3% inflation in any year: both grow by the same factor, so the ratio holds.
+
+Full drawdown (inflation 0%, fee 0, return 7% so the retirement return is 5.95%, retire this year with $600,000; spending $60,000 a year; you 65 with $24,000, partner 62 with $14,000, both retire this year, plan to 95):
+| Quantity | Value |
+|---|---|
+| retDuration (younger partner 62 → 95) | **33** years (30 alone) |
+| Withdrawal rate, curve(33) | **3.7%** |
+| Default survivor year | you turn 85: this year + 20, retirement year **t = 21** |
+| withdrawal_t, t = 1..20 | 60,000 − 38,000 = **$22,000** |
+| withdrawal_t, t = 21..33 | 60,000 − 24,000 = **$36,000** |
+| requiredPortfolio | 22,000 / 0.037 = **$594,594.59** |
+| Deterministic balance after year 33 | **$1,656,972.21** |
+| Partner retires 3 years later instead (t = 1..3 draw $36,000) | **$1,404,703.99** |
+| One person alone (30 years at $36,000) | **$576,490.24** |
+
+No-partner identity: `hasPartner` off, or on with either age missing, reproduces every §5 and §10 value and every snapshot exactly.
+
+## 15. Insurance and estate checklist (Stage 4.5) — 2026-12-01
 
 A checklist, never a calculator: no prices, coverage amounts or products (CFP Board treats tailored product recommendations as advice; research 03 F1). Tailoring (`src/stores/checklist.ts`, FAM-26): any dependent (children under 18, a partner who relies on the user's income, another adult the user supports) adds **life insurance**; children add **a guardian named in the will**. Disability, health, property and umbrella items and the will, beneficiaries, financial power of attorney and health-care directive always show. Ticks persist as booleans in the plan (schema v3). Figures, all in `src/stores/parameters.ts`:
 

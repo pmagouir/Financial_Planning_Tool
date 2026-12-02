@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   Home,
   Wallet,
+  LifeBuoy,
   Compass,
   Target,
   TrendingUp,
@@ -18,6 +19,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Step1_CurrentReality } from './Step1_CurrentReality';
+import { SafetyNet } from './SafetyNet';
 import { Step3_YourNumber } from './calculator/Step3_YourNumber';
 import { Resources } from './bonus/Resources';
 import { Methodology } from './Methodology';
@@ -63,6 +65,7 @@ const resetLazyScreens = () => [step2, step4, step5, compound].forEach((s) => s.
 type TabId =
   | 'welcome'
   | 'step1'
+  | 'safety'
   | 'step2'
   | 'step3'
   | 'step4'
@@ -85,6 +88,7 @@ interface Tab {
 const tabs: Tab[] = [
   { id: 'welcome', label: 'Welcome', shortLabel: 'Home', icon: Home },
   { id: 'step1', label: 'Step 1: Current Reality', shortLabel: 'Reality', icon: Wallet },
+  { id: 'safety', label: 'Safety Net', shortLabel: 'Safety', icon: LifeBuoy },
   { id: 'step2', label: 'Step 2: Retirement Design', shortLabel: 'Design', icon: Compass },
   { id: 'step3', label: 'Step 3: Your Number', shortLabel: 'Number', icon: Target },
   { id: 'step4', label: 'Step 4: Investment Path', shortLabel: 'Invest', icon: TrendingUp },
@@ -115,7 +119,16 @@ const mobileNavTabs = tabs.filter((t) => !t.isDivider && !t.isBonus);
 const bonusTabs = tabs.filter((t) => t.isBonus);
 
 // Navigation order for "Next Step" flow
-const navOrder: TabId[] = ['welcome', 'step1', 'step2', 'step3', 'step4', 'summary', 'checklist'];
+const navOrder: TabId[] = [
+  'welcome',
+  'step1',
+  'safety',
+  'step2',
+  'step3',
+  'step4',
+  'summary',
+  'checklist',
+];
 
 const getPageTitle = (tabId: TabId): string => {
   const tab = tabs.find((t) => t.id === tabId);
@@ -225,6 +238,8 @@ export function NavigationTabs() {
         return <Welcome onStart={handleNext} />;
       case 'step1':
         return <Step1_CurrentReality onNext={handleNext} />;
+      case 'safety':
+        return <SafetyNet onNext={handleNext} />;
       case 'step2':
         return <Step2_RetirementDesign onNext={handleNext} />;
       case 'step3':

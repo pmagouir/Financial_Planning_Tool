@@ -588,6 +588,7 @@ const INVEST_FIELDS = [
   'emergency',
   'edu529',
   'lifeIns',
+  'shortTermGoals',
 ] as const;
 const RET_KEYS = [
   'retHousing',
@@ -629,7 +630,7 @@ describe('ENG-V-08: the contribution seed counts retirement-directed accounts on
     for (const f of INVEST_FIELDS) {
       inputs.set({ ...BASE });
       inputs.setKey(f, 100);
-      const expected = ['emergency', 'edu529', 'lifeIns'].includes(f) ? 0 : 100;
+      const expected = ['emergency', 'edu529', 'lifeIns', 'shortTermGoals'].includes(f) ? 0 : 100;
       expect(inputs.get().monthlyContrib, f).toBe(expected);
     }
   });
@@ -749,7 +750,7 @@ describe('smart-default seed ratios (M41–M43)', () => {
 });
 
 describe('budget identity (Step 1 "Allocated")', () => {
-  it('allocated = fixed + investments from take-home + guilt-free; the match is reported apart', () => {
+  it('allocated = fixed + investments + savings + guilt-free; the match is reported apart', () => {
     [...FIXED_FIELDS].forEach((f) => inputs.setKey(f, 10));
     [...GUILT_FREE_FIELDS].forEach((f) => inputs.setKey(f, 20));
     [...INVEST_FIELDS].forEach((f) => inputs.setKey(f, 30));
@@ -757,12 +758,17 @@ describe('budget identity (Step 1 "Allocated")', () => {
     const r = results.get();
     expect(r.currentFixed).toBe(170);
     expect(r.currentGuiltFree).toBe(240);
-    expect(r.currentInvestFromTakeHome).toBe(7 * 30);
+    // Investments from take-home: 401(k), IRA, HSA, taxable, life insurance.
+    expect(r.currentInvestFromTakeHome).toBe(5 * 30);
+    // Savings (Sethi's fourth bucket): emergency, 529, short-term goals.
+    expect(r.currentSavings).toBe(3 * 30);
     expect(r.employerMatchMonthly).toBe(400);
     expect(r.currentInvest).toBe(r.currentInvestFromTakeHome + r.employerMatchMonthly);
-    expect(r.retirementContribMonthly + r.otherSavingsMonthly).toBe(r.currentInvest);
-    expect(r.totalAllocated).toBe(170 + 210 + 240);
-    expect(r.unallocated).toBe(5000 - 620);
+    expect(r.retirementContribMonthly + r.otherSavingsMonthly).toBe(
+      r.currentInvest + r.currentSavings
+    );
+    expect(r.totalAllocated).toBe(170 + 150 + 90 + 240);
+    expect(r.unallocated).toBe(5000 - 650);
   });
 
   it('an employer match alone allocates nothing from take-home pay (M45)', () => {
@@ -1571,5 +1577,393 @@ describe('a $0 portfolio whose income covers every year has not run out', () => 
       socialSecurity: 0,
     });
     expect(results.get().successProbability).toBe(0);
+  });
+});
+
+// ── Safety net (canonical §12, Stage 4.2, FAM-05 to FAM-09) ──────────────────────────────────
+describe('emergency fund: two-stage target from essential expenses (FAM-05, FAM-06)', () => {
+  const sn = () => results.get().safetyNet;
+
+  it('essentials $3,000/mo → starter $2,000, full $9,000; income varies → $18,000', () => {
+    inputs.setKey('rent', 3000);
+    expect(sn().essentialsMonthly).toBe(3000);
+    expect(sn().starterTarget).toBe(2000);
+    expect(sn().fullMonths).toBe(3);
+    expect(sn().fullTarget).toBe(9000);
+    inputs.setKey('incomeVaries', true);
+    expect(sn().starterTarget).toBe(2000);
+    expect(sn().fullMonths).toBe(6);
+    expect(sn().fullTarget).toBe(18000);
+  });
+
+  it('essentials $5,000/mo → starter $2,500, full $15,000', () => {
+    inputs.setKey('rent', 2000);
+    inputs.setKey('groceries', 1000);
+    inputs.setKey('childcare', 2000);
+    expect(sn().starterTarget).toBe(2500);
+    expect(sn().fullTarget).toBe(15000);
+  });
+
+  it('essentials are Step 1 fixed costs only (savings, investing and guilt-free are left out)', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('dining', 800);
+    inputs.setKey('emergency', 300);
+    inputs.setKey('k401', 500);
+    expect(sn().essentialsMonthly).toBe(results.get().currentFixed);
+    expect(sn().essentialsMonthly).toBe(3000);
+  });
+
+  it('no fixed costs → starter is the $2,000 floor and the full target is unknown', () => {
+    expect(sn().essentialsKnown).toBe(false);
+    expect(sn().starterTarget).toBe(2000);
+    expect(sn().fullTarget).toBeNull();
+    expect(sn().monthsToFull).toBeNull();
+  });
+});
+
+describe('emergency fund: months to each stage from the Step 1 deposit', () => {
+  const sn = () => results.get().safetyNet;
+
+  it('essentials $3,000, cash $500, $300/mo → starter in 5 months, full in 29', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('cashSavings', 500);
+    inputs.setKey('emergency', 300);
+    expect(sn().monthsToStarter).toBe(5);
+    expect(sn().monthsToFull).toBe(29);
+    expect(sn().progress).toBeCloseTo(0.25, 10); // $500 of the $2,000 starter
+  });
+
+  it('a target already met is 0 months; progress then tracks the full target', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('cashSavings', 4500);
+    expect(sn().starterMet).toBe(true);
+    expect(sn().monthsToStarter).toBe(0);
+    expect(sn().progress).toBeCloseTo(0.5, 10); // $4,500 of $9,000
+    inputs.setKey('cashSavings', 20000);
+    expect(sn().fullMet).toBe(true);
+    expect(sn().monthsToFull).toBe(0);
+    expect(sn().progress).toBe(1);
+  });
+
+  it('no deposit and a target not met → null (not reached at this rate), never Infinity', () => {
+    inputs.setKey('rent', 3000);
+    inputs.setKey('cashSavings', 100);
+    expect(sn().monthsToStarter).toBeNull();
+    expect(sn().monthsToFull).toBeNull();
+  });
+
+  it('cash savings never enter the retirement projection', () => {
+    const before = results.get().projectedPortfolio;
+    inputs.setKey('cashSavings', 50000);
+    expect(results.get().projectedPortfolio).toBe(before);
+  });
+
+  it('the emergency deposit never moves the contribution seed', () => {
+    inputs.setKey('emergency', 400);
+    inputs.setKey('shortTermGoals', 250);
+    expect(inputs.get().monthlyContrib).toBe(BASE.monthlyContrib);
+  });
+});
+
+// Stage 4.3 retired the single card balance into the debt list (canonical §13): the flag and the
+// highRateDebt step now read results.debt. The §12 reference values are unchanged.
+const card = (balance: number, apr: number, minPayment = 0) => ({
+  id: 'card',
+  name: 'Card',
+  balance,
+  apr,
+  minPayment,
+});
+
+describe('high-rate debt flag and the next best dollar (FAM-08, FAM-09)', () => {
+  const sn = () => results.get().safetyNet;
+  const dt = () => results.get().debt;
+
+  it('$5,000 at 22% → flag on, about $1,100 a year in interest', () => {
+    inputs.setKey('debts', [card(5000, 22)]);
+    expect(dt().highRateDebt).toBe(true);
+    expect(dt().highRateTopApr).toBe(22);
+    expect(dt().highRateBalance).toBe(5000);
+    expect(dt().highRateYearlyInterest).toBeCloseTo(1100, 10);
+  });
+
+  it('the threshold is 8%: 7.99% is off, 8% is on, and no balance is off', () => {
+    inputs.setKey('debts', [card(5000, 7.99)]);
+    expect(dt().highRateDebt).toBe(false);
+    inputs.setKey('debts', [card(5000, 8)]);
+    expect(dt().highRateDebt).toBe(true);
+    inputs.setKey('debts', [card(0, 8)]);
+    expect(dt().highRateDebt).toBe(false);
+  });
+
+  it('only the high-rate debts count toward the flag', () => {
+    inputs.setKey('debts', [
+      card(2000, 24),
+      { id: 'car', name: 'Car', balance: 9000, apr: 6, minPayment: 200 },
+      { id: 'store', name: 'Store', balance: 1000, apr: 18, minPayment: 40 },
+    ]);
+    expect(dt().highRateBalance).toBe(3000);
+    expect(dt().highRateTopApr).toBe(24);
+    expect(dt().highRateYearlyInterest).toBeCloseTo(480 + 180, 10);
+  });
+
+  it('the sequence is starter, match, high-rate debt, full buffer, retirement, other goals', () => {
+    expect(sn().orderOfOperations.map((s) => s.id)).toEqual([
+      'starter',
+      'match',
+      'highRateDebt',
+      'fullBuffer',
+      'retirement',
+      'otherGoals',
+    ]);
+  });
+
+  it('the next step is the first unmet one the app can see', () => {
+    inputs.setKey('rent', 3000);
+    expect(sn().nextStep).toBe('starter');
+    inputs.setKey('cashSavings', 2000);
+    expect(sn().nextStep).toBe('fullBuffer'); // match is the user's to check, so it is skipped
+    inputs.setKey('debts', [card(3000, 22.36)]);
+    expect(sn().nextStep).toBe('highRateDebt');
+    inputs.setKey('debts', []);
+    inputs.setKey('cashSavings', 9000);
+    expect(sn().nextStep).toBe('retirement');
+    const done = Object.fromEntries(sn().orderOfOperations.map((s) => [s.id, s.done]));
+    expect(done).toEqual({
+      starter: true,
+      match: null,
+      highRateDebt: true,
+      fullBuffer: true,
+      retirement: null,
+      otherGoals: null,
+    });
+  });
+
+  it('without fixed costs the full-buffer step is unknown, never done', () => {
+    inputs.setKey('cashSavings', 5000);
+    const full = sn().orderOfOperations.find((s) => s.id === 'fullBuffer');
+    expect(full?.done).toBeNull();
+  });
+});
+
+// ── Two-person household and survivor case (canonical §14, FAM-14, FAM-15) ──────────────────
+describe('Stage 4.4 two-person household (canonical §14)', () => {
+  // The canonical §14 drawdown example: inflation 0, no fee, 7% return (5.95% in retirement),
+  // retire this year with $600,000, spending $60,000, you 65 with $24,000, partner 62 with $14,000.
+  const couple = {
+    currentAge: 65,
+    partnerAge: 62,
+    hasPartner: true,
+    retYear: CURRENT_YEAR,
+    planToAge: 95,
+    inflation: 0,
+    annualFee: 0,
+    annualReturn: 7,
+    currentPortfolio: 600_000,
+    monthlyContrib: 0,
+    retHousing: 5000,
+    socialSecurity: 24_000,
+    partnerSocialSecurity: 14_000,
+    withdrawalRate: 0,
+  };
+  // Independent replay of canonical §4: grow by 5.95%, then subtract the year's draw.
+  const replay = (draws: number[]) => {
+    const out: number[] = [];
+    let b = 600_000;
+    for (const w of draws) {
+      b = Math.max(0, b * 1.0595 - w);
+      out.push(b);
+    }
+    return out;
+  };
+  const retirementPath = () =>
+    results
+      .get()
+      .netWorthData.filter((d) => d.phase === 'Retirement')
+      .map((d) => d.netWorth);
+
+  it('off by default', () => {
+    expect(BASE.hasPartner).toBe(false);
+    expect(BASE.partnerSocialSecurity).toBe(0);
+    expect(results.get().household.active).toBe(false);
+  });
+
+  it('FAM-15: benefits $24,000 and $14,000 leave $24,000 after the first death', () => {
+    applyPlan(couple);
+    const h = results.get().household;
+    expect(h.benefitsBeforeToday).toBe(38_000);
+    expect(h.benefitAfterToday).toBe(24_000);
+    expect(h.incomeDropToday).toBe(14_000);
+    // Same rule when the partner holds the larger benefit.
+    applyPlan({ ...couple, socialSecurity: 14_000, partnerSocialSecurity: 24_000 });
+    expect(results.get().household.benefitAfterToday).toBe(24_000);
+  });
+
+  it('the canonical drawdown example: horizon, rate, survivor year, Number and final balance', () => {
+    applyPlan(couple);
+    const r = results.get();
+    expect(r.retDuration).toBe(33); // the younger partner, 62, to 95
+    expect(r.withdrawalRate).toBeCloseTo(0.037, 12);
+    expect(r.household.survivorYear).toBe(CURRENT_YEAR + 20); // you turn 85
+    expect(r.household.survivorIsDefault).toBe(true);
+    expect(r.futureIncome).toBe(38_000);
+    expect(r.netNeed).toBe(22_000);
+    expect(r.requiredPortfolio).toBeCloseTo(594_594.59, 1);
+    const path = retirementPath();
+    expect(path).toHaveLength(33);
+    const expected = replay([...Array(20).fill(22_000), ...Array(13).fill(36_000)]);
+    path.forEach((v, idx) => expect(v, `year ${idx + 1}`).toBeCloseTo(expected[idx], 4));
+    expect(path[32]).toBeCloseTo(1_656_972.21, 1);
+  });
+
+  it('a partner who retires 3 years later adds their benefit from that year', () => {
+    applyPlan({ ...couple, partnerRetYear: CURRENT_YEAR + 3 });
+    const r = results.get();
+    expect(r.household.partnerStartYear).toBe(CURRENT_YEAR + 3);
+    expect(r.household.partnerStartsLater).toBe(true);
+    expect(r.futureIncome).toBe(24_000); // not in year 1 (cautious)
+    const partnerRow = r.incomeBreakdown.find((row) => row.label === "Partner's Social Security");
+    expect(partnerRow?.today).toBe(14_000);
+    expect(partnerRow?.atRetirement).toBe(0);
+    expect(retirementPath()[32]).toBeCloseTo(1_404_703.99, 1);
+  });
+
+  it('one person alone: the same plan without a partner runs 30 years', () => {
+    applyPlan({ ...couple, hasPartner: false });
+    const r = results.get();
+    expect(r.retDuration).toBe(30);
+    expect(r.household.active).toBe(false);
+    expect(retirementPath()[29]).toBeCloseTo(576_490.24, 1);
+  });
+
+  it('the Step 5 rows sum to futureIncome and name both partners', () => {
+    applyPlan({ ...couple, inflation: 3, retYear: CURRENT_YEAR + 10, currentAge: 55 });
+    const r = results.get();
+    const labels = r.incomeBreakdown.map((row) => row.label);
+    expect(labels).toEqual([
+      'Your Social Security',
+      "Partner's Social Security",
+      'Pension',
+      'Other Income',
+    ]);
+    const sum = r.incomeBreakdown.reduce((acc, row) => acc + row.atRetirement, 0);
+    expect(sum).toBeCloseTo(r.futureIncome, 6);
+    expect(r.futureIncome).toBeCloseTo(38_000 * r.inflationMult, 6);
+  });
+
+  it('a survivor year at or before retirement leaves only the larger benefit from year 1', () => {
+    applyPlan({
+      ...couple,
+      inflation: 3,
+      retYear: CURRENT_YEAR + 5,
+      survivorYear: CURRENT_YEAR + 5,
+    });
+    let r = results.get();
+    expect(r.household.survivorAtOrBeforeRetirement).toBe(true);
+    expect(r.futureIncome).toBeCloseTo(24_000 * r.inflationMult, 6);
+    expect(r.incomeBreakdown[1].atRetirement).toBe(0);
+    // The partner's larger benefit is the one kept.
+    applyPlan({
+      ...couple,
+      partnerSocialSecurity: 30_000,
+      retYear: CURRENT_YEAR + 5,
+      survivorYear: CURRENT_YEAR + 2,
+    });
+    r = results.get();
+    expect(r.futureIncome).toBe(30_000);
+    expect(r.incomeBreakdown[0].atRetirement).toBe(0);
+    expect(r.incomeBreakdown[1].atRetirement).toBe(30_000);
+  });
+
+  it('a survivor year after the plan ends pays both benefits throughout', () => {
+    applyPlan({ ...couple, survivorYear: CURRENT_YEAR + 40 });
+    const r = results.get();
+    expect(r.household.survivorAfterPlan).toBe(true);
+    expect(retirementPath()[32]).toBeCloseTo(replay(Array(33).fill(22_000))[32], 4);
+  });
+
+  it('a younger partner extends the horizon; an older partner sets the survivor year', () => {
+    // Partner younger: you 66, partner 60, retiring next year → the partner is 61 then.
+    applyPlan({ ...couple, currentAge: 66, partnerAge: 60, retYear: CURRENT_YEAR + 1 });
+    let r = results.get();
+    expect(r.retirementAge).toBe(61);
+    expect(r.yourRetirementAge).toBe(67);
+    expect(r.retDuration).toBe(34);
+    expect(r.household.survivorYear).toBe(CURRENT_YEAR + 19); // you, the older, turn 85
+    // Partner older: you 60, partner 66 → your own horizon; the partner turns 85 in 19 years.
+    applyPlan({ ...couple, currentAge: 60, partnerAge: 66, retYear: CURRENT_YEAR + 5 });
+    r = results.get();
+    expect(r.retirementAge).toBe(65);
+    expect(r.retDuration).toBe(30);
+    expect(r.household.survivorYear).toBe(CURRENT_YEAR + 19);
+    expect(r.household.olderAgeAtSurvivor).toBe(85);
+  });
+
+  it('the reduced-benefit scenario cuts both benefits', () => {
+    // Retiring 10 years out puts every payment in or after the 2034 depletion year.
+    const plan = { ...couple, currentAge: 55, partnerAge: 52, retYear: CURRENT_YEAR + 10 };
+    applyPlan({ ...plan, ssReduced: true });
+    const r = results.get();
+    expect(r.futureIncome).toBeCloseTo(38_000 * 0.83, 6);
+    expect(r.household.benefitAfterToday).toBeCloseTo(24_000 * 0.83, 6);
+    expect(r.household.incomeDropToday).toBeCloseTo(14_000 * 0.83, 6);
+    applyPlan({ ...plan, ssReduced: false });
+    expect(results.get().successProbability).toBeGreaterThanOrEqual(r.successProbability);
+  });
+
+  it('the first death lowers the success rate against a plan that keeps both benefits', () => {
+    applyPlan({ ...couple, currentPortfolio: 400_000, survivorYear: CURRENT_YEAR + 40 });
+    const both = results.get().successProbability;
+    applyPlan({ ...couple, currentPortfolio: 400_000 });
+    expect(results.get().successProbability).toBeLessThan(both);
+  });
+
+  it('a partner switched on without both ages runs the one-person model', () => {
+    applyPlan({ ...couple, hasPartner: false });
+    const solo = results.get();
+    applyPlan({ ...couple, partnerAge: 0 });
+    const missing = results.get();
+    expect(missing.household.active).toBe(false);
+    expect(missing.household.needsAges).toBe(true);
+    expect(missing.requiredPortfolio).toBe(solo.requiredPortfolio);
+    expect(missing.netWorthData).toEqual(solo.netWorthData);
+    expect(missing.successProbability).toBe(solo.successProbability);
+  });
+
+  it('no-partner identity: a same-age partner with no benefit changes nothing', () => {
+    // max(a, 0) = a and the younger age is yours, so every output matches the one-person plan.
+    const plan = {
+      ...couple,
+      currentAge: 40,
+      partnerAge: 40,
+      partnerSocialSecurity: 0,
+      inflation: 3,
+      retYear: CURRENT_YEAR + 25,
+      currentPortfolio: 100_000,
+      monthlyContrib: 1000,
+    };
+    applyPlan({ ...plan, hasPartner: false });
+    const solo = results.get();
+    applyPlan(plan);
+    const pair = results.get();
+    expect(pair.household.active).toBe(true);
+    expect(pair.requiredPortfolio).toBe(solo.requiredPortfolio);
+    expect(pair.netWorthData).toEqual(solo.netWorthData);
+    expect(pair.mcNetWorthCone).toEqual(solo.mcNetWorthCone);
+    expect(pair.successProbability).toBe(solo.successProbability);
+  });
+});
+
+describe('quick-start seed after the Stage 4.2 Savings bucket', () => {
+  it('money in the Savings bucket comes out of unitemized spending', () => {
+    applyPlan({
+      hasModifiedRetirement: false,
+      currentAge: 35,
+      takeHomePay: 5000,
+      k401: 300,
+      shortTermGoals: 200,
+    });
+    // 5,000 − (300 invested + 200 saved) = 4,500 a month spent, all carried into retirement
+    expect(results.get().retirementMonthlySpend).toBeCloseTo(4500, 6);
   });
 });

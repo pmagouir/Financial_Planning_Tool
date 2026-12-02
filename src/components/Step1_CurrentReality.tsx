@@ -7,9 +7,10 @@ import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { formatCurrency, formatMonthly } from './results/format';
 
-// Step 1 reads every total from the engine (results): the three Sethi buckets, the budget identity
-// totalAllocated = currentFixed + currentInvestFromTakeHome + currentGuiltFree, and the employer
-// match reported on its own because it is not part of take-home pay (errors.md row 22).
+// Step 1 reads every total from the engine (results): Sethi's four buckets, the budget identity
+// totalAllocated = currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree,
+// and the employer match reported on its own because it is not part of take-home pay (errors.md
+// row 22). Canonical §12, FAM-20/21.
 
 type MoneyKey = {
   [K in keyof FinancialInputs]: FinancialInputs[K] extends number ? K : never;
@@ -214,16 +215,24 @@ const INVESTMENTS: Field[] = [
     helper: 'Monthly into a regular brokerage account',
   },
   {
-    key: 'emergency',
-    label: 'Emergency Fund',
-    helper: 'Savings: monthly, until you have saved 3–6 months of expenses',
-  },
-  { key: 'edu529', label: '529 Education', helper: 'Savings: monthly into a 529 college plan' },
-  {
     key: 'lifeIns',
     label: 'Life Insurance',
     helper: 'Monthly premium, if it builds cash value (whole or universal)',
   },
+];
+const SAVINGS: Field[] = [
+  {
+    key: 'emergency',
+    label: 'Emergency Fund',
+    helper:
+      'Monthly into cash savings for surprises. The Safety Net step sets a target from your fixed costs.',
+  },
+  {
+    key: 'shortTermGoals',
+    label: 'Short-Term Goals',
+    helper: 'Monthly toward a goal in the next few years: a trip, a car, a home down payment',
+  },
+  { key: 'edu529', label: '529 Education', helper: 'Monthly into a 529 college plan' },
 ];
 const GUILT_FREE: Field[] = [
   { key: 'dining', label: 'Dining Out' },
@@ -261,6 +270,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
   // take-home; the employer match sits outside it.
   const fixedShare = share(res.currentFixed, takeHome);
   const investShare = share(res.currentInvestFromTakeHome, takeHome);
+  const savingsShare = share(res.currentSavings, takeHome);
   const guiltShare = share(res.currentGuiltFree, takeHome);
 
   const byKey = (key: string) =>
@@ -286,8 +296,15 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
       swatch: '#10b981',
       value: res.currentInvestFromTakeHome,
       share: investShare,
-      range:
-        'Sethi’s reference range: investments about 10%, plus savings 5–10%. This bucket holds both.',
+      range: 'Sethi’s reference range: about 10%',
+    },
+    {
+      key: 'savings',
+      label: 'Savings',
+      swatch: '#5eead4',
+      value: res.currentSavings,
+      share: savingsShare,
+      range: 'Sethi’s reference range: 5–10%',
     },
     {
       key: 'guiltFree',
@@ -358,8 +375,8 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
           })}
         </div>
 
-        {/* Three bucket columns. Each sits beside Sethi's reference range, shown for context only. */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        {/* Four bucket columns. Each sits beside Sethi's reference range, shown for context only. */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
           {buckets.map((b) => (
             <div key={b.key} className="min-w-0">
               <div className="flex items-center gap-1.5 mb-1">
@@ -457,7 +474,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
             <details className="group">
               <BucketHeader
                 title="Investments"
-                description="Money you set aside each month for the future, including savings such as an emergency fund. Planning as a couple? Add both partners’ accounts."
+                description="Money you invest each month for the long run. Planning as a couple? Add both partners’ accounts."
                 total={res.currentInvestFromTakeHome}
                 note={
                   res.employerMatchMonthly > 0
@@ -467,6 +484,19 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
               />
               <div className="space-y-3">
                 <FieldList fields={INVESTMENTS} />
+              </div>
+            </details>
+          </FintechCard>
+
+          <FintechCard variant="success">
+            <details className="group">
+              <BucketHeader
+                title="Savings"
+                description="Cash you set aside for emergencies and goals in the next few years. It is kept apart from your retirement projection."
+                total={res.currentSavings}
+              />
+              <div className="space-y-3">
+                <FieldList fields={SAVINGS} />
               </div>
             </details>
           </FintechCard>

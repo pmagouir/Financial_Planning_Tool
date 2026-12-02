@@ -4,6 +4,7 @@ import { FintechCard } from '../ui/FintechCard';
 import { MoneyInput } from '../ui/MoneyInput';
 import { Button } from '../ui/Button';
 import { RangeSlider } from '../ui/RangeSlider';
+import { HouseholdFields } from './HouseholdFields';
 import { CountUp } from '../ui/CountUp';
 import { useMemo } from 'react';
 import { formatCurrency, formatLarge, formatPercent } from '../results/format';
@@ -548,8 +549,8 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 max={100}
                 placeholder="e.g. 40"
                 helperText={
-                  res.retirementAge !== null
-                    ? `You retire at ${res.retirementAge} in ${i.retYear}.`
+                  res.yourRetirementAge !== null
+                    ? `You retire at ${res.yourRetirementAge} in ${i.retYear}.`
                     : `Sets how long your plan runs. Until you enter it, the plan assumes ${res.retDuration} years of retirement.`
                 }
                 value={i.currentAge}
@@ -565,11 +566,15 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 typedEntry
                 formatValue={(val) => `age ${Math.round(val)}`}
                 typedEntryCurrency={false}
-                helperText={`Default ${HORIZON.defaultPlanToAge}, well past average life expectancy: about 1 in 5 couples at 65 has a partner who reaches ${HORIZON.defaultPlanToAge}. Couples should use the younger partner's age.`}
+                helperText={
+                  res.household.active
+                    ? `Default ${HORIZON.defaultPlanToAge}. The plan runs until the younger of you, now ${res.household.youngerAge}, reaches this age: ${res.retDuration} years of retirement.`
+                    : `Default ${HORIZON.defaultPlanToAge}, well past average life expectancy: about 1 in 5 couples at 65 has a partner who reaches ${HORIZON.defaultPlanToAge}. Planning as a couple? Add your partner below and the plan runs to the younger partner's age.`
+                }
               />
               <MoneyInput
-                label="Annual Social Security"
-                helperText={`Today's dollars, before tax. Use the estimate on your Social Security Statement (ssa.gov/myaccount); the $18,000 starting figure is only a rough placeholder. It grows with inflation before and during retirement.`}
+                label={i.hasPartner ? 'Your annual Social Security' : 'Annual Social Security'}
+                helperText={`Today's dollars, before tax. Use the estimate on your Social Security Statement (ssa.gov/myaccount); the $18,000 starting figure is only a rough placeholder. It grows with inflation before and during retirement.${i.hasPartner ? ' Enter your own benefit only; your partner has their own below.' : ''}`}
                 value={i.socialSecurity}
                 onChange={(value) => inputs.setKey('socialSecurity', value)}
               />
@@ -590,6 +595,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                   to count only that share from then.
                 </p>
               </div>
+              <HouseholdFields />
               <MoneyInput
                 label="Annual Pension"
                 helperText={
@@ -642,10 +648,10 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             )}
             {res.yearsBeforeMedicare > 0 && (
               <p className="mt-4 text-sm text-text-secondary">
-                You retire {res.yearsBeforeMedicare}{' '}
-                {res.yearsBeforeMedicare === 1 ? 'year' : 'years'} before Medicare starts at{' '}
-                {MEDICARE.eligibilityAge}. Marketplace health coverage at ages 62–65 averaged{' '}
-                {formatCurrency(PRE_MEDICARE_MONTHLY.low)}–
+                {res.household.active ? 'When you retire, the younger of you is' : 'You retire'}{' '}
+                {res.yearsBeforeMedicare} {res.yearsBeforeMedicare === 1 ? 'year' : 'years'} before
+                Medicare starts at {MEDICARE.eligibilityAge}. Marketplace health coverage at ages
+                62–65 averaged {formatCurrency(PRE_MEDICARE_MONTHLY.low)}–
                 {formatCurrency(PRE_MEDICARE_MONTHLY.high)} a month in {PRE_MEDICARE_MONTHLY.year}.
                 Make sure your Step 2 health line covers it.
               </p>

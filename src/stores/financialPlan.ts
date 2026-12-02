@@ -7,16 +7,30 @@ import {
   type InputKey,
 } from './storage';
 import {
+  EMERGENCY_FUND,
   FEE_DRAG_PER_POINT,
+  HIGH_RATE_DEBT_PCT,
+  HOUSEHOLD,
   MEDICARE,
   MULTIPLIER_SOURCES,
   SOCIAL_SECURITY,
   SPENDING_DECLINE_PER_YEAR,
+  TAKE_HOME_SEED,
   curveRatePct,
 } from './parameters';
 import { projectAccumulation } from './compound';
+import { minBelowInterest, simulatePayoff, type Debt, type PayoffOrder } from './debt';
 
-export type { FinancialInputs };
+export type { FinancialInputs, Debt, PayoffOrder };
+
+/** Steps of the "next best dollar" sequence (canonical §12), in order. */
+export type OrderStepId =
+  | 'starter'
+  | 'match'
+  | 'highRateDebt'
+  | 'fullBuffer'
+  | 'retirement'
+  | 'otherGoals';
 
 // 1. STATE: All inputs, persisted to localStorage so a refresh never wipes progress (errors.md
 // row 3). Every stored value is decoded in try/catch and validated against the input schema at
@@ -110,20 +124,50 @@ const sumFields = (i: FinancialInputs, fields: readonly InputKey[]): number =>
 const seedValue = (today: number, ratio: number): number =>
   ratio === 1 ? today : Math.round(today * ratio);
 
+const hasSpending = (i: FinancialInputs): boolean =>
+  SPENDING_CATEGORIES.some((cat) => sumFields(i, cat.fields) > 0);
+
+// Everything set aside from take-home pay: the Investments and Savings buckets (Stage 4.2 split
+// emergency, 529 and short-term goals into Savings). The employer match is not part of take-home.
+const investFromTakeHome = (i: FinancialInputs): number =>
+  i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns + i.emergency + i.edu529 + i.shortTermGoals;
+
+// Money saved from take-home pay. Once any Step 1 investment line is itemized, those lines; before
+// that, the monthly contribution (the quick start's fourth answer, or a Step 4 entry).
+const savedFromTakeHome = (i: FinancialInputs): number =>
+  investFromTakeHome(i) + i.employerMatch > 0 ? investFromTakeHome(i) : i.monthlyContrib;
+
+// Quick-start seed (canonical §2, Stage 4.1, ratified 2026-12-01). Before any Step 1 spending is
+// itemized, a plan with an age treats take-home pay less money saved from it as today's spending
+// (the Step 1 budget identity). No age → 0, so a blank plan stays blank (errors.md row 16).
+const unitemizedSpending = (i: FinancialInputs): number =>
+  i.currentAge > 0 && !hasSpending(i) ? Math.max(0, i.takeHomePay - savedFromTakeHome(i)) : 0;
+
 // The suggested retirement amount for one category. The Medicare Part B premium is the health
 // floor (S2.7), applied only once the plan has spending, so a blank plan stays blank (row 16).
-const suggestedFor = (cat: SpendingCategory, i: FinancialInputs, anySpending: boolean): number => {
+// With the quick-start seed, the floor is carved out of the same total, the rest lands in Misc, and
+// retirement spending equals today's spending exactly.
+const suggestedFor = (
+  cat: SpendingCategory,
+  i: FinancialInputs,
+  anySpending: boolean,
+  fromTakeHome: number
+): number => {
+  if (fromTakeHome > 0) {
+    const health = Math.min(fromTakeHome, Math.round(MEDICARE.partBMonthly));
+    if (cat.retKey === 'retHealth') return health;
+    if (cat.retKey === 'retMisc') return seedValue(fromTakeHome - health, TAKE_HOME_SEED.ratio);
+    return 0;
+  }
   const seeded = seedValue(sumFields(i, cat.fields), cat.seedRatio);
   return cat.retKey === 'retHealth' && anySpending
     ? Math.max(seeded, Math.round(MEDICARE.partBMonthly))
     : seeded;
 };
-const hasSpending = (i: FinancialInputs): boolean =>
-  SPENDING_CATEGORIES.some((cat) => sumFields(i, cat.fields) > 0);
 
 // Contribution seed (canonical §3 note, 2026-12-01): retirement-directed accounts only.
-// Emergency savings, 529 deposits and life-insurance premiums stay in the Step 1 Investments
-// bucket but are not projected as retirement assets (ENG-V-08).
+// The Savings bucket (emergency, 529, short-term goals) and cash-value life-insurance premiums
+// stay in the Step 1 budget but are not projected as retirement assets (ENG-V-08).
 const retirementContribution = (i: FinancialInputs): number =>
   i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable;
 
@@ -136,8 +180,9 @@ inputs.subscribe((raw) => {
 
   if (!val.hasModifiedRetirement) {
     const anySpending = hasSpending(val);
+    const fromTakeHome = unitemizedSpending(val);
     for (const cat of SPENDING_CATEGORIES) {
-      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending));
+      inputs.setKey(cat.retKey, suggestedFor(cat, val, anySpending, fromTakeHome));
     }
   }
 
@@ -334,8 +379,13 @@ export const results = computed(inputs, (raw) => {
   // A0. Plan horizon (canonical §1, ratified 2026-12-01, S2.5). With an age entered, retirement
   // lasts from the retirement age to the plan-to age (default 95), never to median life
   // expectancy. Without an age, the stored retDuration applies (default 30 years).
+  // Two-person household (canonical §14): active only with a partner and both ages entered. The
+  // plan then runs to the YOUNGER partner's plan-to age, so retirementAge is the younger
+  // partner's age in your retirement year.
   const ageEntered = i.currentAge > 0;
-  const retirementAge = ageEntered ? i.currentAge + yearsToRet : null;
+  const couple = i.hasPartner && ageEntered && i.partnerAge > 0;
+  const youngerAge = couple ? Math.min(i.currentAge, i.partnerAge) : i.currentAge;
+  const retirementAge = ageEntered ? youngerAge + yearsToRet : null;
   const retDuration =
     retirementAge !== null ? Math.max(1, i.planToAge - retirementAge) : i.retDuration;
   const planToAgeTooLow = retirementAge !== null && i.planToAge <= retirementAge;
@@ -378,12 +428,60 @@ export const results = computed(inputs, (raw) => {
       ? SOCIAL_SECURITY.payableShare
       : 1;
   const ssRet = i.socialSecurity * inflationMult; // scheduled, at its retirement-year value
-  const futureIncome = ssRet * ssShare(1) + (i.pension + i.otherIncome) * inflationMult;
+
+  // Survivor rule (canonical §14, SSA; FAM-15). Your benefit starts in your retirement year, the
+  // partner's in the later of that year and theirs. From the survivor year on, the household keeps
+  // the larger benefit and loses the smaller. Who dies first does not change the household figure.
+  const partnerSsRet = i.partnerSocialSecurity * inflationMult;
+  const partnerStart = Math.max(i.retYear, i.partnerRetYear > 0 ? i.partnerRetYear : i.retYear);
+  const olderAge = Math.max(i.currentAge, i.partnerAge);
+  const survivorYear =
+    i.survivorYear > 0
+      ? i.survivorYear
+      : currentYear + Math.max(0, HOUSEHOLD.defaultSurvivorAge - olderAge);
+  // Each benefit's share of household Social Security in retirement year t, at its
+  // retirement-year value (before the reduced-benefit share and the CPI growth through
+  // retirement). With no partner this is just your benefit.
+  const ssParts = (t: number): { yours: number; partner: number } => {
+    if (!couple) return { yours: ssRet, partner: 0 };
+    const year = i.retYear + t - 1;
+    const partner = year >= partnerStart ? partnerSsRet : 0;
+    if (year < survivorYear) return { yours: ssRet, partner };
+    // After the first death only the larger benefit is paid (ties keep yours).
+    return partner > ssRet ? { yours: 0, partner } : { yours: ssRet, partner: 0 };
+  };
+  const ssIncome = (t: number): number => {
+    const p = ssParts(t);
+    return (p.yours + p.partner) * ssShare(t);
+  };
+  const ssYear1 = ssParts(1);
+
+  const futureIncome = ssIncome(1) + (i.pension + i.otherIncome) * inflationMult;
   const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
   // Per-source guaranteed income at its retirement-year value, for the Step 5 table. Social
-  // Security carries the reduced-benefit share, so the rows sum to futureIncome (Pattern 1).
+  // Security carries the reduced-benefit share and the survivor rule, so the rows sum to
+  // futureIncome (Pattern 1).
   const incomeRows = [
-    { label: 'Social Security', today: i.socialSecurity, atRetirement: ssRet * ssShare(1) },
+    ...(couple
+      ? [
+          {
+            label: 'Your Social Security',
+            today: i.socialSecurity,
+            atRetirement: ssYear1.yours * ssShare(1),
+          },
+          {
+            label: "Partner's Social Security",
+            today: i.partnerSocialSecurity,
+            atRetirement: ssYear1.partner * ssShare(1),
+          },
+        ]
+      : [
+          {
+            label: 'Social Security',
+            today: i.socialSecurity,
+            atRetirement: ssYear1.yours * ssShare(1),
+          },
+        ]),
     { label: 'Pension', today: i.pension, atRetirement: i.pension * inflationMult },
     { label: 'Other Income', today: i.otherIncome, atRetirement: i.otherIncome * inflationMult },
   ];
@@ -396,7 +494,8 @@ export const results = computed(inputs, (raw) => {
 
   // The portfolio's draw for each retirement year, shared by the deterministic path and the
   // Monte Carlo: spending minus Social Security grows with CPI; flat income is netted off.
-  // At t = 1 the draw equals netNeed.
+  // At t = 1 the draw equals netNeed. Household Social Security follows the survivor rule (§14);
+  // spending stays one household figure after the first death (held constant, conservative).
   // Options (canonical §2, 2026-12-01): a pension with a cost-of-living raise grows with CPI
   // like Social Security; spending that declines with age falls 1% a year in real terms. With both
   // off this is the 2026-06-07 formula.
@@ -407,10 +506,32 @@ export const results = computed(inputs, (raw) => {
   const withdrawals: number[] = [0];
   for (let t = 1; t <= retDuration; t++) {
     const spend = futureAnnualNeed * Math.pow(cpi * (1 - decline), t - 1);
-    const indexed = (ssRet * ssShare(t) + (i.pensionCola ? pensionRet : 0)) * Math.pow(cpi, t - 1);
+    const indexed = (ssIncome(t) + (i.pensionCola ? pensionRet : 0)) * Math.pow(cpi, t - 1);
     const flat = (i.pensionCola ? 0 : pensionRet) + otherRet;
     withdrawals.push(Math.max(0, spend - indexed - flat));
   }
+
+  // Household summary for the screens (canonical §14). The income-drop line is in today's dollars:
+  // both benefits grow with CPI, so the drop is the smaller benefit at the survivor year's share.
+  const survivorShare = ssShare(survivorYear - i.retYear + 1);
+  const lastPlanYear = i.retYear + retDuration - 1;
+  const household = {
+    active: couple, // a partner is on AND both ages are entered
+    needsAges: i.hasPartner && !couple, // partner on, but an age is missing: one-person model runs
+    youngerAge: couple ? youngerAge : null,
+    olderAge: couple ? olderAge : null,
+    partnerStartYear: partnerStart, // the partner's benefit starts this calendar year
+    partnerStartsLater: couple && partnerStart > i.retYear,
+    survivorYear,
+    survivorIsDefault: i.survivorYear === 0,
+    olderAgeAtSurvivor: olderAge + (survivorYear - currentYear),
+    survivorAtOrBeforeRetirement: couple && survivorYear <= i.retYear,
+    survivorAfterPlan: couple && survivorYear > lastPlanYear,
+    lastPlanYear,
+    benefitsBeforeToday: (i.socialSecurity + i.partnerSocialSecurity) * survivorShare,
+    benefitAfterToday: Math.max(i.socialSecurity, i.partnerSocialSecurity) * survivorShare,
+    incomeDropToday: Math.min(i.socialSecurity, i.partnerSocialSecurity) * survivorShare,
+  };
 
   // C. Projection — single canonical engine (canonical §3)
   // Returns are net of the yearly investment cost (S2.3): the stated return is before fees.
@@ -455,10 +576,11 @@ export const results = computed(inputs, (raw) => {
     portfolioAtRetirement = netWorth;
   }
 
-  // F. Step 1 buckets (Sethi: Fixed Costs / Investments / Guilt-Free Spending) and the
-  // per-category breakdown. Budget identity: totalAllocated = currentFixed +
-  // currentInvestFromTakeHome + currentGuiltFree. The employer match is invested for the user
-  // but is not part of take-home pay, so it is reported on its own (employerMatchMonthly).
+  // F. Step 1 buckets (Sethi's Conscious Spending Plan: Fixed Costs / Investments / Savings /
+  // Guilt-Free Spending, canonical §12, FAM-21) and the per-category breakdown. Budget identity:
+  // totalAllocated = currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree.
+  // The employer match is invested for the user but is not part of take-home pay, so it is
+  // reported on its own (employerMatchMonthly).
   const currentFixed =
     i.rent +
     i.propTax +
@@ -477,13 +599,12 @@ export const results = computed(inputs, (raw) => {
     i.debtMin +
     i.childcare +
     i.banking;
-  const currentInvest =
-    i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
-  const currentInvestFromTakeHome =
-    i.k401 + i.ira + i.hsa + i.taxable + i.emergency + i.edu529 + i.lifeIns;
+  const currentInvestFromTakeHome = i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns;
+  const currentInvest = currentInvestFromTakeHome + i.employerMatch;
+  const currentSavings = i.emergency + i.edu529 + i.shortTermGoals;
   const employerMatchMonthly = i.employerMatch;
   const retirementContribMonthly = retirementContribution(i);
-  const otherSavingsMonthly = i.emergency + i.edu529 + i.lifeIns;
+  const otherSavingsMonthly = currentSavings + i.lifeIns;
   const currentGuiltFree =
     i.dining +
     i.ent +
@@ -497,22 +618,116 @@ export const results = computed(inputs, (raw) => {
     i.homeImp +
     i.subscriptions +
     i.misc;
-  const totalAllocated = currentFixed + currentInvestFromTakeHome + currentGuiltFree;
+  const totalAllocated =
+    currentFixed + currentInvestFromTakeHome + currentSavings + currentGuiltFree;
   const unallocated = i.takeHomePay - totalAllocated;
 
   const anySpending = hasSpending(i);
+  const fromTakeHome = unitemizedSpending(i);
+  // The quick-start seed is active while the retirement categories still follow it.
+  const spendingFromTakeHome = fromTakeHome > 0 && !i.hasModifiedRetirement;
   const categoryBreakdown = SPENDING_CATEGORIES.map((cat) => {
     const todayMonthly = sumFields(i, cat.fields);
     return {
       key: cat.key,
-      label: cat.label,
+      label:
+        spendingFromTakeHome && cat.retKey === 'retMisc'
+          ? 'Take-home pay, not itemized'
+          : cat.label,
       retKey: cat.retKey,
       todayMonthly,
-      suggestedMonthly: suggestedFor(cat, i, anySpending),
+      suggestedMonthly: suggestedFor(cat, i, anySpending, fromTakeHome),
       retirementMonthly: i[cat.retKey],
     };
   });
   const currentMonthlySpend = categoryBreakdown.reduce((acc, c) => acc + c.todayMonthly, 0);
+
+  // I. Safety net (canonical §12, FAM-05 to FAM-09). A guideline from essential expenses (Step 1
+  // Fixed Costs). Cash savings sit apart from the portfolio and earn nothing here (cautious).
+  const essentialsMonthly = currentFixed;
+  const essentialsKnown = essentialsMonthly > 0;
+  const starterTarget = Math.max(
+    EMERGENCY_FUND.starterFloor,
+    EMERGENCY_FUND.starterMonths * essentialsMonthly
+  );
+  const fullMonths = i.incomeVaries
+    ? EMERGENCY_FUND.fullMonthsIncomeVaries
+    : EMERGENCY_FUND.fullMonths;
+  const fullTarget = essentialsKnown ? fullMonths * essentialsMonthly : null;
+  // Months of deposits at the Step 1 emergency contribution; null = not reached at this rate.
+  const monthsTo = (target: number): number | null => {
+    const remaining = target - i.cashSavings;
+    if (remaining <= 0) return 0;
+    return i.emergency > 0 ? Math.ceil(remaining / i.emergency) : null;
+  };
+  const starterMet = i.cashSavings >= starterTarget;
+  const fullMet = fullTarget !== null && i.cashSavings >= fullTarget;
+
+  // J. Debt payoff (canonical §13, FAM-10, FAM-11). The debt list is the one source of debt
+  // truth: it drives both orders' amortization, the high-rate flag and the checklist step.
+  const openDebts = i.debts.filter((d) => d.balance > 0);
+  const avalanche = simulatePayoff(openDebts, i.debtExtra, 'avalanche');
+  const snowball = simulatePayoff(openDebts, i.debtExtra, 'snowball');
+  const highRate = openDebts.filter((d) => d.apr >= HIGH_RATE_DEBT_PCT);
+  const highRateDebt = highRate.length > 0;
+  const bothPayOff = avalanche.months !== null && snowball.months !== null;
+  const debt = {
+    debts: openDebts, // entries with a balance, in list order (payoff months follow this order)
+    count: openDebts.length,
+    totalBalance: openDebts.reduce((acc, d) => acc + d.balance, 0),
+    totalMinimums: openDebts.reduce((acc, d) => acc + d.minPayment, 0),
+    extra: i.debtExtra,
+    order: (i.debtSnowball ? 'snowball' : 'avalanche') as PayoffOrder,
+    avalanche,
+    snowball,
+    // Snowball minus avalanche: dollars of extra interest and months later (null if either
+    // never pays off). Avalanche is never worse on interest for a fixed budget.
+    snowballExtraInterest: bothPayOff
+      ? Math.max(0, (snowball.totalInterest ?? 0) - (avalanche.totalInterest ?? 0))
+      : null,
+    snowballExtraMonths: bothPayOff ? (snowball.months ?? 0) - (avalanche.months ?? 0) : null,
+    // Ids of debts whose minimum does not cover a month of interest (canonical §13).
+    minBelowInterestIds: openDebts.filter(minBelowInterest).map((d) => d.id),
+    neverPaysOff: avalanche.months === null,
+    // FAM-09 flag, from the list: any balance at or above the threshold.
+    highRateDebt,
+    highRateBalance: highRate.reduce((acc, d) => acc + d.balance, 0),
+    highRateTopApr: highRate.reduce((acc, d) => Math.max(acc, d.apr), 0),
+    // "about": ignores payments and monthly compounding (canonical §12, §13)
+    highRateYearlyInterest: highRate.reduce((acc, d) => acc + (d.balance * d.apr) / 100, 0),
+  };
+
+  // "Next best dollar" (canonical §12 table): done is true, false, or null when the app cannot
+  // tell. The highRateDebt step reads the debt list (§13).
+  const orderOfOperations: { id: OrderStepId; done: boolean | null }[] = [
+    { id: 'starter', done: starterMet },
+    { id: 'match', done: null },
+    { id: 'highRateDebt', done: !highRateDebt },
+    { id: 'fullBuffer', done: essentialsKnown ? fullMet : null },
+    { id: 'retirement', done: null },
+    { id: 'otherGoals', done: null },
+  ];
+  const nextStep: OrderStepId = orderOfOperations.find((s) => s.done === false)?.id ?? 'retirement';
+  const safetyNet = {
+    essentialsMonthly,
+    essentialsKnown,
+    cashSavings: i.cashSavings,
+    monthlyDeposit: i.emergency,
+    starterTarget,
+    fullMonths,
+    fullTarget,
+    monthsToStarter: monthsTo(starterTarget),
+    monthsToFull: fullTarget !== null ? monthsTo(fullTarget) : null,
+    starterMet,
+    fullMet,
+    // Share of the next unmet target, 0 to 1, for the progress bar.
+    progress: Math.min(
+      1,
+      i.cashSavings / (starterMet && fullTarget !== null ? fullTarget : starterTarget)
+    ),
+    orderOfOperations,
+    nextStep,
+  };
 
   // G. Monte Carlo (canonical §10) — the real probability layer. Seeded, so the same
   // plan always yields the same success rate and percentile cone. The deterministic
@@ -596,10 +811,12 @@ export const results = computed(inputs, (raw) => {
       (1 + r) / Math.sqrt(1 + (SIGMA_ACCUM * SIGMA_ACCUM) / ((1 + r) * (1 + r))) - 1,
     // Horizon (S2.5) and model settings the screens describe
     retDuration,
-    retirementAge, // null until the user enters an age
+    retirementAge, // null until the user enters an age; with a partner, the YOUNGER one's age
+    yourRetirementAge: ageEntered ? i.currentAge + yearsToRet : null,
     planToAgeTooLow,
     yearsBeforeMedicare,
     usingFallbackHorizon: !ageEntered,
+    household, // two-person household and survivor case (canonical §14)
     ssReducedShare: i.ssReduced ? ssShare(1) : 1,
     healthBelowMedicareFloor: annualRetSpend > 0 && i.retHealth < MEDICARE.partBMonthly,
     futureAnnualNeed,
@@ -609,6 +826,9 @@ export const results = computed(inputs, (raw) => {
     // Has the user entered a retirement-spend target yet? The single source of the "is the plan
     // ready to summarize?" predicate, so Step 4 and Step 5 don't each recompute it (Pattern 1).
     planReady,
+    // Quick start (canonical §2, Stage 4.1): retirement spending is seeded from take-home pay
+    // because no Step 1 spending is itemized yet. Screens label the result "a rough first look".
+    spendingFromTakeHome,
     requiredPortfolio,
     projectedPortfolio,
     gap,
@@ -617,17 +837,20 @@ export const results = computed(inputs, (raw) => {
     incomeCoversOnlyEarlyYears,
     // Step 1 buckets (budget identity above)
     currentFixed,
-    currentInvest, // all eight investment lines incl. employer match
+    currentInvest, // investments from take-home plus the employer match
     currentInvestFromTakeHome, // investments paid from take-home pay (excludes the match)
     employerMatchMonthly,
     retirementContribMonthly, // 401(k) + match + IRA + HSA + taxable: the contribution seed
-    otherSavingsMonthly, // emergency + 529 + life insurance: in the budget, not projected
+    otherSavingsMonthly, // Savings bucket + life insurance: in the budget, not projected
+    currentSavings, // Sethi's Savings bucket: emergency + 529 + short-term goals
     currentGuiltFree,
     totalAllocated,
     unallocated,
     // The 11 retirement categories, today vs retirement (one mapping, read by Step 2 and Step 5)
     categoryBreakdown,
     currentMonthlySpend, // Fixed Costs + Guilt-Free Spending, monthly
+    safetyNet, // emergency fund and order of operations (canonical §12)
+    debt, // debt list, both payoff orders, high-rate flag (canonical §13)
     netWorthData,
     yearsContributing,
     starter100FV,

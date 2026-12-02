@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://financial-planning-tool-theta.vercel.app/sitemap.xml
+Sitemap: https://www.enoughplan.com/sitemap.xml

@@ -12,10 +12,10 @@ import {
   formatAxis,
   formatCurrency,
   formatLarge,
-  formatMonthly,
   formatPercent,
 } from './results/format';
 import { confidenceZone, successPhrase } from './results/confidence';
+import { NextMoves, PlanVerdict } from './results/PlanVerdict';
 import { DebtFlag } from './safety/DebtFlag';
 import {
   ComposedChart,
@@ -100,7 +100,7 @@ function ConeTooltip({ active, label, payload }: ConeTooltipProps) {
           textTransform: 'uppercase',
         }}
       >
-        Year {label} · future dollars
+        Year {label} · today&apos;s dollars
       </div>
       {optimistic !== undefined && (
         <TooltipRow label="Strong market (90th pct)" color="var(--c-money)" value={optimistic} />
@@ -130,20 +130,26 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
   // Read straight from the single store engine; Step 4 does not simulate locally.
   // The shaded band spans the 10th–90th percentile of 1,000 simulations; the line
   // is the median (typical) path.
-  const coneData = res.mcCone.map((p) => ({
-    year: p.year,
-    P10: p.p10,
-    Median: p.p50,
-    P90: p.p90,
-    coneBase: p.p10,
-    coneBand: p.p90 - p.p10,
-    Target: res.requiredPortfolio,
-  }));
+  // In today's dollars (proxy-fixes R7): each year's figures are divided by inflation to that year,
+  // so the chart, the verdict and the tracker all speak one unit. The target line is then flat.
+  const cpi = 1 + i.inflation / 100;
+  const coneData = res.mcCone.map((p) => {
+    const d = Math.pow(cpi, p.year - CURRENT_YEAR);
+    return {
+      year: p.year,
+      P10: p.p10 / d,
+      Median: p.p50 / d,
+      P90: p.p90 / d,
+      coneBase: p.p10 / d,
+      coneBand: (p.p90 - p.p10) / d,
+      Target: res.requiredPortfolio / (res.inflationMult || 1),
+    };
+  });
   const last = coneData[coneData.length - 1];
 
   // ── Gap/track status ──────────────────────────────────────────────────────
   const p10Final = last?.P10 ?? 0;
-  const onTrackP10 = p10Final >= res.requiredPortfolio;
+  const targetToday = res.requiredPortfolio / (res.inflationMult || 1);
   // One source for the zone and the plain-odds wording (confidence.ts, canonical §10.7).
   const phrase = successPhrase(res.successProbability);
   const zone = confidenceZone(res.successProbability * 100);
@@ -153,20 +159,17 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
       : zone.tone === 'healthy'
         ? 'Inside the 75–90% healthy zone professional planners target. That zone assumes you revisit the plan about once a year and adjust it as life changes.'
         : 'Below the 75–90% healthy zone. More contributions, lower retirement spending or a later retirement would lift it.';
-  // Today's-dollars gap (errors.md row 15) — shown so the figure doesn't move with the calendar.
-  const medianGapToday = res.medianGap / (res.inflationMult || 1);
 
   const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
   // Zero-target guard (errors.md row 16): without a retirement-spend target, requiredPortfolio
   // is $0, so every "on track" verdict below is vacuously true (everything clears $0). Read the
   // single `planReady` predicate from the engine (Pattern 1) — until then, prompt rather than reassure.
   const planReady = res.planReady;
-  const hasGap = planReady && res.medianGap < 0;
 
   const chartFinding = !hasData
     ? 'With no savings or contributions entered yet, every path stays at $0.'
-    : `By ${i.retYear}, the typical (median) path reaches about ${formatLarge(last?.Median ?? 0)} in future dollars${
-        planReady ? `, against your number of about ${formatLarge(res.requiredPortfolio)}` : ''
+    : `By ${i.retYear}, the typical (median) path reaches about ${formatLarge(last?.Median ?? 0)} in today's dollars${
+        planReady ? `, against your number of about ${formatLarge(targetToday)}` : ''
       }. A 1-in-10 rough market reaches about ${formatLarge(p10Final)}.`;
 
   return (
@@ -174,13 +177,36 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
       {/* FAM-09: high-rate debt is flagged before any investment projection. */}
       <DebtFlag />
 
+      {/* Answer first (proxy-fixes R7): the one verdict and the next moves, then the inputs. */}
+      {planReady ? (
+        <FintechCard variant="primary">
+          <PlanVerdict />
+          {hasData && (
+            <div className="mt-6 border-t border-overlay/10 pt-5">
+              <NextMoves />
+            </div>
+          )}
+        </FintechCard>
+      ) : (
+        hasData && (
+          <FintechCard variant="info">
+            <h2 className="text-xl font-semibold text-text-primary mb-2">No target set yet</h2>
+            <p className="text-base text-text-secondary">
+              You&apos;ve entered your savings, but not what you&apos;ll spend in retirement. Design
+              it in <span className="font-semibold text-text-primary">Step 2</span> to see whether
+              you&apos;re on track.
+            </p>
+          </FintechCard>
+        )
+      )}
+
       {/* ── Inputs ──────────────────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <FintechCard variant="info">
           <h2 className="text-lg font-semibold text-text-primary mb-4">Current Portfolio</h2>
           <MoneyInput
             label="Current Portfolio Value"
-            helperText="Total value of all your current investments"
+            helperText="401(k), IRA, HSA and brokerage balances added together. Leave out checking and emergency cash, which the Safety Net step tracks."
             value={i.currentPortfolio}
             onChange={(value) => inputs.setKey('currentPortfolio', value)}
           />
@@ -190,7 +216,11 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           <h2 className="text-lg font-semibold text-text-primary mb-4">Monthly Contribution</h2>
           <MoneyInput
             label="Monthly Investment Contribution"
-            helperText="How much you'll invest for retirement each month going forward"
+            helperText={
+              i.hasModifiedContrib
+                ? "Your own figure. Include 401(k) money taken from your paycheck and any employer match."
+                : `From Step 1: paycheck 401(k), match, IRA, HSA and brokerage. Type a different amount to override it.`
+            }
             value={i.monthlyContrib}
             // Row 7: the store action writes the intent flag before the value.
             onChange={(value) => setMonthlyContribution(value)}
@@ -296,139 +326,11 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
         </p>
       </FintechCard>
 
-      {/* ── Gap Panel (glossary: "gap to close") ────────────────────────────── */}
-      {hasGap && (
-        <div
-          style={{
-            borderRadius: '16px',
-            border: '1px solid color-mix(in srgb, var(--c-warn) 30%, transparent)',
-            background: 'color-mix(in srgb, var(--c-warn) 8%, transparent)',
-            padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
-          }}
-        >
-          <h2 className="text-2xl font-bold text-text-primary mb-3">Gap to close</h2>
-          <p className="text-lg text-text-strong mb-4">
-            In the typical (median) outcome, your savings reach about{' '}
-            <span className="font-bold" style={{ color: 'var(--c-warn-text)' }}>
-              {formatLarge(Math.abs(medianGapToday))}
-            </span>{' '}
-            less than your number by {i.retYear}, in today&apos;s dollars. Any of these levers
-            narrows the gap:
-          </p>
-          <ul className="space-y-3 text-sm text-text-strong">
-            <li
-              style={{
-                background: 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
-                borderRadius: '10px',
-                padding: '14px 18px',
-              }}
-            >
-              {res.gapClosableByContributions ? (
-                <>
-                  <span className="font-semibold text-text-primary">Invest more each month.</span>{' '}
-                  About{' '}
-                  <span className="font-mono font-bold text-text-primary">
-                    {formatMonthly(res.monthlyShortfall)}
-                  </span>{' '}
-                  more would lift the typical outcome to your number. This is a starting estimate,
-                  so check the odds below after you change your contribution.
-                </>
-              ) : (
-                <>
-                  <span className="font-semibold text-text-primary">Contributions have ended.</span>{' '}
-                  No investing months remain before {i.retYear}, so a monthly amount cannot close
-                  this gap. Spend less in retirement or retire later, using the levers below.
-                </>
-              )}
-            </li>
-            <li
-              style={{
-                background: 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
-                borderRadius: '10px',
-                padding: '14px 18px',
-              }}
-            >
-              <span className="font-semibold text-text-primary">Spend less in retirement.</span>{' '}
-              Lowering your Step 2 spending lowers your number directly.
-            </li>
-            <li
-              style={{
-                background: 'color-mix(in srgb, var(--c-overlay) 6%, transparent)',
-                borderRadius: '10px',
-                padding: '14px 18px',
-              }}
-            >
-              <span className="font-semibold text-text-primary">Retire later.</span> Each extra
-              working year adds growth and contributions and shortens the retirement your savings
-              fund.
-            </li>
-          </ul>
-        </div>
-      )}
-
-      {hasData && planReady && res.medianGap >= 0 && (
-        <div
-          style={{
-            borderRadius: '16px',
-            border: '1px solid color-mix(in srgb, var(--c-money) 30%, transparent)',
-            background: 'color-mix(in srgb, var(--c-money) 7%, transparent)',
-            padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
-          }}
-        >
-          <h2 className="text-2xl font-bold text-text-primary mb-2">On track</h2>
-          <p className="text-lg text-text-strong">
-            Your <span style={{ color: 'var(--c-money)', fontWeight: 700 }}>median projection</span>{' '}
-            is about{' '}
-            <span className="font-bold" style={{ color: 'var(--c-money-text)' }}>
-              {formatLarge(medianGapToday)}
-            </span>{' '}
-            above your number, in today&apos;s dollars.
-            {onTrackP10 && (
-              <span className="text-text-secondary text-base ml-2">
-                Even a 1-in-10 rough market clears your number at retirement.
-              </span>
-            )}
-          </p>
-          {res.successProbability < 0.75 && (
-            <p className="text-sm text-text-secondary mt-3">
-              Your balance clears your number at retirement, yet {phrase.pct} of simulations fund
-              all {res.retDuration} years, below the 75–90% healthy zone. Your number uses a rule of
-              thumb withdrawal rate. The simulations test your own return and inflation assumptions
-              year by year, so the two measures can disagree. More savings, lower spending or a
-              later retirement would raise the odds.
-            </p>
-          )}
-          <p className="text-sm text-text-secondary mt-3">
-            The plan assumes you revisit it about once a year and adjust as life changes.
-          </p>
-        </div>
-      )}
-
-      {/* No target yet: savings entered but no retirement spend set — don't render an "on track" verdict against a $0 target (errors.md row 16). */}
-      {hasData && !planReady && (
-        <div
-          style={{
-            borderRadius: '16px',
-            border: '1px solid color-mix(in srgb, var(--c-interactive) 30%, transparent)',
-            background: 'color-mix(in srgb, var(--c-interactive) 7%, transparent)',
-            padding: 'clamp(20px, 5vw, 28px) clamp(18px, 5vw, 32px)',
-          }}
-        >
-          <h2 className="text-2xl font-bold text-text-primary mb-2">No target set yet</h2>
-          <p className="text-lg text-text-strong">
-            You&apos;ve entered your savings, but you haven&apos;t set what you&apos;ll spend in
-            retirement. Design your retirement spending in{' '}
-            <span style={{ color: 'var(--c-interactive-text)', fontWeight: 700 }}>Step 2</span> to
-            see whether you&apos;re on track.
-          </p>
-        </div>
-      )}
-
       {/* ── Monte Carlo Cone Chart ────────────────────────────────────────────── */}
       <FintechCard variant="info">
         <figure aria-labelledby="step4-chart-title" aria-describedby="step4-chart-finding">
           <h2 id="step4-chart-title" className="text-lg font-semibold text-text-primary mb-1">
-            Projected range, in future dollars
+            Projected range, in today&apos;s dollars
           </h2>
           <p className="text-sm text-text-secondary mb-4">
             1,000 simulations of your plan. The shaded band spans the 10th–90th percentile of
@@ -650,7 +552,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           </div>
 
           <ChartDataTable
-            caption="Projected portfolio by year, future dollars, rounded"
+            caption="Projected portfolio by year, today's dollars, rounded"
             columns={['Year', 'Rough market (10th pct)', 'Median', 'Strong market (90th pct)']}
             rows={coneData.map((d) => [
               String(d.year),
@@ -678,7 +580,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
               { label: 'Median (typical)', value: last?.Median ?? 0, rate: 'the typical outcome' },
               { label: '90th percentile', value: last?.P90 ?? 0, rate: 'a 1-in-10 strong market' },
             ].map((item, idx) => {
-              const onTrack = item.value >= res.requiredPortfolio;
+              const onTrack = item.value >= targetToday;
               return (
                 <div
                   key={item.label}

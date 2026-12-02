@@ -13,7 +13,10 @@ import {
   HOUSEHOLD,
   MEDICARE,
   MULTIPLIER_SOURCES,
+  DEFAULT_RETIREMENT_AGE,
+  PRE_MEDICARE_MONTHLY,
   SOCIAL_SECURITY,
+  ssClaimFactor,
   SPENDING_DECLINE_PER_YEAR,
   TAKE_HOME_SEED,
   curveRatePct,
@@ -85,7 +88,7 @@ const CATEGORY_FIELDS: readonly Omit<SpendingCategory, 'seedRatio'>[] = [
   },
   {
     key: 'health',
-    label: 'Healthcare',
+    label: 'Healthcare from 65 (Medicare)',
     retKey: 'retHealth',
     fields: ['healthIns'],
   },
@@ -169,14 +172,21 @@ const suggestedFor = (
 // The Savings bucket (emergency, 529, short-term goals) and cash-value life-insurance premiums
 // stay in the Step 1 budget but are not projected as retirement assets (ENG-V-08).
 const retirementContribution = (i: FinancialInputs): number =>
-  i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable;
+  i.k401Payroll + i.k401 + i.employerMatch + i.ira + i.hsa + i.taxable;
 
 // 2. LOGIC: Smart defaults. Two independent guards (ENG-V-09, QA-R-07):
 //   - retirement categories are seeded from Step 1 until hasModifiedRetirement;
 //   - monthlyContrib is seeded from retirement-directed accounts until hasModifiedContrib.
 // Touching a retirement slider never freezes the contribution seed.
 inputs.subscribe((raw) => {
-  const val = sanitizeInputs(raw, new Date().getFullYear());
+  const currentYear = new Date().getFullYear();
+  const val = sanitizeInputs(raw, currentYear);
+
+  // R4: once an age is known, retire in the year you turn 65 until the user picks a year.
+  if (val.currentAge > 0 && !val.hasSetRetYear) {
+    const seeded = currentYear + Math.max(0, DEFAULT_RETIREMENT_AGE - val.currentAge);
+    if (val.retYear !== seeded) inputs.setKey('retYear', seeded);
+  }
 
   if (!val.hasModifiedRetirement) {
     const anySpending = hasSpending(val);
@@ -366,13 +376,9 @@ function runMonteCarlo(
   };
 }
 
-// 3. ENGINE: Financial calculations
-export const results = computed(inputs, (raw) => {
-  const currentYear = new Date().getFullYear();
-  // Defensive pass (ENG-40, QA-R-06): merge DEFAULTS under whatever the map holds, replace any
-  // non-finite or wrongly typed value with its default, and clamp numbers to the input schema.
-  // The engine can then never throw or emit NaN, even after a cross-tab clear.
-  const i = sanitizeInputs(raw ?? DEFAULTS, currentYear);
+// 3. ENGINE: Financial calculations. A pure function of sanitized inputs, so the lever search below
+// can re-run the very same plan with one input changed (proxy-fixes R9).
+function computePlan(i: FinancialInputs, currentYear: number) {
   const yearsToRet = Math.max(0, i.retYear - currentYear);
   const inflationMult = Math.pow(1 + i.inflation / 100, yearsToRet);
 
@@ -417,75 +423,136 @@ export const results = computed(inputs, (raw) => {
     12;
   const futureAnnualNeed = annualRetSpend * inflationMult;
 
-  // Row 9 (canonical §2): SS keeps pace with CPI (COLA); pension + other are FIXED NOMINAL
-  // (no COLA — a deliberately conservative default). So during retirement the portfolio's draw
-  // grows faster than CPI as the pension's real value erodes.
+  // ── Guaranteed income and the portfolio's yearly draw (canonical §2; proxy-fixes R1–R3, R5) ──
+  // Retirement year t is paid in calendar year retYear + t − 1. Every amount below is nominal in
+  // that year unless named "Real" (retirement-year dollars, the unit of the Number).
   // S2.8: with the reduced-benefit scenario on, Social Security paid in or after the Trustees
-  // depletion year is cut to the payable share. Retirement year t is paid in calendar year
-  // retYear + t − 1.
-  const ssShare = (t: number): number =>
-    i.ssReduced && i.retYear + t - 1 >= SOCIAL_SECURITY.depletionYear
-      ? SOCIAL_SECURITY.payableShare
-      : 1;
-  const ssRet = i.socialSecurity * inflationMult; // scheduled, at its retirement-year value
+  // depletion year is cut to the payable share.
+  const cpi = 1 + i.inflation / 100;
+  const calYear = (t: number): number => i.retYear + t - 1;
+  const ssShareInYear = (year: number): number =>
+    i.ssReduced && year >= SOCIAL_SECURITY.depletionYear ? SOCIAL_SECURITY.payableShare : 1;
+  const ssShare = (t: number): number => ssShareInYear(calYear(t));
 
-  // Survivor rule (canonical §14, SSA; FAM-15). Your benefit starts in your retirement year, the
-  // partner's in the later of that year and theirs. From the survivor year on, the household keeps
-  // the larger benefit and loses the smaller. Who dies first does not change the household figure.
-  const partnerSsRet = i.partnerSocialSecurity * inflationMult;
-  const partnerStart = Math.max(i.retYear, i.partnerRetYear > 0 ? i.partnerRetYear : i.retYear);
+  // R1: each benefit starts in the year its owner reaches their claim age, adjusted by the SSA
+  // early/delayed factor. With no age entered the claim age cannot be placed, so the benefit starts
+  // in the retirement year at its full amount (the pre-2026-12-02 rule; the screen says so).
+  const yourSsStart = ageEntered ? currentYear + (i.ssClaimAge - i.currentAge) : i.retYear;
+  const yourSsFactor = ageEntered ? ssClaimFactor(i.ssClaimAge) : 1;
+  const partnerSsStart = couple ? currentYear + (i.partnerSsClaimAge - i.partnerAge) : i.retYear;
+  const partnerSsFactor = couple ? ssClaimFactor(i.partnerSsClaimAge) : 1;
+  // Benefits keep pace with CPI from today, so a benefit's value in retirement-year dollars is
+  // today's amount × inflationMult × claim factor.
+  const ssRet = i.socialSecurity * inflationMult * yourSsFactor;
+  const partnerSsRet = couple ? i.partnerSocialSecurity * inflationMult * partnerSsFactor : 0;
+
+  // Survivor rule (canonical §14, SSA; FAM-15). From the survivor year on, the household keeps the
+  // larger benefit and loses the smaller. Who dies first does not change the household figure.
   const olderAge = Math.max(i.currentAge, i.partnerAge);
   const survivorYear =
     i.survivorYear > 0
       ? i.survivorYear
       : currentYear + Math.max(0, HOUSEHOLD.defaultSurvivorAge - olderAge);
-  // Each benefit's share of household Social Security in retirement year t, at its
-  // retirement-year value (before the reduced-benefit share and the CPI growth through
-  // retirement). With no partner this is just your benefit.
+  // Each benefit in retirement year t, in retirement-year dollars (before the reduced-benefit share
+  // and the CPI growth through retirement). With no partner this is just your benefit.
   const ssParts = (t: number): { yours: number; partner: number } => {
-    if (!couple) return { yours: ssRet, partner: 0 };
-    const year = i.retYear + t - 1;
-    const partner = year >= partnerStart ? partnerSsRet : 0;
-    if (year < survivorYear) return { yours: ssRet, partner };
+    const year = calYear(t);
+    const yours = year >= yourSsStart ? ssRet : 0;
+    const partner = couple && year >= partnerSsStart ? partnerSsRet : 0;
+    if (!couple || year < survivorYear) return { yours, partner };
     // After the first death only the larger benefit is paid (ties keep yours).
-    return partner > ssRet ? { yours: 0, partner } : { yours: ssRet, partner: 0 };
+    return partner > yours ? { yours: 0, partner } : { yours, partner: 0 };
   };
-  const ssIncome = (t: number): number => {
-    const p = ssParts(t);
-    return (p.yours + p.partner) * ssShare(t);
-  };
-  const ssYear1 = ssParts(1);
 
-  const futureIncome = ssIncome(1) + (i.pension + i.otherIncome) * inflationMult;
+  // R2: a pension pays the amount its statement quotes from its start year, flat in dollars, or
+  // growing with CPI from that year when it has a cost-of-living raise. It does not grow before.
+  const pensionStart =
+    ageEntered && i.pensionStartAge > 0
+      ? Math.max(i.retYear, currentYear + (i.pensionStartAge - i.currentAge))
+      : i.retYear;
+  const pensionInYear = (year: number): number =>
+    i.pension > 0 && year >= pensionStart
+      ? i.pension * (i.pensionCola ? Math.pow(cpi, year - pensionStart) : 1)
+      : 0;
+  // Its value at its start, in retirement-year dollars (the unit of the Number).
+  const pensionReal = i.pension / Math.pow(cpi, pensionStart - i.retYear);
+  const otherRet = i.otherIncome * inflationMult; // other income: fixed nominal from retirement
+
+  // R5: health cover before Medicare, per person, while that person is under 65. A typed figure is
+  // used as is; until then anyone retiring before 65 gets the suggested marketplace figure.
+  const yourRetireAge = ageEntered ? i.currentAge + yearsToRet : null;
+  const partnerRetireAge = couple ? i.partnerAge + yearsToRet : null;
+  const preMedicareFor = (retireAge: number | null, typed: number) => {
+    const gapYears = retireAge === null ? 0 : Math.max(0, MEDICARE.eligibilityAge - retireAge);
+    const monthly = i.preMedicareSet ? typed : gapYears > 0 ? PRE_MEDICARE_MONTHLY.low : 0;
+    return { gapYears, monthly, suggested: !i.preMedicareSet && gapYears > 0 };
+  };
+  const preMedicare = {
+    you: preMedicareFor(yourRetireAge, i.preMedicareHealth),
+    partner: preMedicareFor(partnerRetireAge, i.partnerPreMedicareHealth),
+  };
+  // Health cost in retirement year t, in retirement-year dollars.
+  const healthReal = (t: number): number =>
+    (t <= preMedicare.you.gapYears ? preMedicare.you.monthly : 0) * 12 * inflationMult +
+    (couple && t <= preMedicare.partner.gapYears ? preMedicare.partner.monthly : 0) *
+      12 *
+      inflationMult;
+
+  // R3: the Number. Steady income = every source at its full value, as if all had started (in
+  // retirement-year dollars). The bridge = the income not yet paid, plus the health cost before
+  // Medicare, summed over the retirement years before each starts (real, undiscounted; Munnell,
+  // CRR 2019, the Social Security bridge).
+  // If the first death comes at or before retirement, only the larger benefit is ever paid.
+  const survivorFirst = couple && survivorYear <= i.retYear;
+  const keepPartner = partnerSsRet > ssRet;
+  const ssSteadyYours =
+    survivorFirst && keepPartner ? 0 : ssRet * ssShareInYear(Math.max(i.retYear, yourSsStart));
+  const ssSteadyPartner =
+    survivorFirst && !keepPartner
+      ? 0
+      : partnerSsRet * ssShareInYear(Math.max(i.retYear, partnerSsStart));
+  const steadyIncome = ssSteadyYours + ssSteadyPartner + pensionReal + otherRet;
+  let bridge = 0;
+  for (let t = 1; t <= retDuration; t++) {
+    const year = calYear(t);
+    if (year < yourSsStart) bridge += ssSteadyYours;
+    if (couple && year < partnerSsStart) bridge += ssSteadyPartner;
+    if (year < pensionStart) bridge += pensionReal;
+    bridge += healthReal(t);
+  }
+
+  const futureIncome = steadyIncome;
   const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
-  // Per-source guaranteed income at its retirement-year value, for the Step 5 table. Social
-  // Security carries the reduced-benefit share and the survivor rule, so the rows sum to
-  // futureIncome (Pattern 1).
+  // Per-source guaranteed income at its full value in retirement-year dollars, with the year it
+  // starts, for the Step 3 chain and the Step 5 table. The rows sum to futureIncome (Pattern 1).
   const incomeRows = [
     ...(couple
       ? [
           {
             label: 'Your Social Security',
             today: i.socialSecurity,
-            atRetirement: ssYear1.yours * ssShare(1),
+            atRetirement: ssSteadyYours,
+            startYear: Math.max(i.retYear, yourSsStart),
           },
           {
             label: "Partner's Social Security",
             today: i.partnerSocialSecurity,
-            atRetirement: ssYear1.partner * ssShare(1),
+            atRetirement: ssSteadyPartner,
+            startYear: Math.max(i.retYear, partnerSsStart),
           },
         ]
       : [
           {
             label: 'Social Security',
             today: i.socialSecurity,
-            atRetirement: ssYear1.yours * ssShare(1),
+            atRetirement: ssSteadyYours,
+            startYear: Math.max(i.retYear, yourSsStart),
           },
         ]),
-    { label: 'Pension', today: i.pension, atRetirement: i.pension * inflationMult },
-    { label: 'Other Income', today: i.otherIncome, atRetirement: i.otherIncome * inflationMult },
+    { label: 'Pension', today: i.pension, atRetirement: pensionReal, startYear: pensionStart },
+    { label: 'Other Income', today: i.otherIncome, atRetirement: otherRet, startYear: i.retYear },
   ];
-  const requiredPortfolio = withdrawalRate > 0 ? netNeed / withdrawalRate : 0;
+  const requiredPortfolio = withdrawalRate > 0 ? netNeed / withdrawalRate + bridge : 0;
   const incomeBreakdown = incomeRows.map((row) => ({
     ...row,
     // The portfolio this income replaces at the withdrawal rate (a retirement-year snapshot).
@@ -493,44 +560,42 @@ export const results = computed(inputs, (raw) => {
   }));
 
   // The portfolio's draw for each retirement year, shared by the deterministic path and the
-  // Monte Carlo: spending minus Social Security grows with CPI; flat income is netted off.
-  // At t = 1 the draw equals netNeed. Household Social Security follows the survivor rule (§14);
-  // spending stays one household figure after the first death (held constant, conservative).
-  // Options (canonical §2, 2026-12-01): a pension with a cost-of-living raise grows with CPI
-  // like Social Security; spending that declines with age falls 1% a year in real terms. With both
-  // off this is the 2026-06-07 formula.
-  const pensionRet = i.pension * inflationMult;
-  const otherRet = i.otherIncome * inflationMult;
+  // Monte Carlo: spending (plus health before Medicare) minus the income paid that year.
+  // Spending stays one household figure after the first death (held constant, conservative).
+  // Option (canonical §2): spending that declines with age falls 1% a year in real terms.
   const decline = i.spendingDecline ? SPENDING_DECLINE_PER_YEAR : 0;
-  const cpi = 1 + i.inflation / 100;
   const withdrawals: number[] = [0];
   for (let t = 1; t <= retDuration; t++) {
-    const spend = futureAnnualNeed * Math.pow(cpi * (1 - decline), t - 1);
-    const indexed = (ssIncome(t) + (i.pensionCola ? pensionRet : 0)) * Math.pow(cpi, t - 1);
-    const flat = (i.pensionCola ? 0 : pensionRet) + otherRet;
-    withdrawals.push(Math.max(0, spend - indexed - flat));
+    const grow = Math.pow(cpi, t - 1);
+    const spend = futureAnnualNeed * Math.pow(cpi * (1 - decline), t - 1) + healthReal(t) * grow;
+    const ss = ssParts(t);
+    const income = (ss.yours + ss.partner) * ssShare(t) * grow + pensionInYear(calYear(t)) + otherRet;
+    withdrawals.push(Math.max(0, spend - income));
   }
 
   // Household summary for the screens (canonical §14). The income-drop line is in today's dollars:
   // both benefits grow with CPI, so the drop is the smaller benefit at the survivor year's share.
-  const survivorShare = ssShare(survivorYear - i.retYear + 1);
+  const survivorShare = ssShareInYear(survivorYear);
+  // Each benefit in today's dollars at its claim age.
+  const yourToday = i.socialSecurity * yourSsFactor;
+  const partnerToday = i.partnerSocialSecurity * partnerSsFactor;
   const lastPlanYear = i.retYear + retDuration - 1;
   const household = {
     active: couple, // a partner is on AND both ages are entered
     needsAges: i.hasPartner && !couple, // partner on, but an age is missing: one-person model runs
     youngerAge: couple ? youngerAge : null,
     olderAge: couple ? olderAge : null,
-    partnerStartYear: partnerStart, // the partner's benefit starts this calendar year
-    partnerStartsLater: couple && partnerStart > i.retYear,
+    partnerStartYear: Math.max(i.retYear, partnerSsStart), // the partner's benefit starts this year
+    partnerStartsLater: couple && partnerSsStart > i.retYear,
     survivorYear,
     survivorIsDefault: i.survivorYear === 0,
     olderAgeAtSurvivor: olderAge + (survivorYear - currentYear),
     survivorAtOrBeforeRetirement: couple && survivorYear <= i.retYear,
     survivorAfterPlan: couple && survivorYear > lastPlanYear,
     lastPlanYear,
-    benefitsBeforeToday: (i.socialSecurity + i.partnerSocialSecurity) * survivorShare,
-    benefitAfterToday: Math.max(i.socialSecurity, i.partnerSocialSecurity) * survivorShare,
-    incomeDropToday: Math.min(i.socialSecurity, i.partnerSocialSecurity) * survivorShare,
+    benefitsBeforeToday: (yourToday + partnerToday) * survivorShare,
+    benefitAfterToday: Math.max(yourToday, partnerToday) * survivorShare,
+    incomeDropToday: Math.min(yourToday, partnerToday) * survivorShare,
   };
 
   // C. Projection — single canonical engine (canonical §3)
@@ -600,7 +665,7 @@ export const results = computed(inputs, (raw) => {
     i.childcare +
     i.banking;
   const currentInvestFromTakeHome = i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns;
-  const currentInvest = currentInvestFromTakeHome + i.employerMatch;
+  const currentInvest = currentInvestFromTakeHome + i.employerMatch + i.k401Payroll;
   const currentSavings = i.emergency + i.edu529 + i.shortTermGoals;
   const employerMatchMonthly = i.employerMatch;
   const retirementContribMonthly = retirementContribution(i);
@@ -821,7 +886,13 @@ export const results = computed(inputs, (raw) => {
     healthBelowMedicareFloor: annualRetSpend > 0 && i.retHealth < MEDICARE.partBMonthly,
     futureAnnualNeed,
     futureIncome, // SS + pension + other at their retirement-year value (canonical §2)
-    netNeed, // max(0, futureAnnualNeed − futureIncome): what the portfolio funds in year 1
+    netNeed, // max(0, futureAnnualNeed − futureIncome): the steady draw once all income has started
+    bridge, // R3: income not yet paid + health before Medicare, over the years before each starts
+    preMedicare, // R5: per person, gap years and the monthly figure used (suggested or typed)
+    ssStart: { you: Math.max(i.retYear, yourSsStart), partner: Math.max(i.retYear, partnerSsStart) },
+    ssClaimFactor: { you: yourSsFactor, partner: partnerSsFactor },
+    pensionStartYear: pensionStart,
+    claimAgePlaced: ageEntered, // false: no age, so Social Security is counted from retirement
     incomeBreakdown, // per source: today, retirement-year value, portfolio offset
     // Has the user entered a retirement-spend target yet? The single source of the "is the plan
     // ready to summarize?" predicate, so Step 4 and Step 5 don't each recompute it (Pattern 1).
@@ -840,7 +911,8 @@ export const results = computed(inputs, (raw) => {
     currentInvest, // investments from take-home plus the employer match
     currentInvestFromTakeHome, // investments paid from take-home pay (excludes the match)
     employerMatchMonthly,
-    retirementContribMonthly, // 401(k) + match + IRA + HSA + taxable: the contribution seed
+    outsideTakeHomeMonthly: i.employerMatch + i.k401Payroll, // invested, not part of take-home
+    retirementContribMonthly, // payroll 401(k) + 401(k) + match + IRA + HSA + taxable: the seed
     otherSavingsMonthly, // Savings bucket + life insurance: in the budget, not projected
     currentSavings, // Sethi's Savings bucket: emergency + 529 + short-term goals
     currentGuiltFree,
@@ -868,4 +940,71 @@ export const results = computed(inputs, (raw) => {
     earlyGainSuccess: mc.earlyGainSuccess,
     resultsValid,
   };
+}
+
+type Plan = ReturnType<typeof computePlan>;
+
+// R9: the realistic levers, each found by re-running the same engine with one change. Only the
+// odds are read from each run, so every lever is judged by the same measure as the headline.
+const LEVER_TARGET = 0.8; // a lever "works" when it lifts the odds to 80% (inside the 75–90% zone)
+const MAX_EXTRA_YEARS = 8;
+const SPEND_CUT = 0.1;
+const RET_KEYS: readonly RetKey[] = SPENDING_CATEGORIES.map((c) => c.retKey);
+
+function computeLevers(i: FinancialInputs, currentYear: number, plan: Plan) {
+  const live = plan.planReady && plan.resultsValid && (i.currentPortfolio > 0 || i.monthlyContrib > 0);
+  if (!live || plan.successProbability >= LEVER_TARGET) return null;
+  const oddsWith = (change: Partial<FinancialInputs>): number =>
+    computePlan({ ...i, ...change }, currentYear).successProbability;
+
+  // Smallest extra working years (1..8) that reach the target, by bisection (odds rise with years).
+  // If even 8 years fall short, report what 8 years would do.
+  const at = (n: number) => oddsWith({ retYear: i.retYear + n, hasSetRetYear: true });
+  const atMax = at(MAX_EXTRA_YEARS);
+  let years = MAX_EXTRA_YEARS;
+  if (atMax >= LEVER_TARGET) {
+    let lo = 1;
+    let hi = MAX_EXTRA_YEARS;
+    while (lo < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (at(mid) >= LEVER_TARGET) hi = mid;
+      else lo = mid + 1;
+    }
+    years = lo;
+  }
+  const retireLater = {
+    years,
+    age: plan.yourRetirementAge !== null ? plan.yourRetirementAge + years : null,
+    year: i.retYear + years,
+    odds: years === MAX_EXTRA_YEARS ? atMax : at(years),
+    reaches: atMax >= LEVER_TARGET,
+  };
+
+  const ssEntered = i.socialSecurity > 0 || (plan.household.active && i.partnerSocialSecurity > 0);
+  const canDelay =
+    plan.claimAgePlaced &&
+    ssEntered &&
+    (i.ssClaimAge < 70 || (plan.household.active && i.partnerSsClaimAge < 70));
+  const claimAt70 = canDelay ? { odds: oddsWith({ ssClaimAge: 70, partnerSsClaimAge: 70 }) } : null;
+
+  const trimmed: Partial<FinancialInputs> = { hasModifiedRetirement: true };
+  for (const k of RET_KEYS) trimmed[k] = Math.round(i[k] * (1 - SPEND_CUT));
+  const spendLess = {
+    monthly: Math.round((plan.retirementMonthlySpend * SPEND_CUT) / 10) * 10,
+    odds: oddsWith(trimmed),
+  };
+
+  return { target: LEVER_TARGET, retireLater, claimAt70, spendLess };
+}
+
+export const results = computed(inputs, (raw) => {
+  const currentYear = new Date().getFullYear();
+  // Defensive pass (ENG-40, QA-R-06): merge DEFAULTS under whatever the map holds, replace any
+  // non-finite or wrongly typed value with its default, and clamp numbers to the input schema.
+  // The engine can then never throw or emit NaN, even after a cross-tab clear.
+  const i = sanitizeInputs(raw ?? DEFAULTS, currentYear);
+  const plan = computePlan(i, currentYear);
+  // A contribution ask is realistic only if it fits in the money not yet given a job in Step 1.
+  const contributionFits = plan.monthlyShortfall <= Math.max(0, plan.unallocated);
+  return { ...plan, levers: computeLevers(i, currentYear, plan), contributionFits };
 });

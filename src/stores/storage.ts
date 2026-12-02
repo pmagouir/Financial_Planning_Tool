@@ -30,6 +30,7 @@ export interface FinancialInputs {
   banking: number;
   // Investments
   k401: number;
+  k401Payroll: number; // taken out of pay before take-home: invested, not part of the Step 1 budget
   employerMatch: number;
   ira: number;
   hsa: number;
@@ -75,6 +76,7 @@ export interface FinancialInputs {
   hasModifiedContrib: boolean; // user hand-entered monthlyContrib → stop syncing it to Step 1 (row 7)
   // Assumptions
   retYear: number;
+  hasSetRetYear: boolean; // user moved the retirement year → stop seeding it from age (R4)
   retDuration: number; // used only while currentAge is 0 (age not entered)
   currentAge: number; // 0 = not entered
   planToAge: number;
@@ -101,10 +103,15 @@ export interface FinancialInputs {
   // Two-person household (canonical §14): modeled only when hasPartner is on and both ages are set
   hasPartner: boolean;
   partnerAge: number; // 0 = not entered
-  partnerRetYear: number; // 0 = the same year as yours
+  ssClaimAge: number; // Social Security claim age, 62–70 (R1)
+  partnerSsClaimAge: number;
   partnerSocialSecurity: number;
   survivorYear: number; // 0 = the year the older partner turns 85
-  pension: number;
+  pension: number; // yearly, as the plan statement quotes it when payments begin (R2)
+  pensionStartAge: number; // 0 = the year you retire
+  preMedicareHealth: number; // monthly health cost before 65, today's dollars (R5)
+  partnerPreMedicareHealth: number;
+  preMedicareSet: boolean; // false = use the suggested figure for anyone retiring before 65
   otherIncome: number;
   currentPortfolio: number;
   monthlyContrib: number;
@@ -136,6 +143,7 @@ export const DEFAULTS: FinancialInputs = {
   childcare: 0,
   banking: 0,
   k401: 0,
+  k401Payroll: 0,
   employerMatch: 0,
   ira: 0,
   hsa: 0,
@@ -175,6 +183,7 @@ export const DEFAULTS: FinancialInputs = {
   hasModifiedRetirement: false,
   hasModifiedContrib: false,
   retYear: 2049,
+  hasSetRetYear: false,
   retDuration: 30,
   currentAge: 0,
   planToAge: 95,
@@ -199,10 +208,15 @@ export const DEFAULTS: FinancialInputs = {
   socialSecurity: 18000,
   hasPartner: false,
   partnerAge: 0,
-  partnerRetYear: 0,
+  ssClaimAge: 67,
+  partnerSsClaimAge: 67,
   partnerSocialSecurity: 0,
   survivorYear: 0,
   pension: 0,
+  pensionStartAge: 0,
+  preMedicareHealth: 0,
+  partnerPreMedicareHealth: 0,
+  preMedicareSet: false,
   otherIncome: 0,
   currentPortfolio: 0,
   monthlyContrib: 0,
@@ -221,7 +235,10 @@ export const STORAGE_PREFIX = 'finplan:';
 // 5: hasPartner, partnerAge, partnerRetYear, partnerSocialSecurity, survivorYear (Stage 4.4)
 // 6: insurance and estate checklist (dep*, has*Cover, hasWill, hasGuardian, hasBeneficiaries,
 //    hasFinancialPoa, hasHealthDirective) (Stage 4.5)
-export const SCHEMA_VERSION = 6;
+// 7: proxy fixes. Adds ssClaimAge, partnerSsClaimAge, pensionStartAge, preMedicareHealth,
+//    partnerPreMedicareHealth, preMedicareSet, hasSetRetYear, k401Payroll; retires partnerRetYear.
+//    A pre-7 plan with a retirement year other than the old default keeps it (hasSetRetYear).
+export const SCHEMA_VERSION = 7;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -278,6 +295,7 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   childcare: MONTHLY,
   banking: MONTHLY,
   k401: MONTHLY,
+  k401Payroll: MONTHLY,
   employerMatch: MONTHLY,
   ira: MONTHLY,
   hsa: MONTHLY,
@@ -317,6 +335,7 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   hasModifiedRetirement: BOOL,
   hasModifiedContrib: BOOL,
   retYear: { kind: 'number', range: (cy) => [cy, cy + 100], integer: true },
+  hasSetRetYear: BOOL,
   retDuration: { kind: 'number', range: () => [1, 80], integer: true },
   currentAge: { kind: 'number', range: () => [18, 100], integer: true, zeroAllowed: true },
   planToAge: { kind: 'number', range: () => [60, 110], integer: true },
@@ -341,15 +360,15 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   socialSecurity: money(ANNUAL_MAX),
   hasPartner: BOOL,
   partnerAge: { kind: 'number', range: () => [18, 100], integer: true, zeroAllowed: true },
-  partnerRetYear: {
-    kind: 'number',
-    range: (cy) => [1900, cy + 100],
-    integer: true,
-    zeroAllowed: true,
-  },
+  ssClaimAge: { kind: 'number', range: () => [62, 70], integer: true },
+  partnerSsClaimAge: { kind: 'number', range: () => [62, 70], integer: true },
   partnerSocialSecurity: money(ANNUAL_MAX),
   survivorYear: { kind: 'number', range: (cy) => [cy, cy + 100], integer: true, zeroAllowed: true },
   pension: money(ANNUAL_MAX),
+  pensionStartAge: { kind: 'number', range: () => [40, 90], integer: true, zeroAllowed: true },
+  preMedicareHealth: MONTHLY,
+  partnerPreMedicareHealth: MONTHLY,
+  preMedicareSet: BOOL,
   otherIncome: money(ANNUAL_MAX),
   currentPortfolio: money(BALANCE_MAX),
   monthlyContrib: MONTHLY,
@@ -546,6 +565,20 @@ function readStoredPlan(currentYear: number): FinancialInputs {
       }
       target[key] = check.value;
       if (check.status === 'repaired') repairs.push(key);
+    }
+  }
+  // v7 migration: before hasSetRetYear existed, a retirement year other than the old default was
+  // the user's own choice, so it must not be replaced by the age-based default.
+  if (storage && data.retYear !== DEFAULTS.retYear && !data.hasSetRetYear) {
+    let version: number;
+    try {
+      version = Number(JSON.parse(storage.getItem(SCHEMA_VERSION_KEY) ?? '0'));
+    } catch {
+      version = 0;
+    }
+    if (version > 0 && version < 7) {
+      data.hasSetRetYear = true;
+      writeKey('hasSetRetYear', true);
     }
   }
   loadRepairs = repairs;

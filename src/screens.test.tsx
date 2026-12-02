@@ -219,7 +219,7 @@ describe('Step 1 — budget identity and Sethi ranges', () => {
     const sum = read('fixed') + read('invest') + read('savings') + read('guiltFree');
     expect(money(host.querySelector('[data-budget="allocated"]')!.textContent!)).toBe(sum);
     expect(sum).toBe(results.get().totalAllocated);
-    expect(host.textContent).toMatch(/\$300\/mo employer match/);
+    expect(host.textContent).toMatch(/\$300\/mo from your paycheck and match/);
     expect(host.textContent).toMatch(/outside take-home/i);
   });
 

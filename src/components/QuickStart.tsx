@@ -5,12 +5,16 @@ import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { formatCurrency, formatLarge, formatMonthly } from './results/format';
 import { confidenceZone, successPhrase } from './results/confidence';
+import { setRetirementYear } from '../stores/planData';
+import { DEFAULT_RETIREMENT_AGE } from '../stores/parameters';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 interface QuickStartProps {
   onStart?: () => void;
 }
 
-// Stage 4.1 quick start (spec studio/specs/stage4-household.md §4.1). Four questions write four
+// Stage 4.1 quick start (spec studio/specs/stage4-household.md §4.1). Five questions write five
 // existing plan inputs; the estimate is the main engine's `results`, so the full five steps show
 // the same number for the same answers. Until Step 1 is itemized the engine treats take-home pay
 // less monthly saving as today's spending (canonical §2, "Quick-start spending seed"). The saving
@@ -61,6 +65,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
   const odds = successPhrase(res.successProbability);
   const zone = confidenceZone(res.successProbability * 100);
   const toToday = (nominal: number) => nominal / res.inflationMult;
+  const retireAge = res.yourRetirementAge ?? DEFAULT_RETIREMENT_AGE;
 
   let prompt: string | null = null;
   if (!ageEntered) prompt = 'Enter your age to see your estimate.';
@@ -88,7 +93,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
           A first estimate in under a minute
         </h2>
         <p className="text-sm text-text-secondary">
-          Four questions. The estimate updates as you type.
+          Five questions. The estimate updates as you type.
         </p>
       </div>
 
@@ -121,12 +126,27 @@ export function QuickStart({ onStart }: QuickStartProps) {
           onChange={(value) => inputs.setKey('monthlyContrib', value)}
         />
         <MoneyInput
-          label="Savings and investments today"
+          label="Retirement savings today"
           placeholder="e.g. 20,000"
-          helperText="Retirement accounts and investments, added together."
+          helperText="401(k), IRA and other investments, added together. Leave out checking and emergency cash."
           max={10_000_000_000}
           value={mounted ? i.currentPortfolio : 0}
           onChange={(value) => inputs.setKey('currentPortfolio', value)}
+        />
+        <MoneyInput
+          label="Retire at age"
+          currency={false}
+          emptyAllowed
+          min={Math.max(18, i.currentAge)}
+          max={90}
+          placeholder={String(DEFAULT_RETIREMENT_AGE)}
+          helperText={`Leave empty for ${DEFAULT_RETIREMENT_AGE}. You can change it any time.`}
+          value={ageEntered && i.hasSetRetYear ? retireAge : 0}
+          onChange={(value) =>
+            value > 0 && ageEntered
+              ? setRetirementYear(CURRENT_YEAR + Math.round(value) - i.currentAge)
+              : inputs.setKey('hasSetRetYear', false)
+          }
         />
       </div>
 
@@ -155,9 +175,9 @@ export function QuickStart({ onStart }: QuickStartProps) {
                 note={`In today's dollars (about ${formatLarge(res.requiredPortfolio)} in ${i.retYear}).`}
               />
               <Figure
-                label={`Typical outcome at ${res.retirementAge}`}
+                label={`Your projection at ${retireAge}`}
                 value={formatLarge(toToday(res.medianPortfolio))}
-                note="In today's dollars, the middle of 1,000 simulated markets."
+                note="Savings at retirement, in today's dollars: the middle of 1,000 simulated markets."
               />
               <Figure
                 label={`Money lasts to ${i.planToAge}`}
@@ -169,13 +189,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
 
             <p className="text-xs text-text-secondary leading-relaxed">
               {res.spendingFromTakeHome
-                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} a month (take-home pay less what you save) and keep that lifestyle in retirement, `
+                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} (take-home pay less what you save) and keep that lifestyle in retirement, `
                 : `Uses the spending in your plan (${formatMonthly(res.retirementMonthlySpend)} in retirement, today's dollars), `}
               {i.monthlyContrib > 0
                 ? `keep saving ${formatMonthly(i.monthlyContrib)}, `
                 : 'add nothing more to savings, '}
-              retire in {i.retYear} at {res.retirementAge}, and receive about{' '}
-              {formatCurrency(i.socialSecurity)} a year from Social Security. Before tax, with a{' '}
+              retire in {i.retYear} at {retireAge}, and claim about{' '}
+              {formatCurrency(i.socialSecurity)} a year from Social Security at {i.ssClaimAge}.
+              Before tax, with a{' '}
               {i.annualReturn}% average yearly return. Treat it as an estimate.
             </p>
           </div>

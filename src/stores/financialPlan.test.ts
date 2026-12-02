@@ -310,9 +310,10 @@ describe('Monte Carlo (canonical §10)', () => {
     inputs.setKey('pension', 0);
     const reqB = results.get().requiredPortfolio;
     const successSS = results.get().successProbability;
-    // Plan A — identical dollars as a flat (non-COLA) pension
+    // Plan A — the same year-1 dollars as a flat (non-COLA) pension. A pension is entered as its
+    // quoted amount when payments begin (proxy-fixes R2), so it is $22,000 grown to the retirement year.
     inputs.setKey('socialSecurity', 0);
-    inputs.setKey('pension', 22000);
+    inputs.setKey('pension', 22000 * 1.04 ** 25);
     const reqA = results.get().requiredPortfolio;
     const successPension = results.get().successProbability;
     // The year-1 required portfolio is identical (income offsets year-1 need the same)…
@@ -606,7 +607,15 @@ const RET_KEYS = [
 
 // Applies a whole plan in one write with both guards on, like the audit's engine driver.
 function applyPlan(p: Partial<ReturnType<typeof inputs.get>>) {
-  inputs.set({ ...BASE, hasModifiedRetirement: true, hasModifiedContrib: true, ...p });
+  // Test plans name their retirement year, and pre-65 health is opted in per test (proxy-fixes R4, R5).
+  inputs.set({
+    ...BASE,
+    hasModifiedRetirement: true,
+    hasModifiedContrib: true,
+    hasSetRetYear: true,
+    preMedicareSet: true,
+    ...p,
+  });
 }
 
 describe('ENG-V-08: the contribution seed counts retirement-directed accounts only', () => {
@@ -844,7 +853,7 @@ describe('deterministic drawdown (canonical §4; M02, M03, M27, M33, M34)', () =
     expect(ret[1].netWorth).toBeCloseTo(1_019_500, 6); // 1,010,000 × 1.04 − 30,900
   });
 
-  it('a pension is indexed to the retirement year, then held flat in nominal dollars', () => {
+  it('a pension pays its quoted amount from the retirement year, flat in nominal dollars (R2)', () => {
     applyPlan({
       currentPortfolio: 1_000_000,
       monthlyContrib: 0,
@@ -858,8 +867,8 @@ describe('deterministic drawdown (canonical §4; M02, M03, M27, M33, M34)', () =
     });
     const mult = 1.03 ** 10;
     const atRet = 1_000_000 * 1.07 ** 10;
-    const b1 = atRet * 1.0595 - (60000 - 12000) * mult;
-    const b2 = b1 * 1.0595 - (60000 * mult * 1.03 - 12000 * mult);
+    const b1 = atRet * 1.0595 - (60000 * mult - 12000);
+    const b2 = b1 * 1.0595 - (60000 * mult * 1.03 - 12000);
     const ret = results.get().netWorthData.filter((d) => d.phase === 'Retirement');
     expect(ret[0].netWorth / b1).toBeCloseTo(1, 10);
     expect(ret[1].netWorth / b2).toBeCloseTo(1, 10);
@@ -1134,7 +1143,9 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
         retYear: 25,
         retDuration: 25,
         socialSecurity: 20000,
-        pension: 24000,
+        // Recorded when a pension was entered in today's dollars and indexed to retirement. Under
+        // R2 the same payments are the quote at retirement: $24,000 × 1.03^25.
+        pension: 24000 * 1.03 ** 25,
         currentPortfolio: 150000,
         monthlyContrib: 1000,
       },
@@ -1799,6 +1810,14 @@ describe('Stage 4.4 two-person household (canonical §14)', () => {
     expect(results.get().household.benefitAfterToday).toBe(24_000);
   });
 
+  // Both claim at 67 (proxy-fixes R1): you, 65 today, from year 3; your partner, 62, from year 6.
+  // Draws: $60,000 for 2 years, $36,000 for 3, $22,000 to the first death, then $36,000.
+  const coupleDraws = [
+    ...Array(2).fill(60_000),
+    ...Array(3).fill(36_000),
+    ...Array(15).fill(22_000),
+    ...Array(13).fill(36_000),
+  ];
   it('the canonical drawdown example: horizon, rate, survivor year, Number and final balance', () => {
     applyPlan(couple);
     const r = results.get();
@@ -1808,24 +1827,25 @@ describe('Stage 4.4 two-person household (canonical §14)', () => {
     expect(r.household.survivorIsDefault).toBe(true);
     expect(r.futureIncome).toBe(38_000);
     expect(r.netNeed).toBe(22_000);
-    expect(r.requiredPortfolio).toBeCloseTo(594_594.59, 1);
+    // R3: $22,000 / 3.7% plus the bridge, 2 × $24,000 + 5 × $14,000 = $118,000.
+    expect(r.bridge).toBe(118_000);
+    expect(r.requiredPortfolio).toBeCloseTo(594_594.59 + 118_000, 1);
     const path = retirementPath();
     expect(path).toHaveLength(33);
-    const expected = replay([...Array(20).fill(22_000), ...Array(13).fill(36_000)]);
+    const expected = replay(coupleDraws);
     path.forEach((v, idx) => expect(v, `year ${idx + 1}`).toBeCloseTo(expected[idx], 4));
-    expect(path[32]).toBeCloseTo(1_656_972.21, 1);
   });
 
-  it('a partner who retires 3 years later adds their benefit from that year', () => {
-    applyPlan({ ...couple, partnerRetYear: CURRENT_YEAR + 3 });
+  it("a partner who claims at 70 starts at 70 with 124% of their benefit (R1)", () => {
+    applyPlan({ ...couple, partnerSsClaimAge: 70 });
     const r = results.get();
-    expect(r.household.partnerStartYear).toBe(CURRENT_YEAR + 3);
+    expect(r.household.partnerStartYear).toBe(CURRENT_YEAR + 8);
     expect(r.household.partnerStartsLater).toBe(true);
-    expect(r.futureIncome).toBe(24_000); // not in year 1 (cautious)
     const partnerRow = r.incomeBreakdown.find((row) => row.label === "Partner's Social Security");
     expect(partnerRow?.today).toBe(14_000);
-    expect(partnerRow?.atRetirement).toBe(0);
-    expect(retirementPath()[32]).toBeCloseTo(1_404_703.99, 1);
+    expect(partnerRow?.atRetirement).toBeCloseTo(17_360, 6);
+    expect(partnerRow?.startYear).toBe(CURRENT_YEAR + 8);
+    expect(r.futureIncome).toBeCloseTo(24_000 + 17_360, 6);
   });
 
   it('one person alone: the same plan without a partner runs 30 years', () => {
@@ -1833,7 +1853,8 @@ describe('Stage 4.4 two-person household (canonical §14)', () => {
     const r = results.get();
     expect(r.retDuration).toBe(30);
     expect(r.household.active).toBe(false);
-    expect(retirementPath()[29]).toBeCloseTo(576_490.24, 1);
+    const expected = replay([...Array(2).fill(60_000), ...Array(28).fill(36_000)]);
+    expect(retirementPath()[29]).toBeCloseTo(expected[29], 4);
   });
 
   it('the Step 5 rows sum to futureIncome and name both partners', () => {
@@ -1879,7 +1900,8 @@ describe('Stage 4.4 two-person household (canonical §14)', () => {
     applyPlan({ ...couple, survivorYear: CURRENT_YEAR + 40 });
     const r = results.get();
     expect(r.household.survivorAfterPlan).toBe(true);
-    expect(retirementPath()[32]).toBeCloseTo(replay(Array(33).fill(22_000))[32], 4);
+    const draws = [...Array(2).fill(60_000), ...Array(3).fill(36_000), ...Array(28).fill(22_000)];
+    expect(retirementPath()[32]).toBeCloseTo(replay(draws)[32], 4);
   });
 
   it('a younger partner extends the horizon; an older partner sets the survivor year', () => {
@@ -1965,5 +1987,146 @@ describe('quick-start seed after the Stage 4.2 Savings bucket', () => {
     });
     // 5,000 − (300 invested + 200 saved) = 4,500 a month spent, all carried into retirement
     expect(results.get().retirementMonthlySpend).toBeCloseTo(4500, 6);
+  });
+});
+
+// ── Proxy-user fixes (studio/specs/proxy-fixes.md, R1–R6, R9) ───────────────────────────────
+describe('proxy fixes: income timing, the bridge, the retirement-age default and the levers', () => {
+  it('R1: the SSA claiming factors for a full retirement age of 67', () => {
+    // 5/9 of 1% a month for 36 months, 5/12 of 1% beyond; +8% a year after 67.
+    const expected: Record<number, number> = {
+      62: 0.7,
+      63: 0.75,
+      64: 0.8,
+      65: 1 - 24 * (5 / 900),
+      66: 1 - 12 * (5 / 900),
+      67: 1,
+      68: 1.08,
+      69: 1.16,
+      70: 1.24,
+    };
+    for (const [age, factor] of Object.entries(expected)) {
+      applyPlan({ currentAge: 60, ssClaimAge: Number(age), retYear: CURRENT_YEAR + 2 });
+      expect(results.get().ssClaimFactor.you, `age ${age}`).toBeCloseTo(factor, 12);
+    }
+  });
+
+  it('R1/R3: Social Security starts at the claim age; the years before are a bridge', () => {
+    // Age 55, retire at 60, claim at 67; no inflation, so dollars are the same every year.
+    applyPlan({
+      currentAge: 55,
+      retYear: CURRENT_YEAR + 5,
+      inflation: 0,
+      annualFee: 0,
+      retHousing: 5000, // $60,000 a year
+      socialSecurity: 24_000,
+      withdrawalRate: 4,
+    });
+    const r = results.get();
+    expect(r.ssStart.you).toBe(CURRENT_YEAR + 12);
+    expect(r.futureIncome).toBe(24_000);
+    expect(r.netNeed).toBe(36_000);
+    // 7 years with no benefit (60 to 66) + 5 years of health before 65 at the suggested $800/mo.
+    // applyPlan opts out of the suggestion (preMedicareSet), so only the income gap counts here.
+    expect(r.bridge).toBe(7 * 24_000);
+    expect(r.requiredPortfolio).toBeCloseTo(36_000 / 0.04 + 7 * 24_000, 6);
+  });
+
+  it('R5: health before 65 is suggested for anyone retiring before Medicare, and typed figures win', () => {
+    applyPlan({
+      currentAge: 55,
+      retYear: CURRENT_YEAR + 5,
+      inflation: 0,
+      retHousing: 5000,
+      socialSecurity: 0,
+      withdrawalRate: 4,
+      preMedicareSet: false,
+    });
+    let r = results.get();
+    expect(r.preMedicare.you).toEqual({ gapYears: 5, monthly: 800, suggested: true });
+    expect(r.bridge).toBe(5 * 12 * 800);
+    applyPlan({
+      currentAge: 55,
+      retYear: CURRENT_YEAR + 5,
+      inflation: 0,
+      retHousing: 5000,
+      socialSecurity: 0,
+      withdrawalRate: 4,
+      preMedicareSet: true,
+      preMedicareHealth: 1_200,
+    });
+    r = results.get();
+    expect(r.preMedicare.you.suggested).toBe(false);
+    expect(r.bridge).toBe(5 * 12 * 1_200);
+    // Retiring at 65 or later leaves no gap.
+    applyPlan({ currentAge: 55, retYear: CURRENT_YEAR + 10, preMedicareSet: false });
+    expect(results.get().preMedicare.you.gapYears).toBe(0);
+  });
+
+  it('R2: a pension starts at its own age, at its quoted amount, with no growth before', () => {
+    applyPlan({
+      currentAge: 55,
+      retYear: CURRENT_YEAR + 5, // retire at 60
+      pensionStartAge: 65,
+      pension: 13_200,
+      inflation: 3,
+      socialSecurity: 0,
+      retHousing: 4000,
+    });
+    const r = results.get();
+    expect(r.pensionStartYear).toBe(CURRENT_YEAR + 10);
+    const row = r.incomeBreakdown.find((x) => x.label === 'Pension');
+    // In retirement-year dollars: the quote deflated over the 5 years until it starts.
+    expect(row?.atRetirement).toBeCloseTo(13_200 / 1.03 ** 5, 6);
+    expect(row?.startYear).toBe(CURRENT_YEAR + 10);
+  });
+
+  it('R4: an age sets the retirement year to 65 until the user picks one', () => {
+    inputs.setKey('currentAge', 40);
+    expect(inputs.get().retYear).toBe(CURRENT_YEAR + 25);
+    inputs.setKey('currentAge', 59);
+    expect(inputs.get().retYear).toBe(CURRENT_YEAR + 6);
+    inputs.setKey('hasSetRetYear', true);
+    inputs.setKey('retYear', CURRENT_YEAR + 3);
+    inputs.setKey('currentAge', 45);
+    expect(inputs.get().retYear).toBe(CURRENT_YEAR + 3);
+  });
+
+  it('R6: a payroll 401(k) counts toward the contribution seed but not the take-home budget', () => {
+    inputs.setKey('k401Payroll', 1_200);
+    inputs.setKey('employerMatch', 400);
+    inputs.setKey('ira', 500);
+    expect(inputs.get().monthlyContrib).toBe(2_100);
+    const r = results.get();
+    expect(r.outsideTakeHomeMonthly).toBe(1_600);
+    expect(r.totalAllocated).toBe(500);
+  });
+
+  it('R9: levers re-run the same engine; none when the odds already reach 80%', () => {
+    applyPlan({
+      currentAge: 35,
+      retYear: CURRENT_YEAR + 30,
+      retHousing: 4000,
+      currentPortfolio: 20_000,
+      monthlyContrib: 300,
+    });
+    const r = results.get();
+    expect(r.successProbability).toBeLessThan(0.8);
+    const lv = r.levers!;
+    expect(lv.retireLater.years).toBeGreaterThanOrEqual(1);
+    expect(lv.retireLater.years).toBeLessThanOrEqual(8);
+    expect(lv.spendLess.odds).toBeGreaterThan(r.successProbability);
+    // The retire-later odds match a direct re-run with that year.
+    const odds = lv.retireLater.odds;
+    applyPlan({
+      currentAge: 35,
+      retYear: CURRENT_YEAR + 30 + lv.retireLater.years,
+      retHousing: 4000,
+      currentPortfolio: 20_000,
+      monthlyContrib: 300,
+    });
+    expect(results.get().successProbability).toBe(odds);
+    applyPlan({ retHousing: 2000, currentPortfolio: 2_000_000, monthlyContrib: 1000 });
+    expect(results.get().levers).toBeNull();
   });
 });

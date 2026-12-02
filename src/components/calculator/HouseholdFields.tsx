@@ -1,6 +1,6 @@
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../../stores/financialPlan';
-import { HOUSEHOLD } from '../../stores/parameters';
+import { HOUSEHOLD, SS_CLAIM } from '../../stores/parameters';
 import { MoneyInput } from '../ui/MoneyInput';
 import { RangeSlider } from '../ui/RangeSlider';
 import { Button } from '../ui/Button';
@@ -12,7 +12,8 @@ const CURRENT_YEAR = new Date().getFullYear();
 // comes from results.household; this component only collects the partner's inputs.
 export function HouseholdFields() {
   const i = useStore(inputs);
-  const h = useStore(results).household;
+  const res = useStore(results);
+  const h = res.household;
 
   return (
     <div className="w-full min-w-0 md:col-span-2 border-t border-overlay/10 pt-6">
@@ -49,25 +50,25 @@ export function HouseholdFields() {
             value={i.partnerAge}
             onChange={(value) => inputs.setKey('partnerAge', Math.round(value))}
           />
-          <RangeSlider
-            label="Partner's retirement year"
-            value={i.partnerRetYear > 0 ? i.partnerRetYear : i.retYear}
-            onChange={(value) => inputs.setKey('partnerRetYear', Math.round(value))}
-            min={CURRENT_YEAR}
-            max={CURRENT_YEAR + 50}
-            step={1}
-            formatValue={(val) => Math.round(val).toString()}
-            helperText={
-              h.partnerStartsLater
-                ? `Their benefit starts in ${h.partnerStartYear}. Pay they earn after you retire is left out, which is cautious.`
-                : 'Their benefit starts when your retirement starts.'
-            }
-          />
           <MoneyInput
             label="Partner's annual Social Security"
             helperText={`Today's dollars, before tax, from their own Social Security Statement. A spouse can qualify for a spousal benefit of up to ${HOUSEHOLD.spousalMaxPct}% of the other's full benefit (${HOUSEHOLD.spousalAt62Pct}% if claimed at 62). The app does not compute it, so if their statement or SSA shows a larger spousal amount, enter that.`}
             value={i.partnerSocialSecurity}
             onChange={(value) => inputs.setKey('partnerSocialSecurity', value)}
+          />
+          <RangeSlider
+            label="Your partner claims at"
+            value={i.partnerSsClaimAge}
+            onChange={(value) => inputs.setKey('partnerSsClaimAge', Math.round(value))}
+            min={SS_CLAIM.earliest}
+            max={SS_CLAIM.latest}
+            step={1}
+            formatValue={(val) => `age ${Math.round(val)}`}
+            helperText={
+              h.active
+                ? `Pays ${Math.round(res.ssClaimFactor.partner * 100)}% of their full benefit, from ${h.partnerStartYear}. Pay they earn after you retire is left out, which is cautious.`
+                : 'Enter both ages to place this.'
+            }
           />
           <div className="w-full min-w-0">
             <RangeSlider

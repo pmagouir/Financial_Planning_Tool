@@ -92,6 +92,8 @@ export function importPlan(text: string): ImportResult {
     }
     target[key] = check.value;
   }
+  // v7: a pre-7 plan's own retirement year is kept (see storage.ts).
+  if (schemaVersion < 7 && next.retYear !== DEFAULTS.retYear) next.hasSetRetYear = true;
   inputs.set(next);
   return { ok: true };
 }
@@ -127,6 +129,24 @@ export function setRetirementSpend(
 export function setMonthlyContribution(value: number): void {
   inputs.setKey('hasModifiedContrib', true);
   inputs.setKey('monthlyContrib', value);
+}
+
+/** The user's own retirement year: stops the age-based default from moving it (R4). */
+export function setRetirementYear(year: number): void {
+  inputs.setKey('hasSetRetYear', true);
+  inputs.setKey('retYear', Math.round(year));
+}
+
+/** A health-before-Medicare figure typed by the user replaces the suggestion for both people (R5). */
+export function setPreMedicareHealth(who: 'you' | 'partner', monthly: number): void {
+  const res = results.get();
+  // Keep the other person's shown suggestion as their value, so typing one never zeroes the other.
+  if (!inputs.get().preMedicareSet) {
+    inputs.setKey('preMedicareHealth', res.preMedicare.you.monthly);
+    inputs.setKey('partnerPreMedicareHealth', res.preMedicare.partner.monthly);
+  }
+  inputs.setKey('preMedicareSet', true);
+  inputs.setKey(who === 'you' ? 'preMedicareHealth' : 'partnerPreMedicareHealth', monthly);
 }
 
 /** Return the 11 retirement categories to the values suggested from Step 1. */

@@ -85,6 +85,27 @@ export const SOCIAL_SECURITY = {
   statementUrl: 'https://www.ssa.gov/myaccount/',
 } as const;
 
+/**
+ * Claiming age (proxy-fixes R1). Full retirement age is 67 for anyone born in 1960 or later. Before
+ * it, the benefit falls 5/9 of 1% a month for the first 36 months and 5/12 of 1% a month beyond;
+ * after it, delayed retirement credits add 8% a year up to 70. Sources: SSA, "Benefit reduction for
+ * early retirement" (ssa.gov/oact/quickcalc/earlyretire.html) and "Delayed retirement credits"
+ * (ssa.gov/benefits/retirement/planner/delayret.html).
+ */
+export const SS_CLAIM = { fullRetirementAge: 67, earliest: 62, latest: 70, defaultAge: 67 } as const;
+
+/** Share of the full-retirement-age benefit paid when claiming at `age` (whole years). */
+export function ssClaimFactor(age: number): number {
+  const a = Math.min(SS_CLAIM.latest, Math.max(SS_CLAIM.earliest, Math.round(age)));
+  const months = (a - SS_CLAIM.fullRetirementAge) * 12;
+  if (months >= 0) return 1 + (0.08 / 12) * months;
+  const early = -months;
+  return 1 - Math.min(36, early) * (5 / 9 / 100) - Math.max(0, early - 36) * (5 / 12 / 100);
+}
+
+/** Default retirement age once the user's age is known (proxy-fixes R4: an app default). */
+export const DEFAULT_RETIREMENT_AGE = 65;
+
 /** Plan horizon (canonical §1, S2.5). Default plan-to age and the fallback with no age entered. */
 export const HORIZON = {
   defaultPlanToAge: 95,

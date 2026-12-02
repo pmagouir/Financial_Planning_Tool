@@ -16,6 +16,22 @@ import { confidenceZone, downsideStatement, successPhrase } from './confidence';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+const heroFigure = (color: string) => ({
+  fontFamily: 'var(--font-mono)',
+  fontVariantNumeric: 'tabular-nums' as const,
+  fontSize: 'clamp(2.25rem, 6vw, 3.25rem)',
+  fontWeight: 600,
+  letterSpacing: '-0.03em',
+  lineHeight: 1.02,
+  color,
+});
+const heroNote = {
+  fontSize: '0.8rem',
+  color: 'var(--c-muted)',
+  marginTop: '6px',
+  fontVariantNumeric: 'tabular-nums' as const,
+};
+
 export function ResultMoment() {
   const i = useStore(inputs);
   const res = useStore(results);
@@ -25,6 +41,11 @@ export function ResultMoment() {
   const inflMult = res.inflationMult || 1;
   const requiredToday = res.requiredPortfolio / inflMult;
   const p75Today = res.p75AtRetirement / inflMult;
+  // The projection is the simulation median (the same headline the rest of the app uses), so it
+  // agrees with the odds and the timeline below.
+  const medianToday = res.medianPortfolio / inflMult;
+  const gapToday = res.medianGap / inflMult;
+  const onTrack = res.medianGap >= 0;
 
   // One source for the zone and the plain-odds wording (canonical §10.7, ENG-V-05): above 95%
   // reads "more than 95 in 100", never "10 in 10".
@@ -85,35 +106,75 @@ export function ResultMoment() {
         </span>
       </div>
 
-      {/* Hero number */}
-      <div style={{ fontSize: '0.85rem', color: 'var(--c-muted)', marginBottom: '6px' }}>
-        The portfolio you&apos;re building toward
-      </div>
+      {/* Need vs projection, side by side: what you need (the target) next to where your current
+          path typically lands (the simulation median), so the target is never read as a forecast. */}
       <div
         style={{
-          fontFamily: 'var(--font-mono)',
-          fontVariantNumeric: 'tabular-nums',
-          fontSize: 'clamp(2.75rem, 8vw, 4.25rem)',
-          fontWeight: 600,
-          letterSpacing: '-0.03em',
-          lineHeight: 1.02,
-          color: 'var(--c-money)',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: '20px 32px',
         }}
       >
-        <CountUp value={requiredToday} format={formatLarge} />
+        <div>
+          <div style={{ fontSize: '0.85rem', color: 'var(--c-ink2)', fontWeight: 600 }}>
+            Your number
+          </div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--c-muted)', marginBottom: '6px' }}>
+            What you need saved by {i.retYear}
+          </div>
+          <div style={heroFigure('var(--c-ink)')}>
+            <CountUp value={requiredToday} format={formatLarge} />
+          </div>
+          <div style={heroNote}>
+            in today&apos;s dollars · about{' '}
+            <span style={{ fontFamily: 'var(--font-mono)' }}>
+              {formatLarge(res.requiredPortfolio)}
+            </span>{' '}
+            in {i.retYear} dollars
+          </div>
+        </div>
+        <div>
+          <div style={{ fontSize: '0.85rem', color: 'var(--c-ink2)', fontWeight: 600 }}>
+            Your projection
+          </div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--c-muted)', marginBottom: '6px' }}>
+            Where your current path typically lands
+          </div>
+          {hasData ? (
+            <>
+              <div style={heroFigure(onTrack ? 'var(--c-money-text)' : 'var(--c-danger-text)')}>
+                <CountUp value={medianToday} format={formatLarge} />
+              </div>
+              <div style={heroNote}>
+                in today&apos;s dollars · the middle of 1,000 simulated futures
+              </div>
+            </>
+          ) : (
+            <div style={heroFigure('var(--c-muted)')}>—</div>
+          )}
+        </div>
       </div>
-      <div
-        style={{
-          fontSize: '0.8rem',
-          color: 'var(--c-muted)',
-          marginTop: '6px',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        in today&apos;s dollars · about{' '}
-        <span style={{ fontFamily: 'var(--font-mono)' }}>{formatLarge(res.requiredPortfolio)}</span>{' '}
-        in {i.retYear} dollars
-      </div>
+      {hasData && (
+        <p style={{ marginTop: '14px', fontSize: '0.9rem', color: 'var(--c-ink2)', lineHeight: 1.5 }}>
+          {onTrack ? (
+            <>
+              Your projection is about{' '}
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--c-money-text)' }}>
+                {formatLarge(gapToday)}
+              </span>{' '}
+              above your number.
+            </>
+          ) : (
+            <>
+              Your projection is about{' '}
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--c-danger-text)' }}>
+                {formatLarge(-gapToday)}
+              </span>{' '}
+              short of your number.
+            </>
+          )}
+        </p>
+      )}
       {res.incomeCoversOnlyEarlyYears && (
         <p
           style={{

@@ -563,7 +563,12 @@ function readStoredPlan(currentYear: number): FinancialInputs {
  */
 export function createPersistentInputs(): MapStore<FinancialInputs> {
   const store = map<FinancialInputs>(readStoredPlan(new Date().getFullYear()));
-  const baseSetKey = store.setKey.bind(store);
+  // nanostores 1.5 types setKey's value as a conditional type that a generic K cannot satisfy;
+  // the wrapper below keeps the per-key typing for callers.
+  const baseSetKey = store.setKey.bind(store) as (
+    key: InputKey,
+    value: FinancialInputs[InputKey]
+  ) => void;
   const baseSet = store.set.bind(store);
 
   store.setKey = <K extends InputKey>(key: K, value: FinancialInputs[K]) => {

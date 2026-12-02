@@ -214,9 +214,7 @@ export function CompoundCalculator() {
                   width={64}
                 />
                 <Tooltip
-                  formatter={(value: number | undefined) =>
-                    value !== undefined ? formatCurrency(value) : ''
-                  }
+                  formatter={(value) => (typeof value === 'number' ? formatCurrency(value) : '')}
                   labelFormatter={(label) => `Year ${String(label)}`}
                   contentStyle={{
                     backgroundColor: '#101828',

@@ -35,6 +35,29 @@ function useMoves(): Move[] {
   const sn = res.safetyNet;
   const d = res.debt;
 
+  if (res.funding.shortfall > 0)
+    return [
+      {
+        key: 'shortfall',
+        title: 'Resolve the ' + formatMonthly(res.funding.shortfall) + ' shortfall first',
+        detail:
+          'Check your bills and contribution sources in Current Reality. Lower the planned investment or identify new funding before adding savings.',
+      },
+    ];
+  if (res.needsFundingReview)
+    return [
+      {
+        key: 'review',
+        title: 'Verify the budget first',
+        detail:
+          'Check every expense and contribution in Current Reality before relying on these odds.' +
+          (res.monthlyShortfall >= 1 && res.gapClosableByContributions && !res.reviewSpending
+            ? ' The estimated increase to close the target gap is ' +
+              formatMonthly(res.monthlyShortfall) +
+              '. Its funding is unverified.'
+            : ''),
+      },
+    ];
   if (!sn.starterMet) {
     const left = sn.starterTarget - sn.cashSavings;
     moves.push({
@@ -174,8 +197,13 @@ export function PlanVerdict() {
   const zone = confidenceZone(res.successProbability * 100);
   const phrase = successPhrase(res.successProbability);
   const gapToday = res.medianGap / inflMult;
-  const statusWord =
-    zone.tone === 'above' || zone.tone === 'healthy' ? 'On track' : 'Not there yet';
+  const statusWord = res.needsFundingReview
+    ? zone.tone === 'above' || zone.tone === 'healthy'
+      ? 'Provisional estimate'
+      : 'Not there yet · provisional estimate'
+    : zone.tone === 'above' || zone.tone === 'healthy'
+      ? 'On track'
+      : 'Not there yet';
 
   return (
     <div>
@@ -234,7 +262,10 @@ export function PlanVerdict() {
             </span>
           </div>
           <p className="mt-1 text-sm text-text-secondary">
-            {zone.message} The typical path ends{' '}
+            {res.needsFundingReview
+              ? 'Check expenses and funding before making a decision.'
+              : zone.message}{' '}
+            The typical path ends{' '}
             <span className="font-mono">{formatLarge(Math.abs(gapToday))}</span>{' '}
             {gapToday >= 0 ? 'above' : 'short of'} your number.
           </p>

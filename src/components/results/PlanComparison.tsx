@@ -158,7 +158,7 @@ export function PlanComparison() {
           <FundingMessage funding={trial.funding} />
         </div>
       )}
-      {trial && trial.change > 0 && (
+      {trial && trial.change > 0 && trial.funding.unresolved > 0 && (
         <p>
           Where would the extra {formatMonthly(trial.change)} come from? Unassigned income may
           already pay for bills.

@@ -49,51 +49,6 @@ function budgetSentence(takeHome: number, allocated: number, unallocated: number
   return `${base} Every dollar is in a bucket.`;
 }
 
-// Budget status, docked in its own layout column on wide screens (never floating over the form).
-function BudgetStatus() {
-  const i = useStore(inputs);
-  const res = useStore(results);
-  const takeHome = i.takeHomePay;
-  const over = res.unallocated < 0;
-  const remainingColor = over
-    ? 'var(--c-danger-text)'
-    : res.unallocated > 0
-      ? 'var(--c-money)'
-      : 'var(--c-muted)';
-
-  return (
-    <div className="fintech-card p-4">
-      <p className="mb-3 border-b border-overlay/10 pb-2 text-xs font-medium uppercase tracking-widest text-text-secondary">
-        Budget status
-      </p>
-      <dl className="space-y-2 text-sm">
-        <div className="flex items-center justify-between gap-3">
-          <dt className="text-text-secondary">Take-home</dt>
-          <dd className="font-mono font-semibold text-text-primary">{formatCurrency(takeHome)}</dd>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <dt className="text-text-secondary">Allocated</dt>
-          <dd className="font-mono font-semibold text-text-primary">
-            {formatCurrency(res.totalAllocated)}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-3 border-t border-overlay/10 pt-2">
-          <dt className="text-text-secondary">{over ? 'Over by' : 'Remaining'}</dt>
-          <dd className="font-mono text-base font-bold" style={{ color: remainingColor }}>
-            {formatCurrency(Math.abs(res.unallocated))}
-          </dd>
-        </div>
-      </dl>
-      {res.outsideTakeHomeMonthly > 0 && (
-        <p className="mt-3 text-xs text-text-secondary">
-          Plus {formatMonthly(res.outsideTakeHomeMonthly)} invested from your paycheck and match,
-          outside take-home.
-        </p>
-      )}
-    </div>
-  );
-}
-
 function SourceField({ field, account }: { field: Field; account: AccountKey }) {
   const i = useStore(inputs);
   const r = useStore(results);
@@ -522,87 +477,80 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
         </p>
       </FintechCard>
 
-      {/* ── Form, with the budget status docked in its own column on wide screens ── */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
-        <div className="space-y-6 min-w-0">
-          <FintechCard variant="info">
-            <h2 className="text-lg font-semibold text-text-primary mb-4">Monthly Take-Home Pay</h2>
-            <MoneyInput
-              label="Monthly Take-Home Income"
-              helperText="Your after-tax pay that reaches your bank account each month. 401(k), HSA and health premiums taken out of your paycheck are already outside this amount, so enter them in Investments or Fixed Costs only if you pay them from take-home pay. Planning as a couple? Enter your combined take-home pay and combine both partners’ numbers throughout."
-              value={i.takeHomePay}
-              onChange={(value) => inputs.setKey('takeHomePay', value)}
+      <div className="space-y-6 min-w-0">
+        <FintechCard variant="info">
+          <h2 className="text-lg font-semibold text-text-primary mb-4">Monthly Take-Home Pay</h2>
+          <MoneyInput
+            label="Monthly Take-Home Income"
+            helperText="Your after-tax pay that reaches your bank account each month. 401(k), HSA and health premiums taken out of your paycheck are already outside this amount, so enter them in Investments or Fixed Costs only if you pay them from take-home pay. Planning as a couple? Enter your combined take-home pay and combine both partners’ numbers throughout."
+            value={i.takeHomePay}
+            onChange={(value) => inputs.setKey('takeHomePay', value)}
+          />
+        </FintechCard>
+
+        <FintechCard variant="info">
+          <details className="group">
+            <BucketHeader
+              title="Fixed Costs"
+              description="Monthly bills that stay about the same"
+              total={res.currentFixed}
             />
-          </FintechCard>
+            <div className="space-y-4">
+              <Group title="Housing" total={housingTotal} fields={HOUSING} />
+              <Group title="Transport" total={transportTotal} fields={TRANSPORT} />
+              <Group title="Other" total={otherFixedTotal} fields={OTHER_FIXED} />
+            </div>
+          </details>
+        </FintechCard>
 
-          <FintechCard variant="info">
-            <details className="group">
-              <BucketHeader
-                title="Fixed Costs"
-                description="Monthly bills that stay about the same"
-                total={res.currentFixed}
-              />
-              <div className="space-y-4">
-                <Group title="Housing" total={housingTotal} fields={HOUSING} />
-                <Group title="Transport" total={transportTotal} fields={TRANSPORT} />
-                <Group title="Other" total={otherFixedTotal} fields={OTHER_FIXED} />
-              </div>
-            </details>
-          </FintechCard>
+        <FintechCard variant="success">
+          <details className="group">
+            <BucketHeader
+              title="Investments"
+              description="Money you invest each month for the long run. Planning as a couple? Add both partners’ accounts."
+              total={res.currentInvestFromTakeHome}
+              note={
+                res.outsideTakeHomeMonthly > 0
+                  ? `+ ${formatMonthly(res.outsideTakeHomeMonthly)} from paycheck and match`
+                  : undefined
+              }
+            />
+            <div className="space-y-3">
+              <p className="text-sm">
+                Confirm each change before editing another field. Unconfirmed entries are discarded
+                when you leave or change another amount. Payroll and employer contributions count
+                toward retirement without reducing take-home pay again.
+              </p>
+              <FieldList fields={INVESTMENTS} />
+            </div>
+          </details>
+        </FintechCard>
 
-          <FintechCard variant="success">
-            <details className="group">
-              <BucketHeader
-                title="Investments"
-                description="Money you invest each month for the long run. Planning as a couple? Add both partners’ accounts."
-                total={res.currentInvestFromTakeHome}
-                note={
-                  res.outsideTakeHomeMonthly > 0
-                    ? `+ ${formatMonthly(res.outsideTakeHomeMonthly)} from paycheck and match`
-                    : undefined
-                }
-              />
-              <div className="space-y-3">
-                <p className="text-sm">
-                  Confirm each change before editing another field. Unconfirmed entries are
-                  discarded when you leave or change another amount. Payroll and employer
-                  contributions count toward retirement without reducing take-home pay again.
-                </p>
-                <FieldList fields={INVESTMENTS} />
-              </div>
-            </details>
-          </FintechCard>
+        <FintechCard variant="success">
+          <details className="group">
+            <BucketHeader
+              title="Savings"
+              description="Cash you set aside for emergencies and goals in the next few years. It is kept apart from your retirement projection."
+              total={res.currentSavings}
+            />
+            <div className="space-y-3">
+              <FieldList fields={SAVINGS} />
+            </div>
+          </details>
+        </FintechCard>
 
-          <FintechCard variant="success">
-            <details className="group">
-              <BucketHeader
-                title="Savings"
-                description="Cash you set aside for emergencies and goals in the next few years. It is kept apart from your retirement projection."
-                total={res.currentSavings}
-              />
-              <div className="space-y-3">
-                <FieldList fields={SAVINGS} />
-              </div>
-            </details>
-          </FintechCard>
-
-          <FintechCard variant="primary">
-            <details className="group">
-              <BucketHeader
-                title="Guilt-Free Spending"
-                description="Money for fun, experiences, and things you love. Inspired by Ramit Sethi’s conscious spending framework: spend extravagantly on what you love and cut costs mercilessly on what you don’t."
-                total={res.currentGuiltFree}
-              />
-              <div className="space-y-3">
-                <FieldList fields={GUILT_FREE} />
-              </div>
-            </details>
-          </FintechCard>
-        </div>
-
-        <aside aria-label="Budget status" className="hidden xl:block xl:sticky xl:top-24">
-          <BudgetStatus />
-        </aside>
+        <FintechCard variant="primary">
+          <details className="group">
+            <BucketHeader
+              title="Guilt-Free Spending"
+              description="Money for fun, experiences, and things you love. Inspired by Ramit Sethi’s conscious spending framework: spend extravagantly on what you love and cut costs mercilessly on what you don’t."
+              total={res.currentGuiltFree}
+            />
+            <div className="space-y-3">
+              <FieldList fields={GUILT_FREE} />
+            </div>
+          </details>
+        </FintechCard>
       </div>
 
       {onNext && (

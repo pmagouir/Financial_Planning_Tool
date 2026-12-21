@@ -228,11 +228,52 @@ export function QuickStart({ onStart }: QuickStartProps) {
         )}
         {prompt && <p className="text-center text-sm text-text-secondary">{prompt}</p>}
 
-        {showEstimate && res.funding.extra > 0 && (
-          <p>
-            Funding to verify: {formatMonthly(res.funding.extra)}. Check the saved plan in Summary
-            before relying on these odds.
-          </p>
+        {ageEntered && !invalidAge && (showEstimate || res.reviewSpending) && (
+          <div
+            className="rounded-xl border border-overlay/10 p-4 space-y-2"
+            aria-label="Monthly investment sources"
+            role="group"
+          >
+            <h3 className="font-semibold">
+              Monthly investing · {formatMonthly(res.retirementContribMonthly)} from listed sources
+            </h3>
+            <div className="grid gap-3 sm:grid-cols-2 text-sm">
+              <p>
+                From deposited pay
+                <br />
+                <strong>{formatMonthly(res.fromDeposits)}</strong>
+              </p>
+              <p>
+                Outside deposited pay
+                <br />
+                <strong>{formatMonthly(res.outsideTakeHomeMonthly)}</strong> (
+                {formatCurrency(i.k401Payroll)} payroll + {formatCurrency(i.employerMatch)} employer
+                match)
+              </p>
+            </div>
+            <p className="text-sm">
+              {res.unallocated < 0
+                ? formatMonthly(-res.unallocated) + ' over budget.'
+                : res.unallocated === 0
+                  ? '$0/mo left to allocate.'
+                  : formatMonthly(res.unallocated) +
+                    ' unassigned. Check missing bills before using it.'}
+            </p>
+            {res.funding.extra > 0 && (
+              <p>
+                Projection uses {formatMonthly(i.monthlyContrib)}. Verify the extra{' '}
+                {formatMonthly(res.funding.extra)}.
+                {res.funding.shortfall > 0 &&
+                  ' Shortfall if paid from deposits: ' + formatMonthly(res.funding.shortfall) + '.'}
+              </p>
+            )}
+            {res.funding.reduction > 0 && (
+              <p>
+                Projection uses {formatMonthly(i.monthlyContrib)}. A lower projection does not free
+                cash until you change the budget.
+              </p>
+            )}
+          </div>
         )}
         {showEstimate && (
           <div className="rounded-xl border border-overlay/10 bg-overlay/[0.03] p-4 sm:p-5 space-y-4">

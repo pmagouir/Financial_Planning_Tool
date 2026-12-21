@@ -1,7 +1,7 @@
 import { simulationLabel } from './confidence';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useStore } from '@nanostores/react';
-import { inputs, results, compareInvesting } from '../../stores/financialPlan';
+import { inputs, results, compareInvesting, spendingSensitivity } from '../../stores/financialPlan';
 import { formatMonthly, formatLarge } from './format';
 import { MoneyInput } from '../ui/MoneyInput';
 import { setMonthlyContribution, restoreStep1Contribution } from '../../stores/planData';
@@ -91,6 +91,11 @@ export function PlanComparison() {
   const r = useStore(results);
   const [amount, setAmount] = useState<number | null>(null);
   const trial = amount === null ? null : compareInvesting(amount);
+  const savedCosts = useMemo(() => spendingSensitivity(i.monthlyContrib), [i, r]);
+  const previewCosts = useMemo(
+    () => (amount === null ? [] : spendingSensitivity(amount)),
+    [amount, i, r]
+  );
   const median = r.medianPortfolio / r.inflationMult;
   const fixed = formatMonthly(r.retirementMonthlySpend);
   return (
@@ -102,8 +107,18 @@ export function PlanComparison() {
         What if I invested more or less?
       </h2>
       <p>
-        Try a different amount without saving it. Retirement spending stays at{' '}
-        <strong>{fixed}</strong> in today’s dollars. Everything else stays the same.
+        {r.reviewSpending ? (
+          <>
+            Your plan uses <strong>{fixed}</strong> in retirement. Missing bills can change the
+            odds. Compare the same spending assumptions at each investment level, in today’s
+            dollars.
+          </>
+        ) : (
+          <>
+            Try a different amount without saving it. Retirement spending stays at{' '}
+            <strong>{fixed}</strong> in today’s dollars. Everything else stays the same.
+          </>
+        )}
       </p>
       <p className="text-sm">
         Preview only. Leaving the page discards this comparison. Reports use your saved plan. Saving
@@ -122,6 +137,7 @@ export function PlanComparison() {
             value: i.monthlyContrib,
             balance: median,
             odds: r.successProbability,
+            costs: savedCosts,
             provisional: r.needsFundingReview,
           },
           ...(trial && amount !== null
@@ -131,6 +147,7 @@ export function PlanComparison() {
                   value: amount,
                   balance: trial.median,
                   odds: trial.probability,
+                  costs: previewCosts,
                   provisional: trial.needsFundingReview,
                 },
               ]
@@ -142,14 +159,48 @@ export function PlanComparison() {
             </h3>
             <p className="text-2xl font-bold mt-2">{formatLarge(row.balance)}</p>
             <p className="text-sm">Median savings at retirement</p>
-            <p className="mt-2">
-              {row.provisional && <strong>Provisional · </strong>}
-              {simulationLabel(row.odds)} simulated paths cover the full {r.retDuration} years of
-              retirement.
-            </p>
+            {row.costs.length > 1 ? (
+              <div className="mt-3 space-y-3">
+                <p className="text-sm font-semibold">
+                  Provisional · simulations funding all {r.retDuration} years
+                </p>
+                {[
+                  ...row.costs,
+                  ...(row.costs.some((c) => Math.abs(c.spending - r.retirementMonthlySpend) < 0.005)
+                    ? []
+                    : [
+                        {
+                          label: 'Custom budget',
+                          spending: r.retirementMonthlySpend,
+                          probability: row.odds,
+                        },
+                      ]),
+                ].map((c) => (
+                  <div key={c.label} className="border-t border-overlay/10 pt-2">
+                    <p className="text-sm">
+                      {c.label}
+                      {Math.abs(c.spending - r.retirementMonthlySpend) < 0.005 ? ' · selected' : ''}
+                    </p>
+                    <strong>{formatMonthly(c.spending)}</strong>
+                    <p>{simulationLabel(c.probability)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-2">
+                {row.provisional && <strong>Provisional · </strong>}
+                {simulationLabel(row.odds)} simulated paths cover the full {r.retDuration} years of
+                retirement.
+              </p>
+            )}
           </div>
         ))}
       </div>
+      {r.reviewSpending && (
+        <p className="text-sm">
+          Check your full budget first. Saving uses only the selected spending amount of {fixed}.
+        </p>
+      )}
       {trial && (
         <div role="status" className="space-y-2">
           <FundingMessage funding={trial.funding} />

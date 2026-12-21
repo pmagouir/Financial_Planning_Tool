@@ -3,6 +3,7 @@ import { inputs, results } from '../stores/financialPlan';
 import { DEFAULT_FEE_PCT } from '../stores/parameters';
 import { SimulationLimits } from './results/SimulationLimits';
 import { setMonthlyContribution } from '../stores/planData';
+import { FundingNote } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
@@ -169,6 +170,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
 
   return (
     <div className="space-y-8">
+      <FundingNote />
       {/* FAM-09: high-rate debt is flagged before any investment projection. */}
       <DebtFlag />
 
@@ -208,7 +210,9 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
         </FintechCard>
 
         <FintechCard variant="success">
-          <h2 className="text-lg font-semibold text-text-primary mb-4">Monthly Contribution</h2>
+          <h2 className="text-lg font-semibold text-text-primary mb-4">
+            Saved contribution · edits save immediately
+          </h2>
           <MoneyInput
             label="Monthly Investment Contribution"
             helperText={

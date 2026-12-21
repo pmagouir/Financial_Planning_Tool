@@ -119,6 +119,7 @@ export interface FinancialInputs {
   preMedicareSet: boolean; // false = use the suggested figure for anyone retiring before 65
   otherIncome: number;
   currentPortfolio: number;
+  quickDeposit: number; // original take-home contribution retained during an override
   monthlyContrib: number;
   contribIncrease: number;
   annualReturn: number;
@@ -228,6 +229,7 @@ export const DEFAULTS: FinancialInputs = {
   preMedicareSet: false,
   otherIncome: 0,
   currentPortfolio: 0,
+  quickDeposit: 0,
   monthlyContrib: 0,
   contribIncrease: 3.0,
   annualReturn: 7.0,
@@ -249,7 +251,8 @@ export const STORAGE_PREFIX = 'finplan:';
 //    A pre-7 plan with a retirement year other than the old default keeps it (hasSetRetYear).
 //    Also lifeIncomeYears, lifeMortgage, lifeEducation (the life insurance estimate) and
 //    hasAutoCover (auto split from home or renters insurance).
-export const SCHEMA_VERSION = 7;
+// 8: keep the original deposit separate from a saved comparison. Older overrides have unknown funding.
+export const SCHEMA_VERSION = 8;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -386,6 +389,7 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   preMedicareSet: BOOL,
   otherIncome: money(ANNUAL_MAX),
   currentPortfolio: money(BALANCE_MAX),
+  quickDeposit: MONTHLY,
   monthlyContrib: MONTHLY,
   contribIncrease: rate(0, 10),
   annualReturn: rate(3, 12),

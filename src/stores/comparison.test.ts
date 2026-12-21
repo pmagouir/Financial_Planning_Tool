@@ -1,7 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { inputs, results, compareInvesting } from './financialPlan';
 import { DEFAULTS } from './storage';
-import { setMonthlyContribution, setRetirementYear } from './planData';
+import {
+  setMonthlyContribution,
+  setRetirementYear,
+  exportPlan,
+  importPlan,
+  restoreStep1Contribution,
+} from './planData';
 
 const year = new Date().getFullYear();
 const example = {
@@ -50,5 +56,51 @@ describe('Plan comparisons', () => {
       inputs.set({ ...example, monthlyContrib: 0, ...patch });
       expect(results.get().retirementMonthlySpend).toBe(5000);
     }
+  });
+});
+
+describe('Household funding reconciliation', () => {
+  it('deducts Quick Start investing once, keeps unknown funding separate from a real gap', () => {
+    inputs.set({ ...example, rent: 1500 });
+    expect(results.get().unallocated).toBe(3000);
+    expect(results.get().currentInvestFromTakeHome).toBe(500);
+    expect(compareInvesting(1505)?.funding).toMatchObject({
+      extra: 1005,
+      shortfall: 0,
+      unresolved: 1005,
+    });
+    inputs.setKey('rent', 4500);
+    expect(compareInvesting(1505)?.funding.shortfall).toBe(1005);
+    setMonthlyContribution(1505);
+    expect(results.get().fundingGap).toBe(1005);
+    const backup = exportPlan();
+    inputs.set({ ...DEFAULTS });
+    expect(importPlan(backup).ok).toBe(true);
+    expect(results.get().fundingGap).toBe(1005);
+    restoreStep1Contribution();
+    expect(inputs.get().monthlyContrib).toBe(500);
+    expect(results.get().unallocated).toBe(0);
+  });
+  it('separates payroll, match and deposits', () => {
+    inputs.set({ ...example, rent: 1500, taxable: 300, k401Payroll: 150, employerMatch: 50 });
+    expect(results.get()).toMatchObject({
+      retirementContribMonthly: 500,
+      unallocated: 3200,
+      fromDeposits: 300,
+      provisional: 0,
+    });
+    expect(compareInvesting(250)?.funding.reduction).toBe(250);
+    expect(compareInvesting(4000)?.funding).toMatchObject({ shortfall: 300, unresolved: 3200 });
+  });
+  it('leaves legacy overrides unverified instead of assuming they are funded', () => {
+    expect(
+      importPlan(
+        JSON.stringify({
+          schemaVersion: 7,
+          inputs: { currentAge: 38, monthlyContrib: 750, hasModifiedContrib: true },
+        })
+      ).ok
+    ).toBe(true);
+    expect(results.get().funding.unresolved).toBe(750);
   });
 });

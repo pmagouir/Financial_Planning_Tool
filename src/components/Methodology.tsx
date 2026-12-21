@@ -289,18 +289,16 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
           professional planning software. Below it the plan leans on luck. Kitces (n.d.) argues that
           results above about 90% can signal <em>over</em>-saving: security bought with living you
           could be doing now. The healthy zone assumes you revisit the plan about once a year and
-          adjust it. The downside line is framed by what it funds (&ldquo;9 in 10 outcomes stay
+          adjust it. The downside line is framed by what it funds (&ldquo;90 in 100 outcomes stay
           funded through {'{year}'}&rdquo;), the way Fidelity&apos;s retirement score judges plans
           in a significantly below-average market. Percentiles are labeled in plain odds (&ldquo;a
-          1-in-10 rough market&rdquo;) with the statistic kept in parentheses.
+          rough market at the 10th percentile&rdquo;) with the statistic kept in parentheses.
         </p>
         <p>
-          <span className="text-text-primary font-medium">How the odds are worded.</span> The
-          success rate reads as &ldquo;about N in 10&rdquo;, with N rounded to the nearest whole
-          number and held between 1 and 9. Above 95% it reads &ldquo;more than 95 in 100&rdquo; and
-          below 5% it reads &ldquo;fewer than 5 in 100&rdquo;, because 1,000 simulations cannot show
-          certainty. The percentage beside it is rounded to a whole percent. The wording changes how
-          the numbers are said and leaves the math as it is.
+          <span className="text-text-primary font-medium">How the odds are worded.</span> The same
+          scale applies throughout. If 139 of 1,000 simulations last, that is 13.9%, or about 14 in
+          100. Very rare outcomes read as fewer than 1 in 100 or more than 99 in 100. Even if every
+          simulated plan lasts, the future can differ.
         </p>
         <p>
           <span className="text-text-primary font-medium">A known conservatism.</span> Each year's
@@ -523,9 +521,7 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
               The monthly contribution now starts from retirement accounts only, and touching a Step
               2 slider no longer stops it from updating.
             </li>
-            <li>
-              The odds never read as certain: above 95% they read &ldquo;more than 95 in 100&rdquo;.
-            </li>
+            <li>Simulation frequencies use a common scale of 100.</li>
             <li>
               A gap with no contribution years left names the levers that remain, and a $0 number
               from income that erodes shows a warning.

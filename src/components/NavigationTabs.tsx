@@ -1,3 +1,4 @@
+import { simulationLabel } from './results/confidence';
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import type { ComponentType } from 'react';
 import { useStore } from '@nanostores/react';
@@ -30,7 +31,7 @@ import { resetPlan, setRetirementSpend } from '../stores/planData';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { PlanComparison } from './results/PlanComparison';
-import { formatMonthly, formatPercent } from './results/format';
+import { formatMonthly } from './results/format';
 import { Button } from './ui/Button';
 import { PlanTracker } from './results/PlanTracker';
 import { usePlanData, PlanDataList } from './ui/PlanData';
@@ -543,8 +544,8 @@ export function NavigationTabs() {
                             <strong>{formatMonthly(res.retirementMonthlySpend)}</strong>
                             {res.planReady && res.resultsValid && !res.planToAgeTooLow && (
                               <p>
-                                Provisional · {formatPercent(res.successProbability * 100)} of
-                                simulations last through age {i.planToAge}
+                                Provisional · {simulationLabel(res.successProbability)} simulations
+                                last through age {i.planToAge}
                               </p>
                             )}
                           </div>
@@ -554,7 +555,7 @@ export function NavigationTabs() {
                               <strong>{formatMonthly(res.estimatedLifestyle)}</strong>
                               {alternate !== null && (
                                 <p>
-                                  Provisional · {formatPercent(alternate * 100)} of simulations last
+                                  Provisional · {simulationLabel(alternate)} simulations last
                                   through age {i.planToAge}
                                 </p>
                               )}

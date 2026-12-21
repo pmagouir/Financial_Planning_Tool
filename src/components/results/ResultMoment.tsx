@@ -27,8 +27,8 @@ export function ResultMoment() {
   const inflMult = res.inflationMult || 1;
   const p75Today = res.p75AtRetirement / inflMult;
 
-  // One source for the zone and the plain-odds wording (canonical §10.7, ENG-V-05): above 95%
-  // reads "more than 95 in 100", never "10 in 10".
+  // One source for the zone and the plain-odds wording (canonical §10.7, ENG-V-05): above 99%
+  // reads "more than 99 in 100", never "10 in 10".
   const phrase = successPhrase(res.successProbability);
   const lastYear = i.retYear + res.retDuration;
   const downside = downsideStatement(res.p10DepletionYear, res.retDuration, lastYear);

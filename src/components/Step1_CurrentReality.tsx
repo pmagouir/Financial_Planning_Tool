@@ -31,13 +31,13 @@ const share = (part: number, whole: number) => (whole > 0 ? (part / whole) * 100
 const pct = (p: number) => `${p.toFixed(1)}%`;
 
 // Polite live summary (A11Y-30): one sentence, announced after typing pauses.
-function useSettled<T>(value: T, delayMs = 700): T {
+function useSettled<T>(value: T, delayMs = 700): boolean {
   const [settled, setSettled] = useState(value);
   useEffect(() => {
     const t = setTimeout(() => setSettled(value), delayMs);
     return () => clearTimeout(t);
   }, [value, delayMs]);
-  return settled;
+  return settled === value;
 }
 
 function budgetSentence(takeHome: number, allocated: number, unallocated: number): string {
@@ -350,7 +350,8 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
   const transportTotal = byKey('transport');
   const otherFixedTotal = res.currentFixed - housingTotal - transportTotal;
 
-  const status = useSettled(budgetSentence(takeHome, res.totalAllocated, res.unallocated));
+  const status = budgetSentence(takeHome, res.totalAllocated, res.unallocated);
+  const readyToAnnounce = useSettled(status);
 
   const buckets = [
     {
@@ -391,7 +392,13 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
   return (
     <div className="space-y-8">
       {/* One polite status summary for the whole step (A11Y-30). */}
-      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+      <p
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-busy={!readyToAnnounce}
+        className="sr-only"
+      >
         {status}
       </p>
 

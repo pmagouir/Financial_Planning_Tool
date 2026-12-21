@@ -1146,3 +1146,27 @@ export function applySource(key: AccountKey, value: number, keepDeposit: boolean
   if (!retirementContribution(next) && !next.hasModifiedContrib) next.quickDeposit = 0;
   inputs.set(next);
 }
+
+/** Fixed spending scenarios for each contribution. Only the local snapshot changes. */
+export function spendingSensitivity(amount: number) {
+  const r = results.get();
+  if (!r.reviewSpending || !Number.isFinite(amount) || amount < 0 || amount > 10_000_000) return [];
+  const year = new Date().getFullYear();
+  const listed = {
+    ...sanitizeInputs(inputs.get(), year),
+    monthlyContrib: amount,
+    hasModifiedRetirement: true,
+  };
+  for (const c of r.categoryBreakdown) listed[c.retKey] = c.suggestedMonthly;
+  const cost = r.categoryBreakdown.reduce((sum, c) => sum + c.suggestedMonthly, 0);
+  const extra = r.estimatedLifestyle - cost;
+  const scenarios = [{ label: 'Based on listed bills', extra: 0 }];
+  if (extra > 0.005) scenarios.push({ label: 'Allow for missing bills', extra });
+  return scenarios.flatMap(({ label, extra }) => {
+    const model = computePlan({ ...listed, retMisc: listed.retMisc + extra }, year);
+    if (!model.resultsValid || !model.planReady || model.planToAgeTooLow) return [];
+    return [
+      { label, spending: model.retirementMonthlySpend, probability: model.successProbability },
+    ];
+  });
+}

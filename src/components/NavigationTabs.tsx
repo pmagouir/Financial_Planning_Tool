@@ -283,6 +283,7 @@ export function NavigationTabs() {
     <>
       {/* ── Responsive layout ──────────────────────────────────────────────── */}
       <style>{`
+        .main-content-area :is(input,summary,button,select) {scroll-margin-top: 11rem;scroll-margin-bottom: 6rem}
         /* Mobile: hide sidebar, show bottom nav, tighten padding, clear the bottom bar */
         @media (max-width: 639px) {
           .nav-sidebar { display: none !important; }
@@ -487,7 +488,11 @@ export function NavigationTabs() {
                 )}
               </div>
             </div>
-            {activeTab !== 'welcome' && !pending && <PlanTracker />}
+            {activeTab === 'step1' ? (
+              <AllocationBar />
+            ) : (
+              activeTab !== 'welcome' && !pending && <PlanTracker />
+            )}
           </header>
 
           <div className="main-content-area relative min-h-[calc(100vh-72px)] p-8">
@@ -737,5 +742,82 @@ export function NavigationTabs() {
         })}
       </div>
     </>
+  );
+}
+
+// Share the existing sticky header so the balance never covers an input or mobile navigation.
+const cash = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+function AllocationBar() {
+  const r = useStore(results);
+  const i = useStore(inputs);
+  const remaining = Math.round(r.unallocated * 100) / 100;
+  const over = remaining < 0;
+  const tone = over
+    ? 'var(--c-danger-text)'
+    : remaining === 0
+      ? 'var(--c-money-text)'
+      : 'var(--c-ink)';
+  const share =
+    i.takeHomePay > 0
+      ? Math.min(100, Math.max(0, (100 * r.totalAllocated) / i.takeHomePay))
+      : over
+        ? 100
+        : 0;
+  return (
+    <section
+      aria-label="Monthly allocation calculator"
+      style={{
+        padding: '0 clamp(1rem, 3vw, 2rem) .75rem',
+        maxWidth: '72rem',
+        margin: '0 auto',
+        fontVariantNumeric: 'tabular-nums',
+        overflowWrap: 'anywhere',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          gap: '2px 12px',
+        }}
+      >
+        <strong style={{ color: tone, fontSize: '1.05rem' }}>
+          {over
+            ? 'Over budget by'
+            : remaining === 0 && i.takeHomePay > 0
+              ? 'Fully allocated ·'
+              : 'Left to allocate'}{' '}
+          {cash.format(Math.abs(remaining))}
+        </strong>
+        <span style={{ fontSize: '.8125rem', color: 'var(--c-ink2)' }}>
+          {cash.format(i.takeHomePay)} take-home − {cash.format(r.totalAllocated)} allocated
+        </span>
+      </div>
+      <div
+        aria-hidden="true"
+        style={{
+          height: 5,
+          borderRadius: 8,
+          background: 'var(--c-subtle)',
+          marginTop: 6,
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            height: '100%',
+            width: share + '%',
+            background: over ? 'var(--c-danger)' : 'var(--c-money)',
+          }}
+        />
+      </div>
+    </section>
   );
 }

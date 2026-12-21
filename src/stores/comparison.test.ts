@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { inputs, results, compareInvesting, applySource, reserveOutcome } from './financialPlan';
+import {
+  inputs,
+  results,
+  compareInvesting,
+  applySource,
+  reserveOutcome,
+  spendingSensitivity,
+} from './financialPlan';
 import { DEFAULTS } from './storage';
 import {
   setMonthlyContribution,
@@ -158,5 +165,51 @@ describe('Source decisions and spending context', () => {
     expect(compareInvesting(700)?.needsFundingReview).toBe(true);
     setMonthlyContribution(700);
     expect(compareInvesting(500)?.needsFundingReview).toBe(false);
+  });
+});
+
+describe('Spending sensitivity', () => {
+  it('matches both actual budget routes at both investment levels without writing', () => {
+    inputs.set({
+      ...example,
+      rent: 1485,
+      takeHomePay: 3975,
+      monthlyContrib: 265,
+      currentAge: 34,
+      retYear: year + 31,
+      currentPortfolio: 43500,
+    });
+    const before = { ...inputs.get() };
+    const saved = spendingSensitivity(265),
+      preview = spendingSensitivity(525);
+    expect(inputs.get()).toEqual(before);
+    expect(saved.map((x) => x.spending)).toEqual([1688, 3710]);
+    expect(preview[0].probability).toBe(compareInvesting(525)?.probability);
+    expect(saved[1].probability).toBe(reserveOutcome());
+    inputs.set({
+      ...before,
+      hasModifiedRetirement: true,
+      retMisc: before.retMisc + results.get().reserve,
+    });
+    expect(preview[1].probability).toBe(compareInvesting(525)?.probability);
+    expect(spendingSensitivity(525)).toEqual(preview);
+    setMonthlyContribution(525);
+    expect(spendingSensitivity(525)).toEqual(preview);
+    restoreStep1Contribution();
+    expect(spendingSensitivity(265)).toEqual(saved);
+  });
+  it('keeps contributions outside deposited pay out of both spending bases', () => {
+    inputs.set({
+      ...example,
+      rent: 1300,
+      taxable: 300,
+      employerMatch: 175,
+      k401Payroll: 325,
+      monthlyContrib: 800,
+    });
+    expect(spendingSensitivity(950)[1].spending).toBe(4700);
+    expect(spendingSensitivity(-1)).toEqual([]);
+    inputs.setKey('rent', 4700);
+    expect(spendingSensitivity(950)).toEqual([]);
   });
 });

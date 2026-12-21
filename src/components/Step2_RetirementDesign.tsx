@@ -151,7 +151,7 @@ export function Step2_RetirementDesign({ onNext }: Step2Props) {
             <p>• Healthcare: +30%, never below the Medicare Part B premium</p>
             <p>• Transportation: −30%</p>
             <p>• Entertainment, travel and hobbies: −14%</p>
-            <p>• Dining out: −30% · Misc: −20%</p>
+            <p>• Dining out: −30% · Other spending: −20%</p>
             <p>• Debt: −80% (an app assumption: most debt is paid off by retirement)</p>
             <p className="pt-1 text-xs">
               Source: US Bureau of Labor Statistics Consumer Expenditure Survey, 2022, ages 65–74 vs

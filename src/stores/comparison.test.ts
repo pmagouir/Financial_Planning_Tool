@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { inputs, results, compareInvesting } from './financialPlan';
+import { inputs, results, compareInvesting, applySource, reserveOutcome } from './financialPlan';
 import { DEFAULTS } from './storage';
 import {
   setMonthlyContribution,
@@ -114,4 +114,49 @@ it('keeps rent-only and unfunded projections provisional', () => {
   expect(results.get().needsFundingReview).toBe(true);
   restoreStep1Contribution();
   expect(results.get().needsFundingReview).toBe(false);
+});
+describe('Source decisions and spending context', () => {
+  it('keeps an independent deposit through match, override, import and reset', () => {
+    inputs.set({ ...example, rent: 1700 });
+    applySource('k401Payroll', 175, true);
+    applySource('employerMatch', 85, true);
+    expect(inputs.get().monthlyContrib).toBe(760);
+    expect(results.get().unallocated).toBe(2800);
+    setMonthlyContribution(920);
+    const backup = exportPlan();
+    inputs.set({ ...DEFAULTS });
+    expect(importPlan(backup).ok).toBe(true);
+    restoreStep1Contribution();
+    expect(inputs.get().monthlyContrib).toBe(760);
+    expect(results.get().fromDeposits).toBe(500);
+    applySource('k401Payroll', 0, true);
+    applySource('employerMatch', 0, true);
+    expect(inputs.get().monthlyContrib).toBe(500);
+  });
+  it('replaces rather than duplicates an itemized deposit', () => {
+    inputs.set({ ...example, rent: 1700 });
+    applySource('taxable', 500, false);
+    expect(results.get()).toMatchObject({ fromDeposits: 500, provisional: 0, unallocated: 2800 });
+  });
+  it('checks the two spending paths without mutating the plan', () => {
+    inputs.set({ ...example, rent: 1400 });
+    const before = { ...inputs.get() };
+    const odds = reserveOutcome();
+    expect(inputs.get()).toEqual(before);
+    expect(odds).not.toBeNull();
+    inputs.set({
+      ...before,
+      hasModifiedRetirement: true,
+      retMisc: before.retMisc + results.get().reserve,
+    });
+    expect(results.get().successProbability).toBe(odds);
+    expect(compareInvesting(550)?.needsFundingReview).toBe(true);
+  });
+  it('distinguishes an unfunded preview from the balanced saved plan', () => {
+    inputs.set({ ...example, taxable: 500, rent: 4500 });
+    expect(results.get().needsFundingReview).toBe(false);
+    expect(compareInvesting(700)?.needsFundingReview).toBe(true);
+    setMonthlyContribution(700);
+    expect(compareInvesting(500)?.needsFundingReview).toBe(false);
+  });
 });

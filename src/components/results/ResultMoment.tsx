@@ -124,6 +124,7 @@ export function ResultMoment() {
           inflation={i.inflation}
           retYear={i.retYear}
           currentYear={CURRENT_YEAR}
+          provisional={res.needsFundingReview}
           successProbability={hasData ? res.successProbability : undefined}
         />
       </div>
@@ -202,6 +203,7 @@ export function ResultMoment() {
           </summary>
           <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <p style={detailText}>
+              {res.needsFundingReview && <strong>Provisional · </strong>}
               {phrase.pct} of 1,000 market simulations fund all {res.retDuration} years.
             </p>
             <div style={{ ...detailText, display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -235,6 +237,7 @@ export function ResultMoment() {
               </div>
             )}
             <SimulationLimits
+              provisional={res.needsFundingReview}
               earlyLossShare={res.earlyLossShare}
               earlyLossSuccess={res.earlyLossSuccess}
               earlyGainSuccess={res.earlyGainSuccess}

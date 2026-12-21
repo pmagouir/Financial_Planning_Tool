@@ -36,6 +36,7 @@ interface LifetimeTimelineProps {
   inflation: number; // percent, e.g. 3
   retYear: number;
   currentYear: number;
+  provisional?: boolean;
   successProbability?: number; // omitted until there is a savings trajectory to simulate
 }
 
@@ -118,6 +119,7 @@ export function LifetimeTimeline({
   inflation,
   retYear,
   currentYear,
+  provisional,
   successProbability,
 }: LifetimeTimelineProps) {
   const titleId = useId();
@@ -164,7 +166,7 @@ export function LifetimeTimeline({
     `and about ${formatLarge(lastMedian)} by ${lastYear}, in today's dollars` +
     (targetToday > 0 ? `, against your number of about ${formatLarge(targetToday)}.` : '.') +
     (odds
-      ? ` ${odds.charAt(0).toUpperCase()}${odds.slice(1)} simulated futures stay funded through ${lastYear}.`
+      ? ` ${provisional ? 'Provisional · ' : ''}${odds.charAt(0).toUpperCase()}${odds.slice(1)} simulated futures stay funded through ${lastYear}.`
       : '');
 
   return (

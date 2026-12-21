@@ -167,7 +167,7 @@ export function restoreStep1Contribution(): void {
     ...inputs.get(),
     monthlyContrib: amount,
     hasModifiedContrib: false,
-    quickDeposit: 0,
+    quickDeposit: amount > results.get().provisional ? results.get().provisional : 0,
   });
 }
 

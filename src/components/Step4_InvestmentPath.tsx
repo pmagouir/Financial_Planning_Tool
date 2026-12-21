@@ -150,7 +150,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
   const phrase = successPhrase(res.successProbability);
   const zone = confidenceZone(res.successProbability * 100);
   const zoneMsg = res.needsFundingReview
-    ? 'Provisional estimate. Check spending and contribution sources first.'
+    ? 'Check spending and contribution sources first.'
     : zone.tone === 'above'
       ? 'Above the 75–90% zone professional planners target. If staying here takes real sacrifice, that margin could fund more living today.'
       : zone.tone === 'healthy'
@@ -359,9 +359,10 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                   fontWeight: 700,
                   fontFamily: 'var(--font-mono)',
                   lineHeight: 1,
-                  color: zone.color,
+                  color: res.needsFundingReview ? 'var(--c-ink)' : zone.color,
                 }}
               >
+                {res.needsFundingReview && <span className="block text-sm">Provisional</span>}
                 {phrase.pct}
               </span>
               <span className="text-sm text-text-secondary" style={{ flex: '1 1 240px' }}>
@@ -379,6 +380,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
           )}
           {planReady && (
             <SimulationLimits
+              provisional={res.needsFundingReview}
               earlyLossShare={res.earlyLossShare}
               earlyLossSuccess={res.earlyLossSuccess}
               earlyGainSuccess={res.earlyGainSuccess}

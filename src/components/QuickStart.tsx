@@ -69,7 +69,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
     /^\d+$/.test(draftAge ?? '') &&
     proposedAge >= i.currentAge &&
     proposedAge < i.planToAge;
-  const detailed = res.retirementContribMonthly > 0 && !res.provisional;
+  const detailed = res.retirementContribMonthly > res.provisional;
   const [zeroConfirmed, setZeroConfirmed] = useState(false);
   const missingSavings = !i.currentPortfolio && !i.monthlyContrib && !zeroConfirmed;
   const showEstimate =
@@ -261,10 +261,10 @@ export function QuickStart({ onStart }: QuickStartProps) {
                 note="Savings at retirement, in today's dollars: the middle of 1,000 simulated markets."
               />
               <Figure
-                label={`Money lasts to ${i.planToAge}`}
+                label={`${res.needsFundingReview ? 'Provisional · ' : ''}Money lasts to ${i.planToAge}`}
                 value={odds.odds}
-                note={`${odds.pct} of simulated futures. ${zone.label}.`}
-                color={zone.textColor}
+                note={`${odds.pct} of simulated futures. ${res.needsFundingReview ? 'Check bills and funding' : zone.label}.`}
+                color={res.needsFundingReview ? 'var(--c-ink)' : zone.textColor}
               />
             </div>
 

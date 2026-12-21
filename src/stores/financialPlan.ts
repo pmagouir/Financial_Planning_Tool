@@ -1069,6 +1069,8 @@ export const results = computed(inputs, (raw) => {
   const fundingGap = funding.shortfall;
   return {
     ...plan,
+    needsFundingReview:
+      reviewSpending || funding.extra > 0 || funding.shortfall > 0 || funding.reduction > 0,
     reviewSpending,
     funding,
     estimatedLifestyle,

@@ -57,6 +57,7 @@ export function confidenceZone(successPct: number): ConfidenceZone {
 // strictly between 0 and 1 never reads "10 in 10" or "0 in 10" (ENG-V-05, QA-R-09):
 //   p > 0.95  → "more than 95 in 100" / ">95%"
 //   p < 0.05  → "fewer than 5 in 100" / "<5%"
+//   5% to below 10% → about N in 100 for better precision
 //   otherwise → "about N in 10" with N = round(p × 10) held to 1..9, and the whole percent.
 export interface SuccessPhrase {
   odds: string;
@@ -67,6 +68,10 @@ export function successPhrase(p: number): SuccessPhrase {
   if (!Number.isFinite(p)) return { odds: '—', pct: '—' };
   if (p > 0.95) return { odds: 'more than 95 in 100', pct: '>95%' };
   if (p < 0.05) return { odds: 'fewer than 5 in 100', pct: '<5%' };
+  if (p < 0.1) {
+    const pct = Math.round(p * 100);
+    return { odds: 'about ' + pct + ' in 100', pct: pct + '%' };
+  }
   const n = Math.min(9, Math.max(1, Math.round(p * 10)));
   return { odds: `about ${n} in 10`, pct: `${Math.round(p * 100)}%` };
 }

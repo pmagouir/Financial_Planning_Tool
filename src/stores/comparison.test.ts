@@ -104,3 +104,14 @@ describe('Household funding reconciliation', () => {
     expect(results.get().funding.unresolved).toBe(750);
   });
 });
+
+it('keeps rent-only and unfunded projections provisional', () => {
+  inputs.set({ ...example, rent: 1200 });
+  expect(results.get().needsFundingReview).toBe(true);
+  inputs.set({ ...example, rent: 4500, taxable: 500 });
+  expect(results.get().needsFundingReview).toBe(false);
+  setMonthlyContribution(900);
+  expect(results.get().needsFundingReview).toBe(true);
+  restoreStep1Contribution();
+  expect(results.get().needsFundingReview).toBe(false);
+});

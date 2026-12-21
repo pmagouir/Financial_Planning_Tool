@@ -149,8 +149,9 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
   // One source for the zone and the plain-odds wording (confidence.ts, canonical §10.7).
   const phrase = successPhrase(res.successProbability);
   const zone = confidenceZone(res.successProbability * 100);
-  const zoneMsg =
-    zone.tone === 'above'
+  const zoneMsg = res.needsFundingReview
+    ? 'Provisional estimate. Check spending and contribution sources first.'
+    : zone.tone === 'above'
       ? 'Above the 75–90% zone professional planners target. If staying here takes real sacrifice, that margin could fund more living today.'
       : zone.tone === 'healthy'
         ? 'Inside the 75–90% healthy zone professional planners target. That zone assumes you revisit the plan about once a year and adjust it as life changes.'

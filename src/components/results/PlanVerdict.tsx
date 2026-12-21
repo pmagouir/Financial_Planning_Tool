@@ -58,7 +58,26 @@ function useMoves(): Move[] {
             : ''),
       },
     ];
-  if (!sn.starterMet) {
+  const needsCash = !sn.starterMet || (sn.fullTarget !== null && !sn.fullMet && !d.highRateDebt);
+  if (needsCash && sn.monthlyDeposit === 0 && res.unallocated <= 0) {
+    const target = sn.starterMet ? sn.fullTarget! : sn.starterTarget;
+    moves.push({
+      key: 'funding-choice',
+      title: 'Choose a funding source first',
+      detail:
+        '$0/mo left after your current allocations. Your emergency fund is ' +
+        formatCurrency(target - sn.cashSavings) +
+        ' short of its ' +
+        (sn.starterMet ? 'full' : 'starter') +
+        ' target. Before adding a deposit, reduce a bill or increase take-home pay' +
+        (res.fromDeposits > 0
+          ? '. You could also redirect part of the ' +
+            formatMonthly(res.fromDeposits) +
+            ' invested from deposited pay. Redirecting it reduces retirement savings.'
+          : '.') +
+        ' Payroll deductions and employer matching are not available cash. Update both amounts in Current Reality. Other scenarios leave this plan unchanged.',
+    });
+  } else if (!sn.starterMet) {
     const left = sn.starterTarget - sn.cashSavings;
     moves.push({
       key: 'starter',
@@ -66,7 +85,7 @@ function useMoves(): Move[] {
       detail:
         sn.monthsToStarter !== null
           ? `About ${sn.monthsToStarter} ${sn.monthsToStarter === 1 ? 'month' : 'months'} at your ${formatMonthly(sn.monthlyDeposit)}. It keeps a surprise bill off a credit card.`
-          : 'Set aside a little each month in Step 1. It keeps a surprise bill off a credit card.',
+          : 'Check which expense can change before entering a deposit in Current Reality.',
     });
   }
   // Only when nothing is being invested yet: someone already investing has likely seen to it.
@@ -88,7 +107,12 @@ function useMoves(): Move[] {
           ? `Debt-free in about ${months} months at your current payments (Safety Net). At up to ${d.highRateTopApr}% interest, every dollar paid off earns that rate.`
           : 'At your current payments it never pays off. Add an extra monthly amount on the Safety Net step.',
     });
-  } else if (sn.starterMet && sn.fullTarget !== null && !sn.fullMet) {
+  } else if (
+    moves[0]?.key !== 'funding-choice' &&
+    sn.starterMet &&
+    sn.fullTarget !== null &&
+    !sn.fullMet
+  ) {
     moves.push({
       key: 'buffer',
       title: `Finish your emergency fund: ${formatCurrency(sn.fullTarget - sn.cashSavings)} to go`,

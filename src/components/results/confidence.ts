@@ -52,28 +52,23 @@ export function confidenceZone(successPct: number): ConfidenceZone {
   };
 }
 
-// Plain-odds phrasing (canonical §10.7). Boldin/Fidelity both show first-timers absorb odds more
-// readily than a bare percentage. 1,000 simulated paths cannot show certainty, so a success rate
-// strictly between 0 and 1 never reads "10 in 10" or "0 in 10" (ENG-V-05, QA-R-09):
-//   p > 0.95  → "more than 95 in 100" / ">95%"
-//   p < 0.05  → "fewer than 5 in 100" / "<5%"
-//   5% to below 10% → about N in 100 for better precision
-//   otherwise → "about N in 10" with N = round(p × 10) held to 1..9, and the whole percent.
-export interface SuccessPhrase {
-  odds: string;
-  pct: string;
+// Keep the same denominator throughout. A finite sample does not imply certainty.
+export function successPhrase(p: number): { odds: string; pct: string } {
+  if (!Number.isFinite(p) || p < 0 || p > 1) return { odds: '—', pct: '—' };
+  const tenths = Math.round(p * 1000);
+  const pct = tenths === 1000 ? '>99.9%' : tenths === 0 ? '<0.1%' : tenths / 10 + '%';
+  const odds =
+    p > 0.99
+      ? 'more than 99 in 100'
+      : p < 0.01
+        ? 'fewer than 1 in 100'
+        : 'about ' + Math.round(tenths / 10) + ' in 100';
+  return { odds, pct };
 }
 
-export function successPhrase(p: number): SuccessPhrase {
-  if (!Number.isFinite(p)) return { odds: '—', pct: '—' };
-  if (p > 0.95) return { odds: 'more than 95 in 100', pct: '>95%' };
-  if (p < 0.05) return { odds: 'fewer than 5 in 100', pct: '<5%' };
-  if (p < 0.1) {
-    const pct = Math.round(p * 100);
-    return { odds: 'about ' + pct + ' in 100', pct: pct + '%' };
-  }
-  const n = Math.min(9, Math.max(1, Math.round(p * 10)));
-  return { odds: `about ${n} in 10`, pct: `${Math.round(p * 100)}%` };
+export function simulationLabel(p: number) {
+  const { odds, pct } = successPhrase(p);
+  return odds + ' (' + pct + ')';
 }
 
 /**
@@ -94,6 +89,6 @@ export function downsideStatement(
   lastYear: number
 ): string {
   return p10DepletionYear === null
-    ? `Even in a 1-in-10 rough market, your money lasts all ${retDuration} years, through ${lastYear}.`
-    : `A 1-in-10 rough market runs short around ${p10DepletionYear}; about 9 in 10 futures stay funded through ${p10DepletionYear - 1}.`;
+    ? `Even in a rough market at the 10th percentile, your money lasts all ${retDuration} years, through ${lastYear}.`
+    : `A rough market at the 10th percentile runs short around ${p10DepletionYear}; about 90 in 100 futures stay funded through ${p10DepletionYear - 1}.`;
 }

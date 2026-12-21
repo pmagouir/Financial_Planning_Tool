@@ -167,7 +167,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
     ? 'With no savings or contributions entered yet, every path stays at $0.'
     : `By ${i.retYear}, the typical (median) path reaches about ${formatLarge(last?.Median ?? 0)} in today's dollars${
         planReady ? `, against your number of about ${formatLarge(targetToday)}` : ''
-      }. A 1-in-10 rough market reaches about ${formatLarge(p10Final)}.`;
+      }. A rough market at the 10th percentile reaches about ${formatLarge(p10Final)}.`;
 
   return (
     <div className="space-y-8">
@@ -371,8 +371,8 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
                 {planReady && (
                   <span style={{ display: 'block', marginTop: '6px' }}>
                     {res.p10DepletionYear === null
-                      ? `Even a 1-in-10 rough market keeps it funded through all ${res.retDuration} years.`
-                      : `A 1-in-10 rough market runs short around ${res.p10DepletionYear}. About 9 in 10 outcomes stay funded through ${res.p10DepletionYear - 1}.`}
+                      ? `Even a rough market at the 10th percentile keeps it funded through all ${res.retDuration} years.`
+                      : `A rough market at the 10th percentile runs short around ${res.p10DepletionYear}. About 90 in 100 outcomes stay funded through ${res.p10DepletionYear - 1}.`}
                   </span>
                 )}
               </span>
@@ -405,9 +405,9 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             }}
           >
             {[
-              { label: '1-in-10 strong market (90th pct)', color: 'var(--c-money)', dashed: true },
+              { label: 'Strong market (90th percentile)', color: 'var(--c-money)', dashed: true },
               { label: 'Median (typical)', color: 'var(--c-interactive)', dashed: false },
-              { label: '1-in-10 rough market (10th pct)', color: 'var(--c-warn)', dashed: true },
+              { label: 'Rough market (10th percentile)', color: 'var(--c-warn)', dashed: true },
               { label: 'Your number', color: 'var(--c-danger)', dashed: true },
             ].map((item) => (
               <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -578,9 +578,17 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             }}
           >
             {[
-              { label: '10th percentile', value: last?.P10 ?? 0, rate: 'a 1-in-10 rough market' },
+              {
+                label: '10th percentile',
+                value: last?.P10 ?? 0,
+                rate: 'a rough market at the 10th percentile',
+              },
               { label: 'Median (typical)', value: last?.Median ?? 0, rate: 'the typical outcome' },
-              { label: '90th percentile', value: last?.P90 ?? 0, rate: 'a 1-in-10 strong market' },
+              {
+                label: '90th percentile',
+                value: last?.P90 ?? 0,
+                rate: 'a strong market at the 90th percentile',
+              },
             ].map((item, idx) => {
               const onTrack = item.value >= targetToday;
               return (

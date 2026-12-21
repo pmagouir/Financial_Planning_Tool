@@ -16,7 +16,7 @@ import { NextDollarChecklist } from './safety/NextDollarChecklist';
 
 function monthsText(months: number | null, met: boolean, deposit: number): string {
   if (met) return 'Reached';
-  if (months === null) return 'Add a monthly emergency amount in Step 1 to see when';
+  if (months === null) return 'Timing depends on a funded monthly deposit';
   const years = months >= 24 ? ` (about ${Math.round((months / 12) * 10) / 10} years)` : '';
   return `In ${months} ${months === 1 ? 'month' : 'months'}${years} at ${formatMonthly(deposit)}`;
 }
@@ -52,7 +52,8 @@ interface SafetyNetProps {
 
 export function SafetyNet({ onNext }: SafetyNetProps) {
   const i = useStore(inputs);
-  const { safetyNet: s } = useStore(results);
+  const res = useStore(results);
+  const s = res.safetyNet;
   const pct = Math.round(s.progress * 100);
   const nextGoal = s.starterMet && s.fullTarget !== null ? 'full' : 'starter';
 
@@ -66,6 +67,21 @@ export function SafetyNet({ onNext }: SafetyNetProps) {
           suggest a small starter fund first, then a few months of essential costs.
         </p>
 
+        {(!s.starterMet || !s.fullMet) && (
+          <p className="mt-3 rounded-xl border border-overlay/20 p-3">
+            {res.funding.shortfall > 0
+              ? 'Resolve the ' +
+                formatMonthly(res.funding.shortfall) +
+                ' shortfall before adding deposits.'
+              : res.needsFundingReview
+                ? 'Check all bills and funding sources first. Unassigned pay may already cover other expenses.'
+                : s.monthlyDeposit > 0
+                  ? 'Your budget already includes ' +
+                    formatMonthly(s.monthlyDeposit) +
+                    ' for emergencies. Increasing that requires a funding change.'
+                  : '$0/mo left. First reduce a bill, redirect existing savings or increase take-home pay. Payroll deductions and employer matching are not available cash.'}
+          </p>
+        )}
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
           <MoneyInput
             label="Cash Savings Today"

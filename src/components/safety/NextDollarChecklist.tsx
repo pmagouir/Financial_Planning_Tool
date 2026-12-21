@@ -26,6 +26,7 @@ const ORDER_SOURCES = [
 export function NextDollarChecklist() {
   const res = useStore(results);
   const s = res.safetyNet;
+  const needsSource = res.needsFundingReview || res.unallocated <= 0;
 
   const copy: Record<OrderStepId, { title: string; detail: string; unknown: string }> = {
     starter: {
@@ -37,8 +38,8 @@ export function NextDollarChecklist() {
       title: 'Your full employer match',
       detail:
         res.employerMatchMonthly > 0
-          ? `If your employer matches retirement contributions, put in enough to get all of it. You entered ${formatMonthly(res.employerMatchMonthly)} of match in Step 1.`
-          : 'If your employer matches retirement contributions, put in enough to get all of it. The match is part of your pay.',
+          ? `If your employer matches retirement contributions, check what is required for the full match and how it affects take-home pay. You entered ${formatMonthly(res.employerMatchMonthly)} of match in Step 1.`
+          : 'If your employer matches retirement contributions, check what is required for the full match and how it affects take-home pay. The match is part of your pay.',
       unknown: 'Check yourself',
     },
     highRateDebt: {
@@ -74,11 +75,14 @@ export function NextDollarChecklist() {
     <div>
       <h2 className="text-lg font-semibold text-text-primary">Next best dollar</h2>
       <p className="mt-1 text-sm text-text-secondary">
-        A general sequence. The right order depends on your interest rates and your situation.
+        A general sequence.{' '}
+        {needsSource
+          ? 'Use this list only after identifying money you can redirect. It does not change your budget.'
+          : 'The right order depends on your interest rates and your situation.'}
       </p>
       <ol className="mt-4 space-y-2">
         {s.orderOfOperations.map((step, idx) => {
-          const isNext = step.id === s.nextStep;
+          const isNext = !needsSource && step.id === s.nextStep;
           const c = copy[step.id];
           const badge = isNext
             ? 'Next'

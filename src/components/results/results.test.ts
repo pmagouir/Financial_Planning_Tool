@@ -1,3 +1,4 @@
+import { successPhrase } from './confidence';
 // Class-wide guards for the results screens and bonus pages (Builder D, gap-closure Stages 1–2).
 // The screens are rendered to HTML with react-dom/server and read as text, so each guard checks
 // what a user would see. Every guard here failed on the code before this change (HSE-47).
@@ -143,8 +144,8 @@ describe('ENG-V-05 / QA-R-09: success never reads as certain', () => {
     expect(results.get().successProbability).toBeGreaterThan(0.95);
     for (const screen of [Step4_InvestmentPath, Step5_Summary]) {
       const text = renderText(screen as ComponentType);
-      expect(text).not.toMatch(/10 (?:of|in) 10/);
-      expect(text).toContain('more than 95 in 100');
+      expect(text).not.toMatch(/10 (?:of|in) 10\b/);
+      expect(text).toContain('more than 99 in 100');
     }
   });
 
@@ -320,7 +321,7 @@ describe('Trust copy (spec item 6) on Resources, Methodology and README', () => 
     expect(text).not.toMatch(/held flat in today's dollars/);
     expect(text).toMatch(/grows with inflation until retirement/);
     expect(text).toMatch(/emergency savings, 529/i);
-    expect(text).toMatch(/more than 95 in 100/);
+    expect(text).toMatch(/more than 99 in 100/);
     expect(text).toMatch(/Version 2\.0/);
     expect(text).toMatch(/2026-12-01/);
     expect(text).toMatch(/independent open-source project/);
@@ -372,5 +373,39 @@ describe('Stage 3 screens (S2.3, S2.5, S2.7, S2.8, S2.11)', () => {
     expect(text).toContain('Yearly investment cost');
     expect(text).toContain('The first five years of retirement matter most');
     expect(text).toContain('How far to trust this');
+  });
+});
+
+describe('Household guidance', () => {
+  it.each([
+    [0.095, 'about 10 in 100', '9.5%'],
+    [0.139, 'about 14 in 100', '13.9%'],
+    [0.999, 'more than 99 in 100', '99.9%'],
+    [0, 'fewer than 1 in 100', '<0.1%'],
+    [1, 'more than 99 in 100', '>99.9%'],
+  ] as const)('uses the same scale for %s', (p, odds, pct) => {
+    expect(successPhrase(p)).toEqual({ odds, pct });
+  });
+  it('requires a funding source instead of suggesting a second use for allocated pay', () => {
+    setPlan({
+      hasModifiedContrib: false,
+      takeHomePay: 5200,
+      rent: 4700,
+      taxable: 500,
+      k401Payroll: 100,
+      employerMatch: 60,
+      monthlyContrib: 660,
+      currentPortfolio: 120000,
+      retHousing: 4000,
+    });
+    const before = inputs.get();
+    const text = renderText(Step5_Summary as ComponentType);
+    expect(text).toContain('$0/mo left');
+    expect(text).toContain('less in retirement');
+    expect(text).toContain('$500/mo invested from deposited pay');
+    expect(inputs.get()).toEqual(before);
+    inputs.setKey('rent', 4600);
+    inputs.setKey('emergency', 100);
+    expect(renderText(Step5_Summary as ComponentType)).toContain('at your $100/mo');
   });
 });

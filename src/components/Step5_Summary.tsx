@@ -228,8 +228,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
 
   const netWorthFinding = `The typical (median) path reaches about ${formatLarge(res.medianPortfolio)} at retirement in ${retirementYear} and about ${formatLarge(lastBand?.p50 ?? 0)} by ${lastBand?.year ?? retirementYear}, in future dollars. ${
     res.p10DepletionYear === null
-      ? `Even a 1-in-10 rough market stays funded through all ${res.retDuration} retirement years.`
-      : `A 1-in-10 rough market runs short around ${res.p10DepletionYear}.`
+      ? `Even a rough market at the 10th percentile stays funded through all ${res.retDuration} retirement years.`
+      : `A rough market at the 10th percentile runs short around ${res.p10DepletionYear}.`
   }`;
   const spendingFinding =
     res.currentMonthlySpend > 0
@@ -493,9 +493,9 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             </p>
             <p className="text-xs text-text-secondary mb-6">
               1,000 simulations. The filled line is the median (typical) path. The dashed line is a{' '}
-              <strong>1-in-10 rough market</strong> (the 10th percentile); where it touches zero,
-              the weakest outcomes have run out. The luckiest outcomes run far higher and are left
-              off the chart so the typical path stays readable
+              <strong>rough market at the 10th percentile</strong>; where it touches zero, the
+              weakest outcomes have run out. The luckiest outcomes run far higher and are left off
+              the chart so the typical path stays readable
               {p75Today > 0 && (
                 <>
                   . 1 in 4 outcomes reach retirement above about{' '}
@@ -611,7 +611,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                     stroke="var(--c-ink2)"
                     strokeWidth={2}
                     strokeDasharray="5 4"
-                    name="1-in-10 rough market"
+                    name="rough market at the 10th percentile"
                     dot={false}
                     isAnimationActive={tween && !reduce}
                     animationDuration={400}
@@ -640,7 +640,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   aria-hidden="true"
                   style={{ width: 20, height: 0, borderTop: '2px dashed var(--c-ink2)' }}
                 />
-                <span>1-in-10 rough market (10th pct)</span>
+                <span>Rough market (10th percentile)</span>
               </div>
               <div className="flex items-center gap-2">
                 <div

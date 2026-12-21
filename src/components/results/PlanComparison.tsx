@@ -1,7 +1,8 @@
+import { simulationLabel } from './confidence';
 import { useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results, compareInvesting } from '../../stores/financialPlan';
-import { formatMonthly, formatLarge, formatPercent } from './format';
+import { formatMonthly, formatLarge } from './format';
 import { MoneyInput } from '../ui/MoneyInput';
 import { setMonthlyContribution, restoreStep1Contribution } from '../../stores/planData';
 import { Button } from '../ui/Button';
@@ -143,8 +144,8 @@ export function PlanComparison() {
             <p className="text-sm">Median savings at retirement</p>
             <p className="mt-2">
               {row.provisional && <strong>Provisional · </strong>}
-              {formatPercent(row.odds * 100)} of simulated paths cover the full {r.retDuration}{' '}
-              years of retirement.
+              {simulationLabel(row.odds)} simulated paths cover the full {r.retDuration} years of
+              retirement.
             </p>
           </div>
         ))}

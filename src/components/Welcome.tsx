@@ -67,7 +67,7 @@ export function Welcome({ onStart }: WelcomeProps) {
     <div className="space-y-12">
       {/* ── Hero Section ─────────────────────────────────────────────────────── */}
       <div
-        className="relative text-center py-16 space-y-6"
+        className="relative text-center py-6 sm:py-12 space-y-5"
         style={{ borderRadius: '24px', overflow: 'hidden' }}
       >
         {/* Eyebrow label */}
@@ -93,7 +93,7 @@ export function Welcome({ onStart }: WelcomeProps) {
         {/* Main headline. An h2: the view's one h1 is "Welcome" in the banner. */}
         <Reveal delay={0.08}>
           <h2
-            className="text-5xl font-bold text-text-primary tracking-tight leading-tight"
+            className="text-4xl sm:text-5xl font-bold text-text-primary tracking-tight leading-tight"
             style={{ position: 'relative' }}
           >
             Find your number.
@@ -126,7 +126,11 @@ export function Welcome({ onStart }: WelcomeProps) {
           >
             {onStart ? (
               <button
-                onClick={onStart}
+                onClick={() => {
+                  const heading = document.getElementById('quick-start-heading');
+                  heading?.focus({ preventScroll: true });
+                  heading?.scrollIntoView({ block: 'center' });
+                }}
                 type="button"
                 className="bg-accent-primary-strong hover:bg-accent-primary-hover"
                 style={{
@@ -144,7 +148,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                   letterSpacing: '0.01em',
                 }}
               >
-                Get Started{' '}
+                Get a quick estimate{' '}
                 <span aria-hidden="true" style={{ fontSize: '1.1rem' }}>
                   →
                 </span>
@@ -168,7 +172,11 @@ export function Welcome({ onStart }: WelcomeProps) {
               </div>
             )}
             <div style={{ fontSize: '0.75rem', color: 'var(--c-muted)' }}>
-              or jump straight to any step
+              {onStart && (
+                <button type="button" className="text-sm underline min-h-11" onClick={onStart}>
+                  Build a detailed plan
+                </button>
+              )}
             </div>
           </div>
         </Reveal>

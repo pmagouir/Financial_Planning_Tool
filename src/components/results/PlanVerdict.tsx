@@ -103,8 +103,8 @@ function useMoves(): Move[] {
       levers.push({
         key: 'invest',
         odds: lv.target,
-        title: `Invest ${formatMonthly(res.monthlyShortfall)} more`,
-        detail: `It fits in the money not yet given a job in Step 1, and lifts the typical outcome to your number.`,
+        title: `Explore an extra ${formatMonthly(res.monthlyShortfall)}`,
+        detail: `This is an estimate, not a budget recommendation. Check where the extra money would come from before changing your plan.`,
       });
     }
     // Investing more comes first when it fits the budget (the most direct lever); the rest are

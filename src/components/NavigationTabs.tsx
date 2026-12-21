@@ -25,12 +25,12 @@ import { Resources } from './bonus/Resources';
 import { Methodology } from './Methodology';
 import { ProtectionChecklist } from './ProtectionChecklist';
 import { Welcome } from './Welcome';
-import { inputs, results } from '../stores/financialPlan';
+import { inputs, results, reserveOutcome } from '../stores/financialPlan';
 import { resetPlan, setRetirementSpend } from '../stores/planData';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { PlanComparison } from './results/PlanComparison';
-import { formatMonthly } from './results/format';
+import { formatMonthly, formatPercent } from './results/format';
 import { Button } from './ui/Button';
 import { PlanTracker } from './results/PlanTracker';
 import { usePlanData, PlanDataList } from './ui/PlanData';
@@ -166,6 +166,7 @@ export function NavigationTabs() {
   // (no hydration mismatch for a returning user — QA-R-25).
   const [mounted, setMounted] = useState(false);
   const pending = mounted && res.reviewSpending && reviewed !== reviewKey;
+  const alternate = pending && isResult ? reserveOutcome() : null;
   useEffect(() => setMounted(true), []);
 
   // Focus management (WCAG 2.4.3): when a step is chosen, focus moves to the view's one h1 in the
@@ -536,9 +537,37 @@ export function NavigationTabs() {
                           spending. Another {formatMonthly(res.unallocated)} is unassigned. Missing
                           bills could make your outlook look better than it is.
                         </p>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <div className="rounded-xl border border-overlay/20 p-4">
+                            <h3>Current retirement budget</h3>
+                            <strong>{formatMonthly(res.retirementMonthlySpend)}</strong>
+                            {res.planReady && res.resultsValid && !res.planToAgeTooLow && (
+                              <p>
+                                Provisional · {formatPercent(res.successProbability * 100)} of
+                                simulations last through age {i.planToAge}
+                              </p>
+                            )}
+                          </div>
+                          {res.reserve > 0 && (
+                            <div className="rounded-xl border border-overlay/20 p-4">
+                              <h3>Keep room for unlisted bills</h3>
+                              <strong>{formatMonthly(res.estimatedLifestyle)}</strong>
+                              {alternate !== null && (
+                                <p>
+                                  Provisional · {formatPercent(alternate * 100)} of simulations last
+                                  through age {i.planToAge}
+                                </p>
+                              )}
+                              <p>
+                                Adds {formatMonthly(res.reserve)} to Other spending in retirement.
+                                Review it as you enter bills.
+                              </p>
+                            </div>
+                          )}
+                        </div>
                         <p>
-                          We’ll use <strong>{formatMonthly(res.retirementMonthlySpend)}</strong> in
-                          retirement. Check that this covers your whole lifestyle.
+                          These estimates depend on spending. Even 100% in a simulation is no
+                          guarantee.
                         </p>
                         <div className="flex flex-wrap gap-3">
                           <Button onClick={() => goTo('step1')}>Finish my budget</Button>
@@ -561,18 +590,17 @@ export function NavigationTabs() {
                                 );
                               }}
                             >
-                              Keep {formatMonthly(res.estimatedLifestyle)} by reserving the
-                              difference in Misc
+                              Keep {formatMonthly(res.estimatedLifestyle)} for retirement spending
                             </Button>
                           )}
                           <Button variant="ghost" onClick={() => setReviewed(reviewKey)}>
-                            Use this estimate for now
+                            Use {formatMonthly(res.retirementMonthlySpend)} for now
                           </Button>
                         </div>
                       </section>
                     ) : (
                       <>
-                        {pending && (activeTab === 'step1' || activeTab === 'step2') && (
+                        {pending && activeTab === 'step2' && (
                           <p className="mb-5 rounded-xl border border-overlay/10 p-4" role="status">
                             Budget in progress. Check all expenses before using your retirement
                             estimate.

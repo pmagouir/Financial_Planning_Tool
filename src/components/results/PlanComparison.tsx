@@ -10,12 +10,6 @@ type Funding = ReturnType<typeof results.get>['funding'];
 function FundingMessage({ funding }: { funding: Funding }) {
   return (
     <>
-      {funding.extra > 0 && (
-        <p>
-          <strong>{formatMonthly(funding.extra)} above listed sources.</strong> Identify where this
-          money will come from before relying on the projection.
-        </p>
-      )}
       {funding.shortfall > 0 && (
         <p>
           <strong>Monthly shortfall: {formatMonthly(funding.shortfall)}</strong> if paid from
@@ -24,8 +18,8 @@ function FundingMessage({ funding }: { funding: Funding }) {
       )}
       {funding.unresolved > 0 && (
         <p>
-          {formatMonthly(funding.unresolved)} would use unassigned income. Check missing bills
-          first. Affordability is unverified.
+          {formatMonthly(funding.unresolved)} of the increase depends on unassigned pay. Check
+          missing bills before counting on it.
         </p>
       )}
       {funding.reduction > 0 && (
@@ -70,14 +64,13 @@ export function FundingNote() {
       </p>
       {r.provisional > 0 && (
         <p>
-          Quick Start counts {formatMonthly(r.provisional)} from deposited pay. Itemizing retirement
-          accounts in Current Reality replaces this estimate.
+          Quick Start counts {formatMonthly(r.provisional)} from deposited pay. When entering an
+          account, choose whether this amount is separate or already included.
         </p>
       )}
       {r.unallocated > 0 && (
         <p>
-          <strong>{formatMonthly(r.unallocated)} unassigned.</strong> Check for missing expenses.
-          Until then the retirement outcome is provisional.
+          <strong>{formatMonthly(r.unallocated)} unassigned.</strong> Check for missing bills.
         </p>
       )}
       <div role="status">
@@ -128,6 +121,7 @@ export function PlanComparison() {
             value: i.monthlyContrib,
             balance: median,
             odds: r.successProbability,
+            provisional: r.needsFundingReview,
           },
           ...(trial && amount !== null
             ? [
@@ -136,6 +130,7 @@ export function PlanComparison() {
                   value: amount,
                   balance: trial.median,
                   odds: trial.probability,
+                  provisional: trial.needsFundingReview,
                 },
               ]
             : []),
@@ -147,6 +142,7 @@ export function PlanComparison() {
             <p className="text-2xl font-bold mt-2">{formatLarge(row.balance)}</p>
             <p className="text-sm">Median savings at retirement</p>
             <p className="mt-2">
+              {row.provisional && <strong>Provisional · </strong>}
               {formatPercent(row.odds * 100)} of simulated paths cover the full {r.retDuration}{' '}
               years of retirement.
             </p>
@@ -158,12 +154,7 @@ export function PlanComparison() {
           <FundingMessage funding={trial.funding} />
         </div>
       )}
-      {trial && trial.change > 0 && trial.funding.unresolved > 0 && (
-        <p>
-          Where would the extra {formatMonthly(trial.change)} come from? Unassigned income may
-          already pay for bills.
-        </p>
-      )}
+
       <p className="text-sm text-text-secondary">
         The median is the midpoint at retirement. Early losses can still leave you short later.
         Figures are before taxes.

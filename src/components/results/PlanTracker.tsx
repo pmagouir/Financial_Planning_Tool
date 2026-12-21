@@ -31,9 +31,13 @@ export function PlanTracker() {
       color: 'var(--c-ink)',
     },
     {
-      label: 'Odds it lasts',
+      label: res.needsFundingReview ? 'Provisional odds' : 'Odds it lasts',
       value: hasData ? odds : '—',
-      color: hasData ? zone.textColor : 'var(--c-muted)',
+      color: hasData
+        ? res.needsFundingReview
+          ? 'var(--c-ink)'
+          : zone.textColor
+        : 'var(--c-muted)',
     },
   ];
 
@@ -47,7 +51,7 @@ export function PlanTracker() {
       <dl className="grid grid-cols-3 gap-3 sm:flex sm:gap-8">
         {items.map((it) => (
           <div key={it.label} className="min-w-0">
-            <dt className="text-xs font-medium text-text-secondary truncate">{it.label}</dt>
+            <dt className="text-xs font-medium text-text-secondary">{it.label}</dt>
             <dd
               className="m-0 text-base sm:text-lg font-semibold"
               style={{

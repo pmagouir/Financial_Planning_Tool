@@ -110,7 +110,7 @@ const CATEGORY_FIELDS: readonly Omit<SpendingCategory, 'seedRatio'>[] = [
   },
   {
     key: 'misc',
-    label: 'Misc',
+    label: 'Other spending',
     retKey: 'retMisc',
     fields: ['tech', 'homeImp', 'subscriptions', 'misc', 'banking'],
   },
@@ -135,10 +135,9 @@ const hasSpending = (i: FinancialInputs): boolean =>
 const investFromTakeHome = (i: FinancialInputs): number =>
   i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns + i.emergency + i.edu529 + i.shortTermGoals;
 
-// Money saved from take-home pay. Once any Step 1 investment line is itemized, those lines; before
-// that, the monthly contribution (the quick start's fourth answer, or a Step 4 entry).
+// A Quick Start deposit survives itemization only when explicitly retained separately.
 const quickFromPay = (i: FinancialInputs): number =>
-  retirementContribution(i) > 0 ? 0 : i.hasModifiedContrib ? i.quickDeposit : i.monthlyContrib;
+  retirementContribution(i) > 0 || i.hasModifiedContrib ? i.quickDeposit : i.monthlyContrib;
 const savedFromTakeHome = (i: FinancialInputs): number => investFromTakeHome(i) + quickFromPay(i);
 
 // Quick-start seed (canonical §2, Stage 4.1, ratified 2026-12-01). Before any Step 1 spending is
@@ -218,8 +217,8 @@ inputs.subscribe((raw) => {
   // Seed monthly contribution — but ONLY until the user takes manual control. errors.md row 7:
   // a value hand-entered in Step 4 sets hasModifiedContrib, after which this sync never clobbers
   // it again. Defaults seed; intent wins.
-  const retirementInvest = retirementContribution(val);
-  if (retirementInvest > 0 && !val.hasModifiedContrib) {
+  const retirementInvest = retirementContribution(val) + val.quickDeposit;
+  if (retirementContribution(val) > 0 && !val.hasModifiedContrib) {
     inputs.setKey('monthlyContrib', retirementInvest);
   }
 });
@@ -1070,7 +1069,11 @@ export const results = computed(inputs, (raw) => {
   return {
     ...plan,
     needsFundingReview:
-      reviewSpending || funding.extra > 0 || funding.shortfall > 0 || funding.reduction > 0,
+      !hasSpending(i) ||
+      reviewSpending ||
+      funding.extra > 0 ||
+      funding.shortfall > 0 ||
+      funding.reduction > 0,
     reviewSpending,
     funding,
     estimatedLifestyle,
@@ -1103,9 +1106,43 @@ export function compareInvesting(amount: number) {
   if (!preview.resultsValid || !preview.planReady || preview.planToAgeTooLow) return null;
   return {
     median: preview.medianPortfolio / preview.inflationMult,
+    needsFundingReview:
+      results.get().reviewSpending ||
+      !hasSpending(i) ||
+      amount !== results.get().retirementContribMonthly ||
+      results.get().unallocated < 0,
     probability: preview.successProbability,
     spending: preview.retirementMonthlySpend,
     change: amount - i.monthlyContrib,
     funding: fundingFor(results.get(), amount),
   };
+}
+
+/** Compare the exact retirement spending edit without saving or changing other inputs. */
+export function reserveOutcome() {
+  const { reserve } = results.get();
+  if (reserve <= 0) return null;
+  const year = new Date().getFullYear();
+  const i = sanitizeInputs(inputs.get(), year);
+  const plan = computePlan(
+    { ...i, retMisc: i.retMisc + reserve, hasModifiedRetirement: true },
+    year
+  );
+  return plan.planReady && plan.resultsValid && !plan.planToAgeTooLow
+    ? plan.successProbability
+    : null;
+}
+
+export type AccountKey = 'k401Payroll' | 'employerMatch' | 'k401' | 'ira' | 'hsa' | 'taxable';
+/** Apply one confirmed account change atomically. Preserve any separate projection override. */
+export function applySource(key: AccountKey, value: number, keepDeposit: boolean) {
+  const next = {
+    ...inputs.get(),
+    [key]: value,
+    quickDeposit: keepDeposit ? results.get().provisional : 0,
+  };
+  if (!next.hasModifiedContrib)
+    next.monthlyContrib = retirementContribution(next) + next.quickDeposit;
+  if (!retirementContribution(next) && !next.hasModifiedContrib) next.quickDeposit = 0;
+  inputs.set(next);
 }

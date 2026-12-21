@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { inputs, results } from '../stores/financialPlan';
+import { inputs, results, applySource, type AccountKey } from '../stores/financialPlan';
 import type { FinancialInputs } from '../stores/financialPlan';
 import { FundingNote } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
@@ -94,35 +94,73 @@ function BudgetStatus() {
   );
 }
 
+function SourceField({ field, account }: { field: Field; account: AccountKey }) {
+  const i = useStore(inputs);
+  const r = useStore(results);
+  const [draft, setDraft] = useState<{ base: FinancialInputs; value: number } | null>(null);
+  const pending = draft?.base === i ? draft.value : null;
+  const replace = r.retirementContribMonthly - r.provisional - i[account] + (pending ?? 0);
+  return (
+    <div>
+      <MoneyInput
+        max={10000000}
+        label={field.label}
+        helperText={field.helper}
+        value={pending ?? i[account]}
+        onChange={(value) => {
+          if (r.provisional > 0 && value !== i[account]) setDraft({ base: i, value });
+          else {
+            setDraft(null);
+            if (value !== i[account]) applySource(account, value, false);
+          }
+        }}
+      />
+      {pending !== null && (
+        <div className="mt-2 space-y-2 rounded-xl border border-overlay/20 p-3">
+          <p role="status">
+            Unsaved. Do you still invest {formatMonthly(r.provisional)} from deposited pay
+            separately from these accounts? Count each dollar once.
+            {i.hasModifiedContrib &&
+              ' Your saved projection stays at ' +
+                formatMonthly(i.monthlyContrib) +
+                ' until you reset it.'}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => applySource(account, pending, true)}>
+              Keep both · {formatMonthly(replace + r.provisional)} total
+            </Button>
+            <Button variant="ghost" onClick={() => applySource(account, pending, false)}>
+              Replace Quick Start · {formatMonthly(replace)} total
+            </Button>
+            <Button variant="ghost" onClick={() => setDraft(null)}>
+              Cancel change
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function FieldList({ fields }: { fields: Field[] }) {
   const i = useStore(inputs);
   return (
     <>
-      {fields.map((f) => (
-        <MoneyInput
-          key={f.key}
-          label={f.label}
-          helperText={f.helper}
-          value={i[f.key]}
-          onChange={(value) => {
-            const account = [
-              'k401Payroll',
-              'employerMatch',
-              'k401',
-              'ira',
-              'hsa',
-              'taxable',
-            ].includes(f.key);
-            if (!account) {
+      {fields.map((f) =>
+        ['k401Payroll', 'employerMatch', 'k401', 'ira', 'hsa', 'taxable'].includes(f.key) ? (
+          <SourceField key={f.key} field={f} account={f.key as AccountKey} />
+        ) : (
+          <MoneyInput
+            key={f.key}
+            label={f.label}
+            helperText={f.helper}
+            value={i[f.key]}
+            onChange={(value) => {
               inputs.setKey(f.key, value);
-              return;
-            }
-            const next = { ...inputs.get(), [f.key]: value, quickDeposit: 0 };
-            if (!next.hasModifiedContrib) next.monthlyContrib = 0;
-            inputs.set(next);
-          }}
-        />
-      ))}
+            }}
+          />
+        )
+      )}
     </>
   );
 }
@@ -285,7 +323,7 @@ const GUILT_FREE: Field[] = [
   { key: 'subscriptions', label: 'Subscriptions', helper: 'Streaming, apps, and memberships' },
   {
     key: 'misc',
-    label: 'Miscellaneous',
+    label: 'Other spending',
     helper: 'Anything that did not fit the categories above',
   },
 ];
@@ -519,9 +557,9 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
               />
               <div className="space-y-3">
                 <p className="text-sm">
-                  Enter all retirement accounts. The first detailed entry replaces the Quick Start
-                  amount. Payroll and employer contributions count toward retirement without
-                  reducing take-home pay again.
+                  Confirm each change before editing another field. Unconfirmed entries are
+                  discarded when you leave or change another amount. Payroll and employer
+                  contributions count toward retirement without reducing take-home pay again.
                 </p>
                 <FieldList fields={INVESTMENTS} />
               </div>

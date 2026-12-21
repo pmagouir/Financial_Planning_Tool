@@ -293,8 +293,9 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   <span aria-hidden="true">⚠ </span>
                   Your guaranteed income covers your {formatMonthly(retMonthlySpend)} spending in
                   the first years only. Pension and other income stay flat after you retire and lose
-                  buying power, so savings must fill a growing gap. Only {phrase.pct} of simulations
-                  fund all {res.retDuration} years.
+                  buying power, so savings must fill a growing gap.{' '}
+                  {res.needsFundingReview ? 'Provisional · ' : 'Only '}
+                  {phrase.pct} of simulations fund all {res.retDuration} years.
                 </span>
               ) : (
                 <>
@@ -469,8 +470,9 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           </span>
         </div>
         <p className="mt-3 text-xs text-text-secondary leading-relaxed">
-          Your odds: {phrase.pct} of simulations fund all {res.retDuration} years ({phrase.odds}).
-          The two figures measure different things. Target reached compares your typical balance at
+          {res.needsFundingReview ? 'Provisional odds · ' : 'Your odds · '}
+          {phrase.pct} of simulations fund all {res.retDuration} years ({phrase.odds}). The two
+          figures measure different things. Target reached compares your typical balance at
           retirement with your number. The odds test whether the money lasts through every year of
           retirement across 1,000 simulated markets.
         </p>

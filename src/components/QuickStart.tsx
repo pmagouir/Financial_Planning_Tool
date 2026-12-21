@@ -61,7 +61,17 @@ export function QuickStart({ onStart }: QuickStartProps) {
   useEffect(() => setMounted(true), []);
 
   const ageEntered = mounted && i.currentAge >= 18;
-  const showEstimate = ageEntered && res.planReady && res.resultsValid && !res.planToAgeTooLow;
+  const [invalidAge, setInvalidAge] = useState(false);
+  const [zeroConfirmed, setZeroConfirmed] = useState(false);
+  const missingSavings = !i.currentPortfolio && !i.monthlyContrib && !zeroConfirmed;
+  const showEstimate =
+    ageEntered &&
+    !missingSavings &&
+    !invalidAge &&
+    !res.reviewSpending &&
+    res.planReady &&
+    res.resultsValid &&
+    !res.planToAgeTooLow;
   const odds = successPhrase(res.successProbability);
   const zone = confidenceZone(res.successProbability * 100);
   const toToday = (nominal: number) => nominal / res.inflationMult;
@@ -69,8 +79,15 @@ export function QuickStart({ onStart }: QuickStartProps) {
 
   let prompt: string | null = null;
   if (!ageEntered) prompt = 'Enter your age to see your estimate.';
+  else if (invalidAge)
+    prompt = 'Retirement age must be at least your current age. Check both ages.';
+  else if (res.reviewSpending)
+    prompt =
+      'You’ve started a budget. Review your expenses in the full plan before relying on an estimate.';
   else if (res.planToAgeTooLow)
     prompt = `With the default retirement year of ${i.retYear} you would retire at ${res.retirementAge}, past the plan's age-${i.planToAge} horizon. Set your retirement year in the full plan.`;
+  else if (!res.planReady && i.monthlyContrib > i.takeHomePay)
+    prompt = 'Monthly saving exceeds your take-home pay. Check both amounts.';
   else if (!res.planReady)
     prompt =
       i.takeHomePay > 0 && i.monthlyContrib >= i.takeHomePay
@@ -89,11 +106,16 @@ export function QuickStart({ onStart }: QuickStartProps) {
         >
           Quick start
         </div>
-        <h2 id="quick-start-heading" className="text-xl font-semibold text-text-primary">
+        <h2
+          id="quick-start-heading"
+          tabIndex={-1}
+          className="text-xl font-semibold text-text-primary"
+        >
           A first estimate in under a minute
         </h2>
         <p className="text-sm text-text-secondary">
-          Five questions. The estimate updates as you type.
+          Five questions. Replace the sample pay. Blank savings count as zero. Your inputs stay
+          saved in this browser.
         </p>
       </div>
 
@@ -135,22 +157,31 @@ export function QuickStart({ onStart }: QuickStartProps) {
         />
         <MoneyInput
           label="Retire at age"
+          disabled={!ageEntered}
           currency={false}
           emptyAllowed
           min={Math.max(18, i.currentAge)}
-          max={90}
+          max={Math.max(90, i.currentAge)}
           placeholder={String(DEFAULT_RETIREMENT_AGE)}
-          helperText={`Leave empty for ${DEFAULT_RETIREMENT_AGE}. You can change it any time.`}
+          helperText={`Enter your current age first. Leave this blank for age ${DEFAULT_RETIREMENT_AGE} or your current age if older.`}
           value={ageEntered && i.hasSetRetYear ? retireAge : 0}
-          onChange={(value) =>
-            value > 0 && ageEntered
-              ? setRetirementYear(CURRENT_YEAR + Math.round(value) - i.currentAge)
-              : inputs.setKey('hasSetRetYear', false)
-          }
+          onBlur={() => setInvalidAge(false)}
+          onChange={(value) => {
+            const invalid = value > 0 && (!ageEntered || value < i.currentAge);
+            setInvalidAge(invalid);
+            if (invalid) return;
+            if (value > 0) setRetirementYear(CURRENT_YEAR + Math.round(value) - i.currentAge);
+            else inputs.setKey('hasSetRetYear', false);
+          }}
         />
       </div>
 
       <div aria-live="polite" className="mt-6 max-w-3xl mx-auto">
+        {ageEntered && !prompt && missingSavings && (
+          <Button variant="ghost" type="button" onClick={() => setZeroConfirmed(true)}>
+            Use $0 for both savings amounts
+          </Button>
+        )}
         {prompt && <p className="text-center text-sm text-text-secondary">{prompt}</p>}
 
         {showEstimate && (

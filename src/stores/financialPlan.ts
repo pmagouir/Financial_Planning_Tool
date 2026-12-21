@@ -28,7 +28,12 @@ export type { FinancialInputs, Debt, PayoffOrder };
 
 /** Steps of the "next best dollar" sequence (canonical §12), in order. */
 export type OrderStepId =
-  'starter' | 'match' | 'highRateDebt' | 'fullBuffer' | 'retirement' | 'otherGoals';
+  | 'starter'
+  | 'match'
+  | 'highRateDebt'
+  | 'fullBuffer'
+  | 'retirement'
+  | 'otherGoals';
 
 // 1. STATE: All inputs, persisted to localStorage so a refresh never wipes progress (errors.md
 // row 3). Every stored value is decoded in try/catch and validated against the input schema at
@@ -133,7 +138,9 @@ const investFromTakeHome = (i: FinancialInputs): number =>
 // Money saved from take-home pay. Once any Step 1 investment line is itemized, those lines; before
 // that, the monthly contribution (the quick start's fourth answer, or a Step 4 entry).
 const savedFromTakeHome = (i: FinancialInputs): number =>
-  investFromTakeHome(i) + i.employerMatch > 0 ? investFromTakeHome(i) : i.monthlyContrib;
+  investFromTakeHome(i) + i.employerMatch + i.k401Payroll > 0
+    ? investFromTakeHome(i)
+    : i.monthlyContrib;
 
 // Quick-start seed (canonical §2, Stage 4.1, ratified 2026-12-01). Before any Step 1 spending is
 // itemized, a plan with an age treats take-home pay less money saved from it as today's spending
@@ -1047,7 +1054,33 @@ export const results = computed(inputs, (raw) => {
   // The engine can then never throw or emit NaN, even after a cross-tab clear.
   const i = sanitizeInputs(raw ?? DEFAULTS, currentYear);
   const plan = computePlan(i, currentYear);
-  // A contribution ask is realistic only if it fits in the money not yet given a job in Step 1.
+  // Arithmetic ceiling only. Unassigned dollars are never proof of affordability.
   const contributionFits = plan.monthlyShortfall <= Math.max(0, plan.unallocated);
-  return { ...plan, levers: computeLevers(i, currentYear, plan), contributionFits };
+  const reviewSpending = hasSpending(i) && plan.unallocated > 0;
+  const fundingGap = Math.max(
+    0,
+    i.monthlyContrib - plan.retirementContribMonthly - Math.max(0, plan.unallocated)
+  );
+  return {
+    ...plan,
+    reviewSpending,
+    fundingGap,
+    levers: computeLevers(i, currentYear, plan),
+    contributionFits,
+  };
 });
+
+/** A read-only comparison. Bypass automatic category seeding so only investing changes. */
+export function compareInvesting(amount: number) {
+  const year = new Date().getFullYear();
+  const i = sanitizeInputs(inputs.get(), year);
+  if (!Number.isFinite(amount) || amount < 0 || amount > 10_000_000) return null;
+  const preview = computePlan({ ...i, monthlyContrib: amount }, year);
+  if (!preview.resultsValid || !preview.planReady || preview.planToAgeTooLow) return null;
+  return {
+    median: preview.medianPortfolio / preview.inflationMult,
+    probability: preview.successProbability,
+    spending: preview.retirementMonthlySpend,
+    change: amount - i.monthlyContrib,
+  };
+}

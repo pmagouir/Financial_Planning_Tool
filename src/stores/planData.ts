@@ -127,12 +127,17 @@ export function setRetirementSpend(
 
 /** Hand-entered monthly contribution. Flag first, then value (errors.md row 7). */
 export function setMonthlyContribution(value: number): void {
+  // A change on the investment screens is not consent to lower the lifestyle goal.
+  if (results.get().spendingFromTakeHome && value !== inputs.get().monthlyContrib) {
+    inputs.setKey('hasModifiedRetirement', true);
+  }
   inputs.setKey('hasModifiedContrib', true);
   inputs.setKey('monthlyContrib', value);
 }
 
 /** The user's own retirement year: stops the age-based default from moving it (R4). */
 export function setRetirementYear(year: number): void {
+  if (!Number.isFinite(year) || year < new Date().getFullYear()) return;
   inputs.setKey('hasSetRetYear', true);
   inputs.setKey('retYear', Math.round(year));
 }

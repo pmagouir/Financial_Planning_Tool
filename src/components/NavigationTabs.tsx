@@ -29,6 +29,9 @@ import { inputs, results } from '../stores/financialPlan';
 import { resetPlan } from '../stores/planData';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { ThemeToggle } from './ui/ThemeToggle';
+import { PlanComparison } from './results/PlanComparison';
+import { formatMonthly } from './results/format';
+import { Button } from './ui/Button';
 import { PlanTracker } from './results/PlanTracker';
 import { usePlanData, PlanDataList } from './ui/PlanData';
 
@@ -147,20 +150,30 @@ export function NavigationTabs() {
   const [menuOpen, setMenuOpen] = useState(false);
   const i = useStore(inputs);
   const res = useStore(results);
+  const [reviewed, setReviewed] = useState<string | null>(null);
+  const reviewKey = [
+    i.takeHomePay,
+    res.currentMonthlySpend,
+    res.retirementMonthlySpend,
+    res.unallocated,
+  ].join('|');
+
+  const isResult = activeTab === 'step3' || activeTab === 'step4' || activeTab === 'summary';
   const reduceMotion = useReducedMotion();
   const planData = usePlanData();
 
   // Completion dots depend on saved values the server cannot see, so they render after mount
   // (no hydration mismatch for a returning user — QA-R-25).
   const [mounted, setMounted] = useState(false);
+  const pending = mounted && res.reviewSpending && reviewed !== reviewKey;
   useEffect(() => setMounted(true), []);
 
   // Focus management (WCAG 2.4.3): when a step is chosen, focus moves to the view's one h1 in the
-  // banner. Arrow keys inside the tablist keep focus on the tabs (APG). The page is not scrolled
-  // to the top (HSE-49).
+  // banner. Arrow keys inside the tablist keep focus on the tabs (APG). New views start at the top.
   const headingRef = useRef<HTMLHeadingElement>(null);
   const focusHeadingNext = useRef(false);
   useEffect(() => {
+    window.scrollTo?.({ top: 0, behavior: 'instant' });
     if (!focusHeadingNext.current) return;
     focusHeadingNext.current = false;
     headingRef.current?.focus({ preventScroll: true });
@@ -216,8 +229,8 @@ export function NavigationTabs() {
   // Truthful completion (QA-R-10): a step is complete only when its own inputs are entered, so a
   // blank plan shows no dots.
   const step1Complete = mounted && i.takeHomePay > 0 && res.currentMonthlySpend > 0;
-  const step2Complete = mounted && res.planReady;
-  const step3Complete = mounted && res.planReady;
+  const step2Complete = mounted && res.planReady && !pending;
+  const step3Complete = mounted && res.planReady && !pending;
   const step4Complete = mounted && (i.monthlyContrib > 0 || i.currentPortfolio > 0);
 
   const getCompletionDot = (tabId: TabId): boolean => {
@@ -472,7 +485,7 @@ export function NavigationTabs() {
                 )}
               </div>
             </div>
-            {activeTab !== 'welcome' && <PlanTracker />}
+            {activeTab !== 'welcome' && !pending && <PlanTracker />}
           </header>
 
           <div className="main-content-area relative min-h-[calc(100vh-72px)] p-8">
@@ -515,7 +528,44 @@ export function NavigationTabs() {
                       </div>
                     }
                   >
-                    {renderContent()}
+                    {pending && isResult ? (
+                      <section className="space-y-4 rounded-2xl border border-overlay/10 p-6">
+                        <h2 className="text-2xl font-semibold">Is your spending complete?</h2>
+                        <p>
+                          You’ve listed {formatMonthly(res.currentMonthlySpend)} in current
+                          spending. Another {formatMonthly(res.unallocated)} is unassigned. Missing
+                          bills could make your outlook look better than it is.
+                        </p>
+                        <p>
+                          We’ll use <strong>{formatMonthly(res.retirementMonthlySpend)}</strong> in
+                          retirement. Check that this covers your whole lifestyle.
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                          <Button onClick={() => goTo('step1')}>Finish my budget</Button>
+                          <Button variant="ghost" onClick={() => goTo('step2')}>
+                            Review retirement spending
+                          </Button>
+                          <Button variant="ghost" onClick={() => setReviewed(reviewKey)}>
+                            Use this estimate for now
+                          </Button>
+                        </div>
+                      </section>
+                    ) : (
+                      <>
+                        {pending && (activeTab === 'step1' || activeTab === 'step2') && (
+                          <p className="mb-5 rounded-xl border border-overlay/10 p-4" role="status">
+                            Budget in progress. Check all expenses before using your retirement
+                            estimate.
+                          </p>
+                        )}
+                        {mounted &&
+                          (activeTab === 'summary' || activeTab === 'step4') &&
+                          res.planReady &&
+                          res.resultsValid &&
+                          !res.planToAgeTooLow && <PlanComparison />}
+                        {renderContent()}
+                      </>
+                    )}
                   </Suspense>
                 </ErrorBoundary>
               </motion.div>

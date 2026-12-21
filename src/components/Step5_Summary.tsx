@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
+import { FundingNote } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
 import { MetricCard } from './ui/MetricCard';
 import { Button } from './ui/Button';
@@ -258,6 +259,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
         </Button>
       </div>
 
+      <FundingNote />
       {/* ── Header (h2: the app shell owns the view's one h1) ── */}
       <div className="text-center space-y-2">
         <h2 className="text-4xl font-bold text-text-primary">Your plan</h2>

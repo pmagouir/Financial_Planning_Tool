@@ -137,8 +137,8 @@ export function ResultMoment() {
         }}
       >
         <div style={{ fontSize: '0.78rem', color: 'var(--c-muted)', marginBottom: '16px' }}>
-          <span style={{ fontWeight: 600, color: 'var(--c-ink2)' }}>Try it</span> — drag a lever and
-          watch your number, odds and timeline move. These change your plan.
+          <span style={{ fontWeight: 600, color: 'var(--c-ink2)' }}>Edit saved plan</span> — these
+          sliders save immediately. For a temporary comparison use the preview above.
         </div>
         <div
           style={{

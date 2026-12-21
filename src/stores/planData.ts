@@ -131,6 +131,7 @@ export function setMonthlyContribution(value: number): void {
   if (results.get().spendingFromTakeHome && value !== inputs.get().monthlyContrib) {
     inputs.setKey('hasModifiedRetirement', true);
   }
+  if (!inputs.get().hasModifiedContrib) inputs.setKey('quickDeposit', results.get().provisional);
   inputs.setKey('hasModifiedContrib', true);
   inputs.setKey('monthlyContrib', value);
 }
@@ -161,9 +162,13 @@ export function restoreSuggestedRetirementSpending(): void {
 
 /** Return the monthly contribution to the Step 1 retirement-account total. */
 export function restoreStep1Contribution(): void {
-  inputs.setKey('hasModifiedContrib', false);
-  // The seed writes only when the total is above zero, so a zero total is applied here.
-  if (results.get().retirementContribMonthly === 0) inputs.setKey('monthlyContrib', 0);
+  const amount = results.get().retirementContribMonthly;
+  inputs.set({
+    ...inputs.get(),
+    monthlyContrib: amount,
+    hasModifiedContrib: false,
+    quickDeposit: 0,
+  });
 }
 
 // ── Debt list (canonical §13). Every write replaces the array, so the store sees a change. ──

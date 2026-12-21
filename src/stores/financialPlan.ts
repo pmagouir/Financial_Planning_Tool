@@ -137,10 +137,9 @@ const investFromTakeHome = (i: FinancialInputs): number =>
 
 // Money saved from take-home pay. Once any Step 1 investment line is itemized, those lines; before
 // that, the monthly contribution (the quick start's fourth answer, or a Step 4 entry).
-const savedFromTakeHome = (i: FinancialInputs): number =>
-  investFromTakeHome(i) + i.employerMatch + i.k401Payroll > 0
-    ? investFromTakeHome(i)
-    : i.monthlyContrib;
+const quickFromPay = (i: FinancialInputs): number =>
+  retirementContribution(i) > 0 ? 0 : i.hasModifiedContrib ? i.quickDeposit : i.monthlyContrib;
+const savedFromTakeHome = (i: FinancialInputs): number => investFromTakeHome(i) + quickFromPay(i);
 
 // Quick-start seed (canonical §2, Stage 4.1, ratified 2026-12-01). Before any Step 1 spending is
 // itemized, a plan with an age treats take-home pay less money saved from it as today's spending
@@ -688,11 +687,13 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     i.debtMin +
     i.childcare +
     i.banking;
-  const currentInvestFromTakeHome = i.k401 + i.ira + i.hsa + i.taxable + i.lifeIns;
+  const provisional = quickFromPay(i);
+  const fromDeposits = i.k401 + i.ira + i.hsa + i.taxable + provisional;
+  const currentInvestFromTakeHome = fromDeposits + i.lifeIns;
   const currentInvest = currentInvestFromTakeHome + i.employerMatch + i.k401Payroll;
   const currentSavings = i.emergency + i.edu529 + i.shortTermGoals;
   const employerMatchMonthly = i.employerMatch;
-  const retirementContribMonthly = retirementContribution(i);
+  const retirementContribMonthly = retirementContribution(i) + provisional;
   const otherSavingsMonthly = currentSavings + i.lifeIns;
   const currentGuiltFree =
     i.dining +
@@ -957,6 +958,8 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     // Step 1 buckets (budget identity above)
     currentFixed,
     currentInvest, // investments from take-home plus the employer match
+    provisional,
+    fromDeposits,
     currentInvestFromTakeHome, // investments paid from take-home pay (excludes the match)
     employerMatchMonthly,
     outsideTakeHomeMonthly: i.employerMatch + i.k401Payroll, // invested, not part of take-home
@@ -1057,18 +1060,37 @@ export const results = computed(inputs, (raw) => {
   // Arithmetic ceiling only. Unassigned dollars are never proof of affordability.
   const contributionFits = plan.monthlyShortfall <= Math.max(0, plan.unallocated);
   const reviewSpending = hasSpending(i) && plan.unallocated > 0;
-  const fundingGap = Math.max(
-    0,
-    i.monthlyContrib - plan.retirementContribMonthly - Math.max(0, plan.unallocated)
-  );
+  const funding = fundingFor(plan, i.monthlyContrib);
+  const estimatedLifestyle = Math.max(0, i.takeHomePay - savedFromTakeHome(i) - i.debtExtra);
+  const reserve =
+    reviewSpending && !i.hasModifiedRetirement && i.currentAge > 0
+      ? Math.max(0, estimatedLifestyle - plan.retirementMonthlySpend)
+      : 0;
+  const fundingGap = funding.shortfall;
   return {
     ...plan,
     reviewSpending,
+    funding,
+    estimatedLifestyle,
+    reserve,
     fundingGap,
     levers: computeLevers(i, currentYear, plan),
     contributionFits,
   };
 });
+
+// A positive remainder has no confirmed purpose. Do not promise it is available.
+// Count a dollar only once. Reductions do not release money until its source is changed.
+function fundingFor(plan: Plan, amount: number) {
+  const change = amount - plan.retirementContribMonthly;
+  const extra = Math.max(0, change);
+  return {
+    extra,
+    reduction: Math.max(0, -change),
+    shortfall: Math.max(0, extra - plan.unallocated),
+    unresolved: Math.min(extra, Math.max(0, plan.unallocated)),
+  };
+}
 
 /** A read-only comparison. Bypass automatic category seeding so only investing changes. */
 export function compareInvesting(amount: number) {
@@ -1082,5 +1104,6 @@ export function compareInvesting(amount: number) {
     probability: preview.successProbability,
     spending: preview.retirementMonthlySpend,
     change: amount - i.monthlyContrib,
+    funding: fundingFor(results.get(), amount),
   };
 }

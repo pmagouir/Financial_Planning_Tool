@@ -26,7 +26,7 @@ import { Methodology } from './Methodology';
 import { ProtectionChecklist } from './ProtectionChecklist';
 import { Welcome } from './Welcome';
 import { inputs, results } from '../stores/financialPlan';
-import { resetPlan } from '../stores/planData';
+import { resetPlan, setRetirementSpend } from '../stores/planData';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { PlanComparison } from './results/PlanComparison';
@@ -545,6 +545,26 @@ export function NavigationTabs() {
                           <Button variant="ghost" onClick={() => goTo('step2')}>
                             Review retirement spending
                           </Button>
+                          {res.reserve > 0 && (
+                            <Button
+                              variant="ghost"
+                              onClick={() => {
+                                setRetirementSpend('retMisc', i.retMisc + res.reserve);
+                                const updated = results.get();
+                                setReviewed(
+                                  [
+                                    i.takeHomePay,
+                                    updated.currentMonthlySpend,
+                                    updated.retirementMonthlySpend,
+                                    updated.unallocated,
+                                  ].join('|')
+                                );
+                              }}
+                            >
+                              Keep {formatMonthly(res.estimatedLifestyle)} by reserving the
+                              difference in Misc
+                            </Button>
+                          )}
                           <Button variant="ghost" onClick={() => setReviewed(reviewKey)}>
                             Use this estimate for now
                           </Button>

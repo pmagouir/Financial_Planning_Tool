@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
 import type { FinancialInputs } from '../stores/financialPlan';
+import { FundingNote } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
@@ -103,7 +104,23 @@ function FieldList({ fields }: { fields: Field[] }) {
           label={f.label}
           helperText={f.helper}
           value={i[f.key]}
-          onChange={(value) => inputs.setKey(f.key, value)}
+          onChange={(value) => {
+            const account = [
+              'k401Payroll',
+              'employerMatch',
+              'k401',
+              'ira',
+              'hsa',
+              'taxable',
+            ].includes(f.key);
+            if (!account) {
+              inputs.setKey(f.key, value);
+              return;
+            }
+            const next = { ...inputs.get(), [f.key]: value, quickDeposit: 0 };
+            if (!next.hasModifiedContrib) next.monthlyContrib = 0;
+            inputs.set(next);
+          }}
         />
       ))}
     </>
@@ -340,6 +357,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
         {status}
       </p>
 
+      <FundingNote />
       {/* ── Budget allocation summary ───────────────────────────────────────── */}
       <FintechCard>
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -500,6 +518,11 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
                 }
               />
               <div className="space-y-3">
+                <p className="text-sm">
+                  Enter all retirement accounts. The first detailed entry replaces the Quick Start
+                  amount. Payroll and employer contributions count toward retirement without
+                  reducing take-home pay again.
+                </p>
                 <FieldList fields={INVESTMENTS} />
               </div>
             </details>

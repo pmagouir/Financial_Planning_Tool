@@ -61,7 +61,15 @@ export function QuickStart({ onStart }: QuickStartProps) {
   useEffect(() => setMounted(true), []);
 
   const ageEntered = mounted && i.currentAge >= 18;
-  const [invalidAge, setInvalidAge] = useState(false);
+  const [draftAge, setDraftAge] = useState<string | null>(null);
+  const proposedAge = Number(draftAge);
+  const invalidAge = draftAge !== null;
+  const ageOK =
+    ageEntered &&
+    /^\d+$/.test(draftAge ?? '') &&
+    proposedAge >= i.currentAge &&
+    proposedAge < i.planToAge;
+  const detailed = res.retirementContribMonthly > 0 && !res.provisional;
   const [zeroConfirmed, setZeroConfirmed] = useState(false);
   const missingSavings = !i.currentPortfolio && !i.monthlyContrib && !zeroConfirmed;
   const showEstimate =
@@ -80,7 +88,13 @@ export function QuickStart({ onStart }: QuickStartProps) {
   let prompt: string | null = null;
   if (!ageEntered) prompt = 'Enter your age to see your estimate.';
   else if (invalidAge)
-    prompt = 'Retirement age must be at least your current age. Check both ages.';
+    prompt = ageOK
+      ? 'Confirm your new retirement age to update the estimate.'
+      : 'Enter a whole retirement age from ' +
+        i.currentAge +
+        ' to ' +
+        (i.planToAge - 1) +
+        '. Your previous plan is unchanged.';
   else if (res.reviewSpending)
     prompt =
       'You’ve started a budget. Review your expenses in the full plan before relying on an estimate.';
@@ -114,8 +128,8 @@ export function QuickStart({ onStart }: QuickStartProps) {
           A first estimate in under a minute
         </h2>
         <p className="text-sm text-text-secondary">
-          Five questions. Replace the sample pay. Blank savings count as zero. Your inputs stay
-          saved in this browser.
+          Replace the sample pay. Blank savings count as zero. Confirm retirement age edits. Your
+          inputs stay saved in this browser.
         </p>
       </div>
 
@@ -140,9 +154,18 @@ export function QuickStart({ onStart }: QuickStartProps) {
           onChange={(value) => inputs.setKey('takeHomePay', value)}
         />
         <MoneyInput
-          label="Saved or invested each month"
+          label={
+            detailed || i.hasModifiedContrib
+              ? 'Saved monthly investment total (read-only)'
+              : 'Saved or invested each month'
+          }
+          readOnly={detailed || i.hasModifiedContrib}
           placeholder="e.g. 500"
-          helperText="About how much of that take-home pay you save or invest. $0 is fine."
+          helperText={
+            detailed || i.hasModifiedContrib
+              ? 'Includes payroll and employer funding when entered. Review sources in Current Reality and edit the saved total in Investment Path.'
+              : 'How much of your deposited pay goes toward retirement? Add payroll and employer contributions in the full budget.'
+          }
           max={10_000_000}
           value={mounted ? i.monthlyContrib : 0}
           onChange={(value) => inputs.setKey('monthlyContrib', value)}
@@ -155,25 +178,46 @@ export function QuickStart({ onStart }: QuickStartProps) {
           value={mounted ? i.currentPortfolio : 0}
           onChange={(value) => inputs.setKey('currentPortfolio', value)}
         />
-        <MoneyInput
-          label="Retire at age"
-          disabled={!ageEntered}
-          currency={false}
-          emptyAllowed
-          min={Math.max(18, i.currentAge)}
-          max={Math.max(90, i.currentAge)}
-          placeholder={String(DEFAULT_RETIREMENT_AGE)}
-          helperText={`Enter your current age first. Leave this blank for age ${DEFAULT_RETIREMENT_AGE} or your current age if older.`}
-          value={ageEntered && i.hasSetRetYear ? retireAge : 0}
-          onBlur={() => setInvalidAge(false)}
-          onChange={(value) => {
-            const invalid = value > 0 && (!ageEntered || value < i.currentAge);
-            setInvalidAge(invalid);
-            if (invalid) return;
-            if (value > 0) setRetirementYear(CURRENT_YEAR + Math.round(value) - i.currentAge);
-            else inputs.setKey('hasSetRetYear', false);
-          }}
-        />
+        <div className="space-y-2">
+          <label htmlFor="retirement-age-edit" className="block text-sm font-medium">
+            Retire at age
+          </label>
+          <input
+            id="retirement-age-edit"
+            className="fintech-input w-full"
+            type="text"
+            inputMode="numeric"
+            aria-invalid={invalidAge && !ageOK}
+            aria-describedby="retirement-age-hint"
+            placeholder={String(DEFAULT_RETIREMENT_AGE)}
+            disabled={!ageEntered}
+            value={draftAge ?? (ageEntered ? String(retireAge) : '')}
+            onChange={(event) => setDraftAge(event.target.value)}
+          />
+          <p id="retirement-age-hint" className="text-sm text-text-secondary">
+            {ageEntered
+              ? 'Saved age: ' + retireAge + '. Changes require confirmation.'
+              : 'Enter your current age first.'}
+          </p>
+          {invalidAge && (
+            <div className="flex flex-wrap gap-2">
+              <Button
+                disabled={!ageOK}
+                onClick={() => {
+                  if (ageOK) {
+                    setRetirementYear(CURRENT_YEAR + proposedAge - i.currentAge);
+                    setDraftAge(null);
+                  }
+                }}
+              >
+                Confirm age {ageOK ? proposedAge : ''}
+              </Button>
+              <Button variant="ghost" onClick={() => setDraftAge(null)}>
+                Keep saved age
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
 
       <div aria-live="polite" className="mt-6 max-w-3xl mx-auto">
@@ -184,6 +228,12 @@ export function QuickStart({ onStart }: QuickStartProps) {
         )}
         {prompt && <p className="text-center text-sm text-text-secondary">{prompt}</p>}
 
+        {showEstimate && res.funding.extra > 0 && (
+          <p>
+            Funding to verify: {formatMonthly(res.funding.extra)}. Check the saved plan in Summary
+            before relying on these odds.
+          </p>
+        )}
         {showEstimate && (
           <div className="rounded-xl border border-overlay/10 bg-overlay/[0.03] p-4 sm:p-5 space-y-4">
             <div>

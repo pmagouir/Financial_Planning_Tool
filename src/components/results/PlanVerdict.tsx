@@ -104,7 +104,7 @@ function useMoves(): Move[] {
         key: 'invest',
         odds: lv.target,
         title: `Explore an extra ${formatMonthly(res.monthlyShortfall)}`,
-        detail: `This is an estimate, not a budget recommendation. Check where the extra money would come from before changing your plan.`,
+        detail: `This estimate assumes you can fund the increase. Check your bills and identify the source before changing your plan.`,
       });
     }
     // Investing more comes first when it fits the budget (the most direct lever); the rest are

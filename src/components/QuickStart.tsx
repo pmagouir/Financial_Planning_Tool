@@ -299,7 +299,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
               <Figure
                 label={`Your projection at ${retireAge}`}
                 value={formatLarge(toToday(res.medianPortfolio))}
-                note="Savings at retirement, in today's dollars: the middle of 1,000 simulated markets."
+                note={`In today's dollars. About ${formatLarge(res.medianPortfolio)} in ${i.retYear} dollars at ${i.inflation}% inflation. Median of 1,000 simulations.`}
               />
               <Figure
                 label={`${res.needsFundingReview ? 'Provisional · ' : ''}Money lasts to ${i.planToAge}`}

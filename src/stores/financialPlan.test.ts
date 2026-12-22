@@ -2225,3 +2225,73 @@ describe('retirement savings rate', () => {
     expect(results.get().unallocated).toBe(before.unallocated);
   });
 });
+
+// ── Planned changes in saving (canonical §3) ──
+describe('contribution phases', () => {
+  const Y = CURRENT_YEAR;
+  const plan = (patch: Partial<ReturnType<typeof inputs.get>>) => {
+    inputs.set({
+      ...BASE,
+      hasSetRetYear: true,
+      retYear: Y + 10,
+      monthlyContrib: 1000,
+      hasModifiedContrib: true,
+      contribIncrease: 3,
+      inflation: 2,
+      ...patch,
+    });
+    return results.get();
+  };
+
+  it('no change planned: the path is the stepped-up contribution, and the projection is unmoved', () => {
+    const r = plan({});
+    expect(r.monthlyByYear).toHaveLength(10);
+    r.monthlyByYear.forEach((m, k) => expect(m).toBeCloseTo(1000 * 1.03 ** k, 8));
+    expect(r.contribSegments).toEqual([{ from: Y, to: Y + 9, monthly: 1000, phaseId: null }]);
+  });
+
+  it('step-up stops at the first change; later amounts rise with inflation from today', () => {
+    const r = plan({
+      contribPhases: [
+        { id: 'b', year: Y + 6, monthly: 0 }, // stored out of order on purpose
+        { id: 'a', year: Y + 3, monthly: 400 },
+      ],
+    });
+    expect(r.monthlyByYear[2]).toBeCloseTo(1000 * 1.03 ** 2, 8);
+    expect(r.monthlyByYear[3]).toBeCloseTo(400 * 1.02 ** 3, 8);
+    expect(r.monthlyByYear[5]).toBeCloseTo(400 * 1.02 ** 5, 8);
+    expect(r.monthlyByYear[6]).toBe(0);
+    expect(r.contribSegments.map((s) => [s.from, s.to, s.monthly])).toEqual([
+      [Y, Y + 2, 1000],
+      [Y + 3, Y + 5, 400],
+      [Y + 6, Y + 9, 0],
+    ]);
+  });
+
+  it('stopping saving through a $0 change equals the same stop year, in every headline', () => {
+    const a = plan({ contribPhases: [{ id: 'a', year: Y + 4, monthly: 0 }] });
+    const b = plan({ contribStopYear: Y + 4 });
+    expect(a.projectedPortfolio).toBeCloseTo(b.projectedPortfolio, 6);
+    expect(a.medianPortfolio).toBeCloseTo(b.medianPortfolio, 6);
+    expect(a.successProbability).toBe(b.successProbability);
+  });
+
+  it('the stop year still wins, and a change past it does nothing', () => {
+    const base = plan({ contribStopYear: Y + 4 });
+    const r = plan({
+      contribStopYear: Y + 4,
+      contribPhases: [{ id: 'a', year: Y + 5, monthly: 9000 }],
+    });
+    expect(r.projectedPortfolio).toBe(base.projectedPortfolio);
+  });
+
+  it('saving less later lowers the outcome; saving more later raises it', () => {
+    const base = plan({}).medianPortfolio;
+    expect(
+      plan({ contribPhases: [{ id: 'a', year: Y + 3, monthly: 200 }] }).medianPortfolio
+    ).toBeLessThan(base);
+    expect(
+      plan({ contribPhases: [{ id: 'a', year: Y + 3, monthly: 4000 }] }).medianPortfolio
+    ).toBeGreaterThan(base);
+  });
+});

@@ -400,3 +400,27 @@ describe('debts: stored entries are validated one by one', () => {
     expect(s.results.get().resultsValid).toBe(true);
   });
 });
+
+describe('planned changes in saving persist safely', () => {
+  it('round-trips, caps at three, and drops a corrupt entry without losing the rest', async () => {
+    const s = await freshStore();
+    for (let n = 0; n < 5; n++) s.addContribPhase();
+    expect(s.inputs.get().contribPhases).toHaveLength(3);
+    const first = s.inputs.get().contribPhases[0];
+    s.updateContribPhase(first.id, { monthly: 250 });
+    s.removeContribPhase(s.inputs.get().contribPhases[2].id);
+    const before = s.inputs.get().contribPhases;
+    const text = s.exportPlan();
+    s.resetPlan();
+    expect(s.inputs.get().contribPhases).toEqual([]);
+    expect(s.importPlan(text)).toEqual({ ok: true });
+    expect(s.inputs.get().contribPhases).toEqual(before);
+
+    localStorage.setItem(
+      'finplan:contribPhases',
+      JSON.stringify([first, { id: 'x', year: 'soon', monthly: 1 }])
+    );
+    const again = await freshStore();
+    expect(again.inputs.get().contribPhases).toEqual([first]);
+  });
+});

@@ -14,7 +14,7 @@ export function PlanTracker() {
   if (!res.planReady || !res.resultsValid) return null;
 
   const inflMult = res.inflationMult || 1;
-  const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
+  const hasData = i.currentPortfolio > 0 || res.everContributes;
   // Color follows the one verdict (the odds zone), not the median-vs-number gap (R7).
   const zone = confidenceZone(res.successProbability * 100);
   const odds = successPhrase(res.successProbability).pct;

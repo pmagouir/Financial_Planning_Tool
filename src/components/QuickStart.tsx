@@ -532,7 +532,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
                 ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} ${res.spendingIsGuess ? '(deposited pay less retirement transfers and other savings) ' : ''}and keep that lifestyle in retirement, `
                 : `Uses the spending in your plan (${formatMonthly(res.retirementMonthlySpend)} in retirement, today's dollars), `}
               {i.monthlyContrib > 0
-                ? `keep saving ${formatMonthly(i.monthlyContrib)}, `
+                ? `keep saving ${formatMonthly(i.monthlyContrib)}${i.contribPhases.length > 0 ? ' until your planned changes in saving' : ''}, `
                 : 'add nothing more to savings, '}
               retire in {i.retYear} at {retireAge}, and claim about{' '}
               {formatCurrency(i.socialSecurity)} a year from Social Security at {i.ssClaimAge}.

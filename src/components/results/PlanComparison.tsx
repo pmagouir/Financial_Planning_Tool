@@ -151,6 +151,8 @@ export function PlanComparison() {
       <p className="text-sm">
         Preview only. Leaving the page discards this comparison. Reports use your saved plan. Saving
         changes the projection only. Update the budget separately.
+        {r.contribSegments[1] &&
+          ` This amount applies until ${r.contribSegments[1].from}, when your planned change in saving starts.`}
       </p>
       <MoneyInput
         label="Monthly investing to compare"

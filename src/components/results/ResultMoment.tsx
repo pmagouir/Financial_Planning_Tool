@@ -34,7 +34,7 @@ export function ResultMoment() {
   const downside = downsideStatement(res.p10DepletionYear, res.retDuration, lastYear);
 
   // Confidence/timeline are only meaningful once there's a savings trajectory to simulate.
-  const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
+  const hasData = i.currentPortfolio > 0 || res.everContributes;
 
   return (
     <section

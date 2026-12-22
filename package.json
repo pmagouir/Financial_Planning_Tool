@@ -18,7 +18,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:scripts": "node --test 'scripts/*.test.mjs'",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "audit:math": "bash studio/audits/math-audit/run-audit.sh"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

@@ -217,7 +217,7 @@ export function PlanVerdict() {
   const i = useStore(inputs);
   const res = useStore(results);
   const inflMult = res.inflationMult || 1;
-  const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
+  const hasData = i.currentPortfolio > 0 || res.everContributes;
   const zone = confidenceZone(res.successProbability * 100);
   const phrase = successPhrase(res.successProbability);
   const gapToday = res.medianGap / inflMult;

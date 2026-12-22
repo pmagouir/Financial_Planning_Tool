@@ -3,6 +3,7 @@ import { useStore } from '@nanostores/react';
 import { inputs, results } from '../stores/financialPlan';
 import { FundingNote } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
+import { ContributionTimeline } from './results/ContributionPhases';
 import { SavingsRateNote, rateText } from './results/SavingsRate';
 import { MetricCard } from './ui/MetricCard';
 import { Button } from './ui/Button';
@@ -377,6 +378,12 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           <SavingsRateNote guideline />
         </p>
       </section>
+      {i.contribPhases.length > 0 && (
+        <section className="rounded-xl border border-overlay/20 p-4 text-sm break-inside-avoid">
+          <h3 className="font-semibold">Your saving over time</h3>
+          <ContributionTimeline />
+        </section>
+      )}
       <section className="rounded-xl border border-overlay/20 p-4 text-sm">
         <h3 className="font-semibold">How to check your target in today’s dollars</h3>
         <p>Annual spending gap ÷ withdrawal rate + temporary costs = retirement target</p>

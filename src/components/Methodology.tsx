@@ -254,6 +254,13 @@ projected   = currentPortfolio compounded at m
           projected as retirement savings, because they are meant for other goals.
         </p>
         <p>
+          <span className="text-text-primary font-medium">Changes in saving.</span> You can plan up
+          to three changes, up or down. Until the first one, your contribution steps up by your
+          yearly increase. From the start of a change, its amount is held in today&apos;s dollars,
+          so it rises with inflation. The latest change that has started applies until retirement or
+          your stop year.
+        </p>
+        <p>
           <span className="text-text-primary font-medium">Your retirement savings rate.</span> Every
           retirement contribution (paycheck 401(k), employer match and accounts you fund from the
           bank) divided by take-home pay plus the paycheck and employer amounts. If you enter gross

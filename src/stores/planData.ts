@@ -1,11 +1,13 @@
 import { inputs, results } from './financialPlan';
 import { CARD_APR } from './parameters';
 import type { Debt } from './debt';
+import type { ContribPhase } from './compound';
 import {
   DEBT_NAME_MAX,
   DEFAULTS,
   INPUT_KEYS,
   MAX_DEBTS,
+  MAX_PHASES,
   SCHEMA_VERSION,
   checkValue,
   clearStoredPlan,
@@ -170,6 +172,36 @@ export function restoreStep1Contribution(): void {
     hasModifiedContrib: false,
     quickDeposit: amount > results.get().provisional ? results.get().provisional : 0,
   });
+}
+
+// ── Planned changes in saving (canonical §3). Every write replaces the array. ──
+
+export { MAX_PHASES };
+
+/** Add a change. It starts at today's contribution, so nothing moves until the user edits it. */
+export function addContribPhase(): void {
+  const i = inputs.get();
+  if (i.contribPhases.length >= MAX_PHASES) return;
+  const thisYear = new Date().getFullYear();
+  const stop = i.contribStopYear > 0 ? Math.min(i.contribStopYear, i.retYear) : i.retYear;
+  const latest = Math.max(thisYear, ...i.contribPhases.map((p) => p.year));
+  const year = Math.max(thisYear + 1, Math.min(stop - 1, latest + 3));
+  const id = `p${Date.now().toString(36)}${i.contribPhases.length}`;
+  inputs.setKey('contribPhases', [...i.contribPhases, { id, year, monthly: i.monthlyContrib }]);
+}
+
+export function updateContribPhase(id: string, patch: Partial<Omit<ContribPhase, 'id'>>): void {
+  inputs.setKey(
+    'contribPhases',
+    inputs.get().contribPhases.map((p) => (p.id === id ? { ...p, ...patch } : p))
+  );
+}
+
+export function removeContribPhase(id: string): void {
+  inputs.setKey(
+    'contribPhases',
+    inputs.get().contribPhases.filter((p) => p.id !== id)
+  );
 }
 
 // ── Debt list (canonical §13). Every write replaces the array, so the store sees a change. ──

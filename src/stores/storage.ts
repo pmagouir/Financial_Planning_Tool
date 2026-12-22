@@ -1,6 +1,7 @@
 import { map } from 'nanostores';
 import type { MapStore } from 'nanostores';
 import type { Debt } from './debt';
+import type { ContribPhase } from './compound';
 
 // ── Input schema, defaults, validation and browser persistence ────────────────────────────────
 // One schema serves three readers: the load from localStorage, plan import, and the engine's
@@ -125,6 +126,7 @@ export interface FinancialInputs {
   quickDeposit: number; // original take-home contribution retained during an override
   monthlyContrib: number;
   contribIncrease: number;
+  contribPhases: ContribPhase[]; // planned changes in saving, up to MAX_PHASES (canonical §3)
   annualReturn: number;
   contribStopYear: number; // 0 = never stop (defaults to retirement year)
   withdrawalRate: number; // 0 = auto-calculate from duration
@@ -238,6 +240,7 @@ export const DEFAULTS: FinancialInputs = {
   quickDeposit: 0,
   monthlyContrib: 0,
   contribIncrease: 3.0,
+  contribPhases: [],
   annualReturn: 7.0,
   contribStopYear: 0,
   withdrawalRate: 0,
@@ -260,7 +263,7 @@ export const STORAGE_PREFIX = 'finplan:';
 // 8: keep the original deposit separate from a saved comparison. Older overrides have unknown funding.
 // 9: employerUnknown tracks unverified amounts separately from known contributions.
 // 10: grossPay, the optional base for the retirement savings rate; monthlySpend, the Quick Start
-//     spending estimate.
+//     spending estimate; contribPhases, planned changes in saving.
 export const SCHEMA_VERSION = 10;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
@@ -284,8 +287,11 @@ interface BoolSpec {
 interface DebtsSpec {
   kind: 'debts';
 }
-type FieldSpec = NumberSpec | BoolSpec | DebtsSpec;
-type StoredValue = number | boolean | Debt[];
+interface PhasesSpec {
+  kind: 'phases';
+}
+type FieldSpec = NumberSpec | BoolSpec | DebtsSpec | PhasesSpec;
+type StoredValue = number | boolean | Debt[] | ContribPhase[];
 
 const money = (max: number): NumberSpec => ({ kind: 'number', range: () => [0, max] });
 const rate = (lo: number, hi: number, zeroAllowed = false): NumberSpec => ({
@@ -404,6 +410,7 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   quickDeposit: MONTHLY,
   monthlyContrib: MONTHLY,
   contribIncrease: rate(0, 10),
+  contribPhases: { kind: 'phases' },
   annualReturn: rate(3, 12),
   contribStopYear: {
     kind: 'number',
@@ -455,6 +462,26 @@ function checkDebts(raw: unknown): CheckResult {
   return { status: out.length === raw.length ? 'ok' : 'repaired', value: out };
 }
 
+// ── Planned changes in saving (canonical §3) ──
+export const MAX_PHASES = 3;
+
+// Same rules as the debt list: bad or repeated entries are dropped, which counts as a repair.
+function checkPhases(raw: unknown): CheckResult {
+  if (!Array.isArray(raw)) return { status: 'invalid' };
+  const out: ContribPhase[] = [];
+  const seen = new Set<string>();
+  for (const entry of raw) {
+    if (typeof entry !== 'object' || entry === null) continue;
+    const p = entry as Record<string, unknown>;
+    if (typeof p.id !== 'string' || !DEBT_ID.test(p.id) || seen.has(p.id)) continue;
+    if (!Number.isInteger(p.year) || !inRange(p.year, 2200) || p.year < 1900) continue;
+    if (!inRange(p.monthly, MONTHLY_MAX) || out.length >= MAX_PHASES) continue;
+    seen.add(p.id);
+    out.push({ id: p.id, year: p.year, monthly: p.monthly });
+  }
+  return { status: out.length === raw.length ? 'ok' : 'repaired', value: out };
+}
+
 // Strict check used by the storage load and plan import. Wrong type, non-finite, a fractional year,
 // or an out-of-range number is invalid. One correction is allowed: a retirement year that has
 // passed (a plan saved last year) moves to the current year instead of being thrown away; so does
@@ -462,6 +489,7 @@ function checkDebts(raw: unknown): CheckResult {
 export function checkValue(key: InputKey, raw: unknown, currentYear: number): CheckResult {
   const spec = SCHEMA[key];
   if (spec.kind === 'debts') return checkDebts(raw);
+  if (spec.kind === 'phases') return checkPhases(raw);
   if (spec.kind === 'bool') {
     return typeof raw === 'boolean' ? { status: 'ok', value: raw } : { status: 'invalid' };
   }
@@ -485,8 +513,8 @@ export function sanitizeInputs(raw: Partial<Record<InputKey, unknown>>, currentY
   for (const key of INPUT_KEYS) {
     const spec = SCHEMA[key];
     const v = raw[key];
-    if (spec.kind === 'debts') {
-      const check = checkDebts(v);
+    if (spec.kind === 'debts' || spec.kind === 'phases') {
+      const check = spec.kind === 'debts' ? checkDebts(v) : checkPhases(v);
       if (check.status !== 'invalid') target[key] = check.value;
       continue;
     }

@@ -98,6 +98,8 @@ all other ret*     = 0          → annualRetSpend = unitemizedSpending × 12 ex
 
 ## 3. Portfolio projection
 
+**Planned changes in saving (approved by the owner 2026-12-22).** Up to three `{ year, monthly }` entries, `monthly` in today's dollars. For calendar year `c = currentYear + k`: before any change has started, the deposit is `monthlyContrib × (1 + contribIncrease)^k`; once one has, it is the latest started change's `monthly × (1 + inflation)^k`; at or after the stop year it is 0. One path feeds both the reference projection and the Monte Carlo. Full audit spec and blind recompute: `studio/audits/math-audit/`.
+
 ```
 r           = annualReturn/100 − annualFee/100       [net of the yearly investment cost — RATIFIED 2026-12-01, S2.3; default fee 0.2%]
 m           = (1 + r) ^ (1/12) - 1                   [effective monthly rate; (1+m)^12 = 1 + r]

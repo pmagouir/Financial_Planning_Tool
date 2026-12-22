@@ -11,6 +11,7 @@ import { RangeSlider } from './ui/RangeSlider';
 import { ChartDataTable } from './results/ChartDataTable';
 import { formatAxis, formatCurrency, formatLarge, formatPercent } from './results/format';
 import { confidenceZone, successPhrase, riskSummary } from './results/confidence';
+import { ContributionPhases } from './results/ContributionPhases';
 import { NextMoves, PlanVerdict } from './results/PlanVerdict';
 import { DebtFlag } from './safety/DebtFlag';
 import {
@@ -153,7 +154,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
     ? 'Check spending and contribution sources first.'
     : riskSummary(res.successProbability);
 
-  const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
+  const hasData = i.currentPortfolio > 0 || res.everContributes;
   // Zero-target guard (errors.md row 16): without a retirement-spend target, requiredPortfolio
   // is $0, so every "on track" verdict below is vacuously true (everything clears $0). Read the
   // single `planReady` predicate from the engine (Pattern 1) — until then, prompt rather than reassure.
@@ -321,6 +322,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
             ? `Contributions will stop in ${i.contribStopYear}, ${i.retYear - i.contribStopYear} years before retirement.`
             : 'Contributions will continue until retirement.'}
         </p>
+        <ContributionPhases />
       </FintechCard>
 
       {/* ── Monte Carlo Cone Chart ────────────────────────────────────────────── */}

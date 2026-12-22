@@ -21,7 +21,7 @@ import {
   TAKE_HOME_SEED,
   curveRatePct,
 } from './parameters';
-import { projectAccumulation } from './compound';
+import { contributionPath, projectAccumulation, projectSchedule } from './compound';
 import { minBelowInterest, simulatePayoff, type Debt, type PayoffOrder } from './debt';
 
 export type { FinancialInputs, Debt, PayoffOrder };
@@ -288,10 +288,8 @@ interface MonteCarloResult {
 function runMonteCarlo(
   annualReturn: number,
   currentPortfolio: number,
-  monthlyContrib: number,
-  contribGrowth: number,
+  monthlyByYear: readonly number[], // deposit per month in each year to retirement
   yearsToRet: number,
-  yearsContributing: number,
   retReturn: number,
   withdrawals: readonly number[], // nominal portfolio draw for retirement years 1..n (index 0 unused)
   currentYear: number
@@ -303,7 +301,6 @@ function runMonteCarlo(
   const normalRet = makeNormal(mulberry32(MC_SEED_RET));
   const accumP = lognormalParams(annualReturn, SIGMA_ACCUM);
   const retP = lognormalParams(retReturn, SIGMA_RET);
-  const annualContrib = monthlyContrib * 12;
 
   const accumByYear: number[][] = Array.from({ length: yearsToRet + 1 }, () => []);
   const retByYear: number[][] = Array.from({ length: retDuration + 1 }, () => []); // index 1..retDuration
@@ -318,7 +315,7 @@ function runMonteCarlo(
     accumByYear[0].push(bal);
     for (let y = 1; y <= yearsToRet; y++) {
       bal *= Math.exp(accumP.nu + accumP.s * normal()); // sampled annual growth
-      if (y <= yearsContributing) bal += annualContrib * Math.pow(1 + contribGrowth, y - 1);
+      bal += monthlyByYear[y - 1] * 12;
       accumByYear[y].push(bal);
     }
 
@@ -625,14 +622,20 @@ function computePlan(i: FinancialInputs, currentYear: number) {
   const contribStopYear = i.contribStopYear > 0 ? i.contribStopYear : i.retYear;
   const yearsContributing = Math.max(0, Math.min(yearsToRet, contribStopYear - currentYear));
 
-  const expectedSeries = projectAccumulation(
-    r,
-    i.currentPortfolio,
+  // One contribution path, with any planned changes, feeds the reference projection, the
+  // simulation and every screen (canonical §3).
+  const { monthlyByYear, segments: contribSegments } = contributionPath(
     i.monthlyContrib,
     g,
+    i.contribPhases,
+    cpi,
+    currentYear,
     yearsToRet,
     yearsContributing
   );
+  const everContributes = i.monthlyContrib > 0 || monthlyByYear.some((x) => x > 0);
+
+  const expectedSeries = projectSchedule(r, i.currentPortfolio, monthlyByYear);
   // Deterministic MEAN path — the engine's compounding result. Retained (canonical §5 LOCKED,
   // single-engine guard), but NOT the headline: the user-facing "projected" number is the MC
   // median below (mean > median for right-skewed returns — errors.md row 13).
@@ -860,10 +863,8 @@ function computePlan(i: FinancialInputs, currentYear: number) {
   const mc = runMonteCarlo(
     r,
     i.currentPortfolio,
-    i.monthlyContrib,
-    g,
+    monthlyByYear,
     yearsToRet,
-    yearsContributing,
     retirementReturnRate,
     withdrawals,
     currentYear
@@ -992,6 +993,9 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     lifeInsurance, // R8: simplified DIME estimate, less savings
     netWorthData,
     yearsContributing,
+    monthlyByYear, // deposit per month in each year to retirement, in that year's dollars
+    contribSegments, // the same path as year ranges, for display
+    everContributes, // money goes in now or later
     starter100FV,
     // Monte Carlo (canonical §10) — the median is the headline projection
     successProbability: mc.successProbability,
@@ -1020,7 +1024,7 @@ const RET_KEYS: readonly RetKey[] = SPENDING_CATEGORIES.map((c) => c.retKey);
 
 function computeLevers(i: FinancialInputs, currentYear: number, plan: Plan) {
   const live =
-    plan.planReady && plan.resultsValid && (i.currentPortfolio > 0 || i.monthlyContrib > 0);
+    plan.planReady && plan.resultsValid && (i.currentPortfolio > 0 || plan.everContributes);
   if (!live || plan.successProbability >= LEVER_TARGET) return null;
   const oddsWith = (change: Partial<FinancialInputs>): number =>
     computePlan({ ...i, ...change }, currentYear).successProbability;

@@ -646,3 +646,40 @@ describe('Household cash and uncertainty', () => {
     expect(host.textContent).toContain('exceed your deposited pay');
   });
 });
+
+describe('Optional savings in Quick Start', () => {
+  const panel = () => host.querySelector('#quick-other-savings') as HTMLFieldSetElement;
+  const toggle = () => host.querySelector('[aria-controls="quick-other-savings"]')!;
+  it('lets a household skip unused fields without changing the estimate', async () => {
+    set({ currentAge: 39, takeHomePay: 5400, currentPortfolio: 108000, monthlyContrib: 200 });
+    await render(<QuickStart />);
+    expect(panel().hidden).toBe(true);
+    expect(toggle().getAttribute('aria-expanded')).toBe('false');
+    const before = results.get().requiredPortfolio;
+    await click(toggle());
+    expect(panel().hidden).toBe(false);
+    await click(toggle());
+    expect(results.get().requiredPortfolio).toBe(before);
+  });
+  it('opens saved values and keeps the total and projection on collapse', async () => {
+    set({
+      currentAge: 36,
+      takeHomePay: 5200,
+      currentPortfolio: 74000,
+      monthlyContrib: 175,
+      emergency: 250,
+      shortTermGoals: 150,
+      edu529: 80,
+    });
+    await render(<QuickStart />);
+    expect(toggle().getAttribute('aria-expanded')).toBe('true');
+    const before = results.get().requiredPortfolio;
+    await click(toggle());
+    expect(panel().hidden).toBe(true);
+    expect(toggle().textContent).toContain('$480/mo');
+    expect(results.get().retirementMonthlySpend).toBe(4545);
+    expect(results.get().requiredPortfolio).toBe(before);
+    await click(toggle());
+    expect(inputs.get().emergency).toBe(250);
+  });
+});

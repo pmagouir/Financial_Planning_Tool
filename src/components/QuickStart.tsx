@@ -62,6 +62,10 @@ export function QuickStart({ onStart }: QuickStartProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  // Auto-reveal saved amounts after hydration. A manual collapse changes only visibility.
+  const [savingsChoice, setSavingsChoice] = useState<boolean | null>(null);
+  const savedOther = mounted ? res.currentSavings : 0;
+  const showOther = savingsChoice ?? savedOther > 0;
   const ageEntered = mounted && i.currentAge >= 18;
   const [draftAge, setDraftAge] = useState<string | null>(null);
   const proposedAge = Number(draftAge);
@@ -139,18 +143,23 @@ export function QuickStart({ onStart }: QuickStartProps) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-        <div className="sm:col-span-2 rounded-xl border border-overlay/20 p-4 text-sm space-y-2">
-          <strong>Convert each person’s pay and contributions separately</strong>
+        <details className="sm:col-span-2 rounded-xl border border-overlay/20 px-4 text-sm">
+          <summary className="cursor-pointer py-3 font-semibold text-text-primary">
+            Paid weekly, every two weeks or twice a month? Self-employed?
+          </summary>
+          <p className="mb-2 font-semibold">
+            Convert each person’s pay, deductions and employer contributions separately.
+          </p>
           <p>
             Weekly × 52 ÷ 12 · Every two weeks × 26 ÷ 12 · Twice a month × 2 · Monthly stays the
             same.
           </p>
-          <p>
+          <p className="my-3">
             Self-employed? Average the last 12 months after business expenses and taxes. Include the
             money you later transfer to savings. Count transfers between your own accounts only
             once.
           </p>
-        </div>
+        </details>
         <MoneyInput
           label="Your age"
           currency={false}
@@ -221,37 +230,65 @@ export function QuickStart({ onStart }: QuickStartProps) {
             <p className="text-sm">Review employer dollars under Investments in Current Reality.</p>
           )}
         </div>
-        <fieldset className="sm:col-span-2 min-w-0 space-y-3">
-          <legend className="font-semibold">Other monthly savings from deposited pay</legend>
-          <p className="text-sm text-text-secondary">
-            These reduce assumed spending without increasing retirement investments. Enter new
-            savings each month, including direct deposits to savings. Leave out balances and money
-            for routine bills.
-          </p>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <MoneyInput
-              label="Emergency fund"
-              helperText="Set aside for unexpected costs."
-              max={10000000}
-              value={mounted ? i.emergency : 0}
-              onChange={(v) => inputs.setKey('emergency', v)}
-            />
-            <MoneyInput
-              label="Other goals"
-              helperText="For example, a down payment or car."
-              max={10000000}
-              value={mounted ? i.shortTermGoals : 0}
-              onChange={(v) => inputs.setKey('shortTermGoals', v)}
-            />
-            <MoneyInput
-              label="529 education savings"
-              helperText="Contributions to education accounts."
-              max={10000000}
-              value={mounted ? i.edu529 : 0}
-              onChange={(v) => inputs.setKey('edu529', v)}
-            />
-          </div>
-        </fieldset>
+        <div className="sm:col-span-2 min-w-0 rounded-xl border border-overlay/20">
+          <button
+            type="button"
+            className="flex w-full items-center justify-between gap-3 p-4 text-left rounded-xl hover:bg-overlay/5"
+            aria-expanded={showOther}
+            aria-controls="quick-other-savings"
+            onClick={() => setSavingsChoice(!showOther)}
+          >
+            <span>
+              <span className="block font-semibold">
+                Emergency fund, other goals or 529 savings?
+              </span>
+              <span className="block text-sm text-text-secondary mt-1">
+                {savedOther > 0
+                  ? formatMonthly(savedOther) +
+                    ' counted even when closed. Edit amounts to change the total.'
+                  : 'Skip if none. Open to subtract new monthly savings, including split deposits, from spending.'}
+              </span>
+            </span>
+            <span aria-hidden="true" className="text-xl">
+              {showOther ? '−' : '+'}
+            </span>
+          </button>
+          <fieldset
+            id="quick-other-savings"
+            hidden={!showOther}
+            className="min-w-0 space-y-3 px-4 pb-4"
+          >
+            <legend className="sr-only">Other monthly savings from deposited pay</legend>
+            <p className="text-sm text-text-secondary">
+              These reduce assumed spending without increasing retirement investments. Enter new
+              savings each month, including direct deposits to savings. Leave out balances and money
+              for routine bills.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <MoneyInput
+                label="Emergency fund"
+                helperText="Set aside for unexpected costs."
+                max={10000000}
+                value={mounted ? i.emergency : 0}
+                onChange={(v) => inputs.setKey('emergency', v)}
+              />
+              <MoneyInput
+                label="Other goals"
+                helperText="For example, a down payment or car."
+                max={10000000}
+                value={mounted ? i.shortTermGoals : 0}
+                onChange={(v) => inputs.setKey('shortTermGoals', v)}
+              />
+              <MoneyInput
+                label="529 education savings"
+                helperText="Contributions to education accounts."
+                max={10000000}
+                value={mounted ? i.edu529 : 0}
+                onChange={(v) => inputs.setKey('edu529', v)}
+              />
+            </div>
+          </fieldset>
+        </div>
         <MoneyInput
           label="Retirement savings today"
           placeholder="e.g. 20,000"
@@ -333,8 +370,8 @@ export function QuickStart({ onStart }: QuickStartProps) {
             {(!res.fromDeposits || !i.k401Payroll || !i.employerMatch || !i.currentPortfolio) && (
               <p>
                 <strong>Check missing amounts.</strong> Blank amounts count as $0. If any amount is
-                unknown, this estimate is incomplete. Check your pay stub and retirement account
-                before relying on it.
+                unknown, this estimate is incomplete. Check your pay stub or business records and
+                retirement account before relying on it.
               </p>
             )}
           </div>

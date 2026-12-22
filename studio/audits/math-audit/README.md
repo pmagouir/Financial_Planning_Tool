@@ -46,8 +46,10 @@ draw and extra years, which removed every case in the 304 households. This also 
 
 ## Still open
 
-- **Taxes are not modeled.** Spending is after tax while most balances are pre-tax, so the Number is
-  too low for most people. The app discloses this. It is the largest known omission.
+- **Taxes are not modeled.** Spending is after tax while income and most balances are pre-tax, so the
+  Number is too low for households that will owe income tax in retirement. An earlier version of this
+  file said "most people". Chen and Munnell (2020) find the opposite: about 0 to 2% of retirement income
+  for the lower four-fifths of earners, 11% for the top fifth. See `studio/specs/retirement-taxes.md`.
 - **Flat pensions and two-benefit couples get a cautious Number:** about 83% odds, against 75% for
   others, because extra years are not discounted.
 - **One rare case still breaks that rule.** Reviewer 2 built a couple with a 15-year horizon, the survivor

@@ -862,7 +862,13 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             Annual income that reduces what your portfolio must supply, and so your number
           </p>
 
-          <div className="overflow-x-auto">
+          <div
+            className="overflow-x-auto focus-visible:outline focus-visible:outline-2"
+            role="region"
+            aria-label="Retirement income sources, scroll horizontally for all columns"
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users must be able to scroll the table
+            tabIndex={0}
+          >
             <table className="w-full text-sm">
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--c-line)' }}>

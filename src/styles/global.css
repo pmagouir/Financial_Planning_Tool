@@ -35,32 +35,34 @@
   --c-shadow: rgb(31 42 36 / 0.12);
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --c-bg: #0a0f1e;
-  --c-paper: #101828;
-  --c-subtle: #1b2436;
-  --c-line: #1d2a44;
-  --c-field: #1b2436;
-  --c-ink: #f8fafc;
-  --c-ink2: #cbd5e1;
-  --c-muted: #94a3b8;
-  --c-control: #63748b; /* 3.26:1 on the field fill (was #5b6b82, 2.86:1) */
-  --c-interactive: #3b82f6;
-  --c-interactive-fill: #2563eb;
-  --c-interactive-hover: #1d4ed8;
-  --c-interactive-text: #60a5fa;
-  --c-interactive-tint: #15284c;
-  --c-money: #10b981;
-  --c-money-text: #34d399;
-  --c-warn: #f59e0b;
-  --c-warn-text: #fbbf24;
-  --c-danger: #ef4444;
-  --c-danger-text: #f87171;
-  --c-violet: #8b5cf6;
-  --c-violet-text: #a78bfa;
-  --c-overlay: #ffffff;
-  --c-shadow: rgb(0 0 0 / 0.5);
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --c-bg: #0a0f1e;
+    --c-paper: #101828;
+    --c-subtle: #1b2436;
+    --c-line: #1d2a44;
+    --c-field: #1b2436;
+    --c-ink: #f8fafc;
+    --c-ink2: #cbd5e1;
+    --c-muted: #94a3b8;
+    --c-control: #63748b; /* 3.26:1 on the field fill (was #5b6b82, 2.86:1) */
+    --c-interactive: #3b82f6;
+    --c-interactive-fill: #2563eb;
+    --c-interactive-hover: #1d4ed8;
+    --c-interactive-text: #60a5fa;
+    --c-interactive-tint: #15284c;
+    --c-money: #10b981;
+    --c-money-text: #34d399;
+    --c-warn: #f59e0b;
+    --c-warn-text: #fbbf24;
+    --c-danger: #ef4444;
+    --c-danger-text: #f87171;
+    --c-violet: #8b5cf6;
+    --c-violet-text: #a78bfa;
+    --c-overlay: #ffffff;
+    --c-shadow: rgb(0 0 0 / 0.5);
+  }
 }
 
 /* Tailwind v4 reads utilities from @theme; each points at a --c-* token so classes flip too. */
@@ -294,20 +296,49 @@
 
   /* Page setup */
   @page {
-    margin: 1in;
+    margin: 0.55in;
     size: letter;
   }
 
-  /* Ensure cards print well */
-  .print-container {
-    page-break-inside: avoid;
+  /* Let the multi-page report flow, keeping individual cards together. */
+  .flex.min-h-screen, .print-container .grid {
+    display: block !important;
+    min-height: 0;
   }
+  .main-content-area {
+    padding: 0 !important;
+    min-height: 0;
+  }
+  .print-container .grid > * {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .print-container .overflow-x-auto { overflow: visible; }
+  .print-container table { width: 100%; table-layout: fixed; }
+  .print-container th, .print-container td { padding: 4px; overflow-wrap: anywhere; }
+  .print-container h2, .print-container h3 { break-after: avoid; }
+  .print-container .recharts-responsive-container > div,
+  .print-container .recharts-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .print-container .recharts-wrapper svg.recharts-surface {
+    height: 100% !important;
+    max-height: 240px !important;
+  }
+  .print-container figure { break-inside: avoid; }
+  .print-container [aria-label="Your plan at a glance"] > div:has(input),
+  .print-container details:not([open]) { display: none !important; }
+  .print-container [aria-label="Your plan at a glance"] { break-inside: auto; }
+  .print-container figure > div:has(.recharts-responsive-container) { max-height: 255px; }
+  .print-container > div { transform: none !important; }
+  .print-container { font-size: 10pt; }
 
   /* Remove shadows and borders for cleaner print */
   [class*='shadow'],
   [class*='border'] {
     box-shadow: none !important;
-    border: 1px solid var(--c-ink2) !important;
+    border-color: var(--c-line) !important;
   }
 
   /* Ensure charts are visible */

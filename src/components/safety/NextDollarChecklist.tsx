@@ -75,17 +75,19 @@ export function NextDollarChecklist() {
     <div>
       <h2 className="text-lg font-semibold text-text-primary">Next best dollar</h2>
       <p className="mt-1 text-sm text-text-secondary">
-        A general sequence.{' '}
+        A general sequence. The right order depends on your interest rates and your situation.{' '}
         {needsSource
           ? 'Use this list only after identifying money you can redirect. It does not change your budget.'
-          : 'The right order depends on your interest rates and your situation.'}
+          : null}
       </p>
       <ol className="mt-4 space-y-2">
         {s.orderOfOperations.map((step, idx) => {
-          const isNext = !needsSource && step.id === s.nextStep;
+          const isNext = step.id === s.nextStep;
           const c = copy[step.id];
           const badge = isNext
-            ? 'Next'
+            ? needsSource
+              ? 'Review first'
+              : 'Next'
             : step.done === true
               ? 'Done'
               : step.done === null

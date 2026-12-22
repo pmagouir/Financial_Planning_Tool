@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import { act } from 'react';
+import { renderToString } from 'react-dom/server';
+import { QuickStart } from './components/QuickStart';
 import { createRoot, type Root } from 'react-dom/client';
 import { inputs, results } from './stores/financialPlan';
 import { resetPlan } from './stores/planData';
@@ -81,7 +83,10 @@ describe('NavigationTabs — truthful completion dots (QA-R-10)', () => {
     expect(host.querySelector('#tab-d-step1 [aria-label="Complete"]')).toBeNull();
     set({ rent: 1500 });
     expect(host.querySelector('#tab-d-step1 [aria-label="Complete"]')).not.toBeNull();
-    // Spending seeds Step 2, so the plan is ready: Steps 2 and 3 complete, Step 4 not yet.
+    // Pending spending review blocks later completion dots until all pay is allocated.
+    expect(host.querySelector('#tab-d-step2 [aria-label="Complete"]')).toBeNull();
+    expect(host.querySelector('#tab-d-step3 [aria-label="Complete"]')).toBeNull();
+    set({ rent: 6000 });
     expect(host.querySelector('#tab-d-step2 [aria-label="Complete"]')).not.toBeNull();
     expect(host.querySelector('#tab-d-step3 [aria-label="Complete"]')).not.toBeNull();
     expect(host.querySelector('#tab-d-step4 [aria-label="Complete"]')).toBeNull();
@@ -117,7 +122,7 @@ describe('NavigationTabs — structure and focus', () => {
 
   it('choosing a step moves focus to its h1', async () => {
     await render(<NavigationTabs />);
-    await click(byText('button', /Get Started/)!);
+    await click(byText('button', /Build a detailed plan/)!);
     expect(document.activeElement?.tagName).toBe('H1');
     expect(document.activeElement?.textContent).toBe('Step 1: Current Reality');
   });
@@ -334,6 +339,33 @@ describe('Step 2 — retirement design', () => {
 });
 
 describe('Welcome — one h1 per view and true claims', () => {
+  it('renders the same Quick Start markup before mounting a saved payroll plan or override', async () => {
+    const initial = renderToString(<QuickStart />);
+    set({ currentAge: 57, k401Payroll: 370, employerMatch: 130 });
+    expect(renderToString(<QuickStart />)).toBe(initial);
+    set({ k401Payroll: 0, employerMatch: 0, hasModifiedContrib: true, monthlyContrib: 525 });
+    expect(renderToString(<QuickStart />)).toBe(initial);
+    await render(<QuickStart />);
+    expect(host.textContent).toContain('Saved monthly investment total (read-only)');
+  });
+  it('puts both simulation counts and the reference range beside the first estimate', async () => {
+    set({
+      currentAge: 57,
+      takeHomePay: 3200,
+      currentPortfolio: 395000,
+      k401Payroll: 370,
+      employerMatch: 130,
+      rent: 1500,
+      groceries: 600,
+      misc: 1100,
+    });
+    await render(<Welcome />);
+    const text = host.textContent!;
+    expect(text).toContain('625 of 1,000 simulations lasted through retirement. 375 ran short.');
+    expect(text).toContain('75–90%');
+    expect(text).toContain('12.5 percentage points below');
+    expect(text).not.toContain('Just below');
+  });
   it('the content headline is an h2 and the stat label is true', async () => {
     await render(<Welcome />);
     expect(host.querySelector('h1')).toBeNull();

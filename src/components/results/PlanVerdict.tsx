@@ -2,7 +2,7 @@ import { useStore } from '@nanostores/react';
 import { inputs, results } from '../../stores/financialPlan';
 import { CountUp } from '../ui/CountUp';
 import { formatCurrency, formatLarge, formatMonthly } from './format';
-import { confidenceZone, successPhrase } from './confidence';
+import { confidenceZone, successPhrase, riskSummary } from './confidence';
 
 // The one verdict (proxy-fixes R7) and the next moves (R9), shared by Step 4 and the Summary so
 // they can never disagree. Answer first: your number beside your projection, the odds as the only
@@ -226,7 +226,7 @@ export function PlanVerdict() {
       ? 'Provisional estimate'
       : 'Not there yet · provisional estimate'
     : zone.tone === 'above' || zone.tone === 'healthy'
-      ? 'On track'
+      ? 'Within or above the reference range'
       : 'Not there yet';
 
   return (
@@ -288,7 +288,7 @@ export function PlanVerdict() {
           <p className="mt-1 text-sm text-text-secondary">
             {res.needsFundingReview
               ? 'Check expenses and funding before making a decision.'
-              : zone.message}{' '}
+              : riskSummary(res.successProbability)}{' '}
             The typical path ends{' '}
             <span className="font-mono">{formatLarge(Math.abs(gapToday))}</span>{' '}
             {gapToday >= 0 ? 'above' : 'short of'} your number.

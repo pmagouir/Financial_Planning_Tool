@@ -4,7 +4,7 @@ import { inputs, results } from '../stores/financialPlan';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { formatCurrency, formatLarge, formatMonthly } from './results/format';
-import { confidenceZone, successPhrase } from './results/confidence';
+import { confidenceZone, successPhrase, riskSummary } from './results/confidence';
 import { setRetirementYear } from '../stores/planData';
 import { DEFAULT_RETIREMENT_AGE } from '../stores/parameters';
 
@@ -69,7 +69,8 @@ export function QuickStart({ onStart }: QuickStartProps) {
     /^\d+$/.test(draftAge ?? '') &&
     proposedAge >= i.currentAge &&
     proposedAge < i.planToAge;
-  const detailed = res.retirementContribMonthly > res.provisional;
+  const readOnlyContribution =
+    mounted && (res.retirementContribMonthly > res.provisional || i.hasModifiedContrib);
   const [zeroConfirmed, setZeroConfirmed] = useState(false);
   const missingSavings = !i.currentPortfolio && !i.monthlyContrib && !zeroConfirmed;
   const showEstimate =
@@ -155,14 +156,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
         />
         <MoneyInput
           label={
-            detailed || i.hasModifiedContrib
+            readOnlyContribution
               ? 'Saved monthly investment total (read-only)'
               : 'Saved or invested each month'
           }
-          readOnly={detailed || i.hasModifiedContrib}
+          readOnly={readOnlyContribution}
           placeholder="e.g. 500"
           helperText={
-            detailed || i.hasModifiedContrib
+            readOnlyContribution
               ? 'Includes payroll and employer funding when entered. Review sources in Current Reality and edit the saved total in Investment Path.'
               : 'How much of your deposited pay goes toward retirement? Add payroll and employer contributions in the full budget.'
           }
@@ -299,12 +300,12 @@ export function QuickStart({ onStart }: QuickStartProps) {
               <Figure
                 label={`Your projection at ${retireAge}`}
                 value={formatLarge(toToday(res.medianPortfolio))}
-                note={`In today's dollars. About ${formatLarge(res.medianPortfolio)} in ${i.retYear} dollars at ${i.inflation}% inflation. Median of 1,000 simulations.`}
+                note={`In today's dollars. About ${formatLarge(res.medianPortfolio)} in ${i.retYear} dollars at ${i.inflation}% inflation. The middle result of 1,000 simulations.`}
               />
               <Figure
                 label={`${res.needsFundingReview ? 'Provisional · ' : ''}Money lasts to ${i.planToAge}`}
                 value={odds.odds}
-                note={`${odds.pct} of simulated futures. ${res.needsFundingReview ? 'Check bills and funding' : zone.label}.`}
+                note={`${odds.pct} coverage. ${riskSummary(res.successProbability)}${res.needsFundingReview ? ' Check bills and funding first.' : ''}`}
                 color={res.needsFundingReview ? 'var(--c-ink)' : zone.textColor}
               />
             </div>

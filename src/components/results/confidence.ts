@@ -19,8 +19,7 @@ export function confidenceZone(successPct: number): ConfidenceZone {
       label: 'Above the zone',
       color: 'var(--c-money)',
       textColor: 'var(--c-money-text)',
-      message:
-        'Above the 75–90% zone planners target. Sturdy, with possibly room to enjoy a little more today.',
+      message: 'At or above the top of the 75–90% reference range. Future returns can differ.',
     };
   }
   if (successPct >= 75) {
@@ -30,17 +29,16 @@ export function confidenceZone(successPct: number): ConfidenceZone {
       color: 'var(--c-money)',
       textColor: 'var(--c-money-text)',
       message:
-        'Inside the 75–90% healthy zone professional planners target, if you revisit and adjust the plan as life changes.',
+        'Within the 75–90% reference range. Remember to revisit and adjust the plan as life changes.',
     };
   }
   if (successPct >= 60) {
     return {
       tone: 'below',
-      label: 'Just below',
+      label: 'Below the reference range',
       color: 'var(--c-warn)',
       textColor: 'var(--c-warn-text)',
-      message:
-        'Slightly below the 75–90% zone. More contributions or a later retirement would lift it.',
+      message: 'Below the 75–90% reference range. Compare spending and retirement dates.',
     };
   }
   return {
@@ -48,7 +46,7 @@ export function confidenceZone(successPct: number): ConfidenceZone {
     label: 'Needs attention',
     color: 'var(--c-danger)',
     textColor: 'var(--c-danger-text)',
-    message: 'Fragile. More contributions or a later retirement would help.',
+    message: 'Below the 75–90% reference range. Review your expenses and retirement date.',
   };
 }
 
@@ -91,4 +89,27 @@ export function downsideStatement(
   return p10DepletionYear === null
     ? `Even in a rough market at the 10th percentile, your money lasts all ${retDuration} years, through ${lastYear}.`
     : `A rough market at the 10th percentile runs short around ${p10DepletionYear}; about 90 in 100 futures stay funded through ${p10DepletionYear - 1}.`;
+}
+
+// The model reports 1,000 paths. Derive both counts from one rounded numerator.
+export function riskSummary(p: number): string {
+  if (!Number.isFinite(p) || p < 0 || p > 1)
+    return 'Check your inputs before interpreting this estimate.';
+  const n = Math.round(p * 1000);
+  const distance =
+    n < 750
+      ? ' The coverage rate is ' +
+        (750 - n) / 10 +
+        ' percentage ' +
+        (750 - n === 10 ? 'point' : 'points') +
+        ' below the lower end.'
+      : '';
+  return (
+    n.toLocaleString('en-US') +
+    ' of 1,000 simulations lasted through retirement. ' +
+    (1000 - n).toLocaleString('en-US') +
+    ' ran short. The planner uses 75–90% as a reference range.' +
+    distance +
+    (n === 1000 || n === 0 ? ' Actual outcomes can differ.' : '')
+  );
 }

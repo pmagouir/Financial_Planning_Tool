@@ -28,12 +28,7 @@ export type { FinancialInputs, Debt, PayoffOrder };
 
 /** Steps of the "next best dollar" sequence (canonical §12), in order. */
 export type OrderStepId =
-  | 'starter'
-  | 'match'
-  | 'highRateDebt'
-  | 'fullBuffer'
-  | 'retirement'
-  | 'otherGoals';
+  'starter' | 'match' | 'highRateDebt' | 'fullBuffer' | 'retirement' | 'otherGoals';
 
 // 1. STATE: All inputs, persisted to localStorage so a refresh never wipes progress (errors.md
 // row 3). Every stored value is decoded in try/catch and validated against the input schema at
@@ -1148,12 +1143,12 @@ export function applySource(key: AccountKey, value: number, keepDeposit: boolean
 }
 
 /** Fixed spending scenarios for each contribution. Only the local snapshot changes. */
-export function spendingSensitivity(amount: number) {
+export function spendingSensitivity(amount: number, snapshot = inputs.get()) {
   const r = results.get();
   if (!r.reviewSpending || !Number.isFinite(amount) || amount < 0 || amount > 10_000_000) return [];
   const year = new Date().getFullYear();
   const listed = {
-    ...sanitizeInputs(inputs.get(), year),
+    ...sanitizeInputs(snapshot, year),
     monthlyContrib: amount,
     hasModifiedRetirement: true,
   };

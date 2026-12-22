@@ -110,8 +110,9 @@ describe('4.1 quick start: same inputs in the full flow give the same number', (
     inputs.setKey('takeHomePay', 6200); // Step 1
     inputs.setKey('currentAge', 35); // Step 3
     inputs.setKey('currentPortfolio', 48000); // Step 4
-    inputs.setKey('hasModifiedContrib', true); // Step 4's setMonthlyContribution writes the flag...
-    inputs.setKey('monthlyContrib', 700); // ...then the value
+    // A projection override alone no longer funds a contribution from pay.
+    inputs.setKey('taxable', 700);
+    expect(results.get().fromDeposits).toBe(700);
     expect(headline()).toEqual(fromQuickStart);
   });
 

@@ -701,7 +701,7 @@ describe('row 22: one category mapping, read by every screen', () => {
     const byKey = Object.fromEntries(results.get().categoryBreakdown.map((c) => [c.key, c]));
     expect(byKey.misc.todayMonthly).toBe(150);
     expect(byKey.personal.todayMonthly).toBe(240);
-    expect(byKey.misc.label).toBe('Misc');
+    expect(byKey.misc.label).toBe('Other spending');
     expect(byKey.food.retKey).toBe('retGroceries');
   });
 

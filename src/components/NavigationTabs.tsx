@@ -31,7 +31,7 @@ import { resetPlan, setRetirementSpend } from '../stores/planData';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { PlanComparison } from './results/PlanComparison';
-import { formatMonthly } from './results/format';
+import { formatMonthly, cash } from './results/format';
 import { Button } from './ui/Button';
 import { PlanTracker } from './results/PlanTracker';
 import { usePlanData, PlanDataList } from './ui/PlanData';
@@ -173,12 +173,27 @@ export function NavigationTabs() {
   // Focus management (WCAG 2.4.3): when a step is chosen, focus moves to the view's one h1 in the
   // banner. Arrow keys inside the tablist keep focus on the tabs (APG). New views start at the top.
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const panelStart = useRef<HTMLDivElement>(null);
   const focusHeadingNext = useRef(false);
+  // Reveal the new panel only if its opening content is hidden by the sticky banner.
+  // Leave document position alone on mount and while editing.
+  const lastView = useRef(activeTab);
   useEffect(() => {
-    window.scrollTo?.({ top: 0, behavior: 'instant' });
+    if (lastView.current === activeTab) return;
+    lastView.current = activeTab;
+    const start = panelStart.current;
+    const header = headingRef.current?.closest('header');
+    if (!start || !header) return;
+    const edge = header.getBoundingClientRect().bottom;
+    if (start.getBoundingClientRect().top < edge) {
+      start.style.scrollMarginTop = edge + 12 + 'px';
+      start.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
+    }
+  }, [activeTab]);
+  useEffect(() => {
     if (!focusHeadingNext.current) return;
     focusHeadingNext.current = false;
-    headingRef.current?.focus({ preventScroll: true });
+    headingRef.current?.focus();
   }, [activeTab]);
 
   const goTo = (id: TabId) => {
@@ -187,7 +202,7 @@ export function NavigationTabs() {
     setActiveTab(id);
     if (id === activeTab) {
       focusHeadingNext.current = false;
-      headingRef.current?.focus({ preventScroll: true });
+      headingRef.current?.focus();
     }
   };
 
@@ -505,6 +520,7 @@ export function NavigationTabs() {
               aria-labelledby={`tab-d-${activeTab}`}
               className="max-w-6xl mx-auto"
             >
+              <div ref={panelStart} aria-hidden="true" style={{ height: 1 }} />
               {/* Transform-only, no exit-wait (errors.md row 10): the new tab mounts immediately at
                   full opacity and slides 16px into place. Content is never invisible and never blocked
                   on an animation frame (throttled rAF in background tabs) — same rule as Reveal. */}
@@ -613,7 +629,7 @@ export function NavigationTabs() {
                           </p>
                         )}
                         {mounted &&
-                          (activeTab === 'summary' || activeTab === 'step4') &&
+                          activeTab === 'summary' &&
                           res.planReady &&
                           res.resultsValid &&
                           !res.planToAgeTooLow && <PlanComparison />}
@@ -746,12 +762,6 @@ export function NavigationTabs() {
 }
 
 // Share the existing sticky header so the balance never covers an input or mobile navigation.
-const cash = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
 function AllocationBar() {
   const r = useStore(results);
   const i = useStore(inputs);

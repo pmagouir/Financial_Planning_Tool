@@ -650,6 +650,23 @@ describe('Household cash and uncertainty', () => {
 describe('Optional savings in Quick Start', () => {
   const panel = () => host.querySelector('#quick-other-savings') as HTMLFieldSetElement;
   const toggle = () => host.querySelector('[aria-controls="quick-other-savings"]')!;
+  it('shows pay guidance without expanding optional savings', async () => {
+    await render(<QuickStart />);
+    const rows = [...host.querySelectorAll('dt')].map((term) => [
+      term.textContent,
+      term.nextElementSibling?.textContent,
+    ]);
+    expect(rows).toEqual([
+      ['Weekly', '× 52 ÷ 12'],
+      ['Every two weeks', '× 26 ÷ 12'],
+      ['Twice a month', '× 2'],
+      ['Monthly', 'No change'],
+    ]);
+    for (const el of [...host.querySelectorAll('dt'), byText('strong', 'Self-employed?')!]) {
+      expect(el.closest('details,[hidden]')).toBeNull();
+    }
+    expect(panel().hidden).toBe(true);
+  });
   it('lets a household skip unused fields without changing the estimate', async () => {
     set({ currentAge: 39, takeHomePay: 5400, currentPortfolio: 108000, monthlyContrib: 200 });
     await render(<QuickStart />);

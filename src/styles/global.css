@@ -359,3 +359,26 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+.paper-values { display: none; }
+@media print {
+  .print-container figure > div:has(.recharts-responsive-container),
+  .print-container figure [data-legend],
+  .print-container figure > .flex,
+  .print-container details { display: none !important; }
+  .print-container .paper-values {
+    display: table;
+    border-collapse: collapse;
+    font-size: 10pt;
+    font-variant-numeric: tabular-nums;
+    margin: 10pt 0;
+  }
+  .paper-values caption { text-align: left; font-weight: bold; margin-bottom: 6pt; }
+  .paper-values tr { border-bottom: 1px solid #bbb; break-inside: avoid; }
+  .paper-values :is(th,td) { text-align: right; }
+  .paper-values th:first-child { text-align: left; }
+  .print-container .grid { gap: 6pt; }
+  .print-container > * { margin-block: 8pt !important; }
+  .print-container :is(.p-6,.p-8,.p-4) { padding: 8pt !important; }
+  .print-container p { orphans: 3; widows: 3; }
+}

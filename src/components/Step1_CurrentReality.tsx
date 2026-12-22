@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results, applySource, type AccountKey } from '../stores/financialPlan';
 import type { FinancialInputs } from '../stores/financialPlan';
-import { FundingNote } from './results/PlanComparison';
+import { FundingNote, EmployerStatus } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
@@ -82,10 +82,11 @@ function SourceField({ field, account }: { field: Field; account: AccountKey }) 
           </p>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => applySource(account, pending, true)}>
-              Keep both · {formatMonthly(replace + r.provisional)} total
+              Keep {formatMonthly(r.provisional)} from bank ·{' '}
+              {formatMonthly(replace + r.provisional)} total
             </Button>
             <Button variant="ghost" onClick={() => applySource(account, pending, false)}>
-              Replace Quick Start · {formatMonthly(replace)} total
+              Remove {formatMonthly(r.provisional)} from bank · {formatMonthly(replace)} total
             </Button>
             <Button variant="ghost" onClick={() => setDraft(null)}>
               Cancel change
@@ -482,7 +483,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
           <h2 className="text-lg font-semibold text-text-primary mb-4">Monthly Take-Home Pay</h2>
           <MoneyInput
             label="Monthly Take-Home Income"
-            helperText="Your after-tax pay that reaches your bank account each month. 401(k), HSA and health premiums taken out of your paycheck are already outside this amount, so enter them in Investments or Fixed Costs only if you pay them from take-home pay. Planning as a couple? Enter your combined take-home pay and combine both partners’ numbers throughout."
+            helperText="Add only the pay deposited after deductions. Do not add back 401(k), HSA and health premiums. Under Investments, record payroll retirement deductions and employer contributions in their own fields. Only bank-funded transfers reduce this budget. Planning as a couple? Enter your combined take-home pay and combine both partners’ numbers throughout."
             value={i.takeHomePay}
             onChange={(value) => inputs.setKey('takeHomePay', value)}
           />
@@ -522,6 +523,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
                 toward retirement without reducing take-home pay again.
               </p>
               <FieldList fields={INVESTMENTS} />
+              <EmployerStatus checked={i.employerUnknown} />
             </div>
           </details>
         </FintechCard>

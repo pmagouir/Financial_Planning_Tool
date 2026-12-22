@@ -31,6 +31,7 @@ export interface FinancialInputs {
   // Investments
   k401: number;
   k401Payroll: number; // taken out of pay before take-home: invested, not part of the Step 1 budget
+  employerUnknown: boolean;
   employerMatch: number;
   ira: number;
   hsa: number;
@@ -150,6 +151,7 @@ export const DEFAULTS: FinancialInputs = {
   banking: 0,
   k401: 0,
   k401Payroll: 0,
+  employerUnknown: false,
   employerMatch: 0,
   ira: 0,
   hsa: 0,
@@ -252,7 +254,8 @@ export const STORAGE_PREFIX = 'finplan:';
 //    Also lifeIncomeYears, lifeMortgage, lifeEducation (the life insurance estimate) and
 //    hasAutoCover (auto split from home or renters insurance).
 // 8: keep the original deposit separate from a saved comparison. Older overrides have unknown funding.
-export const SCHEMA_VERSION = 8;
+// 9: employerUnknown tracks unverified amounts separately from known contributions.
+export const SCHEMA_VERSION = 9;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -310,6 +313,7 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   banking: MONTHLY,
   k401: MONTHLY,
   k401Payroll: MONTHLY,
+  employerUnknown: BOOL,
   employerMatch: MONTHLY,
   ira: MONTHLY,
   hsa: MONTHLY,

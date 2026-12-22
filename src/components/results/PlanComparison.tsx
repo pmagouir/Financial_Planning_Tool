@@ -37,6 +37,25 @@ function FundingMessage({ funding }: { funding: Funding }) {
 }
 
 const sourceAmount = (value: number) => (value === 0 ? 'None entered' : formatMonthly(value));
+export function EmployerStatus({ checked }: { checked: boolean }) {
+  return (
+    <label className="flex items-start gap-3 py-2 text-sm cursor-pointer">
+      <input
+        type="checkbox"
+        className="mt-1 h-5 w-5 shrink-0"
+        checked={checked}
+        onChange={(e) => inputs.setKey('employerUnknown', e.target.checked)}
+      />
+      <span>
+        I don’t know some or all of the employer contribution.
+        <span className="block text-text-secondary">
+          Enter only confirmed dollars above. Leave blank if none are known. Uncheck once verified.
+        </span>
+      </span>
+    </label>
+  );
+}
+
 export function FundingNote() {
   const r = useStore(results);
   const i = useStore(inputs);
@@ -51,7 +70,7 @@ export function FundingNote() {
           [
             ['From deposited pay', r.fromDeposits],
             ['Payroll deductions', i.k401Payroll],
-            ['Employer match', i.employerMatch],
+            [i.employerUnknown ? 'Confirmed employer amount' : 'Employer match', i.employerMatch],
           ] as const
         ).map(([label, value]) => (
           <div key={label}>
@@ -66,6 +85,12 @@ export function FundingNote() {
         <strong>{i.monthlyContrib === 0 ? 'No deposits' : formatMonthly(i.monthlyContrib)}</strong>.
         Payroll and match are outside your deposited pay.
       </p>
+      {i.employerUnknown && (
+        <p>
+          <strong>Employer funding incomplete.</strong> Unknown amounts are excluded from listed
+          sources. Verify with payroll and update Investments in Current Reality.
+        </p>
+      )}
       {r.provisional > 0 && (
         <p>
           Quick Start counts {formatMonthly(r.provisional)} from deposited pay. When entering an

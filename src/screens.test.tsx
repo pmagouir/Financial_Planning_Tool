@@ -370,7 +370,7 @@ describe('Welcome — one h1 per view and true claims', () => {
     await render(<Welcome />);
     expect(host.querySelector('h1')).toBeNull();
     expect(host.textContent).not.toMatch(/Proven since 1994/);
-    expect(host.textContent).not.toMatch(/taxes,/);
+    expect(host.textContent).toMatch(/income taxes are not modeled/);
   });
 
   it('stats show their real values on first render (no "0%")', async () => {
@@ -578,5 +578,125 @@ describe('Safety Net — debt payoff', () => {
     expect(host.textContent).not.toMatch(BANNED);
     expect(host.textContent).not.toMatch(NOT_PATTERN);
     expect(host.textContent).not.toMatch(/—/);
+  });
+});
+
+describe('Quick Start funding reconciliation', () => {
+  it.each([
+    [4200, 0, 450, 225],
+    [3600, 260, 0, 0],
+    [6500, 350, 520, 195],
+    [7100, 600, 700, 300],
+    [4800, 125, 250, 0],
+  ])('separates sources for %i deposited per month', async (pay, bank, payroll, match) => {
+    set({ currentAge: 40, currentPortfolio: 90000, takeHomePay: pay });
+    await render(<QuickStart />);
+    const enter = (label: string, n: number) => {
+      const field = byText('label', label) as HTMLLabelElement;
+      fireRange(document.getElementById(field.htmlFor) as HTMLInputElement, n);
+    };
+    enter('From your paycheck', payroll);
+    enter('From your bank account', bank);
+    enter('From your employer', match);
+    expect(inputs.get().monthlyContrib).toBe(bank + payroll + match);
+    expect(results.get().unallocated).toBe(pay - bank);
+    expect(results.get().retirementMonthlySpend).toBe(pay - bank);
+    expect(results.get().withdrawalRate).toBeCloseTo(0.0391, 8);
+    expect(results.get().requiredPortfolio / results.get().inflationMult).toBeCloseTo(
+      ((pay - bank) * 12 - 18000) / 0.0391 + 36000,
+      2
+    );
+    enter('From your paycheck', 0);
+    enter('From your employer', 0);
+    expect(inputs.get().monthlyContrib).toBe(bank);
+    expect(results.get().fromDeposits).toBe(bank);
+  });
+});
+
+describe('Household cash and uncertainty', () => {
+  it('uses the same savings buckets and verified funding across the two forms', async () => {
+    set({ currentAge: 40, currentPortfolio: 120000, takeHomePay: 5600, monthlyContrib: 250 });
+    await render(<QuickStart />);
+    for (const [label, amount] of [
+      ['Emergency fund', 350],
+      ['Other goals', 200],
+      ['529 education savings', 100],
+    ] as const) {
+      const field = byText('label', label) as HTMLLabelElement;
+      fireRange(document.getElementById(field.htmlFor) as HTMLInputElement, amount);
+    }
+    expect(results.get().retirementMonthlySpend).toBe(4700);
+    expect(inputs.get().monthlyContrib).toBe(250);
+    await click(host.querySelector('input[type="checkbox"]')!);
+    expect(inputs.get().employerUnknown).toBe(true);
+    await render(<Step1_CurrentReality />);
+    expect(results.get().currentSavings).toBe(650);
+    expect(results.get().unallocated).toBe(4700);
+    expect(host.textContent).toContain('Employer funding incomplete');
+    set({ rent: 4700 });
+    expect(results.get().needsFundingReview).toBe(true);
+    set({ employerUnknown: false });
+    expect(results.get().needsFundingReview).toBe(false);
+  });
+  it('blocks an estimate when transfers exhaust the deposit', async () => {
+    set({ currentAge: 40, currentPortfolio: 20000, takeHomePay: 3000, emergency: 3000 });
+    await render(<QuickStart />);
+    expect(host.textContent).toContain('nothing for bills');
+    set({ shortTermGoals: 100 });
+    expect(host.textContent).toContain('exceed your deposited pay');
+  });
+});
+
+describe('Optional savings in Quick Start', () => {
+  const panel = () => host.querySelector('#quick-other-savings') as HTMLFieldSetElement;
+  const toggle = () => host.querySelector('[aria-controls="quick-other-savings"]')!;
+  it('shows pay guidance without expanding optional savings', async () => {
+    await render(<QuickStart />);
+    const rows = [...host.querySelectorAll('dt')].map((term) => [
+      term.textContent,
+      term.nextElementSibling?.textContent,
+    ]);
+    expect(rows).toEqual([
+      ['Weekly', '× 52 ÷ 12'],
+      ['Every two weeks', '× 26 ÷ 12'],
+      ['Twice a month', '× 2'],
+      ['Monthly', 'No change'],
+    ]);
+    for (const el of [...host.querySelectorAll('dt'), byText('strong', 'Self-employed?')!]) {
+      expect(el.closest('details,[hidden]')).toBeNull();
+    }
+    expect(panel().hidden).toBe(true);
+  });
+  it('lets a household skip unused fields without changing the estimate', async () => {
+    set({ currentAge: 39, takeHomePay: 5400, currentPortfolio: 108000, monthlyContrib: 200 });
+    await render(<QuickStart />);
+    expect(panel().hidden).toBe(true);
+    expect(toggle().getAttribute('aria-expanded')).toBe('false');
+    const before = results.get().requiredPortfolio;
+    await click(toggle());
+    expect(panel().hidden).toBe(false);
+    await click(toggle());
+    expect(results.get().requiredPortfolio).toBe(before);
+  });
+  it('opens saved values and keeps the total and projection on collapse', async () => {
+    set({
+      currentAge: 36,
+      takeHomePay: 5200,
+      currentPortfolio: 74000,
+      monthlyContrib: 175,
+      emergency: 250,
+      shortTermGoals: 150,
+      edu529: 80,
+    });
+    await render(<QuickStart />);
+    expect(toggle().getAttribute('aria-expanded')).toBe('true');
+    const before = results.get().requiredPortfolio;
+    await click(toggle());
+    expect(panel().hidden).toBe(true);
+    expect(toggle().textContent).toContain('$480/mo');
+    expect(results.get().retirementMonthlySpend).toBe(4545);
+    expect(results.get().requiredPortfolio).toBe(before);
+    await click(toggle());
+    expect(inputs.get().emergency).toBe(250);
   });
 });

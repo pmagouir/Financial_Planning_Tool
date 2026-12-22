@@ -1064,6 +1064,7 @@ export const results = computed(inputs, (raw) => {
   return {
     ...plan,
     needsFundingReview:
+      i.employerUnknown ||
       !hasSpending(i) ||
       reviewSpending ||
       funding.extra > 0 ||
@@ -1102,6 +1103,7 @@ export function compareInvesting(amount: number) {
   return {
     median: preview.medianPortfolio / preview.inflationMult,
     needsFundingReview:
+      i.employerUnknown ||
       results.get().reviewSpending ||
       !hasSpending(i) ||
       amount !== results.get().retirementContribMonthly ||

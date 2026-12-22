@@ -612,3 +612,37 @@ describe('Quick Start funding reconciliation', () => {
     expect(results.get().fromDeposits).toBe(bank);
   });
 });
+
+describe('Household cash and uncertainty', () => {
+  it('uses the same savings buckets and verified funding across the two forms', async () => {
+    set({ currentAge: 40, currentPortfolio: 120000, takeHomePay: 5600, monthlyContrib: 250 });
+    await render(<QuickStart />);
+    for (const [label, amount] of [
+      ['Emergency fund', 350],
+      ['Other goals', 200],
+      ['529 education savings', 100],
+    ] as const) {
+      const field = byText('label', label) as HTMLLabelElement;
+      fireRange(document.getElementById(field.htmlFor) as HTMLInputElement, amount);
+    }
+    expect(results.get().retirementMonthlySpend).toBe(4700);
+    expect(inputs.get().monthlyContrib).toBe(250);
+    await click(host.querySelector('input[type="checkbox"]')!);
+    expect(inputs.get().employerUnknown).toBe(true);
+    await render(<Step1_CurrentReality />);
+    expect(results.get().currentSavings).toBe(650);
+    expect(results.get().unallocated).toBe(4700);
+    expect(host.textContent).toContain('Employer funding incomplete');
+    set({ rent: 4700 });
+    expect(results.get().needsFundingReview).toBe(true);
+    set({ employerUnknown: false });
+    expect(results.get().needsFundingReview).toBe(false);
+  });
+  it('blocks an estimate when transfers exhaust the deposit', async () => {
+    set({ currentAge: 40, currentPortfolio: 20000, takeHomePay: 3000, emergency: 3000 });
+    await render(<QuickStart />);
+    expect(host.textContent).toContain('nothing for bills');
+    set({ shortTermGoals: 100 });
+    expect(host.textContent).toContain('exceed your deposited pay');
+  });
+});

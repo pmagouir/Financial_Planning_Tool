@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results, applySource, type AccountKey } from '../stores/financialPlan';
 import type { FinancialInputs } from '../stores/financialPlan';
-import { FundingNote } from './results/PlanComparison';
+import { FundingNote, EmployerStatus } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
@@ -523,6 +523,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
                 toward retirement without reducing take-home pay again.
               </p>
               <FieldList fields={INVESTMENTS} />
+              <EmployerStatus checked={i.employerUnknown} />
             </div>
           </details>
         </FintechCard>

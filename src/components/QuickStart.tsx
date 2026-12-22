@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { inputs, results, applySource } from '../stores/financialPlan';
 import { MoneyInput } from './ui/MoneyInput';
+import { EmployerStatus } from './results/PlanComparison';
 import { Button } from './ui/Button';
 import { formatCurrency, formatLarge, formatMonthly } from './results/format';
 import { confidenceZone, successPhrase, riskSummary } from './results/confidence';
@@ -87,6 +88,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
   const toToday = (nominal: number) => nominal / res.inflationMult;
   const retireAge = res.yourRetirementAge ?? DEFAULT_RETIREMENT_AGE;
 
+  const afterSavings = i.takeHomePay - res.fromDeposits - res.otherSavingsMonthly;
   let prompt: string | null = null;
   if (!ageEntered) prompt = 'Enter your age to see your estimate.';
   else if (invalidAge)
@@ -102,13 +104,13 @@ export function QuickStart({ onStart }: QuickStartProps) {
       'You’ve started a budget. Review your expenses in the full plan before relying on an estimate.';
   else if (res.planToAgeTooLow)
     prompt = `With the default retirement year of ${i.retYear} you would retire at ${res.retirementAge}, past the plan's age-${i.planToAge} horizon. Set your retirement year in the full plan.`;
-  else if (!res.planReady && res.fromDeposits > i.takeHomePay)
-    prompt = 'Monthly saving exceeds your take-home pay. Check both amounts.';
   else if (!res.planReady)
     prompt =
-      i.takeHomePay > 0 && res.fromDeposits >= i.takeHomePay
-        ? 'Monthly saving is all of your take-home pay, which leaves nothing to spend. Check both amounts.'
-        : 'Enter your monthly take-home pay to see your estimate.';
+      i.takeHomePay <= 0
+        ? 'Enter your monthly take-home pay to see your estimate.'
+        : afterSavings < 0
+          ? 'Bank transfers and savings exceed your deposited pay. Check the amounts.'
+          : 'Your savings leave nothing for bills. Check your deposits and transfers.';
 
   return (
     <section
@@ -127,16 +129,28 @@ export function QuickStart({ onStart }: QuickStartProps) {
           tabIndex={-1}
           className="text-xl font-semibold text-text-primary"
         >
-          A first estimate in under a minute
+          Your first retirement estimate
         </h2>
         <p className="text-sm text-text-secondary">
-          Use monthly amounts for the same household throughout. Replace the sample pay. For
-          biweekly checks, multiply by 26 and divide by 12. For twice a month, multiply by 2.
-          Entries save in this browser.
+          Replace the sample pay. Use monthly totals. For couples, add both partners’ amounts on
+          each line. This first estimate uses one age and one Social Security estimate. Add your
+          partner in the full plan. Entries save in this browser.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <div className="sm:col-span-2 rounded-xl border border-overlay/20 p-4 text-sm space-y-2">
+          <strong>Convert each person’s pay and contributions separately</strong>
+          <p>
+            Weekly × 52 ÷ 12 · Every two weeks × 26 ÷ 12 · Twice a month × 2 · Monthly stays the
+            same.
+          </p>
+          <p>
+            Self-employed? Average the last 12 months after business expenses and taxes. Include the
+            money you later transfer to savings. Count transfers between your own accounts only
+            once.
+          </p>
+        </div>
         <MoneyInput
           label="Your age"
           currency={false}
@@ -151,7 +165,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
         <MoneyInput
           label="Monthly take-home pay deposited"
           placeholder="e.g. 5,000"
-          helperText="Add all paycheck deposits after taxes, insurance and retirement deductions. Never add back payroll savings or employer money."
+          helperText="Sum deposits across checking and savings after taxes, insurance and payroll deductions. Include split deposits. Exclude employer contributions."
           max={10_000_000}
           value={mounted ? i.takeHomePay : 0}
           onChange={(value) => inputs.setKey('takeHomePay', value)}
@@ -170,8 +184,8 @@ export function QuickStart({ onStart }: QuickStartProps) {
           <fieldset className="sm:col-span-2 min-w-0 space-y-3">
             <legend className="font-semibold">Retirement contributions per month</legend>
             <p className="text-sm text-text-secondary">
-              Count each dollar once. Use your pay stub for the last two amounts. Leave out
-              emergency savings.
+              Count each dollar once. Convert both paycheck deductions and employer amounts to
+              monthly dollars using the same pay schedule. Use $0 if none.
             </p>
             <div className="grid gap-4 sm:grid-cols-3">
               <MoneyInput
@@ -193,7 +207,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
               <MoneyInput
                 label="From your employer"
                 placeholder="e.g. 150"
-                helperText="Employer match or contribution only. Use dollars, not a percentage."
+                helperText="Confirmed match or employer contributions only. Use dollars, not a percentage."
                 max={10000000}
                 value={mounted ? i.employerMatch : 0}
                 onChange={(v) => applySource('employerMatch', v, true)}
@@ -201,6 +215,43 @@ export function QuickStart({ onStart }: QuickStartProps) {
             </div>
           </fieldset>
         )}
+        <div className="sm:col-span-2">
+          <EmployerStatus checked={mounted && i.employerUnknown} />
+          {readOnlyContribution && (
+            <p className="text-sm">Review employer dollars under Investments in Current Reality.</p>
+          )}
+        </div>
+        <fieldset className="sm:col-span-2 min-w-0 space-y-3">
+          <legend className="font-semibold">Other monthly savings from deposited pay</legend>
+          <p className="text-sm text-text-secondary">
+            These reduce assumed spending without increasing retirement investments. Enter new
+            savings each month, including direct deposits to savings. Leave out balances and money
+            for routine bills.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <MoneyInput
+              label="Emergency fund"
+              helperText="Set aside for unexpected costs."
+              max={10000000}
+              value={mounted ? i.emergency : 0}
+              onChange={(v) => inputs.setKey('emergency', v)}
+            />
+            <MoneyInput
+              label="Other goals"
+              helperText="For example, a down payment or car."
+              max={10000000}
+              value={mounted ? i.shortTermGoals : 0}
+              onChange={(v) => inputs.setKey('shortTermGoals', v)}
+            />
+            <MoneyInput
+              label="529 education savings"
+              helperText="Contributions to education accounts."
+              max={10000000}
+              value={mounted ? i.edu529 : 0}
+              onChange={(v) => inputs.setKey('edu529', v)}
+            />
+          </div>
+        </fieldset>
         <MoneyInput
           label="Retirement savings today"
           placeholder="e.g. 20,000"
@@ -255,18 +306,30 @@ export function QuickStart({ onStart }: QuickStartProps) {
         {mounted && (
           <div className="rounded-xl border border-overlay/20 p-4 text-sm space-y-2 mb-4">
             <p>
-              <strong>Retirement each month</strong>
+              <strong>
+                {i.employerUnknown
+                  ? 'Known retirement contributions only'
+                  : 'Retirement each month'}
+              </strong>
               <br />
               {formatCurrency(res.fromDeposits)} from bank + {formatCurrency(i.k401Payroll)} from
               paycheck + {formatCurrency(i.employerMatch)} from employer ={' '}
               <strong>{formatMonthly(res.retirementContribMonthly)}</strong>
             </p>
             <p>
-              <strong>After retirement transfers, before bills</strong>
+              <strong>Available for bills and spending</strong>
               <br />
               {formatCurrency(i.takeHomePay)} deposited − {formatCurrency(res.fromDeposits)} from
-              bank = <strong>{formatMonthly(i.takeHomePay - res.fromDeposits)}</strong>
+              bank for retirement − {formatCurrency(res.otherSavingsMonthly)} other savings
+              {i.lifeIns > 0 && ' including life insurance'} ={' '}
+              <strong>{formatMonthly(afterSavings)}</strong>
             </p>
+            {i.employerUnknown && (
+              <p>
+                <strong>Employer funding incomplete.</strong> The estimate excludes unknown amounts.
+                Confirm them with payroll before relying on it.
+              </p>
+            )}
             {(!res.fromDeposits || !i.k401Payroll || !i.employerMatch || !i.currentPortfolio) && (
               <p>
                 <strong>Check missing amounts.</strong> Blank amounts count as $0. If any amount is
@@ -366,7 +429,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
 
             <p className="text-xs text-text-secondary leading-relaxed">
               {res.spendingFromTakeHome
-                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} (deposited pay less bank-funded savings) and keep that lifestyle in retirement, `
+                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} (deposited pay less retirement transfers and other savings) and keep that lifestyle in retirement, `
                 : `Uses the spending in your plan (${formatMonthly(res.retirementMonthlySpend)} in retirement, today's dollars), `}
               {i.monthlyContrib > 0
                 ? `keep saving ${formatMonthly(i.monthlyContrib)}, `

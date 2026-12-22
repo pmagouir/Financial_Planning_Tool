@@ -224,7 +224,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
 
             {/* One polite live summary for screen readers (spec item 12). */}
             <p role="status" aria-live="polite" className="sr-only">
-              {`Your number is about ${formatLarge(requiredToday)} in today's dollars, about ${formatLarge(res.requiredPortfolio)} in ${i.retYear} dollars, at a ${formatPercent(res.withdrawalRate * 100)} withdrawal rate.`}
+              {`Your number is about ${formatLarge(requiredToday)} in today's dollars, about ${formatLarge(res.requiredPortfolio)} in ${i.retYear} dollars, at a ${formatPercent(res.withdrawalRate * 100, 6)} withdrawal rate.`}
               {res.incomeCoversOnlyEarlyYears
                 ? ' Your guaranteed income covers only the first years of retirement.'
                 : ''}
@@ -255,7 +255,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             >
               {[
                 { label: 'Monthly in retirement', value: formatCurrency(monthlyNeedToday) },
-                { label: 'Withdrawal rate', value: formatPercent(res.withdrawalRate * 100) },
+                { label: 'Withdrawal rate', value: formatPercent(res.withdrawalRate * 100, 6) },
                 {
                   label: 'Years to grow',
                   value: `${res.yearsToRet} ${res.yearsToRet === 1 ? 'year' : 'years'}`,
@@ -314,9 +314,9 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
             <p className="text-sm text-text-secondary leading-relaxed mt-3">
               Treat it as a planning estimate, in motion: built from your Step 2 lifestyle,{' '}
               {formatPercent(i.inflation)} inflation, and the{' '}
-              {formatPercent(res.withdrawalRate * 100)} withdrawal rate, it recalculates the instant
-              you adjust anything on this page and will keep shifting as your life changes. Revisit
-              it once a year; the estimate sharpens as retirement gets closer.
+              {formatPercent(res.withdrawalRate * 100, 6)} withdrawal rate, it recalculates the
+              instant you adjust anything on this page and will keep shifting as your life changes.
+              Revisit it once a year; the estimate sharpens as retirement gets closer.
             </p>
 
             {res.yearsToRet >= 5 && (
@@ -429,7 +429,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 },
                 {
                   step: '05',
-                  label: `÷ ${formatPercent(res.withdrawalRate * 100)} withdrawal rate = ${multiplierLabel}× multiplier`,
+                  label: `÷ ${formatPercent(res.withdrawalRate * 100, 6)} withdrawal rate ≈ ${multiplierLabel}× multiplier`,
                   value: formatLarge(steadyPortfolio),
                   note: withdrawalRateExplanation,
                   isResult: res.bridge === 0,
@@ -782,7 +782,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 min={2.5}
                 max={6.0}
                 step={0.1}
-                formatValue={(val) => formatPercent(val)}
+                formatValue={(val) => formatPercent(val, 6)}
                 helperText={
                   i.withdrawalRate > 0
                     ? 'Custom withdrawal rate (overrides auto-calculation)'

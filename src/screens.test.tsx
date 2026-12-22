@@ -370,7 +370,7 @@ describe('Welcome — one h1 per view and true claims', () => {
     await render(<Welcome />);
     expect(host.querySelector('h1')).toBeNull();
     expect(host.textContent).not.toMatch(/Proven since 1994/);
-    expect(host.textContent).not.toMatch(/taxes,/);
+    expect(host.textContent).toMatch(/income taxes are not modeled/);
   });
 
   it('stats show their real values on first render (no "0%")', async () => {
@@ -578,5 +578,37 @@ describe('Safety Net — debt payoff', () => {
     expect(host.textContent).not.toMatch(BANNED);
     expect(host.textContent).not.toMatch(NOT_PATTERN);
     expect(host.textContent).not.toMatch(/—/);
+  });
+});
+
+describe('Quick Start funding reconciliation', () => {
+  it.each([
+    [4200, 0, 450, 225],
+    [3600, 260, 0, 0],
+    [6500, 350, 520, 195],
+    [7100, 600, 700, 300],
+    [4800, 125, 250, 0],
+  ])('separates sources for %i deposited per month', async (pay, bank, payroll, match) => {
+    set({ currentAge: 40, currentPortfolio: 90000, takeHomePay: pay });
+    await render(<QuickStart />);
+    const enter = (label: string, n: number) => {
+      const field = byText('label', label) as HTMLLabelElement;
+      fireRange(document.getElementById(field.htmlFor) as HTMLInputElement, n);
+    };
+    enter('From your paycheck', payroll);
+    enter('From your bank account', bank);
+    enter('From your employer', match);
+    expect(inputs.get().monthlyContrib).toBe(bank + payroll + match);
+    expect(results.get().unallocated).toBe(pay - bank);
+    expect(results.get().retirementMonthlySpend).toBe(pay - bank);
+    expect(results.get().withdrawalRate).toBeCloseTo(0.0391, 8);
+    expect(results.get().requiredPortfolio / results.get().inflationMult).toBeCloseTo(
+      ((pay - bank) * 12 - 18000) / 0.0391 + 36000,
+      2
+    );
+    enter('From your paycheck', 0);
+    enter('From your employer', 0);
+    expect(inputs.get().monthlyContrib).toBe(bank);
+    expect(results.get().fromDeposits).toBe(bank);
   });
 });

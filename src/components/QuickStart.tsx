@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { inputs, results } from '../stores/financialPlan';
+import { inputs, results, applySource } from '../stores/financialPlan';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { formatCurrency, formatLarge, formatMonthly } from './results/format';
@@ -14,12 +14,13 @@ interface QuickStartProps {
   onStart?: () => void;
 }
 
-// Stage 4.1 quick start (spec studio/specs/stage4-household.md §4.1). Five questions write five
-// existing plan inputs; the estimate is the main engine's `results`, so the full five steps show
-// the same number for the same answers. Until Step 1 is itemized the engine treats take-home pay
-// less monthly saving as today's spending (canonical §2, "Quick-start spending seed"). The saving
-// answer is written to monthlyContrib without the hasModifiedContrib flag, so itemized Step 1
-// investments later replace it.
+// Keep payroll and employer funding separate from the bank-funded spending seed.
+function updateBank(value: number) {
+  const plan = inputs.get();
+  if (plan.hasModifiedContrib || plan.ira || plan.k401 || plan.hsa || plan.taxable) return;
+  const outside = plan.k401Payroll + plan.employerMatch;
+  inputs.set({ ...plan, quickDeposit: outside ? value : 0, monthlyContrib: value + outside });
+}
 
 const figureStyle = {
   fontFamily: 'var(--font-mono)',
@@ -70,7 +71,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
     proposedAge >= i.currentAge &&
     proposedAge < i.planToAge;
   const readOnlyContribution =
-    mounted && (res.retirementContribMonthly > res.provisional || i.hasModifiedContrib);
+    mounted && (i.k401 > 0 || i.ira > 0 || i.hsa > 0 || i.taxable > 0 || i.hasModifiedContrib);
   const [zeroConfirmed, setZeroConfirmed] = useState(false);
   const missingSavings = !i.currentPortfolio && !i.monthlyContrib && !zeroConfirmed;
   const showEstimate =
@@ -101,11 +102,11 @@ export function QuickStart({ onStart }: QuickStartProps) {
       'You’ve started a budget. Review your expenses in the full plan before relying on an estimate.';
   else if (res.planToAgeTooLow)
     prompt = `With the default retirement year of ${i.retYear} you would retire at ${res.retirementAge}, past the plan's age-${i.planToAge} horizon. Set your retirement year in the full plan.`;
-  else if (!res.planReady && i.monthlyContrib > i.takeHomePay)
+  else if (!res.planReady && res.fromDeposits > i.takeHomePay)
     prompt = 'Monthly saving exceeds your take-home pay. Check both amounts.';
   else if (!res.planReady)
     prompt =
-      i.takeHomePay > 0 && i.monthlyContrib >= i.takeHomePay
+      i.takeHomePay > 0 && res.fromDeposits >= i.takeHomePay
         ? 'Monthly saving is all of your take-home pay, which leaves nothing to spend. Check both amounts.'
         : 'Enter your monthly take-home pay to see your estimate.';
 
@@ -129,8 +130,9 @@ export function QuickStart({ onStart }: QuickStartProps) {
           A first estimate in under a minute
         </h2>
         <p className="text-sm text-text-secondary">
-          Replace the sample pay. Blank savings count as zero. Confirm retirement age edits. Your
-          inputs stay saved in this browser.
+          Use monthly amounts for the same household throughout. Replace the sample pay. For
+          biweekly checks, multiply by 26 and divide by 12. For twice a month, multiply by 2.
+          Entries save in this browser.
         </p>
       </div>
 
@@ -147,30 +149,58 @@ export function QuickStart({ onStart }: QuickStartProps) {
           onChange={(value) => inputs.setKey('currentAge', Math.round(value))}
         />
         <MoneyInput
-          label="Monthly take-home pay"
+          label="Monthly take-home pay deposited"
           placeholder="e.g. 5,000"
-          helperText="After tax: what lands in your bank account each month."
+          helperText="Add all paycheck deposits after taxes, insurance and retirement deductions. Never add back payroll savings or employer money."
           max={10_000_000}
           value={mounted ? i.takeHomePay : 0}
           onChange={(value) => inputs.setKey('takeHomePay', value)}
         />
-        <MoneyInput
-          label={
-            readOnlyContribution
-              ? 'Saved monthly investment total (read-only)'
-              : 'Saved or invested each month'
-          }
-          readOnly={readOnlyContribution}
-          placeholder="e.g. 500"
-          helperText={
-            readOnlyContribution
-              ? 'Includes payroll and employer funding when entered. Review sources in Current Reality and edit the saved total in Investment Path.'
-              : 'How much of your deposited pay goes toward retirement? Add payroll and employer contributions in the full budget.'
-          }
-          max={10_000_000}
-          value={mounted ? i.monthlyContrib : 0}
-          onChange={(value) => inputs.setKey('monthlyContrib', value)}
-        />
+        {readOnlyContribution ? (
+          <div className="sm:col-span-2">
+            <MoneyInput
+              label="Saved monthly investment total (read-only)"
+              readOnly
+              helperText="Your plan has itemized accounts or a custom projection. Edit accounts in Current Reality and the projection in Investment Path."
+              value={i.monthlyContrib}
+              onChange={() => {}}
+            />
+          </div>
+        ) : (
+          <fieldset className="sm:col-span-2 min-w-0 space-y-3">
+            <legend className="font-semibold">Retirement contributions per month</legend>
+            <p className="text-sm text-text-secondary">
+              Count each dollar once. Use your pay stub for the last two amounts. Leave out
+              emergency savings.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <MoneyInput
+                label="From your bank account"
+                placeholder="e.g. 200"
+                helperText="Only what you transfer after payday, such as a transfer to an IRA. Exclude paycheck deductions."
+                max={10000000}
+                value={mounted ? res.provisional : 0}
+                onChange={updateBank}
+              />
+              <MoneyInput
+                label="From your paycheck"
+                placeholder="e.g. 400"
+                helperText="Your own 401(k), 403(b) or similar deductions, including Roth. Already taken out before deposit."
+                max={10000000}
+                value={mounted ? i.k401Payroll : 0}
+                onChange={(v) => applySource('k401Payroll', v, true)}
+              />
+              <MoneyInput
+                label="From your employer"
+                placeholder="e.g. 150"
+                helperText="Employer match or contribution only. Use dollars, not a percentage."
+                max={10000000}
+                value={mounted ? i.employerMatch : 0}
+                onChange={(v) => applySource('employerMatch', v, true)}
+              />
+            </div>
+          </fieldset>
+        )}
         <MoneyInput
           label="Retirement savings today"
           placeholder="e.g. 20,000"
@@ -222,9 +252,33 @@ export function QuickStart({ onStart }: QuickStartProps) {
       </div>
 
       <div aria-live="polite" className="mt-6 max-w-3xl mx-auto">
+        {mounted && (
+          <div className="rounded-xl border border-overlay/20 p-4 text-sm space-y-2 mb-4">
+            <p>
+              <strong>Retirement each month</strong>
+              <br />
+              {formatCurrency(res.fromDeposits)} from bank + {formatCurrency(i.k401Payroll)} from
+              paycheck + {formatCurrency(i.employerMatch)} from employer ={' '}
+              <strong>{formatMonthly(res.retirementContribMonthly)}</strong>
+            </p>
+            <p>
+              <strong>After retirement transfers, before bills</strong>
+              <br />
+              {formatCurrency(i.takeHomePay)} deposited − {formatCurrency(res.fromDeposits)} from
+              bank = <strong>{formatMonthly(i.takeHomePay - res.fromDeposits)}</strong>
+            </p>
+            {(!res.fromDeposits || !i.k401Payroll || !i.employerMatch || !i.currentPortfolio) && (
+              <p>
+                <strong>Check missing amounts.</strong> Blank amounts count as $0. If any amount is
+                unknown, this estimate is incomplete. Check your pay stub and retirement account
+                before relying on it.
+              </p>
+            )}
+          </div>
+        )}
         {ageEntered && !prompt && missingSavings && (
           <Button variant="ghost" type="button" onClick={() => setZeroConfirmed(true)}>
-            Use $0 for both savings amounts
+            Use $0 for savings and contributions
           </Button>
         )}
         {prompt && <p className="text-center text-sm text-text-secondary">{prompt}</p>}
@@ -312,7 +366,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
 
             <p className="text-xs text-text-secondary leading-relaxed">
               {res.spendingFromTakeHome
-                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} (take-home pay less what you save) and keep that lifestyle in retirement, `
+                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} (deposited pay less bank-funded savings) and keep that lifestyle in retirement, `
                 : `Uses the spending in your plan (${formatMonthly(res.retirementMonthlySpend)} in retirement, today's dollars), `}
               {i.monthlyContrib > 0
                 ? `keep saving ${formatMonthly(i.monthlyContrib)}, `

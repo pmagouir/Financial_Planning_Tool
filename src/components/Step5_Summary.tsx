@@ -307,7 +307,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               <>
                 In today&apos;s dollars. About {formatLarge(res.requiredPortfolio)} in{' '}
                 {retirementYear}. Funds {formatMonthly(retMonthlySpend)} for {res.retDuration} years
-                at {formatPercent(res.withdrawalRate * 100)}. Lower spending in Step 2 lowers this.
+                at {formatPercent(res.withdrawalRate * 100, 6)}. Lower spending in Step 2 lowers
+                this.
               </>
             )}
           </div>
@@ -356,14 +357,28 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             Withdrawal Rate
           </h3>
           <div className="text-3xl font-light tracking-tighter text-text-primary leading-none">
-            <CountUp value={res.withdrawalRate * 100} format={formatPercent} />
+            <CountUp value={res.withdrawalRate * 100} format={(v) => formatPercent(v, 6)} />
           </div>
           <div className="text-xs text-text-secondary mt-2">
-            Set for a {res.retDuration}-year retirement on a sourced curve
+            {i.withdrawalRate > 0 ? 'Custom rate' : 'Adjusted for fees'} · {res.retDuration} years
           </div>
         </MetricCard>
       </div>
 
+      <section className="rounded-xl border border-overlay/20 p-4 text-sm">
+        <h3 className="font-semibold">How to check your target in today’s dollars</h3>
+        <p>Annual spending gap ÷ withdrawal rate + temporary costs = retirement target</p>
+        <p className="font-mono">
+          {formatCurrency(res.netNeed / res.inflationMult)} ÷{' '}
+          {formatPercent(res.withdrawalRate * 100, 6)} +{' '}
+          {formatCurrency(res.bridge / res.inflationMult)} ≈{' '}
+          {formatCurrency(res.requiredPortfolio / res.inflationMult)}
+        </p>
+        <p>
+          Temporary costs cover income that starts later and any pre-Medicare health costs. Figures
+          are rounded after calculation.
+        </p>
+      </section>
       {/* ── Inflation Impact ── */}
       <MetricCard variant="primary">
         <h3 className="text-sm font-semibold text-text-primary mb-4 uppercase tracking-widest">
@@ -491,7 +506,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             <p id="nw-chart-finding" className="text-sm text-text-primary mb-2">
               {netWorthFinding}
             </p>
-            <p className="text-xs text-text-secondary mb-6">
+            <p className="text-xs text-text-secondary mb-6 print:hidden">
               1,000 simulations. The filled line is the median (typical) path. The dashed line is a{' '}
               <strong>rough market at the 10th percentile</strong>; where it touches zero, the
               weakest outcomes have run out. The luckiest outcomes run far higher and are left off
@@ -658,6 +673,36 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
               </div>
             </div>
 
+            <table className="paper-values">
+              <caption>Selected years in future dollars · simulated balances</caption>
+              <thead>
+                <tr>
+                  {['Year', '10th percentile', 'Median', '90th percentile'].map((h) => (
+                    <th key={h} scope="col">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {netWorthBand
+                  .filter(
+                    (d, k, a) =>
+                      k === 0 ||
+                      k === a.length - 1 ||
+                      d.year === retirementYear ||
+                      (d.year - retirementYear) % 10 === 0
+                  )
+                  .map((d) => (
+                    <tr key={d.year}>
+                      <th scope="row">{d.year}</th>
+                      <td>{formatCurrency(d.p10)}</td>
+                      <td>{formatCurrency(d.p50)}</td>
+                      <td>{formatCurrency(d.p90)}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
             <ChartDataTable
               caption="Net worth by year, future dollars, rounded"
               columns={['Year', 'Rough market (10th pct)', 'Median', 'Strong market (90th pct)']}
@@ -772,6 +817,25 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+              <table className="paper-values">
+                <caption>Monthly spending in today’s dollars</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Today</th>
+                    <th scope="col">Retirement</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {spendingComparison.map((d) => (
+                    <tr key={d.category}>
+                      <th scope="row">{d.category}</th>
+                      <td>{formatCurrency(d.current)}</td>
+                      <td>{formatCurrency(d.retirement)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
               <ChartDataTable
                 caption="Monthly spending by category, today's dollars"
                 columns={['Category', 'Today', 'Retirement']}
@@ -820,7 +884,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                       ? `age ${i.planToAge}, younger partner`
                       : `age ${i.planToAge}`,
               },
-              { label: 'Withdrawal Rate', value: formatPercent(res.withdrawalRate * 100) },
+              { label: 'Withdrawal Rate', value: formatPercent(res.withdrawalRate * 100, 6) },
               { label: 'Inflation', value: formatPercent(i.inflation) },
               { label: 'Contrib. Increase', value: formatPercent(i.contribIncrease) },
               { label: 'Monthly Contrib.', value: formatCurrency(i.monthlyContrib) },

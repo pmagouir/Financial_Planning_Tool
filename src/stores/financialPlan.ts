@@ -138,8 +138,11 @@ const savedFromTakeHome = (i: FinancialInputs): number => investFromTakeHome(i) 
 // Quick-start seed (canonical §2, Stage 4.1, ratified 2026-12-01). Before any Step 1 spending is
 // itemized, a plan with an age treats take-home pay less money saved from it as today's spending
 // (the Step 1 budget identity). No age → 0, so a blank plan stays blank (errors.md row 16).
-const unitemizedSpending = (i: FinancialInputs): number =>
-  i.currentAge > 0 && !hasSpending(i) ? Math.max(0, i.takeHomePay - savedFromTakeHome(i)) : 0;
+// The user's own spending figure, when given, replaces the take-home guess (2026-12-22).
+const unitemizedSpending = (i: FinancialInputs): number => {
+  if (i.currentAge <= 0 || hasSpending(i)) return 0;
+  return i.monthlySpend > 0 ? i.monthlySpend : Math.max(0, i.takeHomePay - savedFromTakeHome(i));
+};
 
 // The listed debts are paid off before retirement (proxy audit Tier 3): the list covers the Step 1
 // minimums and the chosen payoff order finishes by the retirement year. Step 2 then suggests $0.
@@ -731,7 +734,9 @@ function computePlan(i: FinancialInputs, currentYear: number) {
       key: cat.key,
       label:
         spendingFromTakeHome && cat.retKey === 'retMisc'
-          ? 'Take-home pay, not itemized'
+          ? i.monthlySpend > 0
+            ? 'Your spending, not itemized'
+            : 'Take-home pay, not itemized'
           : cat.label,
       retKey: cat.retKey,
       todayMonthly,
@@ -957,6 +962,7 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     // Quick start (canonical §2, Stage 4.1): retirement spending is seeded from take-home pay
     // because no Step 1 spending is itemized yet. Screens label the result "a rough first look".
     spendingFromTakeHome,
+    spendingIsGuess: spendingFromTakeHome && i.monthlySpend === 0, // no spending figure entered yet
     requiredPortfolio,
     projectedPortfolio,
     gap,
@@ -1070,7 +1076,10 @@ export const results = computed(inputs, (raw) => {
   const contributionFits = plan.monthlyShortfall <= Math.max(0, plan.unallocated);
   const reviewSpending = hasSpending(i) && plan.unallocated > 0;
   const funding = fundingFor(plan, i.monthlyContrib);
-  const estimatedLifestyle = Math.max(0, i.takeHomePay - savedFromTakeHome(i) - i.debtExtra);
+  const estimatedLifestyle =
+    i.monthlySpend > 0
+      ? i.monthlySpend
+      : Math.max(0, i.takeHomePay - savedFromTakeHome(i) - i.debtExtra);
   const reserve =
     reviewSpending && !i.hasModifiedRetirement && i.currentAge > 0
       ? Math.max(0, estimatedLifestyle - plan.retirementMonthlySpend)

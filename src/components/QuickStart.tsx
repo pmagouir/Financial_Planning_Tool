@@ -186,6 +186,23 @@ export function QuickStart({ onStart }: QuickStartProps) {
           value={mounted ? i.takeHomePay : 0}
           onChange={(value) => inputs.setKey('takeHomePay', value)}
         />
+        <div className="sm:col-span-2">
+          {mounted && res.currentMonthlySpend > 0 ? (
+            <p className="text-sm text-text-secondary">
+              Your budget lists {formatMonthly(res.currentMonthlySpend)} of spending. Edit it in
+              Current Reality.
+            </p>
+          ) : (
+            <MoneyInput
+              label="About how much do you spend a month?"
+              placeholder="e.g. 4,200"
+              helperText="Everything you pay for: housing, food, childcare, debt payments, travel and fun. Leave out savings and investing. This drives your number more than anything else, so a rough figure beats a blank."
+              max={10_000_000}
+              value={mounted ? i.monthlySpend : 0}
+              onChange={(value) => inputs.setKey('monthlySpend', value)}
+            />
+          )}
+        </div>
         {readOnlyContribution ? (
           <div className="sm:col-span-2">
             <MoneyInput
@@ -376,6 +393,15 @@ export function QuickStart({ onStart }: QuickStartProps) {
               {i.lifeIns > 0 && ' including life insurance'} ={' '}
               <strong>{formatMonthly(afterSavings)}</strong>
             </p>
+            {i.monthlySpend > 0 && res.currentMonthlySpend === 0 && (
+              <p data-spend-check>
+                {afterSavings - i.monthlySpend >= 0.5
+                  ? `You spend ${formatMonthly(i.monthlySpend)}, which leaves ${formatMonthly(afterSavings - i.monthlySpend)} unaccounted for. It is not counted as spending or saving. If you save it, add it above.`
+                  : afterSavings - i.monthlySpend <= -0.5
+                    ? `You spend ${formatMonthly(i.monthlySpend)}, which is ${formatMonthly(i.monthlySpend - afterSavings)} more than is available. Check your pay, savings and spending.`
+                    : `Your ${formatMonthly(i.monthlySpend)} of spending accounts for all of it.`}
+              </p>
+            )}
             {i.employerUnknown && (
               <p>
                 <strong>Employer funding incomplete.</strong> The estimate excludes unknown amounts.
@@ -460,6 +486,28 @@ export function QuickStart({ onStart }: QuickStartProps) {
               </span>
             </div>
 
+            <p data-spend-basis className="text-sm">
+              {res.spendingIsGuess ? (
+                <>
+                  <strong>
+                    Assumes you spend {formatMonthly(res.retirementMonthlySpend)}, now and in
+                    retirement.
+                  </strong>{' '}
+                  That is all the pay you did not list as savings. Enter what you spend above for a
+                  better number.
+                </>
+              ) : (
+                <>
+                  <strong>
+                    Based on spending {formatMonthly(res.retirementMonthlySpend)} in retirement
+                  </strong>
+                  {res.spendingFromTakeHome
+                    ? ', the same as today. In Retirement Design you can decide what goes away, such as childcare or a mortgage, and what grows, such as travel.'
+                    : ', from your plan.'}
+                </>
+              )}
+            </p>
+
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <Figure
                 label="Your number"
@@ -481,7 +529,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
 
             <p className="text-xs text-text-secondary leading-relaxed">
               {res.spendingFromTakeHome
-                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} (deposited pay less retirement transfers and other savings) and keep that lifestyle in retirement, `
+                ? `Assumes you spend ${formatMonthly(res.retirementMonthlySpend)} ${res.spendingIsGuess ? '(deposited pay less retirement transfers and other savings) ' : ''}and keep that lifestyle in retirement, `
                 : `Uses the spending in your plan (${formatMonthly(res.retirementMonthlySpend)} in retirement, today's dollars), `}
               {i.monthlyContrib > 0
                 ? `keep saving ${formatMonthly(i.monthlyContrib)}, `

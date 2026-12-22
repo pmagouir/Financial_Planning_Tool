@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { inputs, results } from './financialPlan';
+import { setMonthlyContribution } from './planData';
 
 // Stage 4.1 quick start (canonical §2, "Quick-start spending seed"). The Welcome quick start writes
 // four existing inputs (currentAge, takeHomePay, monthlyContrib, currentPortfolio) and reads `results`. These
@@ -196,5 +197,55 @@ describe('4.1 quick start: guards', () => {
   it('$0 take-home with an age gives no plan, not a $0 "success"', () => {
     quickStart(35, 0, 10000);
     expect(results.get().planReady).toBe(false);
+  });
+});
+
+describe('stated monthly spending replaces the take-home guess (canonical §2)', () => {
+  const today = () => results.get().requiredPortfolio / results.get().inflationMult;
+
+  it('$6,000/mo take-home guesses $1,417,074; stating $4,500/mo gives $956,716', () => {
+    quickStart(40, 6000, 200000);
+    expect(results.get().spendingIsGuess).toBe(true);
+    expect(today()).toBeCloseTo(54_000 / 0.0391 + 36_000, 2);
+    inputs.setKey('monthlySpend', 4500);
+    expect(results.get().spendingIsGuess).toBe(false);
+    expect(results.get().annualRetSpend).toBe(54_000);
+    expect(today()).toBeCloseTo(36_000 / 0.0391 + 36_000, 2);
+  });
+
+  it('pay and saving no longer move the number once spending is stated', () => {
+    quickStart(40, 6000, 200000);
+    inputs.setKey('monthlySpend', 4500);
+    const before = today();
+    inputs.setKey('takeHomePay', 9000);
+    inputs.setKey('monthlyContrib', 1500);
+    expect(today()).toBeCloseTo(before, 6);
+  });
+
+  it('clearing it restores the guess, and a blank plan stays blank', () => {
+    inputs.setKey('monthlySpend', 4500);
+    expect(results.get().planReady).toBe(false); // no age yet
+    quickStart(40, 6000, 0);
+    inputs.setKey('monthlySpend', 0);
+    expect(results.get().annualRetSpend).toBe(72_000);
+  });
+
+  it('itemized Step 1 spending takes over, and the stated total sizes the missing bills', () => {
+    quickStart(40, 6000, 0);
+    inputs.setKey('monthlySpend', 4500);
+    inputs.setKey('rent', 2000);
+    const r = results.get();
+    expect(r.spendingFromTakeHome).toBe(false);
+    expect(r.estimatedLifestyle).toBe(4500);
+    expect(r.retirementMonthlySpend + r.reserve).toBeCloseTo(4500, 6);
+  });
+
+  it('changing the projected contribution leaves a stated figure editable', () => {
+    quickStart(40, 6000, 0);
+    inputs.setKey('monthlySpend', 4500);
+    setMonthlyContribution(800);
+    expect(inputs.get().hasModifiedRetirement).toBe(false);
+    inputs.setKey('monthlySpend', 4000);
+    expect(results.get().annualRetSpend).toBe(48_000);
   });
 });

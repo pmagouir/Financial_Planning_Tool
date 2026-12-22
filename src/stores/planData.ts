@@ -128,7 +128,8 @@ export function setRetirementSpend(
 /** Hand-entered monthly contribution. Flag first, then value (errors.md row 7). */
 export function setMonthlyContribution(value: number): void {
   // A change on the investment screens is not consent to lower the lifestyle goal.
-  if (results.get().spendingFromTakeHome && value !== inputs.get().monthlyContrib) {
+  // A spending figure the user typed does not depend on saving, so only the guess needs freezing.
+  if (results.get().spendingIsGuess && value !== inputs.get().monthlyContrib) {
     inputs.setKey('hasModifiedRetirement', true);
   }
   if (!inputs.get().hasModifiedContrib) inputs.setKey('quickDeposit', results.get().provisional);

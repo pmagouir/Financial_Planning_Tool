@@ -171,7 +171,8 @@ export const MULTIPLIER_SOURCES: Record<string, { ratio: number; basis: string }
  * from it (the quick start's fourth answer, stored as monthlyContrib; the Step 1 budget identity),
  * and it carries into retirement unchanged. Ratio 1.0, not a replacement ratio: seeding from actual
  * spending beats a flat ratio and default cuts should be modest (research 01, F17: Blanchett 2014
- * citing Ameriks, Caplin and Leahy; expected drop 11.3%, recalled drop 4.6%).
+ * citing Ameriks, Caplin and Leahy; expected drop 11.3%, recalled drop 4.6%). A monthly spending
+ * figure typed in the quick start replaces the take-home guess (owner approved 2026-12-22).
  */
 export const TAKE_HOME_SEED = {
   ratio: 1.0,

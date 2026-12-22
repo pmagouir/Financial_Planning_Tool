@@ -3,14 +3,14 @@ import { inputs, results } from '../stores/financialPlan';
 import { DEFAULT_FEE_PCT } from '../stores/parameters';
 import { SimulationLimits } from './results/SimulationLimits';
 import { setMonthlyContribution } from '../stores/planData';
-import { FundingNote } from './results/PlanComparison';
+import { FundingNote, PlanComparison } from './results/PlanComparison';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
 import { RangeSlider } from './ui/RangeSlider';
 import { ChartDataTable } from './results/ChartDataTable';
 import { formatAxis, formatCurrency, formatLarge, formatPercent } from './results/format';
-import { confidenceZone, successPhrase } from './results/confidence';
+import { confidenceZone, successPhrase, riskSummary } from './results/confidence';
 import { NextMoves, PlanVerdict } from './results/PlanVerdict';
 import { DebtFlag } from './safety/DebtFlag';
 import {
@@ -151,11 +151,7 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
   const zone = confidenceZone(res.successProbability * 100);
   const zoneMsg = res.needsFundingReview
     ? 'Check spending and contribution sources first.'
-    : zone.tone === 'above'
-      ? 'Above the 75–90% zone professional planners target. If staying here takes real sacrifice, that margin could fund more living today.'
-      : zone.tone === 'healthy'
-        ? 'Inside the 75–90% healthy zone professional planners target. That zone assumes you revisit the plan about once a year and adjust it as life changes.'
-        : 'Below the 75–90% healthy zone. More contributions, lower retirement spending or a later retirement would lift it.';
+    : riskSummary(res.successProbability);
 
   const hasData = i.currentPortfolio > 0 || i.monthlyContrib > 0;
   // Zero-target guard (errors.md row 16): without a retirement-spend target, requiredPortfolio
@@ -171,9 +167,10 @@ export function Step4_InvestmentPath({ onNext }: Step4Props) {
 
   return (
     <div className="space-y-8">
-      <FundingNote />
       {/* FAM-09: high-rate debt is flagged before any investment projection. */}
       <DebtFlag />
+      {res.planReady && res.resultsValid && !res.planToAgeTooLow && <PlanComparison />}
+      <FundingNote />
 
       {/* Answer first (proxy-fixes R7): the one verdict and the next moves, then the inputs. */}
       {planReady ? (

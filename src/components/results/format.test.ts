@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { formatAxis, formatCurrency, formatLarge, formatMonthly, formatPercent } from './format';
-import { confidenceZone, oddsOutOfTen, successPhrase } from './confidence';
+import { confidenceZone, riskSummary, oddsOutOfTen, successPhrase } from './confidence';
 
 // QA-R-01 / QA-R-19: one formatter set; no raw floats, "$NaN", "$-500" or "$1000K" anywhere.
 const NON_FINITE = [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY];
@@ -96,15 +96,15 @@ describe('formatPercent', () => {
 // ENG-V-05 / QA-R-09: a sampled success rate never reads as certain.
 describe('successPhrase', () => {
   it.each([
-    [0.999, 'more than 95 in 100', '>95%'],
-    [1, 'more than 95 in 100', '>95%'],
-    [0.951, 'more than 95 in 100', '>95%'],
-    [0.95, 'about 9 in 10', '95%'],
-    [0.85, 'about 9 in 10', '85%'],
-    [0.73, 'about 7 in 10', '73%'],
-    [0.06, 'about 1 in 10', '6%'],
-    [0.049, 'fewer than 5 in 100', '<5%'],
-    [0, 'fewer than 5 in 100', '<5%'],
+    [0.999, 'more than 99 in 100', '99.9%'],
+    [1, 'more than 99 in 100', '>99.9%'],
+    [0.951, 'about 95 in 100', '95.1%'],
+    [0.95, 'about 95 in 100', '95%'],
+    [0.85, 'about 85 in 100', '85%'],
+    [0.73, 'about 73 in 100', '73%'],
+    [0.06, 'about 6 in 100', '6%'],
+    [0.049, 'about 5 in 100', '4.9%'],
+    [0, 'fewer than 1 in 100', '<0.1%'],
   ])('%f → %s / %s', (p, odds, pct) => expect(successPhrase(p)).toEqual({ odds, pct }));
 
   it('never says 10 in 10 or 0 in 10 for any rate strictly between 0 and 1', () => {
@@ -147,4 +147,22 @@ describe('confidenceZone', () => {
     [60, 'below'],
     [59, 'fragile'],
   ])('%i%% → %s', (pct, tone) => expect(confidenceZone(pct).tone).toBe(tone));
+});
+
+describe('Risk at the first estimate', () => {
+  it('explains the downside and distance without false reassurance', () => {
+    expect(riskSummary(0.625)).toContain(
+      '625 of 1,000 simulations lasted through retirement. 375 ran short.'
+    );
+    expect(riskSummary(0.625)).toContain('12.5 percentage points below');
+    expect(riskSummary(0.625)).toContain('75–90%');
+    expect(confidenceZone(62.5).label).not.toContain('Just');
+  });
+  it('handles boundaries, missing values and exact totals', () => {
+    expect(riskSummary(0.75)).not.toContain('below');
+    expect(riskSummary(1)).toContain('Actual outcomes can differ');
+    expect(riskSummary(NaN)).not.toContain('NaN');
+    for (let n = 0; n <= 1000; n++)
+      expect(riskSummary(n / 1000)).toContain((1000 - n).toLocaleString('en-US') + ' ran short.');
+  });
 });

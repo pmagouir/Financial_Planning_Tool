@@ -9,6 +9,7 @@ import { Button } from '../ui/Button';
 
 type Funding = ReturnType<typeof results.get>['funding'];
 function FundingMessage({ funding }: { funding: Funding }) {
+  const outside = useStore(results).outsideTakeHomeMonthly;
   return (
     <>
       {funding.shortfall > 0 && (
@@ -26,7 +27,9 @@ function FundingMessage({ funding }: { funding: Funding }) {
       {funding.reduction > 0 && (
         <p>
           The plan is {formatMonthly(funding.reduction)} below listed contributions. Check which
-          source would change before counting any savings.
+          source would change before counting any savings.{' '}
+          {outside > 0 &&
+            'Reducing payroll contributions can change take-home pay and the employer match. Check both before saving. This preview does not free cash.'}
         </p>
       )}
     </>
@@ -74,7 +77,7 @@ export function FundingNote() {
           <strong>{formatMonthly(r.unallocated)} unassigned.</strong> Check for missing bills.
         </p>
       )}
-      <div role="status">
+      <div>
         <FundingMessage funding={r.funding} />
       </div>
       {i.hasModifiedContrib && (
@@ -91,10 +94,10 @@ export function PlanComparison() {
   const r = useStore(results);
   const [amount, setAmount] = useState<number | null>(null);
   const trial = amount === null ? null : compareInvesting(amount);
-  const savedCosts = useMemo(() => spendingSensitivity(i.monthlyContrib), [i, r]);
+  const savedCosts = useMemo(() => spendingSensitivity(i.monthlyContrib, i), [i]);
   const previewCosts = useMemo(
-    () => (amount === null ? [] : spendingSensitivity(amount)),
-    [amount, i, r]
+    () => (amount === null ? [] : spendingSensitivity(amount, i)),
+    [amount, i]
   );
   const median = r.medianPortfolio / r.inflationMult;
   const fixed = formatMonthly(r.retirementMonthlySpend);

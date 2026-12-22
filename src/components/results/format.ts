@@ -74,3 +74,11 @@ export const formatMonthsFromNow = (months: number, from: Date = new Date()): st
   if (!Number.isFinite(months)) return NOT_AVAILABLE;
   return monthYear.format(new Date(from.getFullYear(), from.getMonth() + Math.round(months), 1));
 };
+
+// The live budget preserves cents so the displayed subtraction reconciles.
+export const cash = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});

@@ -5,6 +5,7 @@ import { MoneyInput } from './ui/MoneyInput';
 import { EmployerStatus } from './results/PlanComparison';
 import { Button } from './ui/Button';
 import { formatCurrency, formatLarge, formatMonthly } from './results/format';
+import { SavingsRateNote, rateText } from './results/SavingsRate';
 import { confidenceZone, successPhrase, riskSummary } from './results/confidence';
 import { setRetirementYear } from '../stores/planData';
 import { DEFAULT_RETIREMENT_AGE } from '../stores/parameters';
@@ -358,6 +359,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
               {formatCurrency(res.fromDeposits)} from bank + {formatCurrency(i.k401Payroll)} from
               paycheck + {formatCurrency(i.employerMatch)} from employer ={' '}
               <strong>{formatMonthly(res.retirementContribMonthly)}</strong>
+            </p>
+            <p>
+              <strong>
+                Retirement savings rate:{' '}
+                <span data-savings-rate>{rateText(res.savingsRate.pct)}</span>
+              </strong>
+              <br />
+              <SavingsRateNote />
             </p>
             <p>
               <strong>Available for bills and spending</strong>

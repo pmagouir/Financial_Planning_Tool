@@ -254,6 +254,13 @@ projected   = currentPortfolio compounded at m
           projected as retirement savings, because they are meant for other goals.
         </p>
         <p>
+          <span className="text-text-primary font-medium">Your retirement savings rate.</span> Every
+          retirement contribution (paycheck 401(k), employer match and accounts you fund from the
+          bank) divided by take-home pay plus the paycheck and employer amounts. If you enter gross
+          pay, the rate is divided by gross pay. The rate describes your saving and does not change
+          the projection.
+        </p>
+        <p>
           Return chips: Conservative 5% · Moderate 7% · Aggressive 9%. These are long-run,
           equity-heavy nominal estimates and educational assumptions. The input is an average annual
           return; in the simulations the typical (median) path compounds at a lower rate, because

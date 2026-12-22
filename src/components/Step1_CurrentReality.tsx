@@ -3,6 +3,7 @@ import { useStore } from '@nanostores/react';
 import { inputs, results, applySource, type AccountKey } from '../stores/financialPlan';
 import type { FinancialInputs } from '../stores/financialPlan';
 import { FundingNote, EmployerStatus } from './results/PlanComparison';
+import { SavingsRateNote, rateText } from './results/SavingsRate';
 import { FintechCard } from './ui/FintechCard';
 import { MoneyInput } from './ui/MoneyInput';
 import { Button } from './ui/Button';
@@ -325,7 +326,7 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
       swatch: 'var(--c-money)',
       value: res.currentInvestFromTakeHome,
       share: investShare,
-      range: 'Sethi’s reference range: about 10%',
+      range: 'Sethi’s reference range: about 10% of take-home pay',
     },
     {
       key: 'savings',
@@ -430,20 +431,36 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
                   {b.label}
                 </span>
               </div>
-              <div className="font-mono text-2xl font-semibold text-text-primary">
-                <span data-bucket-total={b.key}>{formatCurrency(b.value)}</span>
-                <span className="text-sm font-normal text-text-secondary ml-1">/mo</span>
-              </div>
-              <div className="text-sm mt-0.5 text-text-secondary">
-                {pct(b.share)} of take-home pay
-              </div>
-              <div className="text-xs mt-1 text-text-secondary">{b.range}</div>
-              {b.key === 'invest' && res.outsideTakeHomeMonthly > 0 && (
-                <div className="text-xs mt-1 text-text-secondary">
-                  Plus {formatMonthly(res.outsideTakeHomeMonthly)} from your paycheck and match,
-                  outside take-home pay.
-                </div>
+              {b.key === 'invest' ? (
+                <>
+                  <div className="font-mono text-2xl font-semibold text-text-primary">
+                    <span data-savings-rate>{rateText(res.savingsRate.pct)}</span>
+                  </div>
+                  <div className="text-sm mt-0.5 text-text-secondary">
+                    of pay goes to retirement: {formatMonthly(res.retirementContribMonthly)}
+                    {res.outsideTakeHomeMonthly > 0 &&
+                      `, including ${formatMonthly(res.outsideTakeHomeMonthly)} from your paycheck and match`}
+                  </div>
+                  <div className="text-xs mt-2 text-text-secondary">
+                    From take-home pay:{' '}
+                    <span data-bucket-total={b.key} className="font-mono">
+                      {formatCurrency(b.value)}
+                    </span>
+                    /mo ({pct(b.share)}). The budget bar shows this part only.
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="font-mono text-2xl font-semibold text-text-primary">
+                    <span data-bucket-total={b.key}>{formatCurrency(b.value)}</span>
+                    <span className="text-sm font-normal text-text-secondary ml-1">/mo</span>
+                  </div>
+                  <div className="text-sm mt-0.5 text-text-secondary">
+                    {pct(b.share)} of take-home pay
+                  </div>
+                </>
               )}
+              <div className="text-xs mt-1 text-text-secondary">{b.range}</div>
             </div>
           ))}
         </div>
@@ -473,6 +490,9 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
         )}
 
         <p className="mt-4 pt-3 text-xs text-text-secondary border-t border-overlay/5">
+          <strong>Your retirement savings rate:</strong> <SavingsRateNote guideline />
+        </p>
+        <p className="mt-3 text-xs text-text-secondary">
           Reference ranges are from {SOURCE}, as shares of take-home pay. Sethi calls the
           percentages flexible; for example, fixed costs can run 65–70% in high-cost areas.
         </p>
@@ -487,6 +507,16 @@ export function Step1_CurrentReality({ onNext }: Step1Props) {
             value={i.takeHomePay}
             onChange={(value) => inputs.setKey('takeHomePay', value)}
           />
+          <div className="mt-4">
+            <MoneyInput
+              label="Monthly gross pay (optional)"
+              placeholder="e.g. 7,000"
+              helperText="Pay before taxes and deductions, from your pay stub. Used only for your retirement savings rate, because most savings guidelines are based on gross pay."
+              max={10_000_000}
+              value={i.grossPay}
+              onChange={(value) => inputs.setKey('grossPay', value)}
+            />
+          </div>
         </FintechCard>
 
         <FintechCard variant="info">

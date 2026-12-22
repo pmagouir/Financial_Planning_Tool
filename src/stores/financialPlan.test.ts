@@ -2176,3 +2176,52 @@ describe('proxy fixes: income timing, the bridge, the retirement-age default and
     expect(results.get().levers).toBeNull();
   });
 });
+
+// ── Retirement savings rate (canonical §12): hand-computed reference values ──
+describe('retirement savings rate', () => {
+  const rate = (patch: Partial<ReturnType<typeof inputs.get>>) => {
+    inputs.set({ ...BASE, ...patch });
+    return results.get().savingsRate;
+  };
+
+  it('counts paycheck and match on both sides: 1,300 / 7,300 = 17.81%', () => {
+    const r = rate({ takeHomePay: 6000, k401Payroll: 1000, employerMatch: 300 });
+    expect(r.pct).toBeCloseTo(17.8082, 3);
+    expect(r.basis).toBe('takeHomePlus');
+  });
+
+  it('a maxed paycheck 401(k) alone is 25.39%, while the take-home bucket stays $0', () => {
+    expect(rate({ takeHomePay: 6000, k401Payroll: 24_500 / 12 }).pct).toBeCloseTo(25.3886, 3);
+    expect(results.get().currentInvestFromTakeHome).toBe(0);
+    expect(results.get().totalAllocated).toBe(0);
+  });
+
+  it('counts bank-funded accounts and Quick Start deposits, never savings or life insurance', () => {
+    expect(
+      rate({ takeHomePay: 5000, ira: 500, emergency: 400, edu529: 100, lifeIns: 50 }).pct
+    ).toBeCloseTo(10, 10);
+    expect(rate({ takeHomePay: 5000, monthlyContrib: 500 }).pct).toBeCloseTo(10, 10);
+  });
+
+  it('uses gross pay when entered: 1,300 / 10,000 = 13%', () => {
+    const r = rate({ takeHomePay: 6000, k401Payroll: 1000, employerMatch: 300, grossPay: 10_000 });
+    expect(r.pct).toBeCloseTo(13, 10);
+    expect(r.basis).toBe('gross');
+  });
+
+  it('ignores and flags a gross figure below take-home plus paycheck contributions', () => {
+    const r = rate({ takeHomePay: 6000, k401Payroll: 1000, grossPay: 6500 });
+    expect(r.grossTooLow).toBe(true);
+    expect(r.pct).toBeCloseTo(14.2857, 3);
+  });
+
+  it('is unavailable without pay, and gross pay never moves the plan', () => {
+    expect(rate({ takeHomePay: 0, employerMatch: 300 }).pct).toBeNull();
+    rate({ takeHomePay: 6000, k401Payroll: 1000 });
+    const before = results.get();
+    inputs.setKey('grossPay', 10_000);
+    expect(results.get().medianPortfolio).toBe(before.medianPortfolio);
+    expect(results.get().requiredPortfolio).toBe(before.requiredPortfolio);
+    expect(results.get().unallocated).toBe(before.unallocated);
+  });
+});

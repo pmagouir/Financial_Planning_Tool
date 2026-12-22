@@ -68,6 +68,17 @@ export const MEDICARE = {
   partBYearNext: 2027,
 } as const;
 
+/**
+ * Retirement savings guideline (canonical §12; research 03, F23, E34g, E35b), shown as attributed
+ * context and never as a grade. T. Rowe Price: 15% of income a year, including employer
+ * contributions, is appropriate for many people. Fidelity's milestones also assume 15% with match.
+ */
+export const SAVINGS_GUIDELINE = {
+  pct: 15,
+  source: 'T. Rowe Price',
+  url: 'https://www.troweprice.com/en/us/insights/youre-age-35-50-or-60-how-much-saved-for-retirement',
+} as const;
+
 /** Pre-Medicare coverage cost: ACA marketplace premiums at ages 62–65 (2025 averages). */
 export const PRE_MEDICARE_MONTHLY = { low: 800, high: 1200, year: 2025 } as const;
 

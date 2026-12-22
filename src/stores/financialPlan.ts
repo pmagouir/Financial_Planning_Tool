@@ -689,6 +689,20 @@ function computePlan(i: FinancialInputs, currentYear: number) {
   const employerMatchMonthly = i.employerMatch;
   const retirementContribMonthly = retirementContribution(i) + provisional;
   const otherSavingsMonthly = currentSavings + i.lifeIns;
+  // Retirement savings rate (canonical §12): every retirement contribution over pay. Paycheck and
+  // employer dollars never reach take-home pay, so they join the base as well as the top. A gross
+  // figure, when entered and possible, replaces that base. The budget buckets are not affected.
+  const payPlusContributions = i.takeHomePay + i.k401Payroll + i.employerMatch;
+  const grossTooLow = i.grossPay > 0 && i.grossPay < i.takeHomePay + i.k401Payroll;
+  const useGross = i.grossPay > 0 && !grossTooLow;
+  const rateBase = useGross ? i.grossPay : payPlusContributions;
+  const savingsRate = {
+    pct: i.takeHomePay > 0 || useGross ? (100 * retirementContribMonthly) / rateBase : null,
+    saved: retirementContribMonthly,
+    base: rateBase,
+    basis: useGross ? ('gross' as const) : ('takeHomePlus' as const),
+    grossTooLow,
+  };
   const currentGuiltFree =
     i.dining +
     i.ent +
@@ -958,6 +972,7 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     employerMatchMonthly,
     outsideTakeHomeMonthly: i.employerMatch + i.k401Payroll, // invested, not part of take-home
     retirementContribMonthly, // payroll 401(k) + 401(k) + match + IRA + HSA + taxable: the seed
+    savingsRate, // every retirement contribution over pay, paycheck and match included (§12)
     otherSavingsMonthly, // Savings bucket + life insurance: in the budget, not projected
     currentSavings, // Sethi's Savings bucket: emergency + 529 + short-term goals
     currentGuiltFree,

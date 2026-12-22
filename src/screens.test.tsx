@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vite
 import { act } from 'react';
 import { renderToString } from 'react-dom/server';
 import { QuickStart } from './components/QuickStart';
+import { Step5_Summary } from './components/Step5_Summary';
 import { createRoot, type Root } from 'react-dom/client';
 import { inputs, results } from './stores/financialPlan';
 import { resetPlan } from './stores/planData';
@@ -225,7 +226,26 @@ describe('Step 1 — budget identity and Sethi ranges', () => {
     expect(money(host.querySelector('[data-budget="allocated"]')!.textContent!)).toBe(sum);
     expect(sum).toBe(results.get().totalAllocated);
     expect(host.textContent).toMatch(/\$300\/mo from your paycheck and match/);
-    expect(host.textContent).toMatch(/outside take-home/i);
+    expect(host.textContent).toMatch(/budget bar shows this part only/i);
+  });
+
+  it('a maxed paycheck 401(k) shows its real savings rate, never 0% (savings-rate fix)', async () => {
+    set({
+      takeHomePay: 6000,
+      k401: 0,
+      employerMatch: 0,
+      k401Payroll: 24_500 / 12,
+      hasSetRetYear: true,
+      currentAge: 40,
+    });
+    const shown = () => host.querySelector('[data-savings-rate]')!.textContent;
+    await render(<Step1_CurrentReality />);
+    expect(shown()).toBe('25.4%');
+    expect(money(host.querySelector('[data-bucket-total="invest"]')!.textContent!)).toBe(0);
+    await render(<QuickStart />);
+    expect(shown()).toBe('25.4%');
+    await render(<Step5_Summary />);
+    expect(shown()).toBe('25.4%');
   });
 
   it('shows Sethi reference ranges from the dated source, never "≥ 20%" and never a grade', async () => {

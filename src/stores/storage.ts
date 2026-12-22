@@ -10,6 +10,7 @@ import type { Debt } from './debt';
 
 export interface FinancialInputs {
   takeHomePay: number;
+  grossPay: number; // monthly, before taxes and deductions; optional, 0 = not entered
   // Fixed
   rent: number;
   propTax: number;
@@ -132,6 +133,7 @@ export type InputKey = keyof FinancialInputs;
 
 export const DEFAULTS: FinancialInputs = {
   takeHomePay: 5000,
+  grossPay: 0,
   rent: 0,
   propTax: 0,
   utilities: 0,
@@ -255,7 +257,8 @@ export const STORAGE_PREFIX = 'finplan:';
 //    hasAutoCover (auto split from home or renters insurance).
 // 8: keep the original deposit separate from a saved comparison. Older overrides have unknown funding.
 // 9: employerUnknown tracks unverified amounts separately from known contributions.
-export const SCHEMA_VERSION = 9;
+// 10: grossPay, the optional base for the retirement savings rate.
+export const SCHEMA_VERSION = 10;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -294,6 +297,7 @@ const RET_MONTHLY = money(2 * MONTHLY_MAX);
 
 export const SCHEMA: Record<InputKey, FieldSpec> = {
   takeHomePay: MONTHLY,
+  grossPay: MONTHLY,
   rent: MONTHLY,
   propTax: MONTHLY,
   utilities: MONTHLY,

@@ -239,7 +239,9 @@ export function PlanComparison() {
 
       <p className="text-sm text-text-secondary">
         The median is the midpoint at retirement. Early losses can still leave you short later.
-        Figures are before taxes.
+        {i.retTaxRate > 0
+          ? `Odds include income tax at ${i.retTaxRate}% of retirement income.`
+          : 'Income tax is not included. You can add it in Your Number.'}
       </p>
       {trial && amount !== null && trial.change !== 0 && (
         <Button

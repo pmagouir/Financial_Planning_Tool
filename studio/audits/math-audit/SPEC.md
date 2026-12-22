@@ -96,11 +96,14 @@ round-half-up to whole dollars. `[cond]` is 1 when true, otherwise 0.
 - **Other income:** `otherRet = otherIncome × mult`, then flat in nominal dollars.
 - **Health before Medicare,** per person (you; partner if couple): `gap = max(0, 65 − age at retirement)`
   years (0 with no age). Monthly cost = the typed figure if `preMedicareSet`, else $800 if `gap > 0`, else 0.
-  `health(t) = Σ over people [t ≤ gap] × monthly × 12 × mult` (retirement-year dollars).
+  `health(t) = Σ over people [t ≤ gap] × monthly × 12 × mult / (1 − x/100)` (retirement-year dollars; `x = retTaxRate`,
+  section 5).
 
 ## 5. The number
 
-- `spend = 12 × sum of the 11 retirement lines`; `need = spend × mult`.
+- `spend = 12 × sum of the 11 retirement lines` (after tax). With `x = retTaxRate` in percent,
+  `need = spend × mult / (1 − x/100)`: enough to cover spending and its income tax.
+  The app accepts 0 to 40. `x` is a share of all income before tax, Social Security included.
 - **Steady income** treats every source as already started, in retirement-year dollars:
   `S1 = B1 × share(max(retYear, start1))`, `S2 = B2 × share(max(retYear, start2))`,
   `P = pension / cpi^(pensionStart − retYear)`, and `otherRet`. If a couple's survivor year is at or

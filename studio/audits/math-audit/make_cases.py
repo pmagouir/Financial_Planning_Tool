@@ -73,6 +73,13 @@ for n in range(250):
     if random.random() < .15: x.update(preMedicareSet=True, preMedicareHealth=m(0, 1500), partnerPreMedicareHealth=m(0, 1500))
     if random.random() < .3: x["grossPay"] = m(3000, 26000)
     cases.append(dict(id=f"random-{n+1:03d}", currentYear=2026, inputs=x))
+edge_tax = {f"tax-{x}": {**BASE, "monthlySpend": 4500, "retTaxRate": x} for x in (6, 11, 22.5)}
+edge_tax["tax-early-couple"] = {**BASE, "hasSetRetYear": True, "retYear": 2041, "hasPartner": True, "partnerAge": 38,
+                                "partnerSocialSecurity": 15000, "pension": 12000, "ssReduced": True, "retTaxRate": 11}
+cases += [dict(id=k, currentYear=2026, inputs=v) for k, v in edge_tax.items()]
+# Half of the random households also pay tax. Drawn last, so the earlier households do not change.
+for c in cases:
+    if c["id"].startswith("random-") and random.random() < .5: c["inputs"]["retTaxRate"] = random.choice([6, 11, 16, 25])
 defaults = json.load(open("defaults.json"))
 for c in cases: c["inputs"] = {**defaults, **c["inputs"]}
 calc = [dict(id=f"calc-{k}", initial=a, monthly=b, rate=r, years=y) for k, (a, b, r, y) in enumerate([(10000, 500, .07, 20), (0, 500, .07, 30), (0, 0, .05, 10), (25000, 0, .09, 40), (1234.56, 78.9, .031, 7)])]

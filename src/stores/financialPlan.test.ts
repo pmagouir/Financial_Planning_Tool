@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { inputs, results } from './financialPlan';
+import { inputs, results, socialSecurityImpact } from './financialPlan';
 
 // jsdom localStorage starts empty, so inputs initializes to its defaults at import.
 // Capture that baseline and reset to it before every test for isolation. The canonical §5
@@ -2397,5 +2397,70 @@ describe('math audit fixes', () => {
     expect(retiree({ ...base, currentAge: 62 }).levers?.claimAt70?.who).toBe('you');
     const couple = { ...base, currentAge: 72, hasPartner: true, partnerSocialSecurity: 12_000 };
     expect(retiree({ ...couple, partnerAge: 60 }).levers?.claimAt70?.who).toBe('partner');
+  });
+});
+
+describe('income tax in retirement and the Social Security effect', () => {
+  const set = (patch: Partial<ReturnType<typeof inputs.get>>) => {
+    inputs.set({
+      ...BASE,
+      annualFee: 0.2,
+      currentAge: 40,
+      takeHomePay: 6000,
+      monthlySpend: 4500,
+      ...patch,
+    });
+    return results.get();
+  };
+  const today = () => results.get().requiredPortfolio / results.get().inflationMult;
+
+  it.each([
+    [0, 956_716],
+    [6, 1_044_870],
+    [11, 1_127_411],
+  ])('approved example at %s%% = $%s', (retTaxRate, expected) => {
+    set({ retTaxRate });
+    expect(Math.round(today())).toBe(expected);
+  });
+
+  it('a higher rate never lowers the Number or raises the odds', () => {
+    let last = { required: 0, success: 2 };
+    for (const retTaxRate of [0, 3, 6, 11, 16, 25, 40]) {
+      const r = set({ retTaxRate, currentPortfolio: 200_000, k401Payroll: 1500 });
+      expect(r.requiredPortfolio).toBeGreaterThan(last.required);
+      expect(r.successProbability).toBeLessThanOrEqual(last.success);
+      last = { required: r.requiredPortfolio, success: r.successProbability };
+    }
+  });
+
+  it('holding exactly the Number gives similar odds at 0%, 6% and 11%', () => {
+    const at = (retTaxRate: number) => {
+      const base = { currentAge: 67, hasSetRetYear: true, retYear: CURRENT_YEAR, retTaxRate };
+      const { requiredPortfolio } = set(base);
+      return set({ ...base, currentPortfolio: requiredPortfolio }).successProbability;
+    };
+    expect(Math.abs(at(6) - at(0))).toBeLessThan(0.04);
+    expect(Math.abs(at(11) - at(0))).toBeLessThan(0.04);
+  });
+
+  it('reports what each benefit does, and leaves the saved plan alone', () => {
+    set({ socialSecurity: 24_000, currentPortfolio: 300_000, k401Payroll: 1000 });
+    const before = inputs.get();
+    const [yours] = socialSecurityImpact();
+    expect(inputs.get()).toBe(before);
+    const withIt = today();
+    inputs.setKey('socialSecurity', 0);
+    expect(yours.numberDrop).toBeCloseTo(today() - withIt, 4);
+    expect(yours.oddsWithout).toBe(results.get().successProbability);
+    expect(yours.oddsWith).toBeGreaterThan(yours.oddsWithout);
+    expect(socialSecurityImpact()).toEqual([]);
+  });
+
+  it("a partner's benefit counts only once both ages are in", () => {
+    set({ socialSecurity: 24_000, hasPartner: true, partnerSocialSecurity: 20_000 });
+    expect(socialSecurityImpact().map((x) => x.who)).toEqual(['you']);
+    inputs.setKey('partnerAge', 38);
+    expect(socialSecurityImpact().map((x) => x.who)).toEqual(['you', 'partner']);
+    expect(socialSecurityImpact()[1].numberDrop).toBeGreaterThan(0);
   });
 });

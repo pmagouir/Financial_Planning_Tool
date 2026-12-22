@@ -7,9 +7,9 @@ Run it: `npm run audit:math`
 | `SPEC.md` | Every formula in the app, in plain language. Start here. |
 | `recompute.R` | The whole model rebuilt in R from the spec |
 | `run_engine.mts` | Exports the app's own answers. Contains no formulas |
-| `make_cases.py` | 304 invented households: 54 edge cases, 250 random (fixed seed), plus 5 calculator cases |
+| `make_cases.py` | 308 invented households: 58 edge cases, 250 random (fixed seed), plus 5 calculator cases |
 | `compare.R` | Compares every value and fails on any difference above one part in a million |
-| `sanity.R`, `sanity_round2.R`, `sanity_round3.R` | Checks against theory and brute force |
+| `sanity.R`, `sanity_round2.R`, `sanity_round3.R`, `sanity_round4.R` | Checks against theory and brute force |
 | `check_findings.mts`, `check_calibration.mts` | Small scripts that reproduce the findings in the app itself |
 
 ## Does the app do what the spec says?
@@ -24,6 +24,7 @@ and reported not using them.
 | 2 | Same, after the spec said the debt snowball order is set once | 88,583 of 88,583 |
 | 3, blind | The five fixes below | 88,583 of 88,583 |
 | 4, blind, new reviewer | The corrected formula for the Number | 88,583 of 88,583 |
+| 5, blind, third reviewer | Income tax rate added; 308 households, 129 of them taxed | 89,828 of 89,828 |
 
 A match shows the code follows the spec. It does not show the spec is right, so each reviewer also
 challenged the spec.
@@ -46,10 +47,8 @@ draw and extra years, which removed every case in the 304 households. This also 
 
 ## Still open
 
-- **Taxes are not modeled.** Spending is after tax while income and most balances are pre-tax, so the
-  Number is too low for households that will owe income tax in retirement. An earlier version of this
-  file said "most people". Chen and Munnell (2020) find the opposite: about 0 to 2% of retirement income
-  for the lower four-fifths of earners, 11% for the top fifth. See `studio/specs/retirement-taxes.md`.
+- **Tax is one average rate, and 0% by default.** A household that will owe tax and leaves it at 0% sees
+  a Number that is too low. The rate stays the same after a partner dies and when spending is cut.
 - **Flat pensions and two-benefit couples get a cautious Number:** about 83% odds, against 75% for
   others, because extra years are not discounted.
 - **One rare case still breaks that rule.** Reviewer 2 built a couple with a 15-year horizon, the survivor

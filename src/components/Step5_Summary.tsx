@@ -904,6 +904,10 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
                       : `age ${i.planToAge}`,
               },
               { label: 'Withdrawal Rate', value: formatPercent(res.withdrawalRate * 100, 6) },
+              {
+                label: 'Income Tax',
+                value: i.retTaxRate > 0 ? formatPercent(i.retTaxRate) : 'not included',
+              },
               { label: 'Inflation', value: formatPercent(i.inflation) },
               { label: 'Contrib. Increase', value: formatPercent(i.contribIncrease) },
               { label: 'Monthly Contrib.', value: formatCurrency(i.monthlyContrib) },
@@ -1048,7 +1052,10 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             {i.ssReduced
               ? ` Social Security is counted at ${Math.round(res.ssReducedShare * 100)}% of scheduled, the reduced-benefit scenario you chose.`
               : ''}{' '}
-            The offset is a simplified, retirement-year snapshot. All figures are pre-tax.
+            The offset is a simplified, retirement-year snapshot.{' '}
+            {i.retTaxRate > 0
+              ? `Your number includes income tax at ${formatPercent(i.retTaxRate)} of retirement income.`
+              : 'Income tax is not included. You can add it in Your Number.'}
           </p>
           {res.household.active && (
             <p className="mt-3 text-xs text-text-secondary leading-relaxed">

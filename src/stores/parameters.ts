@@ -79,6 +79,24 @@ export const SAVINGS_GUIDELINE = {
   url: 'https://www.troweprice.com/en/us/insights/youre-age-35-50-or-60-how-much-saved-for-retirement',
 } as const;
 
+/**
+ * Income tax in retirement (canonical §2, approved 2026-12-22): average federal and state tax as a
+ * share of all retirement income, Social Security included. Chen and Munnell (December 2020), Center
+ * for Retirement Research, Issue in Brief 20-16, Table 3: lower three-fifths of lifetime earners
+ * 0–0.2%, fourth fifth 1.9%, top fifth 11.3%, top 5% 16.4%, all households 5.7%.
+ */
+export const RETIREMENT_TAX = {
+  choices: [
+    { pct: 0, label: 'Little or none' },
+    { pct: 6, label: 'Some' },
+    { pct: 11, label: 'A meaningful share' },
+  ],
+  maxPct: 40,
+  sample: '1,907',
+  source: 'Chen and Munnell, Center for Retirement Research, 2020',
+  url: 'https://crr.bc.edu/wp-content/uploads/2020/12/IB_20-16_.pdf',
+} as const;
+
 /** Pre-Medicare coverage cost: ACA marketplace premiums at ages 62–65 (2025 averages). */
 export const PRE_MEDICARE_MONTHLY = { low: 800, high: 1200, year: 2025 } as const;
 

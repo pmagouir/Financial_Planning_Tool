@@ -85,6 +85,7 @@ export interface FinancialInputs {
   currentAge: number; // 0 = not entered
   planToAge: number;
   inflation: number;
+  retTaxRate: number; // average income tax in retirement, percent of retirement income
   annualFee: number; // all-in yearly investment cost, percent
   ssReduced: boolean; // Trustees reduced-benefit scenario
   pensionCola: boolean; // pension grows with CPI in retirement
@@ -202,6 +203,7 @@ export const DEFAULTS: FinancialInputs = {
   currentAge: 0,
   planToAge: 95,
   inflation: 3.0,
+  retTaxRate: 0,
   annualFee: 0.2,
   ssReduced: false,
   pensionCola: false,
@@ -264,7 +266,8 @@ export const STORAGE_PREFIX = 'finplan:';
 // 9: employerUnknown tracks unverified amounts separately from known contributions.
 // 10: grossPay, the optional base for the retirement savings rate; monthlySpend, the Quick Start
 //     spending estimate; contribPhases, planned changes in saving.
-export const SCHEMA_VERSION = 10;
+// 11: retTaxRate, average income tax in retirement.
+export const SCHEMA_VERSION = 11;
 export const SCHEMA_VERSION_KEY = `${STORAGE_PREFIX}schemaVersion`;
 
 // ── Bounds ──
@@ -372,6 +375,7 @@ export const SCHEMA: Record<InputKey, FieldSpec> = {
   currentAge: { kind: 'number', range: () => [18, 100], integer: true, zeroAllowed: true },
   planToAge: { kind: 'number', range: () => [60, 110], integer: true },
   inflation: rate(0, 8),
+  retTaxRate: rate(0, 40),
   annualFee: rate(0, 3),
   ssReduced: BOOL,
   pensionCola: BOOL,

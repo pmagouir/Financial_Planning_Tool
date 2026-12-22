@@ -1,5 +1,5 @@
 # Spec: Income tax in retirement
-# Owner: finplan-cfp, then finplan-engineer | Created: 2026-12-22 | Status: draft, awaiting owner approval
+# Owner: finplan-cfp, then finplan-engineer | Created: 2026-12-22 | Status: approved 2026-12-22, built, awaiting release
 
 ## Problem
 Spending in the app is what people pay from take-home pay, so it is after tax. Retirement income and
@@ -36,7 +36,7 @@ Social Security, pensions and savings stay as entered, before tax.
 | 6% | $1,044,870 |
 | 11% | $1,127,411 |
 
-**On screen.** Step 3 adds one line to the chain: "+ Income tax at 11%: $6,674 a year". The Number
+**On screen.** Step 3 adds one line to the chain: "+ Income tax at 11% of income". The Number
 says whether tax is included. Quick Start keeps 0% and links to the question. Notes that say "before
 tax" change once a rate is set.
 

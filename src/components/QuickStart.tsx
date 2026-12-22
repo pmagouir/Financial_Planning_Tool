@@ -536,7 +536,10 @@ export function QuickStart({ onStart }: QuickStartProps) {
                 : 'add nothing more to savings, '}
               retire in {i.retYear} at {retireAge}, and claim about{' '}
               {formatCurrency(i.socialSecurity)} a year from Social Security at {i.ssClaimAge}.
-              Before tax, with a {i.annualReturn}% average yearly return. Treat it as an estimate.
+              {i.retTaxRate > 0
+                ? `Includes income tax at ${i.retTaxRate}% of retirement income, `
+                : 'Leaves out income tax in retirement, which you can add under Your Number, '}
+              with a {i.annualReturn}% average yearly return. Treat it as an estimate.
             </p>
           </div>
         )}

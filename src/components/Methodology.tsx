@@ -175,7 +175,7 @@ years of retirement = plan-to age − retirement age   (age entered)
           income, at your withdrawal rate. It restates the 4% rule as the 25× rule (1 ÷ 0.04 = 25).
           Step 3 shows each term of this chain with your own figures.
         </p>
-        <Formula>{`futureAnnualNeed  = annual retirement spend × (1 + inflation)^years
+        <Formula>{`futureAnnualNeed  = annual retirement spend × (1 + inflation)^years ÷ (1 − tax rate)
 futureIncome      = (Social Security × payable share + pension + other) × (1 + inflation)^years
 netNeed           = max(0, futureAnnualNeed − futureIncome)
 requiredPortfolio = netNeed ÷ withdrawalRate + lowerIncomeYears
@@ -203,7 +203,17 @@ withdrawal_t = max(0, (futureAnnualNeed − Social Security at retirement) × (1
           <span className="text-text-primary font-medium">Today's dollars.</span> The engine works
           in future dollars, but headline figures are shown in today's purchasing power (with the
           future-dollar amount beside them) so your number does not shrink just because you retire
-          sooner. <span className="text-text-primary font-medium">All figures are pre-tax.</span>
+          sooner.{' '}
+          <span className="text-text-primary font-medium">
+            Income tax is left out unless you add it.
+          </span>
+        </p>
+        <p>
+          <span className="text-text-primary font-medium">Income tax.</span> Your spending is what
+          you pay after tax, so each year must bring in spending ÷ (1 − your average rate). The
+          choices come from Chen and Munnell (2020), who estimate federal and state tax as a share
+          of all retirement income: 2% or less for the lower four-fifths of lifetime earners, about
+          11% for the top fifth. One rate is used for every year.
         </p>
         <p>
           <span className="text-text-primary font-medium">Social Security.</span> Enter the estimate
@@ -335,9 +345,10 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
       <Section tag="05" title="What this tool does not model">
         <ul className="space-y-2 list-disc pl-5">
           <li>
-            <span className="text-text-primary font-medium">Taxes.</span> All figures are pre-tax.
-            Social Security is partly taxable and traditional 401(k)/IRA withdrawals are ordinary
-            income, so real spendable income is lower than shown.
+            <span className="text-text-primary font-medium">Detailed taxes.</span> You can add one
+            average income tax rate for retirement. Brackets, state rules, required distributions,
+            Roth conversions, withdrawal order, capital gains and Medicare surcharges are not
+            modeled. At 0%, the default, income tax is left out.
           </li>
           <li>
             <span className="text-text-primary font-medium">Investment fees.</span> Your yearly cost
@@ -518,6 +529,10 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
             <li>
               You can state your monthly spending up front, plan changes in saving, and see a
               retirement savings rate that counts paycheck and employer money.
+            </li>
+            <li>
+              You can add income tax in retirement as one average rate, and see what each Social
+              Security benefit does to your number and your odds.
             </li>
           </ul>
           <p className="mb-1">Version 2.1 (2026-12-01) changed the model:</p>

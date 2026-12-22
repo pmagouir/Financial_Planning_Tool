@@ -450,7 +450,11 @@ function computePlan(i: FinancialInputs, currentYear: number) {
       i.retPersonal +
       i.retMisc) *
     12;
-  const futureAnnualNeed = annualRetSpend * inflationMult;
+  // Income tax (canonical §2, approved 2026-12-22): each year must bring in spending ÷ (1 − rate), so
+  // that tax at the average rate leaves the spending. 0% leaves every figure unchanged.
+  const taxGrossUp = 1 / (1 - i.retTaxRate / 100);
+  const futureSpending = annualRetSpend * inflationMult;
+  const futureAnnualNeed = futureSpending * taxGrossUp;
 
   // ── Guaranteed income and the portfolio's yearly draw (canonical §2; proxy-fixes R1–R3, R5) ──
   // Retirement year t is paid in calendar year retYear + t − 1. Every amount below is nominal in
@@ -522,10 +526,11 @@ function computePlan(i: FinancialInputs, currentYear: number) {
   };
   // Health cost in retirement year t, in retirement-year dollars.
   const healthReal = (t: number): number =>
-    (t <= preMedicare.you.gapYears ? preMedicare.you.monthly : 0) * 12 * inflationMult +
-    (couple && t <= preMedicare.partner.gapYears ? preMedicare.partner.monthly : 0) *
-      12 *
-      inflationMult;
+    taxGrossUp *
+    ((t <= preMedicare.you.gapYears ? preMedicare.you.monthly : 0) * 12 * inflationMult +
+      (couple && t <= preMedicare.partner.gapYears ? preMedicare.partner.monthly : 0) *
+        12 *
+        inflationMult);
 
   // R3: the Number. Steady income = every source at its full value, as if all had started (in
   // retirement-year dollars). The bridge = the income not paid in a given year, plus the health cost before
@@ -990,7 +995,9 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     household, // two-person household and survivor case (canonical §14)
     ssReducedShare: i.ssReduced ? ssShare(1) : 1,
     healthBelowMedicareFloor: annualRetSpend > 0 && i.retHealth < MEDICARE.partBMonthly,
-    futureAnnualNeed,
+    futureSpending, // retirement spending in retirement-year dollars, before tax is added
+    futureAnnualNeed, // the same plus income tax: what income and savings must supply
+    taxPerYearToday: annualRetSpend * (taxGrossUp - 1),
     futureIncome, // SS + pension + other at their retirement-year value (canonical §2)
     netNeed, // max(0, futureAnnualNeed − futureIncome): the steady draw once all income has started
     bridgeReasons, // which effects besides late starts and health raise some years' draw
@@ -1201,6 +1208,44 @@ export function compareInvesting(amount: number) {
     change: amount - i.monthlyContrib,
     funding: fundingFor(results.get(), amount),
   };
+}
+
+/** Each Social Security benefit's effect: the same plan re-run with that benefit at $0. */
+export function socialSecurityImpact() {
+  const year = new Date().getFullYear();
+  const i = sanitizeInputs(inputs.get(), year);
+  const plan = computePlan(i, year);
+  if (!plan.planReady || !plan.resultsValid) return [];
+  const people = [
+    { who: 'you' as const, key: 'socialSecurity' as const, claimAge: i.ssClaimAge },
+    {
+      who: 'partner' as const,
+      key: 'partnerSocialSecurity' as const,
+      claimAge: i.partnerSsClaimAge,
+    },
+  ];
+  return people
+    .filter((p) => i[p.key] > 0 && (p.who === 'you' || plan.household.active))
+    .map((p) => {
+      const without = computePlan({ ...i, [p.key]: 0 }, year);
+      const startYear = plan.ssStart[p.who];
+      const mine = i[p.key] * plan.ssClaimFactor[p.who];
+      const other = p.who === 'you' ? 'partner' : 'you';
+      const theirs =
+        (other === 'you' ? i.socialSecurity : i.partnerSocialSecurity) * plan.ssClaimFactor[other];
+      return {
+        who: p.who,
+        claimAge: p.claimAge,
+        yearly: mine,
+        startYear,
+        yearsBeforeStart: startYear - i.retYear,
+        endsEarly:
+          plan.household.active && mine <= theirs && plan.household.survivorYear <= startYear,
+        numberDrop: (without.requiredPortfolio - plan.requiredPortfolio) / plan.inflationMult,
+        oddsWith: plan.successProbability,
+        oddsWithout: without.successProbability,
+      };
+    });
 }
 
 /** Compare the exact retirement spending edit without saving or changing other inputs. */

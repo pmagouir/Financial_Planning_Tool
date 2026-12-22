@@ -5,6 +5,7 @@ import { MoneyInput } from '../ui/MoneyInput';
 import { Button } from '../ui/Button';
 import { RangeSlider } from '../ui/RangeSlider';
 import { HouseholdFields } from './HouseholdFields';
+import { RetirementTaxField, SocialSecurityImpact } from './IncomeImpact';
 import { CountUp } from '../ui/CountUp';
 import { useMemo } from 'react';
 import { formatCurrency, formatLarge, formatPercent } from '../results/format';
@@ -418,11 +419,21 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 {
                   step: '03',
                   label: `× Inflation adjustment (${res.yearsToRet} ${res.yearsToRet === 1 ? 'year' : 'years'} at ${formatPercent(i.inflation)} = ${res.inflationMult.toFixed(2)}×)`,
-                  value: formatCurrency(res.futureAnnualNeed),
+                  value: formatCurrency(res.futureSpending),
                   note: `What ${formatCurrency(res.annualRetSpend)} a year of today's spending costs in ${i.retYear}`,
                 },
+                ...(i.retTaxRate > 0
+                  ? [
+                      {
+                        step: '04',
+                        label: `+ Income tax at ${formatPercent(i.retTaxRate)} of income: ${formatCurrency(res.futureAnnualNeed - res.futureSpending)} a year`,
+                        value: formatCurrency(res.futureAnnualNeed),
+                        note: `Spending ÷ (1 − ${formatPercent(i.retTaxRate)}), so the tax is covered too`,
+                      },
+                    ]
+                  : []),
                 {
-                  step: '04',
+                  step: i.retTaxRate > 0 ? '05' : '04',
                   label: `− Guaranteed income once it has all started (Social Security, pension, other): ${formatCurrency(guaranteedIncomeAtRetirement)} a year`,
                   value: formatCurrency(netAnnualNeed),
                   note:
@@ -433,7 +444,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                         : `In ${i.retYear} dollars. ${incomeStartNote}`,
                 },
                 {
-                  step: '05',
+                  step: i.retTaxRate > 0 ? '06' : '05',
                   label: `÷ ${formatPercent(res.withdrawalRate * 100, 6)} withdrawal rate ≈ ${multiplierLabel}× multiplier`,
                   value: formatLarge(steadyPortfolio),
                   note: withdrawalRateExplanation,
@@ -442,7 +453,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 ...(res.bridge > 0
                   ? [
                       {
-                        step: '06',
+                        step: i.retTaxRate > 0 ? '07' : '06',
                         label: `+ Years when your income is lower: ${formatLarge(res.bridge)}`,
                         value: formatLarge(res.requiredPortfolio),
                         note: bridgeNote,
@@ -681,12 +692,14 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                 </p>
               </div>
               <HouseholdFields />
+              <SocialSecurityImpact />
+              <RetirementTaxField />
               <MoneyInput
                 label="Annual Pension"
                 helperText={
                   i.pensionCola
-                    ? 'The yearly amount your plan statement quotes when payments begin. It then grows with inflation.'
-                    : 'The yearly amount your plan statement quotes when payments begin. It stays at that amount, with no cost-of-living raise, as most private pensions do.'
+                    ? 'The yearly amount before tax that your plan statement quotes when payments begin. It then grows with inflation.'
+                    : 'The yearly amount before tax that your plan statement quotes when payments begin. It stays at that amount, with no cost-of-living raise, as most private pensions do.'
                 }
                 value={i.pension}
                 onChange={(value) => inputs.setKey('pension', value)}

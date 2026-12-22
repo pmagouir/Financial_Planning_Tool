@@ -180,11 +180,15 @@ pension_start <- function(p, tl) {
   }
 }
 
-# Yearly health cost before Medicare for one person, by retirement year t (retirement-year dollars)
+# Dollars of income needed to have $1 left after income tax at the average rate (sections 4 and 5)
+tax_gross_up <- function(p) 1 / (1 - p$retTaxRate / 100)
+
+# Yearly health cost before Medicare for one person, by retirement year t, including the income tax
+# on the money that pays it (retirement-year dollars)
 early_health <- function(age, typed, p, tl) {
   gap     <- if (age > 0) max(0, MEDICARE_AGE - (age + tl$n)) else 0
   monthly <- if (p$preMedicareSet) typed else if (gap > 0) PRE_MEDICARE_COST else 0
-  (tl$t <= gap) * monthly * 12 * tl$mult
+  (tl$t <= gap) * monthly * 12 * tl$mult * tax_gross_up(p)
 }
 
 income_sources <- function(p, tl) {
@@ -255,8 +259,8 @@ lower_income_years <- function(year_need, net_need, w) {
 }
 
 the_number <- function(p, tl, inc, paid) {
-  spend    <- 12 * sum_of(p, GROUPS$key)
-  need     <- spend * tl$mult
+  spend    <- 12 * sum_of(p, GROUPS$key)                               # after tax, today's dollars
+  need     <- spend * tl$mult * tax_gross_up(p)                        # before tax, retirement-year dollars
   w        <- withdrawal_rate(p, tl$length)
   income   <- steady_income(p, tl, inc)
   net_need <- max(0, need - income)
@@ -669,3 +673,8 @@ if (sys.nframe() == 0) main(commandArgs(trailingOnly = TRUE)[1])
 #     up by contribIncrease even in years when a planned change sets the contribution itself.
 # [8] Section 11: "a current age below that claim age" is strict, so age 67 with claim age 67 has
 #     already claimed.
+# [9] Sections 4 and 5: the tax rate applies to every dollar of need, so all income inputs (Social
+#     Security, pension, other) are read as before-tax amounts and taxed at the same rate.
+# [10] Section 5: the spec sets no limits on retTaxRate. It is used as entered; 100 or more has no
+#     meaning (division by zero or a negative need) and is not guarded here.
+# [11] Section 5: the reported spendPerYear stays after tax; the reported need is before tax.

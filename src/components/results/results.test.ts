@@ -204,13 +204,14 @@ describe('ENG-V-02: the Step 3 chain shows every term', () => {
   });
 });
 
-describe('ENG-V-01: a Required $0 from income that erodes is never presented as funded', () => {
-  it('Step 3 and Step 5 warn when income covers only the early years', () => {
+describe('ENG-V-01: income that erodes is never presented as funded', () => {
+  it('Step 3 and Step 5 count the later years when income covers only the early ones', () => {
     setPlan(CORPUS['eroding pension']);
-    expect(results.get().incomeCoversOnlyEarlyYears).toBe(true);
+    expect(results.get().requiredPortfolio).toBeGreaterThan(0);
+    expect(results.get().bridgeReasons.fades).toBe(true);
     for (const screen of [Step3_YourNumber, Step5_Summary]) {
       const text = renderText(screen as ComponentType);
-      expect(text).toMatch(/loses? buying power/);
+      expect(text).toMatch(/loses? buying power|stays flat while prices rise/);
       expect(text).not.toMatch(/no investment portfolio required/i);
     }
   });

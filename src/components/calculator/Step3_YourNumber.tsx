@@ -49,7 +49,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
   // so the last two rows follow arithmetically from the rows above them.
   const guaranteedIncomeAtRetirement = res.futureIncome;
   const netAnnualNeed = res.netNeed;
-  // R3: the steady part of the number, before the bridge for income that starts later.
+  // R3: the steady part of the number, before the extra for years when income is lower.
   const steadyPortfolio = res.requiredPortfolio - res.bridge;
   const laterIncome = res.incomeBreakdown.filter(
     (r) => r.atRetirement > 0 && r.startYear > i.retYear
@@ -62,6 +62,11 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
   const bridgeNote = [
     laterIncome.length > 0 ? 'the income you will not have yet in the years before it starts' : '',
     healthGap ? 'health cover until Medicare at 65' : '',
+    res.bridgeReasons.fades ? 'income that stays flat while prices rise' : '',
+    res.bridgeReasons.ssCut ? 'lower Social Security under the reduced-benefit scenario' : '',
+    res.bridgeReasons.survivor
+      ? 'the smaller Social Security check that ends when one of you dies'
+      : '',
   ]
     .filter(Boolean)
     .join(', plus ')
@@ -438,7 +443,7 @@ export function Step3_YourNumber({ onNext, onEditPlan }: Step3Props) {
                   ? [
                       {
                         step: '06',
-                        label: `+ Bridge until your income starts: ${formatLarge(res.bridge)}`,
+                        label: `+ Years when your income is lower: ${formatLarge(res.bridge)}`,
                         value: formatLarge(res.requiredPortfolio),
                         note: bridgeNote,
                         isResult: true,

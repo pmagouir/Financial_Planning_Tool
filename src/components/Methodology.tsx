@@ -178,7 +178,10 @@ years of retirement = plan-to age − retirement age   (age entered)
         <Formula>{`futureAnnualNeed  = annual retirement spend × (1 + inflation)^years
 futureIncome      = (Social Security × payable share + pension + other) × (1 + inflation)^years
 netNeed           = max(0, futureAnnualNeed − futureIncome)
-requiredPortfolio = netNeed ÷ withdrawalRate
+requiredPortfolio = netNeed ÷ withdrawalRate + lowerIncomeYears
+lowerIncomeYears  = lowest cost, over level draws L ≥ netNeed, of
+                    (L − netNeed) ÷ withdrawalRate + Σ max(0, that year's unmet need − L)
+                    // retirement-year dollars, undiscounted
 
 each retirement year t (the simulations):
 withdrawal_t = max(0, (futureAnnualNeed − Social Security at retirement) × (1 + inflation)^(t−1)
@@ -191,11 +194,10 @@ withdrawal_t = max(0, (futureAnnualNeed − Social Security at retirement) × (1
           retirement, then stays flat in dollars with no cost-of-living raise, as most private
           pensions do (you can mark a pension that has a cost-of-living raise). Their buying power
           therefore erodes through retirement. An option lets spending ease off 1% a year after
-          inflation, the average pattern among retirees (Blanchett, 2014). Your number uses the
-          first retirement year, when all income is at full value. The simulations draw a little
-          more from savings each year as that income erodes, so the success odds carry the effect.
-          When income covers the first years but the odds fall below 75%, the app shows a warning
-          beside a $0 number.
+          inflation, the average pattern among retirees (Blanchett, 2014). Your number starts from
+          all income at full value, then adds the extra your savings must cover in any year when
+          income is lower: before it starts, as a flat pension loses buying power, after a Social
+          Security cut you chose to test, or after a partner&apos;s benefit ends.
         </p>
         <p>
           <span className="text-text-primary font-medium">Today's dollars.</span> The engine works
@@ -464,7 +466,7 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
           <div>
             <dt className="text-xs uppercase tracking-wider">Version</dt>
-            <dd className="font-mono text-text-primary">Version 2.1</dd>
+            <dd className="font-mono text-text-primary">Version 2.2</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-wider">Last reviewed</dt>
@@ -497,6 +499,27 @@ Success = the share of the 1,000 paths whose balance lasts the full retirement`}
         </p>
         <div>
           <div className="text-text-primary font-medium mb-1">Change log</div>
+          <p className="mb-1">Version 2.2 (2026-12-22) followed an independent recompute:</p>
+          <ul className="space-y-1 list-disc pl-5 mb-3">
+            <li>
+              Your number now covers every year in which income is lower: a flat pension losing
+              buying power, a Social Security cut you test, and a benefit that ends when a partner
+              dies. Plans with these can show a higher number than before.
+            </li>
+            <li>
+              The suggested extra contribution is solved on the simulated paths, so adding it brings
+              the typical path to your number.
+            </li>
+            <li>
+              Waiting until 70 is suggested only to someone who has not reached their claim age, and
+              the year money runs short is one year earlier, matching the year of the unpaid
+              withdrawal.
+            </li>
+            <li>
+              You can state your monthly spending up front, plan changes in saving, and see a
+              retirement savings rate that counts paycheck and employer money.
+            </li>
+          </ul>
           <p className="mb-1">Version 2.1 (2026-12-01) changed the model:</p>
           <ul className="space-y-1 list-disc pl-5 mb-3">
             <li>

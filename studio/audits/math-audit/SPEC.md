@@ -106,9 +106,19 @@ round-half-up to whole dollars. `[cond]` is 1 when true, otherwise 0.
   `P = pension / cpi^(pensionStart − retYear)`, and `otherRet`. If a couple's survivor year is at or
   before `retYear`, the smaller of `B1`, `B2` counts as 0 (tie keeps yours).
   `income = S1 + S2 + P + otherRet`.
-- **Bridge** (income not started yet, plus early health cover), no discounting:
-  `bridge = Σ over t [year < start1]·S1 + [couple and year < start2]·S2 + [year < pensionStart]·P + health(t)`.
-- `netNeed = max(0, need − income)`. **`required = netNeed / w + bridge`.**
+- `netNeed = max(0, need − income)`: the steady yearly draw.
+- **Lower-income years** (`bridge`): what the years above that steady draw cost, no discounting.
+  `paidReal(t) = (benefits being paid that year) × share(year) + (pension(year) + otherRet) / cpi^(t−1)`,
+  using section 4's rules for start years, the survivor and the pension.
+  `yearNeed(t) = max(0, need + health(t) − paidReal(t))`.
+  A level draw `L` for life costs `L / w`, and a year above it costs the difference in full. Choose the
+  level `L ≥ netNeed` with the lowest total: sort `yearNeed` from high to low and take the element at
+  zero-based position `floor(1/w)` (0 if there are not that many years); `L` is the larger of that and
+  `netNeed`. Then `bridge = (L − netNeed) / w + Σ over t max(0, yearNeed(t) − L)`.
+  This keeps an income source from raising the number (one rare exception is in the README).
+  This covers income that has not started, flat income losing buying power, a Social Security cut, a
+  benefit that ends at a death, and health cover before Medicare. A result under half a cent is 0.
+- **`required = netNeed / w + bridge`.**
 
 ## 6. Contributions each year
 
@@ -164,12 +174,16 @@ trial still draws for its remaining years.
 - `success` = share of trials that never failed.
 - `median`, `p75` = 50th and 75th percentile of the balance at retirement.
 - `cone` = 10th, 50th and 90th percentile for today, each year to retirement, and each retirement year.
-- `p10Depletion` = `retYear + t` (see README finding 6) for the first `t` by which more than 100 trials have failed, else null.
+- `p10Depletion` = `retYear + t − 1`, the calendar year of the failed withdrawal, for the first `t` by which more than 100 trials have failed, else null.
 - Early losses: a trial had one if the product of its first five (or fewer) retirement growth
   factors is below 1. `earlyLossShare`; success rate within that group and within the rest (null if empty).
 
 **Gap to close.** `medianGap = median − required`. If negative and there are contributing years, the
-extra level monthly amount is `|medianGap| / Σ_{j=1..12·contributing years} (1+m)^(12n − j)`; else 0.
+extra monthly amount is the smallest `x` that brings the median to `required` when `x`, stepped up
+by `contribIncrease` each year like the contribution, is added in every contributing year of the same
+simulated paths. For each trial let `F` be its balance at retirement if it started at 0 and only
+deposited `12 × (1 + contribIncrease)^k` in contributing year `k`; the trial needs
+`(required − balance) / F`. `x` is the 500th smallest of the 1,000 needs. Otherwise 0.
 
 **Typical compound return** `= (1 + r)/sqrt(1 + 0.16²/(1 + r)²) − 1`.
 
@@ -216,8 +230,9 @@ or any `C[k] > 0`), and `success < 0.80`. Each re-runs sections 2 to 8 with one 
 - **Retire later:** smallest whole number of extra years from 1 to 8 with `success ≥ 0.80`, found by
   bisection on [1, 8] (`mid = floor((lo+hi)/2)`; keep `hi = mid` if it reaches 0.80, else
   `lo = mid + 1`). If 8 years does not reach it, report 8. Report years and success at that year.
-- **Claim at 70** (both people): only with an age, some Social Security entered (yours, or the partner's in a
-  couple), and at least one claim age below 70 (the partner's counts only in a couple). Report success.
+- **Claim at 70:** a person can wait if they have a Social Security amount, a claim age below 70, and
+  a current age below that claim age (you need an age entered; the partner counts only in a couple).
+  Move to 70 only the people who can wait. Report success, or null if nobody can.
 - **Spend 10% less:** each retirement line becomes `round(0.9 × line)`. Report success.
 
 ## 12. Standalone calculator

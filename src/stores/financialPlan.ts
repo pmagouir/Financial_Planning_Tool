@@ -274,6 +274,10 @@ interface MonteCarloResult {
   medianPortfolio: number; // p50 balance at retirement
   netWorthCone: PercentilePoint[]; // FULL lifecycle bands incl. drawdown (Step 5 — shows depletion)
   p75AtRetirement: number; // upside cue: "1 in 4 outcomes reach retirement above this" (§10.7)
+  // Per trial: balance at retirement, and what $1 more a month today (rising by the yearly
+  // increase, like the contribution itself) would add to it.
+  finalBalances: number[];
+  finalPerExtraDollar: number[];
   p10DepletionYear: number | null; // first retirement year the p10 path hits $0; null = downside funds the whole plan (§10.7)
   // Sequence risk (S2.11, RET-25): success split by whether markets lost value over the first
   // five years of retirement (product of the sampled growth factors < 1).
@@ -289,7 +293,9 @@ function runMonteCarlo(
   annualReturn: number,
   currentPortfolio: number,
   monthlyByYear: readonly number[], // deposit per month in each year to retirement
+  contribGrowth: number,
   yearsToRet: number,
+  yearsContributing: number,
   retReturn: number,
   withdrawals: readonly number[], // nominal portfolio draw for retirement years 1..n (index 0 unused)
   currentYear: number
@@ -304,6 +310,7 @@ function runMonteCarlo(
 
   const accumByYear: number[][] = Array.from({ length: yearsToRet + 1 }, () => []);
   const retByYear: number[][] = Array.from({ length: retDuration + 1 }, () => []); // index 1..retDuration
+  const finalPerExtraDollar: number[] = [];
   let successes = 0;
   const failedInYear: number[] = Array.from({ length: retDuration + 1 }, () => 0);
   let earlyLoss = 0;
@@ -312,12 +319,16 @@ function runMonteCarlo(
 
   for (let t = 0; t < MC_TRIALS; t++) {
     let bal = currentPortfolio;
+    let perDollar = 0;
     accumByYear[0].push(bal);
     for (let y = 1; y <= yearsToRet; y++) {
-      bal *= Math.exp(accumP.nu + accumP.s * normal()); // sampled annual growth
-      bal += monthlyByYear[y - 1] * 12;
+      const growth = Math.exp(accumP.nu + accumP.s * normal()); // sampled annual growth
+      bal = bal * growth + monthlyByYear[y - 1] * 12;
+      perDollar =
+        perDollar * growth + (y <= yearsContributing ? 12 * Math.pow(1 + contribGrowth, y - 1) : 0);
       accumByYear[y].push(bal);
     }
+    finalPerExtraDollar.push(perDollar);
 
     // Drawdown — sequence-of-returns risk: grow, THEN withdraw, each year in order.
     // Record EVERY year (not just until depletion) so the net-worth band shows depleting
@@ -374,7 +385,7 @@ function runMonteCarlo(
   for (let y = 1; y <= retDuration; y++) {
     failedSoFar += failedInYear[y];
     if (failedSoFar > Math.floor(0.1 * MC_TRIALS)) {
-      p10DepletionYear = retYearAbs + y;
+      p10DepletionYear = retYearAbs + y - 1; // retirement year y is this calendar year (§2)
       break;
     }
   }
@@ -386,6 +397,8 @@ function runMonteCarlo(
     netWorthCone: [...cone, ...retCone],
     p75AtRetirement,
     p10DepletionYear,
+    finalBalances: accumByYear[yearsToRet],
+    finalPerExtraDollar,
     earlyLossShare: earlyLoss / MC_TRIALS,
     earlyLossSuccess: earlyLoss > 0 ? earlyLossSurvived / earlyLoss : null,
     earlyGainSuccess: earlyLoss < MC_TRIALS ? earlyGainSurvived / (MC_TRIALS - earlyLoss) : null,
@@ -515,7 +528,7 @@ function computePlan(i: FinancialInputs, currentYear: number) {
       inflationMult;
 
   // R3: the Number. Steady income = every source at its full value, as if all had started (in
-  // retirement-year dollars). The bridge = the income not yet paid, plus the health cost before
+  // retirement-year dollars). The bridge = the income not paid in a given year, plus the health cost before
   // Medicare, summed over the retirement years before each starts (real, undiscounted; Munnell,
   // CRR 2019, the Social Security bridge).
   // If the first death comes at or before retirement, only the larger benefit is ever paid.
@@ -528,17 +541,45 @@ function computePlan(i: FinancialInputs, currentYear: number) {
       ? 0
       : partnerSsRet * ssShareInYear(Math.max(i.retYear, partnerSsStart));
   const steadyIncome = ssSteadyYours + ssSteadyPartner + pensionReal + otherRet;
-  let bridge = 0;
-  for (let t = 1; t <= retDuration; t++) {
-    const year = calYear(t);
-    if (year < yourSsStart) bridge += ssSteadyYours;
-    if (couple && year < partnerSsStart) bridge += ssSteadyPartner;
-    if (year < pensionStart) bridge += pensionReal;
-    bridge += healthReal(t);
-  }
-
   const futureIncome = steadyIncome;
   const netNeed = Math.max(0, futureAnnualNeed - futureIncome);
+  // Math audit 2026-12-22 (findings 1, 2, 8): the bridge is every year's unmet need above the steady
+  // draw, in retirement-year dollars. So it also covers flat income losing buying power, a later
+  // Social Security cut and a survivor's lost benefit, and never exceeds what a year needs.
+  // A level draw L costs L ÷ rate; a year above it costs the difference in full. L is the cheapest
+  // level at or above netNeed, so having an income source does not raise the Number (rare exception: math-audit README).
+  const yearlyNeed: number[] = [];
+  for (let t = 1; t <= retDuration; t++) {
+    const ss = ssParts(t);
+    const paid =
+      (ss.yours + ss.partner) * ssShare(t) +
+      (pensionInYear(calYear(t)) + otherRet) / Math.pow(cpi, t - 1);
+    yearlyNeed.push(Math.max(0, futureAnnualNeed + healthReal(t) - paid));
+  }
+  const yearsPaidInFull = Math.floor(1 / withdrawalRate); // beyond this many, a level draw is cheaper
+  const byNeed = [...yearlyNeed].sort((a, b) => b - a);
+  const level = Math.max(netNeed, byNeed[yearsPaidInFull] ?? 0);
+  let bridge =
+    (level - netNeed) / withdrawalRate +
+    yearlyNeed.reduce((sum, x) => sum + Math.max(0, x - level), 0);
+  if (Math.abs(bridge) < 0.005) bridge = 0; // rounding noise
+  // Why some years need more, for the copy beside the number.
+  const lastYear = calYear(retDuration);
+  const ssCutsIn = (own: boolean, start: number): boolean =>
+    own &&
+    i.ssReduced &&
+    Math.max(i.retYear, start) < SOCIAL_SECURITY.depletionYear &&
+    lastYear >= SOCIAL_SECURITY.depletionYear;
+  const bridgeReasons = {
+    fades: cpi > 1 && ((i.pension > 0 && !i.pensionCola) || i.otherIncome > 0),
+    ssCut: ssCutsIn(ssRet > 0, yourSsStart) || ssCutsIn(partnerSsRet > 0, partnerSsStart),
+    survivor:
+      couple &&
+      ssRet > 0 &&
+      partnerSsRet > 0 &&
+      survivorYear > i.retYear &&
+      survivorYear <= lastYear,
+  };
   // Per-source guaranteed income at its full value in retirement-year dollars, with the year it
   // starts, for the Step 3 chain and the Step 5 table. The rows sum to futureIncome (Pattern 1).
   const incomeRows = [
@@ -864,7 +905,9 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     r,
     i.currentPortfolio,
     monthlyByYear,
+    g,
     yearsToRet,
+    yearsContributing,
     retirementReturnRate,
     withdrawals,
     currentYear
@@ -887,12 +930,14 @@ function computePlan(i: FinancialInputs, currentYear: number) {
   // D. Gap solver — additional monthly contribution to lift the MEDIAN outcome to the target.
   let monthlyShortfall = 0;
   if (medianGap < 0 && yearsContributing > 0) {
-    const m = Math.pow(1 + r, 1 / 12) - 1;
-    const monthsToRet = yearsToRet * 12;
-    const contributingMonths = yearsContributing * 12;
-    let factorSum = 0;
-    for (let k = 1; k <= contributingMonths; k++) factorSum += Math.pow(1 + m, monthsToRet - k);
-    if (factorSum > 0) monthlyShortfall = Math.abs(medianGap) / factorSum;
+    // Math audit 2026-12-22 (finding 5): solved on the simulated paths themselves. Each trial needs
+    // (number − balance) ÷ (growth of $1 a month) more. The median reaches the number once half of
+    // the trials do, so the answer is the 500th smallest of those amounts.
+    const needed = mc.finalBalances
+      .map((bal, t) => (requiredPortfolio - bal) / mc.finalPerExtraDollar[t])
+      .sort((a, b) => a - b);
+    const mustReach = needed.length - Math.floor(0.5 * needed.length);
+    monthlyShortfall = Math.max(0, needed[mustReach - 1]);
   }
   // ENG-V-06: with no contributing years left, no monthly amount can close a shortfall. False
   // only when there is a shortfall and contributions have ended (the UI then names the levers
@@ -901,7 +946,8 @@ function computePlan(i: FinancialInputs, currentYear: number) {
 
   const planReady = annualRetSpend > 0;
   // ENG-V-01: a Required Portfolio of $0 can come from a flat pension that covers only the first
-  // years of retirement. When the simulation still fails the plan often, the UI must warn.
+  // years of retirement. Since the 2026-12-22 bridge counts every year's need this should not occur;
+  // the flag stays as a guard.
   const incomeCoversOnlyEarlyYears =
     requiredPortfolio === 0 && planReady && mc.successProbability < 0.75;
 
@@ -947,6 +993,7 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     futureAnnualNeed,
     futureIncome, // SS + pension + other at their retirement-year value (canonical §2)
     netNeed, // max(0, futureAnnualNeed − futureIncome): the steady draw once all income has started
+    bridgeReasons, // which effects besides late starts and health raise some years' draw
     bridge, // R3: income not yet paid + health before Medicare, over the years before each starts
     preMedicare, // R5: per person, gap years and the monthly figure used (suggested or typed)
     ssStart: {
@@ -1052,12 +1099,25 @@ function computeLevers(i: FinancialInputs, currentYear: number, plan: Plan) {
     reaches: atMax >= LEVER_TARGET,
   };
 
-  const ssEntered = i.socialSecurity > 0 || (plan.household.active && i.partnerSocialSecurity > 0);
-  const canDelay =
-    plan.claimAgePlaced &&
-    ssEntered &&
-    (i.ssClaimAge < 70 || (plan.household.active && i.partnerSsClaimAge < 70));
-  const claimAt70 = canDelay ? { odds: oddsWith({ ssClaimAge: 70, partnerSsClaimAge: 70 }) } : null;
+  // Only someone who has not reached their claim age can still choose to wait (math audit 2026-12-22,
+  // finding 3). Each person is moved only if they can.
+  const youCanWait =
+    plan.claimAgePlaced && i.socialSecurity > 0 && i.ssClaimAge < 70 && i.currentAge < i.ssClaimAge;
+  const partnerCanWait =
+    plan.household.active &&
+    i.partnerSocialSecurity > 0 &&
+    i.partnerSsClaimAge < 70 &&
+    i.partnerAge < i.partnerSsClaimAge;
+  const claimAt70 =
+    youCanWait || partnerCanWait
+      ? {
+          who: youCanWait && partnerCanWait ? 'both' : youCanWait ? 'you' : 'partner',
+          odds: oddsWith({
+            ...(youCanWait ? { ssClaimAge: 70 } : {}),
+            ...(partnerCanWait ? { partnerSsClaimAge: 70 } : {}),
+          }),
+        }
+      : null;
 
   const trimmed: Partial<FinancialInputs> = { hasModifiedRetirement: true };
   for (const k of RET_KEYS) trimmed[k] = Math.round(i[k] * (1 - SPEND_CUT));

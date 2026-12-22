@@ -3,7 +3,7 @@
 # Reads: <dir>/cases.json        Writes: <dir>/recompute.json
 #
 # One function per spec section, in spec order. `p` is always one household's inputs (a named list).
-# "[n]" in a comment points to the ambiguity log at the bottom of this file.
+# Readings of unclear wording are in the ambiguity log at the bottom of this file.
 
 library(dplyr, warn.conflicts = FALSE)
 library(purrr)
@@ -205,35 +205,66 @@ income_sources <- function(p, tl) {
   )
 }
 
+# Income actually paid in each retirement year, in the two forms sections 5 and 7 need:
+#   benefits = Social Security after any trust-fund cut, in retirement-year dollars
+#   nominal  = pension plus other income, in dollars of the year they are paid
+income_paid <- function(p, tl, inc) {
+  you     <- (tl$year >= inc$you$start) * inc$you$amount
+  partner <- (tl$year >= inc$partner$start) * inc$partner$amount
+  benefits <- if_else(tl$year >= inc$survivor_year, pmax(you, partner), you + partner)
+
+  pension_growth <- if (p$pensionCola) tl$cpi^(tl$year - inc$pension_start) else 1
+  pension        <- (tl$year >= inc$pension_start) * p$pension * pension_growth
+
+  list(benefits = benefits * ss_share(p, tl$year), nominal = pension + inc$other)
+}
+
 # ---- Section 5. The number ---------------------------------------------------------------------
 
-the_number <- function(p, tl, inc) {
-  spend <- 12 * sum_of(p, GROUPS$key)
-  need  <- spend * tl$mult
-  w     <- withdrawal_rate(p, tl$length)
-
-  # Steady income: every source treated as started. If one partner has already died by
-  # retirement, only the larger benefit counts (a tie keeps yours).
+# Steady income: every source treated as started, in retirement-year dollars. If one partner has
+# already died by retirement, only the larger benefit counts (a tie keeps yours).
+steady_income <- function(p, tl, inc) {
   b1 <- inc$you$amount
   b2 <- inc$partner$amount
   survivor_only <- inc$survivor_year <= p$retYear
   s1 <- if (survivor_only && b2 > b1)  0 else b1 * ss_share(p, max(p$retYear, inc$you$start))
   s2 <- if (survivor_only && b1 >= b2) 0 else b2 * ss_share(p, max(p$retYear, inc$partner$start))
   pension <- p$pension / tl$cpi^(inc$pension_start - p$retYear)
-  income  <- s1 + s2 + pension + inc$other
+  s1 + s2 + pension + inc$other
+}
 
-  # Bridge: income not started yet, plus early health cover, undiscounted
-  bridge <- sum(
-    (tl$year < inc$you$start) * s1 +
-      (tl$couple & tl$year < inc$partner$start) * s2 +
-      (tl$year < inc$pension_start) * pension +
-      inc$health
-  )
+# yearNeed(t): what the portfolio must supply each year, in retirement-year dollars
+year_needs <- function(tl, inc, paid, need) {
+  paid_real <- paid$benefits + paid$nominal / tl$cpi^(tl$t - 1)
+  pmax(0, need + inc$health - paid_real)
+}
 
+# The level draw L with the lowest total cost, never below net_need. $1 more of L costs 1/w for life
+# and saves $1 in each year still above it, so L stops where about 1/w years remain above it.
+level_draw <- function(year_need, net_need, w) {
+  position <- floor(1 / w)                                             # zero-based, as in the spec
+  ranked   <- sort(year_need, decreasing = TRUE)
+  max(net_need, if (position < length(ranked)) ranked[position + 1] else 0)
+}
+
+# Lower-income years: the cost beyond net_need / w, undiscounted
+lower_income_years <- function(year_need, net_need, w) {
+  level  <- level_draw(year_need, net_need, w)
+  bridge <- (level - net_need) / w + sum(pmax(0, year_need - level))
+  if (bridge < 0.005) 0 else bridge
+}
+
+the_number <- function(p, tl, inc, paid) {
+  spend    <- 12 * sum_of(p, GROUPS$key)
+  need     <- spend * tl$mult
+  w        <- withdrawal_rate(p, tl$length)
+  income   <- steady_income(p, tl, inc)
   net_need <- max(0, need - income)
+  bridge   <- lower_income_years(year_needs(tl, inc, paid, need), net_need, w)
+
   list(
     yearsToRetirement = tl$n, inflationMultiple = tl$mult, retirementLength = tl$length,
-    withdrawalRate = w * 100, spendPerYear = spend, need = need, income = income,         # [1]
+    withdrawalRate = w * 100, spendPerYear = spend, need = need, income = income,
     netNeed = net_need, bridge = bridge, required = net_need / w + bridge
   )
 }
@@ -253,7 +284,7 @@ contributions <- function(p, tl) {
     year    = map_dbl(p$contribPhases, "year"),
     monthly = map_dbl(p$contribPhases, "monthly")
   ) |>
-    arrange(year)                                 # same year twice: the one listed last wins [2]
+    arrange(year)                                 # same year twice: the later in the list wins
 
   # Row of the latest change already in force each year; 0 when none has started
   in_force <- findInterval(tl$y0 + k, changes$year)
@@ -283,21 +314,10 @@ grow_monthly <- function(start, deposits, annual) {
 }
 
 # W[t]: what the portfolio must pay in each retirement year, nominal
-withdrawals <- function(p, tl, inc, need) {
-  decline <- if (p$spendingDecline) 0.01 else 0
-  since   <- tl$t - 1
-
-  paid_you     <- (tl$year >= inc$you$start) * inc$you$amount
-  paid_partner <- (tl$year >= inc$partner$start) * inc$partner$amount
-  benefits <- if_else(
-    tl$year >= inc$survivor_year,
-    pmax(paid_you, paid_partner),
-    paid_you + paid_partner
-  )
-  pension_growth <- if (p$pensionCola) tl$cpi^(tl$year - inc$pension_start) else 1
-  pension        <- (tl$year >= inc$pension_start) * p$pension * pension_growth
-
-  income_paid <- benefits * ss_share(p, tl$year) * tl$cpi^since + pension + inc$other
+withdrawals <- function(p, tl, inc, paid, need) {
+  decline     <- if (p$spendingDecline) 0.01 else 0
+  since       <- tl$t - 1
+  income_paid <- paid$benefits * tl$cpi^since + paid$nominal
   pmax(0, need * (tl$cpi * (1 - decline))^since + inc$health * tl$cpi^since - income_paid)
 }
 
@@ -389,18 +409,32 @@ run_trials <- function(p, tl, contrib, w_by_year) {
 
   first_years <- seq_len(min(5, tl$length))
   list(
-    balances = balances, failed = failed, failed_by_year = failed_by_year,
+    growth_before = growth_before, balances = balances, failed = failed, failed_by_year = failed_by_year,
     early_loss = apply(growth_after[first_years, , drop = FALSE], 2, prod) < 1
   )
 }
 
 share_true <- function(x) if (length(x) == 0) NA_real_ else mean(x)
 
-extra_monthly <- function(p, tl, median_gap) {
+# Gap to close: the first-year extra monthly amount x that lifts the median to `required`.
+# x is stepped up by contribIncrease each year and paid in every contributing year of the same paths.
+extra_monthly <- function(p, tl, growth_before, at_retirement, required) {
   paying <- contributing_years(p, tl)
-  if (median_gap >= 0 || paying == 0) return(0)
-  m <- monthly_return(return_before(p))
-  -median_gap / sum((1 + m)^(12 * tl$n - seq_len(12 * paying)))
+  if (percentile(at_retirement, 0.50) >= required || paying == 0) return(0)
+
+  # What $1 a month (stepped up yearly) grows to by retirement in each trial, starting from $0
+  k      <- seq_len(tl$n) - 1
+  dollar <- 12 * (1 + p$contribIncrease / 100)^k * (k < paying)
+  value_of_dollar <- reduce(
+    seq_len(tl$n),
+    \(balance, year) balance * growth_before[year, ] + dollar[year],
+    .init = rep(0, TRIALS)
+  )
+
+  # The 500th smallest need leaves 500 trials at or above `required`, which is what the median
+  # (zero-based position 500 of 1,000) measures.
+  needs <- (required - at_retirement) / value_of_dollar
+  sort(needs)[TRIALS / 2]
 }
 
 simulation <- function(p, tl, contrib, w_by_year, required) {
@@ -414,12 +448,12 @@ simulation <- function(p, tl, contrib, w_by_year, required) {
     success = mean(!trials$failed),
     median = percentile(at_retirement, 0.50),
     p75 = percentile(at_retirement, 0.75),
-    p10Depletion = if (length(over_10_pct) > 0) p$retYear + over_10_pct[1] else NA_real_,
+    p10Depletion = if (length(over_10_pct) > 0) p$retYear + over_10_pct[1] - 1 else NA_real_,
     earlyLossShare = mean(trials$early_loss),
     earlyLossSuccess = share_true(!trials$failed[trials$early_loss]),
     earlyGainSuccess = share_true(!trials$failed[!trials$early_loss]),
     medianGap = median_gap,
-    extraMonthly = extra_monthly(p, tl, median_gap),
+    extraMonthly = extra_monthly(p, tl, trials$growth_before, at_retirement, required),
     cone10 = cone(0.10), cone50 = cone(0.50), cone90 = cone(0.90)
   )
 }
@@ -428,9 +462,10 @@ simulation <- function(p, tl, contrib, w_by_year, required) {
 run_plan <- function(p, y0) {
   tl      <- timeline(p, y0)
   inc     <- income_sources(p, tl)
-  number  <- the_number(p, tl, inc)
+  paid    <- income_paid(p, tl, inc)
+  number  <- the_number(p, tl, inc, paid)
   contrib <- contributions(p, tl)
-  w       <- withdrawals(p, tl, inc, number$need)
+  w       <- withdrawals(p, tl, inc, paid, number$need)
   list(
     number     = number,
     projection = projection(p, tl, contrib, w, number$required),
@@ -449,7 +484,7 @@ open_debts <- function(p) {
     filter(balance > 0)
 }
 
-# Row numbers in the order extra money is applied, on the balances of the moment [3]
+# Row numbers in the order extra money is applied
 payment_order <- function(balance, apr, snowball) {
   if (snowball) order(balance, -apr) else order(-apr, balance)       # order() keeps list order on ties
 }
@@ -460,9 +495,7 @@ pay_off_debts <- function(p, snowball) {
   budget   <- sum(debts$min_payment) + p$debtExtra
   months   <- 0
   interest <- 0
-  # Round 2: SPEC section 9 now says the order is set once, on starting balances. The blind first
-  # version re-ranked every month, the natural reading of the earlier wording.
-  priority <- payment_order(balance, debts$apr, snowball)
+  priority <- payment_order(balance, debts$apr, snowball)     # set once, from today's balances
 
   while (any(balance > 0)) {
     if (months == MAX_DEBT_MONTHS) return(list(months = NA_real_, interest = NA_real_))
@@ -551,12 +584,19 @@ retire_later <- function(p, y0) {
   list(years = lo, success = success_after(lo))
 }
 
+# Waiting is possible only with a benefit, a claim age below 70, and that claim age still ahead
 claim_at_70 <- function(p, y0) {
-  couple      <- timeline(p, y0)$couple
-  has_benefit <- p$socialSecurity > 0 || (couple && p$partnerSocialSecurity > 0)
-  can_wait    <- p$ssClaimAge < 70 || (couple && p$partnerSsClaimAge < 70)
-  if (p$currentAge == 0 || !has_benefit || !can_wait) return(NA_real_)
-  success_with(p, y0, ssClaimAge = 70, partnerSsClaimAge = 70)
+  can_wait <- \(annual, age, claim_age) annual > 0 && claim_age < 70 && age < claim_age
+  you      <- p$currentAge > 0 && can_wait(p$socialSecurity, p$currentAge, p$ssClaimAge)
+  partner  <- timeline(p, y0)$couple &&
+    can_wait(p$partnerSocialSecurity, p$partnerAge, p$partnerSsClaimAge)
+  if (!you && !partner) return(NA_real_)
+
+  success_with(
+    p, y0,
+    ssClaimAge        = if (you) 70 else p$ssClaimAge,
+    partnerSsClaimAge = if (partner) 70 else p$partnerSsClaimAge
+  )
 }
 
 spend_less <- function(p, y0) {
@@ -614,9 +654,18 @@ main <- function(dir) {
 if (sys.nframe() == 0) main(commandArgs(trailingOnly = TRUE)[1])
 
 # ---- Ambiguity log (readings that can change a number) -----------------------------------------
-# [1] withdrawalRate is reported in percent (4.0), the unit section 3 states.
-# [2] Two planned changes in the same year: the one listed last wins.
-# [3] Snowball / avalanche order is re-ranked every month on current balances, after minimums.
-# [4] Round-half-up acts on the ordinary floating-point product: 175 x 0.7 is held as 122.4999...
-#     and rounds to 122, although exact decimals would give 122.5 and 123.
-# [5] p10Depletion is retYear + t as section 8 says, although year t is calendar year retYear + t - 1.
+# [1] Section 1.5: round-half-up acts on the ordinary floating-point product. 175 x 0.7 is held as
+#     122.4999... and rounds to 122, although exact decimals would give 122.5 and 123.
+# [2] Section 5: paidReal(t) uses the withdrawal rule for a survivor (larger of the benefits already
+#     being paid), while steady income compares the two full benefits, started or not.
+# [3] Section 5: "a result under half a cent is 0" applies to the whole bridge, not to each year.
+#     Every term is now 0 or more, so this only clears floating-point residue.
+# [4] Section 5: spending in the bridge stays level in real terms even when spendingDecline is on.
+# [5] Section 5: when 1/w is a whole number, positions 1/w - 1 and 1/w (and any level between) cost
+#     the same, so floating-point error in floor(1/w) cannot change the result. No tolerance is used.
+# [6] Section 5: with a horizon of 1/w years or fewer the position is past the end, so L = netNeed
+#     even if a lower level would be cheaper; the spec's `L >= netNeed` is applied literally.
+# [7] Section 8: extraMonthly is the first-year amount. It is counted from today (k = 0), and steps
+#     up by contribIncrease even in years when a planned change sets the contribution itself.
+# [8] Section 11: "a current age below that claim age" is strict, so age 67 with claim age 67 has
+#     already claimed.

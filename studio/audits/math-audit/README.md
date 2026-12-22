@@ -9,7 +9,8 @@ Run it: `npm run audit:math`
 | `run_engine.mts` | Exports the app's own answers. Contains no formulas |
 | `make_cases.py` | 304 invented households: 54 edge cases, 250 random (fixed seed), plus 5 calculator cases |
 | `compare.R` | Compares every value and fails on any difference above one part in a million |
-| `sanity.R` | Checks against theory: annuity, lognormal and loan closed forms |
+| `sanity.R`, `sanity_round2.R`, `sanity_round3.R` | Checks against theory and brute force |
+| `check_findings.mts`, `check_calibration.mts` | Small scripts that reproduce the findings in the app itself |
 
 ## Does the app do what the spec says?
 
@@ -17,40 +18,44 @@ The R version was written by a separate AI reviewer that was given the spec and 
 not to open the app's code or answers. It did see the repo's `CLAUDE.md`, which lists older formulas,
 and reported not using them.
 
-- **Round 1, blind:** 88,570 of 88,583 values matched. All 13 differences were in the debt snowball,
-  in 8 households. The spec did not say whether the order is set once or re-ranked monthly.
-- **Round 2, after clarifying that line:** all 88,583 values match. The spec and the R script changed; the
-  app did not.
+| Round | What was tested | Values that matched |
+|---|---|---|
+| 1, blind | The app as it was, plus savings phases | 88,570 of 88,583 |
+| 2 | Same, after the spec said the debt snowball order is set once | 88,583 of 88,583 |
+| 3, blind | The five fixes below | 88,583 of 88,583 |
+| 4, blind, new reviewer | The corrected formula for the Number | 88,583 of 88,583 |
 
-This shows the code follows the spec. It does not show the spec is right. The reviewer also
-challenged the spec, below.
+A match shows the code follows the spec. It does not show the spec is right, so each reviewer also
+challenged the spec.
 
-## Open findings about the model (not fixed yet)
+## Fixed on 22 December 2026
 
-Findings 1 to 4 were reproduced in the app's own engine.
+1. **Flat pensions were treated as inflation-proof in the Number.** Retire at 65 on $5,000 a month
+   with a $40,000 flat pension: holding exactly the Number gave 17% odds (at $500,000). It now gives
+   83%, against 75% for a household with no other income.
+2. **Later Social Security losses were missing from the Number:** the reduced-benefit scenario when
+   benefits start before 2034, and a survivor's lost benefit.
+3. **"Claim at 70" was offered to people already claiming.** It now needs an age below the claim age.
+4. **"Invest $X more" was solved at the average return.** It is now solved on the simulated paths,
+   rising with the yearly increase like the contribution. Adding it brings the median to the Number.
+5. **The "runs short around" year was one year late.**
 
-1. **Flat pensions are treated as inflation-proof in the Number (section 5).** Retire at 65 on
-   $5,000 a month with a $40,000 pension and $500,000: the Number is $511,509 with or without a
-   cost-of-living raise, but the odds are 73% with one and 17% without. Understates the need.
-2. **Later Social Security losses are missing from the Number (section 5).** With benefits starting
-   before 2034, switching on the 83% scenario lowers the odds but leaves the Number unchanged. A
-   survivor's lost benefit after retirement has the same problem. Understates the need.
-3. **"Claim at 70" is offered to people already claiming (section 11).** Age 72, claimed at 67: the
-   lever shows odds rising from 69% to 94%, which is impossible to act on.
-4. **One itemized bill replaces a stated spending total (section 1.4).** Stating $5,000 a month and
-   then adding a $60 bill cuts modeled spending to $263. The app stops and asks for a budget review
-   first, which limits the harm.
-5. **"Invest $X more" falls short of its own gap (section 8).** The gap is on the median path, but the
-   extra deposits are grown at the higher average return. The reviewer found about 10% of the gap
-   typically remains.
-6. **The "runs short around" year is one year late (section 8).** Retirement year `t` is calendar year
-   `retYear + t − 1`; the app reports `retYear + t`.
-7. **Withdrawal rates are flat under 15 years (section 3).** Overstates the need for short retirements.
-8. **The bridge can exceed actual spending (section 5).** It should be capped at each year's unmet need.
+The first version of fixes 1 and 2 had its own error, found in round 3: in 26 of 304 households,
+removing an income source lowered the Number. The formula now picks the cheapest valid mix of level
+draw and extra years, which removed every case in the 304 households. This also caps the cost of a year at what that year needs.
 
-Smaller: the full emergency target can fall below the starter target when essentials are very low;
-extra debt payments count as lifelong spending before a budget is itemized; with gross pay entered,
-the savings rate counts the match on top but not in the base, as the usual 15% guideline does.
+## Still open
 
-**Taxes are not modeled.** Spending is after tax while most balances are pre-tax, so the Number is
-too low for most people. The app discloses this. It is the largest known omission.
+- **Taxes are not modeled.** Spending is after tax while most balances are pre-tax, so the Number is
+  too low for most people. The app discloses this. It is the largest known omission.
+- **Flat pensions and two-benefit couples get a cautious Number:** about 83% odds, against 75% for
+  others, because extra years are not discounted.
+- **One rare case still breaks that rule.** Reviewer 2 built a couple with a 15-year horizon, the survivor
+  year before retirement and the reduced-benefit option on, where a second benefit adds about $16,500.
+- **Withdrawal rates are flat under 15 years,** which overstates the need for short retirements.
+- **One itemized bill replaces a stated spending total.** The app stops for a budget review first.
+- **"Invest $X more" can be impractically large** close to retirement, and it targets a 50/50 outcome.
+- **"Spending eases 1% a year"** lowers withdrawals but leaves the Number unchanged (cautious).
+- Smaller: the full emergency target can fall below the starter target when essentials are very low;
+  extra debt payments count as lifelong spending before a budget is itemized; with gross pay entered,
+  the savings rate counts the match on top but not in the base, as the usual 15% guideline does.

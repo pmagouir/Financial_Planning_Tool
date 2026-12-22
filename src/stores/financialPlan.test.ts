@@ -316,9 +316,13 @@ describe('Monte Carlo (canonical §10)', () => {
     inputs.setKey('pension', 22000 * 1.04 ** 25);
     const reqA = results.get().requiredPortfolio;
     const successPension = results.get().successProbability;
-    // The year-1 required portfolio is identical (income offsets year-1 need the same)…
-    expect(reqA).toBeCloseTo(reqB, 2);
-    // …but the flat pension erodes over 35 years, so it funds less → strictly lower success.
+    // The flat pension erodes over 35 years, so the Number is higher by the buying power lost:
+    // Σ P·(1 − 1.04^−(t−1)) (math audit 2026-12-22, finding 1)…
+    const P = 22000 * 1.04 ** 25;
+    const lost = Array.from({ length: 35 }, (_, k) => P * (1 - 1.04 ** -k)).reduce((a, b) => a + b);
+    expect(reqA).toBeGreaterThan(reqB);
+    expect(reqA - reqB).toBeLessThanOrEqual(lost + 0.01); // never more than the dollars lost
+    // …and with the same savings its odds are strictly lower.
     expect(successPension).toBeLessThan(successSS);
   });
 });
@@ -399,12 +403,8 @@ describe('gap solver (canonical §3 D) edge cases', () => {
     inputs.setKey('monthlyContrib', 500 + add);
     const after = results.get();
     expect(after.medianPortfolio).toBeGreaterThan(before.medianPortfolio);
-    // The seeded MC closes ~90% of the median gap here (residual ≈0.103). The solver under-closes
-    // slightly: it sizes the top-up off the DETERMINISTIC factor while the median grows slower
-    // (lognormal skew). Bound at 15% residual — well above the real ~10%, but tight enough to fail
-    // a ~2× solver regression (which would leave ~55% of the gap), unlike the prior loose 50%.
-    const closureRatio = Math.abs(after.medianGap) / Math.abs(before.medianGap);
-    expect(closureRatio).toBeLessThan(0.15);
+    // Solved on the simulated paths, so typing it in closes the gap exactly (finding 5).
+    expect(Math.abs(after.medianGap)).toBeLessThan(1);
   });
 
   it('a larger shortfall prescribes a larger monthly top-up (monotonic)', () => {
@@ -517,10 +517,10 @@ describe('§10.7 — p75AtRetirement + p10DepletionYear', () => {
     const y = r.p10DepletionYear;
     expect(y).not.toBeNull();
     expect(y!).toBeGreaterThan(CURRENT_YEAR);
-    expect(y!).toBeLessThanOrEqual(CURRENT_YEAR + 30);
-    // Boundary exactness: p10 ≤ 0 at the depletion year, > 0 the year before — that is precisely
-    // what licenses "9 in 10 outcomes stay funded through {y−1}" in the UI.
-    const idx = r.mcNetWorthCone.findIndex((p) => p.year === y);
+    expect(y!).toBeLessThan(CURRENT_YEAR + 30);
+    // Boundary exactness: a cone point is the balance entering that year, so the withdrawal that
+    // fails in year y shows as $0 at y + 1 (math audit 2026-12-22, finding 6).
+    const idx = r.mcNetWorthCone.findIndex((p) => p.year === y! + 1);
     expect(r.mcNetWorthCone[idx].p10).toBeLessThanOrEqual(0);
     expect(r.mcNetWorthCone[idx - 1].p10).toBeGreaterThan(0);
   });
@@ -932,14 +932,14 @@ describe('contribution stop year and past years (M30, M31, M32, QA-R-18)', () =>
   });
 });
 
-describe('gap solver closed form (M35, M36) and ENG-V-06', () => {
-  // Σ_{k=1..N} (1+m)^(M−k) = (1+m)^(M−N) · ((1+m)^N − 1)/m
-  const factor = (months: number, contributing: number) => {
-    const m = 1.07 ** (1 / 12) - 1;
-    return ((1 + m) ** (months - contributing) * ((1 + m) ** contributing - 1)) / m;
+describe('gap solver on the simulated paths (M35, M36) and ENG-V-06', () => {
+  const addItIn = () => {
+    const { monthlyContrib } = inputs.get();
+    inputs.setKey('monthlyContrib', monthlyContrib + results.get().monthlyShortfall);
+    return results.get().medianGap;
   };
 
-  it('the top-up times the end-of-month factor equals the MEDIAN gap (contributing to retirement)', () => {
+  it('adding the top-up brings the median to the Number (contributing to retirement)', () => {
     applyPlan({
       currentPortfolio: 100000,
       monthlyContrib: 1000,
@@ -949,11 +949,11 @@ describe('gap solver closed form (M35, M36) and ENG-V-06', () => {
     });
     const r = results.get();
     expect(r.medianGap).toBeLessThan(0);
-    expect((r.monthlyShortfall * factor(276, 276)) / Math.abs(r.medianGap)).toBeCloseTo(1, 10);
     expect(r.gapClosableByContributions).toBe(true);
+    expect(Math.abs(addItIn())).toBeLessThan(1);
   });
 
-  it('with an earlier stop year the factor covers the contributing months only', () => {
+  it('with an earlier stop year the top-up still closes the gap', () => {
     applyPlan({
       currentPortfolio: 50000,
       monthlyContrib: 800,
@@ -964,7 +964,7 @@ describe('gap solver closed form (M35, M36) and ENG-V-06', () => {
     });
     const r = results.get();
     expect(r.medianGap).toBeLessThan(0);
-    expect((r.monthlyShortfall * factor(300, 180)) / Math.abs(r.medianGap)).toBeCloseTo(1, 10);
+    expect(Math.abs(addItIn())).toBeLessThan(1);
   });
 
   it('a shortfall with no contributing years is not closable by contributions', () => {
@@ -1000,8 +1000,8 @@ describe('gap solver closed form (M35, M36) and ENG-V-06', () => {
   });
 });
 
-describe('ENG-V-01: Required $0 from a flat pension is flagged by the success rate', () => {
-  it('pension covers year 1 only: required $0, the simulation fails, the flag is on', () => {
+describe('ENG-V-01: a flat pension that covers only the early years never gives a $0 Number', () => {
+  it('pension covers year 1 only: the Number counts the later shortfalls', () => {
     applyPlan({
       retHousing: 5000,
       socialSecurity: 18000,
@@ -1012,13 +1012,20 @@ describe('ENG-V-01: Required $0 from a flat pension is flagged by the success ra
       monthlyContrib: 0,
     });
     const r = results.get();
-    expect(r.requiredPortfolio).toBe(0);
+    // Σ max(0, 60,000 − 18,000 − 45,000 / cpi^k) over 25 years, retirement-year dollars.
+    const cpi = 1 + inputs.get().inflation / 100;
+    const need = Array.from({ length: 25 }, (_, k) => Math.max(0, 42_000 - 45_000 / cpi ** k));
+    expect(r.netNeed).toBe(0);
+    expect(r.requiredPortfolio).toBeCloseTo(
+      need.reduce((a, b) => a + b),
+      4
+    );
     expect(r.planReady).toBe(true);
     expect(r.successProbability).toBeLessThan(0.75);
-    expect(r.incomeCoversOnlyEarlyYears).toBe(true);
+    expect(r.incomeCoversOnlyEarlyYears).toBe(false);
   });
 
-  it('the flag stays on across the whole sub-75% band (audit case: $200k saved, about 72%)', () => {
+  it('$200k saved falls short of that Number and has sub-75% odds; $400k clears both', () => {
     applyPlan({
       retHousing: 5000,
       socialSecurity: 18000,
@@ -1029,10 +1036,10 @@ describe('ENG-V-01: Required $0 from a flat pension is flagged by the success ra
       monthlyContrib: 0,
     });
     const r = results.get();
-    expect(r.requiredPortfolio).toBe(0);
+    expect(r.requiredPortfolio).toBeGreaterThan(200_000);
+    expect(r.requiredPortfolio).toBeLessThan(400_000);
     expect(r.successProbability).toBeGreaterThan(0.5);
     expect(r.successProbability).toBeLessThan(0.75);
-    expect(r.incomeCoversOnlyEarlyYears).toBe(true);
     applyPlan({
       retHousing: 5000,
       socialSecurity: 18000,
@@ -1243,8 +1250,9 @@ describe('seeded Monte Carlo snapshot (canonical §10)', () => {
     expect(atRet.p10 / c.p10).toBeCloseTo(1, 9);
     expect(atRet.p90 / c.p90).toBeCloseTo(1, 9);
     expect(r.p75AtRetirement / c.p75).toBeCloseTo(1, 9);
-    expect(r.p10DepletionYear).toBe(CURRENT_YEAR + c.dep);
-    expect(r.monthlyShortfall).toBeCloseTo(c.shortfall, 6);
+    // `dep` was recorded as the first cone year at $0; the failed withdrawal is the year before.
+    expect(r.p10DepletionYear).toBe(CURRENT_YEAR + c.dep - 1);
+    if (c.shortfall > 0) expect(r.monthlyShortfall).toBeGreaterThan(0);
     expect(r.mcNetWorthCone[r.mcNetWorthCone.length - 1].p50 / c.lastP50).toBeCloseTo(1, 9);
   });
 
@@ -1522,11 +1530,13 @@ describe('pension cost-of-living and declining-spending options (canonical §2, 
     expect(draw(3)).toBeCloseTo(60_000 * (1.03 * 0.99) ** 2 - 24_000, 4);
   });
 
-  it('neither option changes year 1 or the required portfolio', () => {
+  it('neither option changes year 1; a pension COLA lowers the Number, a spending decline does not', () => {
     applyPlan({ ...base, withdrawalRate: 4 });
     const plain = results.get().requiredPortfolio;
-    applyPlan({ ...base, withdrawalRate: 4, pensionCola: true, spendingDecline: true });
+    applyPlan({ ...base, withdrawalRate: 4, spendingDecline: true });
     expect(results.get().requiredPortfolio).toBe(plain);
+    applyPlan({ ...base, withdrawalRate: 4, pensionCola: true, spendingDecline: true });
+    expect(results.get().requiredPortfolio).toBeLessThan(plain);
     expect(draw(1)).toBeCloseTo(36_000, 4);
   });
 
@@ -1829,9 +1839,10 @@ describe('Stage 4.4 two-person household (canonical §14)', () => {
     expect(r.household.survivorIsDefault).toBe(true);
     expect(r.futureIncome).toBe(38_000);
     expect(r.netNeed).toBe(22_000);
-    // R3: $22,000 / 3.7% plus the bridge, 2 × $24,000 + 5 × $14,000 = $118,000.
-    expect(r.bridge).toBe(118_000);
-    expect(r.requiredPortfolio).toBeCloseTo(594_594.59 + 118_000, 1);
+    // R3: $22,000 / 3.7% plus the lower-income years: 2 × $24,000 + 5 × $14,000 before both checks
+    // start, and 13 × $14,000 after the first death = $300,000 (math audit finding 2).
+    expect(r.bridge).toBeCloseTo(300_000, 6);
+    expect(r.requiredPortfolio).toBeCloseTo(594_594.59 + 300_000, 1);
     const path = retirementPath();
     expect(path).toHaveLength(33);
     const expected = replay(coupleDraws);
@@ -2293,5 +2304,98 @@ describe('contribution phases', () => {
     expect(
       plan({ contribPhases: [{ id: 'a', year: Y + 3, monthly: 4000 }] }).medianPortfolio
     ).toBeGreaterThan(base);
+  });
+});
+
+// ── Math audit 2026-12-22: the Number and the levers (studio/audits/math-audit/README.md) ──
+describe('math audit fixes', () => {
+  const retiree = (patch: Partial<ReturnType<typeof inputs.get>>) => {
+    inputs.set({
+      ...BASE,
+      annualFee: 0.2,
+      hasSetRetYear: true,
+      hasModifiedRetirement: true,
+      hasModifiedContrib: true,
+      retYear: CURRENT_YEAR,
+      currentAge: 67,
+      retMisc: 5000,
+      socialSecurity: 0,
+      ...patch,
+    });
+    return results.get();
+  };
+  const oddsHoldingTheNumber = (patch: Partial<ReturnType<typeof inputs.get>>) => {
+    const { requiredPortfolio } = retiree(patch);
+    return retiree({ ...patch, currentPortfolio: requiredPortfolio }).successProbability;
+  };
+
+  it('holding exactly the Number gives similar, never weaker, odds however income behaves', () => {
+    const plain = oddsHoldingTheNumber({});
+    for (const patch of [
+      { pension: 40_000, pensionCola: true },
+      { pension: 40_000 }, // was 17%
+      { otherIncome: 20_000 },
+      { socialSecurity: 40_000, ssReduced: true },
+      { socialSecurity: 30_000, hasPartner: true, partnerAge: 67, partnerSocialSecurity: 15_000 },
+    ]) {
+      const odds = oddsHoldingTheNumber(patch);
+      expect(odds).toBeGreaterThanOrEqual(plain - 0.02);
+      expect(odds).toBeLessThan(plain + 0.12);
+    }
+  });
+
+  it('testing the Social Security cut raises the Number by the benefits lost', () => {
+    const full = retiree({ socialSecurity: 40_000 }).requiredPortfolio;
+    const cut = retiree({ socialSecurity: 40_000, ssReduced: true });
+    const yearsCut = CURRENT_YEAR + cut.retDuration - Math.max(CURRENT_YEAR, 2034);
+    if (CURRENT_YEAR < 2034) {
+      expect(cut.requiredPortfolio - full).toBeCloseTo(0.17 * 40_000 * yearsCut, 4);
+      expect(cut.bridgeReasons.ssCut).toBe(true);
+    }
+  });
+
+  it('having an income source never raises the Number (second review, 26 of 304 plans did)', () => {
+    const older = {
+      currentAge: 40,
+      hasSetRetYear: false,
+      hasPartner: true,
+      partnerAge: 58,
+      partnerSsClaimAge: 70,
+    };
+    const both = { ...older, socialSecurity: 18_000, partnerSocialSecurity: 30_000 };
+    const plans = [
+      [both, { ...both, socialSecurity: 0 }],
+      [{ pension: 30_000 }, {}],
+      [{ otherIncome: 20_000 }, {}],
+      [{ currentAge: 50, pension: 9_000, pensionStartAge: 90 }, { currentAge: 50 }],
+      [
+        { currentAge: 50, retMisc: 3000, inflation: 8, pension: 40_000 },
+        { currentAge: 50, retMisc: 3000, inflation: 8 },
+      ],
+    ];
+    for (const [withIncome, without] of plans)
+      expect(retiree(withIncome).requiredPortfolio).toBeLessThanOrEqual(
+        retiree(without).requiredPortfolio + 0.01
+      );
+  });
+
+  it('income above spending caps each year at what that year needs', () => {
+    const r = retiree({
+      currentAge: 60,
+      retMisc: 1000,
+      socialSecurity: 40_000,
+      preMedicareSet: true,
+    });
+    expect(r.requiredPortfolio).toBeCloseTo(7 * 12_000, 6);
+  });
+
+  it('claiming at 70 is offered only to someone who has not reached their claim age', () => {
+    const base = { currentPortfolio: 300_000, socialSecurity: 24_000 };
+    expect(retiree({ ...base, currentAge: 72 }).levers).not.toBeNull();
+    expect(retiree({ ...base, currentAge: 72 }).levers?.claimAt70).toBeNull();
+    expect(retiree({ ...base, currentAge: 67 }).levers?.claimAt70).toBeNull();
+    expect(retiree({ ...base, currentAge: 62 }).levers?.claimAt70?.who).toBe('you');
+    const couple = { ...base, currentAge: 72, hasPartner: true, partnerSocialSecurity: 12_000 };
+    expect(retiree({ ...couple, partnerAge: 60 }).levers?.claimAt70?.who).toBe('partner');
   });
 });

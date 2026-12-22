@@ -348,7 +348,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
             {gapIsPositive
               ? "Today's dollars above your number."
               : res.gapClosableByContributions
-                ? `Today's dollars. Investing about ${formatMonthly(res.monthlyShortfall)} more would close it.`
+                ? `Today's dollars. Investing about ${formatMonthly(res.monthlyShortfall)} more, rising with your yearly increase, would bring the typical path to your number.`
                 : "Today's dollars. Contributions have ended, so spend less in retirement or retire later to close it."}
           </div>
         </MetricCard>
@@ -386,7 +386,7 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
       )}
       <section className="rounded-xl border border-overlay/20 p-4 text-sm">
         <h3 className="font-semibold">How to check your target in today’s dollars</h3>
-        <p>Annual spending gap ÷ withdrawal rate + temporary costs = retirement target</p>
+        <p>Annual spending gap ÷ withdrawal rate + lower-income years = retirement target</p>
         <p className="font-mono">
           {formatCurrency(res.netNeed / res.inflationMult)} ÷{' '}
           {formatPercent(res.withdrawalRate * 100, 6)} +{' '}
@@ -394,8 +394,8 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
           {formatCurrency(res.requiredPortfolio / res.inflationMult)}
         </p>
         <p>
-          Temporary costs cover income that starts later and any pre-Medicare health costs. Figures
-          are rounded after calculation.
+          Lower-income years cover income that starts later, stops or loses buying power, plus any
+          pre-Medicare health costs. Figures are rounded after calculation.
         </p>
       </section>
       {/* ── Inflation Impact ── */}

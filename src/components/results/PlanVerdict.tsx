@@ -136,7 +136,12 @@ function useMoves(): Move[] {
       levers.push({
         key: 'claim',
         odds: lv.claimAt70.odds,
-        title: 'Claim Social Security at 70',
+        title:
+          lv.claimAt70.who === 'partner'
+            ? 'Have your partner claim Social Security at 70'
+            : lv.claimAt70.who === 'both'
+              ? 'Both claim Social Security at 70'
+              : 'Claim Social Security at 70',
         detail: `A larger check for life lifts your odds to ${pctOf(lv.claimAt70.odds)}, if your savings can cover the years before it starts.`,
       });
     }

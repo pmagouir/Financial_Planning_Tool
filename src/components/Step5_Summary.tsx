@@ -1089,9 +1089,12 @@ export function Step5_Summary({ onEditPlan }: Step5Props) {
         These projections are estimates. The success odds and ranges come from 1,000 simulations
         that vary market returns each year and account for sequence-of-returns risk, so they are
         probabilities rather than promises. Investment fees are included through your yearly cost
-        setting; income taxes are not modeled, so spendable income will be lower. This tool is
-        educational, not personalized financial advice. Consider reviewing your plan each year, and
-        a Certified Financial Planner (CFP) can help.
+        setting;{' '}
+        {i.retTaxRate > 0
+          ? 'income tax in retirement is one average rate.'
+          : 'income tax in retirement is not included, so your number may be too low.'}{' '}
+        This tool is educational, not personalized financial advice. Consider reviewing your plan
+        each year, and a Certified Financial Planner (CFP) can help.
       </div>
     </div>
   );

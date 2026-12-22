@@ -390,7 +390,7 @@ describe('Welcome — one h1 per view and true claims', () => {
     await render(<Welcome />);
     expect(host.querySelector('h1')).toBeNull();
     expect(host.textContent).not.toMatch(/Proven since 1994/);
-    expect(host.textContent).toMatch(/income taxes are not modeled/);
+    expect(host.textContent).toMatch(/income tax in retirement is left out until you add a rate/);
   });
 
   it('stats show their real values on first render (no "0%")', async () => {

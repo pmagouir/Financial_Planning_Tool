@@ -489,8 +489,9 @@ export function Welcome({ onStart }: WelcomeProps) {
         tool provides estimates to help you think about retirement planning — it is not personalized
         financial advice. Projections run a 1,000-trial Monte Carlo simulation that varies market
         returns each year, so volatility and sequence-of-returns risk are modeled. Investment fees
-        are included through your yearly cost setting; income taxes are not modeled. Consider
-        consulting a Certified Financial Planner (CFP) before making major financial decisions.{' '}
+        are included through your yearly cost setting; income tax in retirement is left out until
+        you add a rate. Consider consulting a Certified Financial Planner (CFP) before making major
+        financial decisions.{' '}
         <span style={{ color: 'var(--c-muted)' }}>
           Your data stays private. Everything is calculated locally in your browser.
         </span>

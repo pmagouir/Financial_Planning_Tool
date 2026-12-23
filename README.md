@@ -32,7 +32,8 @@ Three frameworks form the intellectual backbone of every design and calculation 
 
 ## Features
 
-- **Guided flow** — "Next Step →" button on each step; Welcome page "Get Started →" routes directly to Step 1
+- **Guided flow** — "Next Step →" button on each step; Welcome leads to a quick estimate, then into Step 1
+- **The number, explained** — a four-chapter scroll story on Welcome shows one example person's number, odds and gap. A test recomputes every figure from the engine
 - **Smart defaults** — Retirement spending pre-populated from current spending (healthcare +30%, transport −50%, etc.)
 - **Monte Carlo simulation** — 1,000 seeded paths (lognormal, moment-matched), a 10th–90th percentile cone, success odds worded as "about N in 10" (above 95%: "more than 95 in 100"), and sequence-of-returns risk in the drawdown
 - **Mobile bottom nav** — Collapses to a fixed bottom bar at ≤639px; desktop sidebar unchanged
@@ -133,6 +134,7 @@ npm run format:check
 src/
 ├── components/
 │   ├── Welcome.tsx               # Landing page
+│   ├── story/                    # The scroll story on Welcome: engine, figures, copy
 │   ├── Step1_CurrentReality.tsx  # Budget input + animated bar
 │   ├── Step2_RetirementDesign.tsx# Lifestyle sliders + comparison chart
 │   ├── Step4_InvestmentPath.tsx  # Monte Carlo cone + gap analysis

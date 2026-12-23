@@ -132,7 +132,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
         <h2
           id="quick-start-heading"
           tabIndex={-1}
-          className="text-xl font-semibold text-text-primary"
+          className="text-2xl sm:text-3xl font-semibold text-text-primary"
         >
           Your first retirement estimate
         </h2>

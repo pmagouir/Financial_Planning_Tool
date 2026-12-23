@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { flushSync } from 'react-dom';
 import '../../styles/story.css';
 
 // Scroll-story engine, React version of BRAIN's scroll-story skill (assets/story.js). The markup
@@ -95,7 +96,14 @@ function Figure({ beat, view, fill }: { beat: Beat; view: string; fill: boolean 
 const describe = (beat: Beat, view: string) =>
   beat.choices?.views.find((v) => v.id === view)?.describe ?? beat.describe ?? '';
 
-export function Story({ beats, label }: { beats: readonly Beat[]; label: string }) {
+interface StoryProps {
+  beats: readonly Beat[];
+  label: string;
+  /** Every chapter but the last offers a way straight to the tool. */
+  onSkip: () => void;
+}
+
+export function Story({ beats, label, onSkip }: StoryProps) {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -119,10 +127,12 @@ export function Story({ beats, label }: { beats: readonly Beat[]; label: string 
     el.dataset.active = sections[active].id;
     const st = stage.current;
     if (st) {
-      // Figures fade between chapters, so none sits beside the wrong text.
+      // The figure stays whole while its text is read, then fades out and the next one in within a
+      // few pixels of the change. Scroll position is the only thing that sets it: a second, timed
+      // fade on the figures would print two charts over each other.
       const before = active ? line - tops[active] : Infinity;
       const after = (tops[active + 1] ?? Infinity) - line;
-      st.style.opacity = String(clamp(Math.min(before, after) / (innerHeight * 0.16)));
+      st.style.opacity = String(clamp(Math.min(before, after) / (innerHeight * 0.05)));
     }
     const stuck = st ? parseFloat(getComputedStyle(st).top) || 0 : 0;
     const from = innerHeight * (st ? 0.5 : 0.85);
@@ -141,7 +151,16 @@ export function Story({ beats, label }: { beats: readonly Beat[]; label: string 
     const el = root.current;
     if (!el) return;
     setReady(true);
-    const fit = () => setPinned(el.clientWidth >= PIN_WIDTH && innerHeight >= PIN_HEIGHT);
+    let printing = false;
+    const fit = () =>
+      setPinned(!printing && el.clientWidth >= PIN_WIDTH && innerHeight >= PIN_HEIGHT);
+    // Paper has no scroll position, so each figure prints inside its own chapter.
+    const print = (on: boolean) => () => {
+      printing = on;
+      flushSync(fit);
+    };
+    const beforePrint = print(true);
+    const afterPrint = print(false);
     fit();
     let frame = 0;
     const queue = () => {
@@ -155,11 +174,15 @@ export function Story({ beats, label }: { beats: readonly Beat[]; label: string 
     const watch = new ResizeObserver(resized);
     watch.observe(el);
     addEventListener('resize', resized);
+    addEventListener('beforeprint', beforePrint);
+    addEventListener('afterprint', afterPrint);
     addEventListener('scroll', queue, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       watch.disconnect();
       removeEventListener('resize', resized);
+      removeEventListener('beforeprint', beforePrint);
+      removeEventListener('afterprint', afterPrint);
       removeEventListener('scroll', queue);
     };
   }, [update]);
@@ -229,6 +252,11 @@ export function Story({ beats, label }: { beats: readonly Beat[]; label: string 
               </div>
             )}
             {beat.note && <p className="story-note">{beat.note}</p>}
+            {beat !== beats[beats.length - 1] && (
+              <button type="button" className="story-skip" onClick={onSkip}>
+                Skip to your estimate
+              </button>
+            )}
           </section>
         ))}
       </div>

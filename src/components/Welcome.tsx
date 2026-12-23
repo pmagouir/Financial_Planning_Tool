@@ -56,38 +56,83 @@ const pillars = [
 // A saved plan means the visitor has met the number before, so the story starts closed.
 const hasPlan = () => inputs.get().currentAge > 0 || results.get().currentMonthlySpend > 0;
 
+const headingTop = () =>
+  document.getElementById('quick-start-heading')?.getBoundingClientRect().top;
+
 export function Welcome({ onStart }: WelcomeProps) {
   // Open on the server and for a first visit. Decided once, after mount, so entering an age in the
   // form below never closes the story above it.
   const [storyOpen, setStoryOpen] = useState(true);
-  useEffect(() => {
-    if (hasPlan()) setStoryOpen(false);
-  }, []);
   const story = useRef<HTMLDivElement>(null);
-  const goToStory = useRef(false);
+  // Closing takes thousands of pixels off the page, so on a reload the browser's own scroll position
+  // lands well past the form. Note where the form stands as the reader scrolls, in this tab's history
+  // entry (nothing is stored), and put it back there once the story has closed.
+  const formTop = useRef<number | null>(null);
+  useEffect(() => {
+    let timer = 0;
+    const note = () => {
+      clearTimeout(timer);
+      // After scrolling settles. Chromium drops a note made while the page is going away.
+      timer = window.setTimeout(() => {
+        const top = scrollY > 0 ? headingTop() : undefined;
+        history.replaceState({ ...history.state, formTop: top }, '');
+      }, 150);
+    };
+    // Not before the browser and the effect below have settled on where the page opens.
+    const start = window.setTimeout(
+      () => addEventListener('scroll', note, { passive: true }),
+      1000
+    );
+    return () => {
+      clearTimeout(start);
+      clearTimeout(timer);
+      removeEventListener('scroll', note);
+    };
+  }, []);
+  useEffect(() => {
+    if (!hasPlan()) return;
+    const close = () => {
+      const top: unknown = history.state?.formTop;
+      formTop.current = typeof top === 'number' ? top : null;
+      setStoryOpen(false);
+    };
+    // The browser restores its own position by the load event, so move after that.
+    if (document.readyState === 'complete') {
+      close();
+      return;
+    }
+    addEventListener('load', close, { once: true });
+    return () => removeEventListener('load', close);
+  }, []);
+  useEffect(() => {
+    if (storyOpen || formTop.current === null) return;
+    const now = headingTop();
+    if (now !== undefined) scrollBy({ top: now - formTop.current, behavior: 'instant' });
+    formTop.current = null;
+  }, [storyOpen]);
+
   const showStory = () => {
     const first = story.current?.querySelector<HTMLElement>('[data-beat] h2');
-    if (!first) return;
-    goToStory.current = false;
-    first.focus({ preventScroll: true });
-    first.closest('[data-beat]')?.scrollIntoView();
+    first?.focus({ preventScroll: true });
+    first?.closest('[data-beat]')?.scrollIntoView();
   };
-  // Opened from the headline link: move there once the story is on the page.
-  useEffect(() => {
-    if (storyOpen && goToStory.current) showStory();
-  }, [storyOpen]);
+  const goToForm = () => {
+    const heading = document.getElementById('quick-start-heading');
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'center' });
+  };
 
   return (
     <div className="space-y-12">
       {/* ── Hero Section ─────────────────────────────────────────────────────── */}
       <div
-        className="relative text-center py-6 sm:py-12 space-y-5"
+        className="relative text-center py-6 sm:py-12 space-y-5 [@media(max-height:600px)]:py-0 [@media(max-height:600px)]:space-y-3"
         style={{ borderRadius: '24px', overflow: 'hidden' }}
       >
         {/* Main headline. An h2: the view's one h1 is "Welcome" in the banner. */}
         <Reveal delay={0.08}>
           <h2
-            className="text-4xl sm:text-5xl font-bold text-text-primary tracking-tight leading-tight"
+            className="text-4xl sm:text-5xl [@media(max-height:600px)]:text-3xl font-bold text-text-primary tracking-tight leading-tight"
             style={{ position: 'relative' }}
           >
             Find your number.
@@ -104,7 +149,6 @@ export function Welcome({ onStart }: WelcomeProps) {
           >
             Your number is what you need saved before you can stop working. See how it&apos;s made,
             then find yours.
-            <span className="block mt-2">No accounts. Nothing leaves your browser.</span>
           </p>
         </Reveal>
 
@@ -121,11 +165,7 @@ export function Welcome({ onStart }: WelcomeProps) {
           >
             {onStart ? (
               <button
-                onClick={() => {
-                  const heading = document.getElementById('quick-start-heading');
-                  heading?.focus({ preventScroll: true });
-                  heading?.scrollIntoView({ block: 'center' });
-                }}
+                onClick={goToForm}
                 type="button"
                 className="bg-accent-primary-strong hover:bg-accent-primary-hover"
                 style={{
@@ -166,18 +206,19 @@ export function Welcome({ onStart }: WelcomeProps) {
                 Select Step 1 to begin
               </div>
             )}
-            <button
-              type="button"
-              className="text-sm underline min-h-11"
-              style={{ color: 'var(--c-interactive-text)' }}
-              onClick={() => {
-                if (storyOpen) return showStory();
-                goToStory.current = true;
-                setStoryOpen(true);
-              }}
-            >
-              See how it works
-            </button>
+            {storyOpen && (
+              <button
+                type="button"
+                className="text-sm underline min-h-11"
+                style={{ color: 'var(--c-interactive-text)' }}
+                onClick={showStory}
+              >
+                See how it works
+              </button>
+            )}
+            <p className="text-sm" style={{ color: 'var(--c-muted)' }}>
+              No accounts. Nothing leaves your browser.
+            </p>
           </div>
         </Reveal>
       </div>
@@ -185,7 +226,7 @@ export function Welcome({ onStart }: WelcomeProps) {
       {/* ── The story — how the number is made, for someone who has never made a plan ──────── */}
       <div ref={story}>
         {storyOpen ? (
-          <NumberStory />
+          <NumberStory onSkip={goToForm} />
         ) : (
           <div className="text-center">
             <Button variant="ghost" onClick={() => setStoryOpen(true)}>

@@ -1,5 +1,5 @@
 import { Story, type Beat } from './Story';
-import { GapRows, SavingsRange, YearBar, YearBlocks, about, inHundred, total } from './figures';
+import { GapRows, SavingsRange, YearBar, YearBlocks, about, total } from './figures';
 import {
   AVERAGE_SS_MONTHLY,
   EXAMPLE,
@@ -52,9 +52,9 @@ const beats: readonly Beat[] = [
     caption: `Savings needed at ${EXAMPLE.retireAt}, in today's dollars. Each block is one year. Example.`,
     body: (
       <p>
-        Enough is about 25 of those years, or <b>{about(now.number)}</b>. It is planned to last the{' '}
-        {EXAMPLE.planTo - EXAMPLE.retireAt} years from {EXAMPLE.retireAt} to {EXAMPLE.planTo},
-        because the money still invested keeps growing.
+        A common starting estimate is about 25 of those years, or <b>{about(now.number)}</b>. The
+        plan runs {EXAMPLE.planTo - EXAMPLE.retireAt} years, from {EXAMPLE.retireAt} to{' '}
+        {EXAMPLE.planTo}, so it counts on the money still invested growing faster than prices.
       </p>
     ),
     choices: {
@@ -80,31 +80,33 @@ const beats: readonly Beat[] = [
           ),
       })),
     },
-    note: `Based on a ${WITHDRAWAL_PCT}% first-year withdrawal for ${EXAMPLE.planTo - EXAMPLE.retireAt} years, after a 0.2% yearly cost. The rate draws on Bengen (1994) and Morningstar (2025). A longer retirement needs more years of savings.`,
+    note: `Based on a ${WITHDRAWAL_PCT}% first-year withdrawal for ${EXAMPLE.planTo - EXAMPLE.retireAt} years, after a 0.2% yearly cost. The rate is the app's estimate between figures published by Bengen (1994) and Morningstar (2025). A longer retirement needs more years of savings, and income tax would raise the number.`,
   },
   {
     id: 'story-range',
     title: 'Will I get there?',
     height: 300,
     figure: SavingsRange,
-    describe: `Savings grow from ${formatCurrency(EXAMPLE.saved)} at ${EXAMPLE.age} to ${about(middle)} at ${EXAMPLE.retireAt} in the middle simulation, below their number of ${about(now.number)}. A rough market gives ${about(rough)} and a strong one ${million(strong, 1)}.`,
+    describe: `Savings grow from ${formatCurrency(EXAMPLE.saved)} at ${EXAMPLE.age} to ${about(middle)} at ${EXAMPLE.retireAt} in the middle simulation, below their number of ${about(now.number)}. A 1-in-10 rough market gives about ${about(rough)} or less, and a 1-in-10 strong one about ${million(strong, 1)} or more.`,
     caption:
-      "Retirement savings by age, in today's dollars. The shaded range covers 8 in 10 simulations. Example.",
+      "Retirement savings by age, in today's dollars. At each age, the shaded range covers the middle 8 in 10 simulations. Example.",
     body: (
       <>
         <p>
-          They have <b>{formatCurrency(EXAMPLE.saved)}</b> saved and add{' '}
-          <b>{formatCurrency(EXAMPLE.save)}</b> a month, which grows to <b>{about(middle)}</b> by{' '}
-          {EXAMPLE.retireAt} in the middle of 1,000 simulated markets.
+          Say they keep spending <b>{formatCurrency(EXAMPLE.spend)}</b> a month. They have{' '}
+          <b>{formatCurrency(EXAMPLE.saved)}</b> saved and add <b>{formatCurrency(EXAMPLE.save)}</b>{' '}
+          a month, which grows to about <b>{about(middle)}</b> by {EXAMPLE.retireAt} in the middle
+          of 1,000 simulated markets.
         </p>
         <p>
-          A 1-in-10 rough market leaves them with <b>{about(rough)}</b> or less. A 1-in-10 strong
-          one leaves <b>{million(strong, 1)}</b> or more. The plan lasts to {EXAMPLE.planTo} in
-          about {lasts(now.lasts)} of 100, so there is a gap to close.
+          A 1-in-10 rough market leaves them with about <b>{about(rough)}</b> or less. A 1-in-10
+          strong one leaves about <b>{million(strong, 1)}</b> or more. The plan lasts to{' '}
+          {EXAMPLE.planTo} in about {lasts(now.lasts)} of 100 simulations, so there is a gap to
+          close.
         </p>
       </>
     ),
-    note: 'Assumes a 7% average yearly return before a 0.2% cost, 3% inflation, and contributions that rise 3% a year. Income tax is left out. An estimate, since real markets will differ.',
+    note: 'Assumes average yearly returns of 7% before retirement and about 6% after, less a 0.2% cost. Returns vary each year. Also assumes 3% inflation and contributions that rise 3% a year. Income tax is left out. This is an estimate, and real markets will differ.',
   },
   {
     id: 'story-gap',
@@ -113,27 +115,29 @@ const beats: readonly Beat[] = [
     figure: GapRows,
     describe: PLAN_ROWS.map(
       (r) =>
-        `${r.label}: savings of ${about(r.savings)} against a number of ${about(r.number)}, lasting to ${EXAMPLE.planTo} in ${inHundred(r.lasts)}.`
+        `${r.label}: savings of ${about(r.savings)} against a number of ${about(r.number)}, lasting to ${EXAMPLE.planTo} in about ${lasts(r.lasts)} of 100 simulations.`
     ).join(' '),
-    caption: "Savings and number at retirement, in today's dollars. Example.",
+    caption:
+      "Savings in the middle simulation, and the number, at retirement. Today's dollars. Each line starts at $0. Example.",
     body: (
       <>
         <p>
-          Move <b>{formatCurrency(SHIFT.save - EXAMPLE.save)}</b> a month from spending to saving
-          and it counts twice. The number falls to <b>{about(shifted.number)}</b> and the savings
-          rise to <b>{about(shifted.savings)}</b>. The plan lasts in about {lasts(shifted.lasts)} of
-          100.
+          Suppose they move <b>{formatCurrency(SHIFT.save - EXAMPLE.save)}</b> a month from spending
+          to saving, and keep spending that much less in retirement. It counts twice. The number
+          falls to <b>{about(shifted.number)}</b> and the savings rise to about{' '}
+          <b>{about(shifted.savings)}</b>. The plan now lasts in about {lasts(shifted.lasts)} of 100
+          simulations.
         </p>
         <p>
-          Work until {SHIFT.retireAt} as well, and it lasts in about {lasts(both.lasts)} of 100,
-          which is inside the app&apos;s 75 to 90 target range.
+          If they also work until {SHIFT.retireAt}, it lasts in about {lasts(both.lasts)} of 100.
+          That is near the low end of the healthy zone this app uses, 75 to 90 of 100.
         </p>
       </>
     ),
-    note: `Moving ${formatCurrency(SHIFT.save - EXAMPLE.save)} means spending ${formatCurrency(SHIFT.spend)} a month now and in retirement. Social Security still starts at 67 in both cases. These are two of several moves, and your plan will test them on your own figures.`,
+    note: 'Social Security still starts at 67 in both cases. Benefits paid while they work from 67 to 70 are not added to savings, and waiting until 70 to claim would raise the benefit. Other planners use other ranges. These are two of several moves you can test on your own figures.',
   },
 ];
 
-export function NumberStory() {
-  return <Story beats={beats} label="How the number works" />;
+export function NumberStory({ onSkip }: { onSkip: () => void }) {
+  return <Story beats={beats} label="How the number works" onSkip={onSkip} />;
 }

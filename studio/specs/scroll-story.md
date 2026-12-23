@@ -1,7 +1,7 @@
 # Spec: Scroll-story opening for the Welcome page
-# Owner: finplan-designer, with finplan-cfp and finplan-content | Created: 2026-12-23 | Status: draft, waiting for Preston
+# Owner: finplan-designer, with finplan-cfp and finplan-content | Created: 2026-12-23 | Status: approved 2026-12-23 (all six recommended answers), built, awaiting release
 
-No site code exists yet. Building starts when Preston agrees to this plan.
+The storyboard below is the plan as approved. "Changes made while building" at the end lists where the page differs.
 
 ## In brief
 
@@ -207,3 +207,24 @@ To be written into the skill during the build, with a planted defect for the fir
 4. **Can the growth demo and the four-number strip leave Welcome?** Recommended: yes. The step list and the three authors stay.
 5. **May I close the pay-conversion table behind "Not paid monthly?" in the same release?** Recommended: yes. It puts the first question right after the story. Nothing else in the form changes.
 6. **How far should I go once you agree?** Recommended: build, run every check, open a pull request with a preview link, then stop for you. Nothing goes live until you say so.
+
+## Changes made while building
+
+**From the fact check** (blind recompute, 400,000 paths; every figure agreed within sampling error)
+
+| Approved wording | On the page | Why |
+|---|---|---|
+| "Enough is about 25 of those years… it is planned to last" | "A common starting estimate is about 25 of those years… so it counts on the money still invested growing faster than prices" | Exactly that amount lasts to 95 in about 75 of 100, so "enough" alone was too certain |
+| "inside the app's 75 to 90 target range" | "near the low end of the healthy zone this app uses, 75 to 90 of 100" | A larger run gives 75.0, and "healthy zone" is the app's own term |
+| "Move $300 a month… it counts twice" | "Suppose they move $300 a month… and keep spending that much less in retirement. It counts twice" | True only with the second half, and a command reads as advice |
+| "$7,000 short" | "about even" | Smaller than the run-to-run variation |
+
+**From the design critique** (22 of 32 before these fixes)
+- Chapter 4 draws from $0. The first version started near $600,000 and exaggerated the gap.
+- One short fade, set only by scroll, so a chart stays whole while its text is read.
+- "Skip to your estimate" after chapters 1 to 3, and the main button now fits on short first screens.
+- With the story closed on a return visit, a reload keeps the form where it was.
+
+**Also fixed on Welcome:** the page now arrives complete in the server's HTML instead of behind "Loading…", and the step list no longer overflows sideways between 768 and 1023px.
+
+**Not done, for a later change to the form:** contribution fields clip at 704px wide, the "Quick start" label sits above the heading, and "a rough figure beats a blank" appears twice.

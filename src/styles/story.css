@@ -1,0 +1,221 @@
+/* Scroll story on Welcome (studio/specs/scroll-story.md). Colors are the app's own tokens, so the
+   dark theme follows the existing switch. Green is savings, violet is retirement spending, ink is
+   the number; teal and blue stay reserved for controls. */
+.story {
+  --story-header: 72px;
+}
+.story h2 {
+  font-size: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--c-ink);
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+.story h2:focus {
+  outline: none;
+}
+.story p {
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--c-ink2);
+  text-wrap: pretty;
+  margin-bottom: 1rem;
+}
+.story b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: var(--c-ink);
+}
+.story .story-note,
+.story figcaption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+.story .story-note {
+  max-width: 54ch;
+  margin-bottom: 0;
+}
+.story [data-beat] {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--c-line);
+  scroll-margin-top: var(--story-header);
+}
+
+/* Figures */
+.story-figure {
+  max-width: 34rem;
+  margin: 1.5rem 0;
+}
+.story-figure figcaption {
+  margin-top: 0.75rem;
+}
+.story-canvas svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.story [data-figure] text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  fill: var(--c-ink);
+}
+.story [data-figure] .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.story [data-figure] .big {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+.story [data-figure] .quiet {
+  fill: var(--c-muted);
+}
+.story [data-figure] .halo {
+  paint-order: stroke;
+  stroke: var(--c-bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.fill-savings {
+  fill: var(--c-money);
+}
+.fill-need {
+  fill: var(--c-violet);
+}
+.fill-income {
+  fill: var(--c-muted);
+}
+.fill-number {
+  fill: var(--c-ink);
+}
+/* The whole shape shows faintly before it draws. */
+.pale {
+  fill-opacity: 0.16;
+}
+
+/* Drawing on scroll. --at is when a part starts and --for how long it takes, as shares of --draw.
+   Without the script --draw is 1, so every figure is complete. */
+.draw-in,
+.draw-bar,
+.draw-wipe {
+  --part: clamp(0, calc((var(--draw, 1) - var(--at, 0)) / var(--for, 1)), 1);
+}
+.draw-in {
+  opacity: var(--part);
+  transition: opacity 0.2s ease-out;
+}
+.draw-bar {
+  transform: scaleX(var(--part));
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease-out;
+}
+.draw-wipe {
+  clip-path: inset(-10px calc((1 - var(--part)) * 100%) -10px -10px);
+}
+.story-column {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s ease-out;
+}
+
+/* Choices */
+.story-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.story:not(.is-ready) .story-choice {
+  visibility: hidden;
+}
+.story-choice button {
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--c-control);
+  border-radius: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-interactive-text);
+  background: var(--c-paper);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.story-choice button:hover {
+  border-color: var(--c-interactive);
+}
+.story-choice button[aria-pressed='true'] {
+  background: var(--c-interactive-fill);
+  border-color: var(--c-interactive-fill);
+  color: #ffffff;
+}
+.story.is-ready [data-option]:not([data-on]) {
+  display: none;
+}
+
+/* Pinned: the figure stays beside its text. Set only when the story is wide and tall enough. */
+.story.pinned {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 52fr);
+  column-gap: 5%;
+  align-items: start;
+}
+.story.pinned [data-beat] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--story-header));
+  padding: 2rem 0;
+  border-top: 0;
+}
+.story-stage {
+  position: sticky;
+  top: var(--story-header);
+  height: calc(100svh - var(--story-header));
+}
+.story-stage .story-figure {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s 0.35s;
+}
+.story-stage .story-figure.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+.story-stage .story-canvas {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story [data-figure] {
+    --draw: 1 !important;
+  }
+  .story *,
+  .story-stage {
+    transition: none !important;
+  }
+}
+@media print {
+  .story [data-figure] {
+    --draw: 1 !important;
+  }
+}

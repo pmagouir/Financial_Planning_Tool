@@ -6,6 +6,8 @@ import { Reveal } from './ui/Reveal';
 import { Button } from './ui/Button';
 import { NumberStory } from './story/NumberStory';
 import { QuickStart } from './QuickStart';
+import { WelcomeScene } from './WelcomeScene';
+import '../styles/welcome.css';
 
 interface WelcomeProps {
   onStart?: () => void;
@@ -131,106 +133,106 @@ export function Welcome({ onStart }: WelcomeProps) {
   return (
     <div className="space-y-12">
       {/* ── Hero Section ─────────────────────────────────────────────────────── */}
-      <div
-        className="relative text-center py-6 sm:py-12 space-y-5 [@media(max-height:600px)]:py-0 [@media(max-height:600px)]:space-y-3"
-        style={{ borderRadius: '24px', overflow: 'hidden' }}
-      >
-        {/* Main headline. An h2: the view's one h1 is "Welcome" in the banner. */}
-        <Reveal delay={0.08}>
-          <h2
-            className="text-4xl sm:text-5xl [@media(max-height:600px)]:text-3xl font-bold text-text-primary tracking-tight leading-tight"
-            style={{ position: 'relative' }}
-          >
-            Find your number.
-            <br />
-            <span style={{ color: 'var(--c-money)' }}>Know what&apos;s enough.</span>
-          </h2>
-        </Reveal>
+      <div className="welcome-hero">
+        <div className="welcome-words space-y-5 [@media(max-height:600px)]:space-y-3">
+          {/* Main headline. An h2: the view's one h1 is "Welcome" in the banner. */}
+          <Reveal delay={0.08}>
+            <h2
+              className="text-4xl sm:text-5xl xl:text-6xl [@media(max-height:600px)]:text-3xl font-bold text-text-primary tracking-tight leading-tight"
+              style={{ position: 'relative' }}
+            >
+              Find your number.
+              <br />
+              <span style={{ color: 'var(--c-money)' }}>Know what&apos;s enough.</span>
+            </h2>
+          </Reveal>
 
-        {/* Sub-headline */}
-        <Reveal delay={0.16}>
-          <p
-            className="text-lg max-w-xl mx-auto leading-relaxed"
-            style={{ color: 'var(--c-muted)', position: 'relative' }}
-          >
-            Your number is what you need saved before you can stop working. See how it&apos;s made,
-            then find yours.
-          </p>
-        </Reveal>
-
-        {/* CTA Button */}
-        <Reveal delay={0.24}>
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '12px',
-              position: 'relative',
-            }}
-          >
-            {onStart ? (
-              <button
-                onClick={goToForm}
-                type="button"
-                className="bg-accent-primary-strong hover:bg-accent-primary-hover"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  padding: '14px 32px',
-                  borderRadius: '10px',
-                  border: 'none',
-                  color: '#ffffff',
-                  fontSize: '1rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  transition: 'background 0.2s',
-                  letterSpacing: '0.01em',
-                }}
-              >
-                Get a quick estimate{' '}
-                <span aria-hidden="true" style={{ fontSize: '1.1rem' }}>
-                  →
-                </span>
-              </button>
-            ) : (
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 18px',
-                  borderRadius: '8px',
-                  border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
-                  background: 'color-mix(in srgb, var(--c-overlay) 3%, transparent)',
-                  color: 'var(--c-muted)',
-                  fontSize: '0.875rem',
-                }}
-              >
-                <span style={{ fontSize: '1rem' }}>↓</span>
-                Select Step 1 to begin
-              </div>
-            )}
-            {storyOpen && (
-              <button
-                type="button"
-                className="text-sm underline min-h-11"
-                style={{ color: 'var(--c-interactive-text)' }}
-                onClick={showStory}
-              >
-                See how it works
-              </button>
-            )}
-            <p className="text-sm" style={{ color: 'var(--c-muted)' }}>
-              No accounts. Nothing leaves your browser.
+          {/* Sub-headline */}
+          <Reveal delay={0.16}>
+            <p
+              className="text-lg max-w-xl mx-auto leading-relaxed"
+              style={{ color: 'var(--c-muted)', position: 'relative' }}
+            >
+              Your number is what you need saved before you can stop working. See how it&apos;s
+              made, then find yours.
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+
+          {/* CTA Button */}
+          <Reveal delay={0.24}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '12px',
+                position: 'relative',
+              }}
+            >
+              {onStart ? (
+                <button
+                  onClick={goToForm}
+                  type="button"
+                  className="bg-accent-primary-strong hover:bg-accent-primary-hover"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '14px 32px',
+                    borderRadius: '10px',
+                    border: 'none',
+                    color: '#ffffff',
+                    fontSize: '1rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'background 0.2s',
+                    letterSpacing: '0.01em',
+                  }}
+                >
+                  Get a quick estimate{' '}
+                  <span aria-hidden="true" style={{ fontSize: '1.1rem' }}>
+                    →
+                  </span>
+                </button>
+              ) : (
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '8px 18px',
+                    borderRadius: '8px',
+                    border: '1px solid color-mix(in srgb, var(--c-overlay) 8%, transparent)',
+                    background: 'color-mix(in srgb, var(--c-overlay) 3%, transparent)',
+                    color: 'var(--c-muted)',
+                    fontSize: '0.875rem',
+                  }}
+                >
+                  <span style={{ fontSize: '1rem' }}>↓</span>
+                  Select Step 1 to begin
+                </div>
+              )}
+              {storyOpen && (
+                <button
+                  type="button"
+                  className="text-sm underline min-h-11"
+                  style={{ color: 'var(--c-interactive-text)' }}
+                  onClick={showStory}
+                >
+                  See how it works
+                </button>
+              )}
+              <p className="text-sm" style={{ color: 'var(--c-muted)' }}>
+                No accounts. Nothing leaves your browser.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+        <WelcomeScene />
       </div>
 
       {/* ── The story — how the number is made, for someone who has never made a plan ──────── */}
-      <div ref={story}>
+      <div ref={story} style={storyOpen ? { marginTop: 0 } : undefined}>
         {storyOpen ? (
           <NumberStory onSkip={goToForm} />
         ) : (

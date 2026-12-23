@@ -1,15 +1,12 @@
 import type { FigureSize } from './Story';
-import {
-  EXAMPLE,
-  PLAN_ROWS,
-  SAVINGS_PATH,
-  SPEND_VIEWS,
-  YEARS_OF_NEED,
-} from '../../data/storyExample';
+import { EXAMPLE, PLAN_ROWS, SAVINGS_PATH, SPEND_VIEWS } from '../../data/storyExample';
+import { Bench, Crown, Tree } from '../scenery';
 import { formatCurrency, formatLarge } from '../results/format';
 
-// Hand-drawn SVG, one unit per screen pixel, no chart library. Names and headline figures show from
-// the start and never count up; only the marks draw as a chapter arrives.
+// The story's landscape. One unit per screen pixel, no chart library. Everything that grows here is
+// drawn to scale from storyExample.ts and stands on the ground line, which is $0. Only the pale hills
+// behind chapters 1 and 4 are scenery. Names and headline figures show from the start and never count
+// up; the trees and hills draw as a chapter arrives.
 
 const at = (start: number, length: number) =>
   ({ '--at': start, '--for': length }) as React.CSSProperties;
@@ -22,246 +19,272 @@ export const total = (n: number) =>
 /** Simulations out of 1,000 as "44 in 100". */
 export const inHundred = (n: number) => `${Math.round(n / 10)} in 100`;
 
-/** Chapter 1: a year of spending, split into what Social Security pays and what savings must. */
-export function YearBar({ w, h }: FigureSize) {
+/** The $0 line every figure stands on, and the ground below it that holds the labels. */
+function Ground({ w, h, ground }: FigureSize) {
+  return <rect className="scene-near" y={h - ground} width={w} height={ground + 1} />;
+}
+
+/** Scenery only: two pale ridges behind the trees. */
+function FarHills({ w, h, ground }: FigureSize) {
+  const y = h - ground;
+  const r = Math.min(90, (h - ground) * 0.2);
+  return (
+    <g className="scene-haze">
+      <path
+        className="scene-far"
+        d={`M0 ${y - r}C${w * 0.2} ${y - r * 1.8} ${w * 0.35} ${y - r * 0.6} ${w * 0.55} ${y - r}S${w * 0.85} ${y - r * 1.9} ${w} ${y - r * 1.3}V${y}H0Z`}
+      />
+      <path
+        className="scene-mid"
+        d={`M0 ${y - r * 0.3}C${w * 0.25} ${y - r * 0.9} ${w * 0.5} ${y - r * 0.1} ${w * 0.7} ${y - r * 0.5}S${w * 0.9} ${y - r * 0.7} ${w} ${y - r * 0.4}V${y}H0Z`}
+      />
+    </g>
+  );
+}
+
+/** Chapter 1: twelve months of spending, one tree each. Social Security covers the tan ones. */
+export function YearOfTrees(size: FigureSize) {
+  const { h, left, right, ground } = size;
   const year = EXAMPLE.spend * 12;
   const need = year - EXAMPLE.socialSecurity;
-  const split = (w * EXAMPLE.socialSecurity) / year;
-  const height = Math.min(84, h * 0.3);
-  const y = (h - height) / 2 + 12;
+  const covered = EXAMPLE.socialSecurity / EXAMPLE.spend;
+  const base = h - ground;
+  const gap = 14;
+  const step = (right - left - gap) / 12;
+  const tall = Math.min(step * 4.4, (base - 90) * 0.68);
+  const x = (k: number) => left + step * (k + 0.5) + (k >= covered ? gap : 0);
+  const split = left + step * covered;
+  const drop = left > 100 ? 8 : 0; // beside the text, the total is set larger
+  const top = Math.max(44, base - tall - 84);
   return (
     <>
-      <text className="num big" y={y - 58}>
+      <FarHills {...size} />
+      <text className="num big" x={left} y={top}>
         {formatCurrency(year)}
       </text>
-      <text className="quiet" y={y - 34}>
+      <text className="quiet" x={left} y={top + 24 + drop}>
         a year of spending
       </text>
-      <rect className="fill-income pale" y={y} width={split - 1} height={height} />
-      <rect className="fill-need pale" x={split + 1} y={y} width={w - split - 1} height={height} />
-      <rect
-        className="fill-income draw-bar"
-        style={at(0, 0.35)}
-        y={y}
-        width={split - 1}
-        height={height}
-      />
-      <rect
-        className="fill-need draw-bar"
-        style={at(0.4, 0.5)}
-        x={split + 1}
-        y={y}
-        width={w - split - 1}
-        height={height}
-      />
-      <text className="num" y={y + height + 26} style={{ fontSize: 17 }}>
+      {Array.from({ length: 12 }, (_, k) => {
+        const kind = k < covered ? 'income' : 'savings';
+        return (
+          <g key={k}>
+            <g className="pale">
+              <Tree x={x(k)} y={base + 1} height={tall} width={step * 0.92} kind={kind} />
+            </g>
+            <g className="draw-in" style={at((k / 12) * 0.85, 0.12)}>
+              <Tree x={x(k)} y={base + 1} height={tall} width={step * 0.92} kind={kind} />
+            </g>
+          </g>
+        );
+      })}
+      <Ground {...size} />
+      <path className="land-rule" d={`M${left + 2} ${base + 12}H${split - 2}`} />
+      <path className="land-rule" d={`M${split + gap + 2} ${base + 12}H${right - 2}`} />
+      <text className="num" x={left} y={base + 36} style={{ fontSize: 17 }}>
         {formatCurrency(EXAMPLE.socialSecurity)}
       </text>
-      <text className="quiet" y={y + height + 46}>
+      <text x={left} y={base + 56}>
         Social Security
       </text>
-      <text className="num" x={w} y={y + height + 26} textAnchor="end" style={{ fontSize: 17 }}>
+      <text className="num" x={split + gap} y={base + 36} style={{ fontSize: 17 }}>
         {formatCurrency(need)}
       </text>
-      <text className="quiet" x={w} y={y + height + 46} textAnchor="end">
+      <text x={split + gap} y={base + 56}>
         From savings
       </text>
     </>
   );
 }
 
-/** Chapter 2: about 25 years of need side by side. Spending changes the height of every block. */
-export function YearBlocks({ w, h }: FigureSize, spend: string) {
+/** Chapter 2: the number as one tree. Its height is the number, so spending makes it grow or shrink. */
+export function NumberTree(size: FigureSize, spend: string) {
+  const { h, left, right, ground } = size;
   const view = SPEND_VIEWS.find((v) => String(v.spend) === spend) ?? SPEND_VIEWS[1];
-  const most = Math.max(...SPEND_VIEWS.map((v) => v.need));
-  const count = Math.ceil(YEARS_OF_NEED);
-  const step = w / count;
-  const base = h - 26;
-  const tall = base - 96;
-  const wide = (k: number) => step * 0.7 * Math.min(1, YEARS_OF_NEED - k);
-  const scale = { transform: `scaleY(${view.need / most})` };
+  const usual = SPEND_VIEWS[1];
+  const most = SPEND_VIEWS[SPEND_VIEWS.length - 1].number;
+  const drop = left > 100 ? 26 : 0; // beside the text, the total is set larger
+  const base = h - ground;
+  const full = Math.min(base - 92 - drop * 1.3, (right - left) * 0.95);
+  const tall = (v: number) => (v / most) * full;
+  const width = Math.min((right - left) * 0.74, full * 0.82);
+  const x = right - width / 2;
   return (
     <>
-      <text className="num big" y={30}>
+      <FarHills {...size} />
+      {/* Drawn at the tallest, then lowered into the ground, so only its height ever changes. */}
+      <g className="story-rise" style={{ transform: `translateY(${full - tall(view.number)}px)` }}>
+        <g className="draw-rise">
+          <Crown x={x} y={base} height={full} width={width} rooted={false} />
+        </g>
+      </g>
+      {view !== usual && (
+        <>
+          <path className="number-under" d={`M${left} ${base - tall(usual.number)}H${right}`} />
+          <path className="number-line" d={`M${left} ${base - tall(usual.number)}H${right}`} />
+          <text className="quiet" x={left} y={base - tall(usual.number) + 20}>
+            at {formatCurrency(usual.spend)}
+          </text>
+        </>
+      )}
+      <Ground {...size} />
+      <text className="num big" x={left} y={40 + drop}>
         {total(view.number)}
       </text>
-      <text className="quiet" y={54}>
-        about 25 blocks of {formatCurrency(view.need)}
-      </text>
-      {Array.from({ length: count }, (_, k) => (
-        <g key={k} className="story-column" style={scale}>
-          <rect
-            className="fill-need pale"
-            x={k * step}
-            y={base - tall}
-            width={wide(k)}
-            height={tall}
-          />
-          <rect
-            className="fill-need draw-in"
-            style={at((k / count) * 0.85, 0.08)}
-            x={k * step}
-            y={base - tall}
-            width={wide(k)}
-            height={tall}
-          />
-        </g>
-      ))}
-      <text className="quiet" y={h - 4}>
-        1 year
-      </text>
-      <text className="quiet" x={w} y={h - 4} textAnchor="end">
-        about 25
+      <text className="quiet" x={left} y={64 + drop * 1.3}>
+        about 25 years of {formatCurrency(view.need)}
       </text>
     </>
   );
 }
 
-/** Chapter 3: savings by age against the number, with the range of simulated markets. */
-export function SavingsRange({ w, h }: FigureSize) {
+/** Chapter 3: three hills, one for each market. The sun stands as high as the number. */
+export function SavingsHills(size: FigureSize) {
+  const { h, left, right, ground } = size;
   const number = SPEND_VIEWS[1].number;
-  const right = w - 84;
-  const base = h - 26;
-  const top = 14;
+  const end = right - 78;
+  const base = h - ground;
+  const top = 40;
   const years = SAVINGS_PATH.length - 1;
-  const x = (k: number) => (k / years) * right;
+  const x = (k: number) => left + (k / years) * (end - left);
   const y = (v: number) => base - (v / 1_400_000) * (base - top);
-  const line = (pick: 0 | 1 | 2) => SAVINGS_PATH.map((p, k) => `${x(k)},${y(p[pick])}`);
+  const line = (pick: 0 | 1 | 2) =>
+    SAVINGS_PATH.map((p, k) => `${x(k).toFixed(1)} ${y(p[pick]).toFixed(1)}`).join('L');
+  const hill = (pick: 0 | 1 | 2) => `M${left} ${base}L${line(pick)}V${base}Z`;
   const [rough, middle, strong] = SAVINGS_PATH[years];
   const ends = [
     { value: strong, name: 'strong' },
     { value: middle, name: 'middle' },
     { value: rough, name: 'rough' },
   ];
+  const short = (Math.round(number / 1000) - Math.round(middle / 1000)) * 1000;
+  const mid = (y(number) + y(middle)) / 2;
+  const sun = Math.min(34, (base - top) * 0.1);
   return (
     <>
-      <line x1={0} x2={w} y1={base} y2={base} stroke="var(--c-line)" />
+      <circle className="scene-sun" cx={left + sun + 4} cy={y(number)} r={sun} />
       <g className="draw-wipe" style={at(0.05, 0.75)}>
-        <polygon
-          points={[...line(2), ...line(0).reverse()].join(' ')}
-          fill="var(--c-money)"
-          fillOpacity={0.18}
-        />
-        <polyline
-          points={line(1).join(' ')}
-          fill="none"
-          stroke="var(--c-money)"
-          strokeWidth={3}
-          strokeLinejoin="round"
-        />
+        <path className="hill-strong" d={hill(2)} />
+        <path className="hill-middle" d={hill(1)} />
+        <path className="hill-rough" d={hill(0)} />
+        <path className="ridge" d={`M${line(1)}`} />
       </g>
       <circle
         className="fill-savings draw-in"
         style={at(0, 0.05)}
-        cx={0}
+        cx={left}
         cy={y(EXAMPLE.saved)}
         r={5}
       />
-      <line
-        x1={0}
-        x2={right}
-        y1={y(number)}
-        y2={y(number)}
-        stroke="var(--c-ink)"
-        strokeWidth={2}
-        strokeDasharray="6 5"
-      />
-      <text className="num halo" y={y(number) - 30} style={{ fontSize: 17 }}>
+      <path className="number-line" d={`M${left} ${y(number)}H${end}`} />
+      <text className="num" x={left + sun * 2 + 14} y={y(number) - 30} style={{ fontSize: 17 }}>
         {about(number)}
       </text>
-      <text className="quiet halo" y={y(number) - 11}>
+      <text className="quiet" x={left + sun * 2 + 14} y={y(number) - 11}>
         their number
       </text>
+      <g className="draw-in" style={at(0.8, 0.15)}>
+        <path className="shortfall" d={`M${end} ${y(middle)}V${y(number)}`} />
+        <text className="num warn halo" x={end - 12} y={mid + 5} textAnchor="end">
+          {formatLarge(short)} short
+        </text>
+      </g>
       {ends.map((e, k) => (
         <g key={e.name} className="draw-in" style={at(0.8 + k * 0.05, 0.08)}>
-          <text className="num" x={right + 10} y={y(e.value) + 1}>
+          <text className="num" x={end + 10} y={y(e.value) + 5}>
             {e.value < 1_000_000 ? formatLarge(e.value) : `$${(e.value / 1_000_000).toFixed(1)}M`}
           </text>
-          <text className="quiet" x={right + 10} y={y(e.value) + 18}>
+          <text className="quiet" x={end + 10} y={y(e.value) + 23}>
             {e.name}
           </text>
         </g>
       ))}
-      <text className="quiet" y={h - 4}>
+      <Ground {...size} />
+      <text x={left} y={base + 24}>
         Age {EXAMPLE.age}
       </text>
-      <text className="quiet" x={right} y={h - 4} textAnchor="end">
+      <text x={end} y={base + 24} textAnchor="end">
         Age {EXAMPLE.retireAt}
       </text>
     </>
   );
 }
 
-/** Chapter 4: the gap between savings and the number, for the plan and two changes to it. */
-export function GapRows({ w, h }: FigureSize) {
-  // From zero, so the distance still to go is drawn at its true share of the number.
-  const x = (v: number) => (v / 1_000_000) * w;
-  const top = 34;
-  const row = (h - top) / PLAN_ROWS.length;
+const wrap = (label: string, chars: number) =>
+  label.split(' ').reduce<string[]>((lines, word) => {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && last.length + word.length < chars) {
+      lines[lines.length - 1] = `${last} ${word}`;
+    } else lines.push(word);
+    return lines;
+  }, []);
+
+/** Chapter 4: savings grow as tall as the tree, against the number, for the plan and two changes. */
+export function GapTrees(size: FigureSize) {
+  const { h, left, right, ground } = size;
+  const base = h - ground;
+  const column = (right - left) / PLAN_ROWS.length;
+  const tall = (v: number) => (v / 1_000_000) * Math.min(base - 64, column * 2.35);
+  const crown = Math.min(column * 0.9, tall(PLAN_ROWS[0].savings) * 0.85);
   return (
     <>
-      <circle className="fill-savings" cx={7} cy={9} r={6} />
-      <text x={19} y={14}>
-        Savings
-      </text>
-      <rect className="fill-number" x={86} y={1} width={4} height={16} />
-      <text x={97} y={14}>
-        Number
-      </text>
-      <text className="quiet" x={w} y={14} textAnchor="end">
-        Lasts to {EXAMPLE.planTo}
-      </text>
+      <FarHills {...size} />
       {PLAN_ROWS.map((r, k) => {
-        const y = top + k * row;
-        const mark = y + 46;
+        const x = left + column * (k + 0.5);
         // From the rounded figures on screen, so a reader's own subtraction agrees.
         const gap = (Math.round(r.savings / 1000) - Math.round(r.number / 1000)) * 1000;
         // The middle of 1,000 simulations moves by about $17,000 from one draw to the next, so a
         // smaller gap than that says nothing about being short or ahead.
         const even = Math.abs(gap) < 20_000;
-        const tone = even ? 'var(--c-ink)' : gap < 0 ? 'var(--c-warn)' : 'var(--c-money)';
+        const tone = even ? 'var(--c-ink)' : gap < 0 ? 'var(--c-warn-text)' : 'var(--c-money-text)';
+        const above = base - tall(Math.max(r.savings, r.number));
         return (
           <g key={r.label} className="draw-in" style={at(k * 0.32, 0.16)}>
-            <line x1={0} x2={w} y1={y} y2={y} stroke="var(--c-line)" />
-            <text y={y + 23} style={{ fontWeight: 600 }}>
-              {r.label}
+            <Crown x={x} y={base + 2} height={tall(r.savings) + 2} width={crown} />
+            {k === PLAN_ROWS.length - 1 && (
+              <Bench x={x + crown * 0.3} y={base + 4} scale={crown / 260} />
+            )}
+            <path
+              className="number-under"
+              d={`M${x - column * 0.44} ${base - tall(r.number)}h${column * 0.88}`}
+            />
+            <path
+              className="number-line"
+              d={`M${x - column * 0.44} ${base - tall(r.number)}h${column * 0.88}`}
+            />
+            <text
+              x={x}
+              y={above - 14}
+              textAnchor="middle"
+              className={even ? undefined : 'num'}
+              style={{ fill: tone, fontWeight: 600 }}
+            >
+              {even ? 'about even' : `${formatLarge(Math.abs(gap))} ${gap < 0 ? 'short' : 'ahead'}`}
             </text>
-            <text className="num" x={w} y={y + 23} textAnchor="end">
+            {k === 0 && (
+              <text className="quiet" x={x} y={base - tall(r.number) + 19} textAnchor="middle">
+                their number
+              </text>
+            )}
+          </g>
+        );
+      })}
+      <Ground {...size} />
+      {PLAN_ROWS.map((r, k) => {
+        const x = left + column * (k + 0.5);
+        return (
+          <g key={r.label} textAnchor="middle">
+            <text className="num" x={x} y={base + 26} style={{ fontSize: 18 }}>
               {inHundred(r.lasts)}
             </text>
-            <line x1={0} x2={w} y1={mark} y2={mark} stroke="var(--c-line)" strokeWidth={2} />
-            <line
-              x1={0}
-              x2={x(r.savings)}
-              y1={mark}
-              y2={mark}
-              stroke="var(--c-money)"
-              strokeWidth={5}
-            />
-            {gap < 0 && !even && (
-              <line
-                x1={x(r.savings)}
-                x2={x(r.number)}
-                y1={mark}
-                y2={mark}
-                stroke={tone}
-                strokeWidth={5}
-              />
-            )}
-            <rect className="fill-number" x={x(r.number) - 2} y={mark - 10} width={4} height={20} />
-            <circle className="fill-savings" cx={x(r.savings)} cy={mark} r={6} />
-            <text className="num quiet" y={mark + 27} style={{ fontWeight: 400 }}>
-              {formatLarge(r.savings)} of {formatLarge(r.number)}
+            <text x={x} y={base + 48}>
+              last to {EXAMPLE.planTo}
             </text>
-            <text
-              x={w}
-              y={mark + 27}
-              textAnchor="end"
-              className={even ? undefined : 'num'}
-              style={{ fill: even ? tone : `${tone.slice(0, -1)}-text)` }}
-            >
-              {even ? 'about even' : `${about(Math.abs(gap))} ${gap < 0 ? 'short' : 'ahead'}`}
-            </text>
+            {wrap(r.label, Math.floor(column / 8)).map((words, i) => (
+              <text key={words} x={x} y={base + 69 + i * 17} style={{ fontWeight: 600 }}>
+                {words}
+              </text>
+            ))}
           </g>
         );
       })}

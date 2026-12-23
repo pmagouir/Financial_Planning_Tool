@@ -1,0 +1,131 @@
+/* The first screen of Welcome: the headline in the sky over WelcomeScene. The picture runs the full
+   width beside the sidebar and ends in the page color, so the story starts on the same paper. */
+.main-content-area:has(.welcome-hero, .story) {
+  overflow-x: clip; /* 100vw counts a classic scrollbar */
+}
+.welcome-hero {
+  --room: 100vw;
+  position: relative;
+  width: var(--room);
+  margin: -21px 0 0 calc(50% - var(--room) / 2);
+  padding: 1.75rem 1rem 0;
+  background: var(--c-scene-sky);
+  text-align: center;
+}
+.welcome-words {
+  position: relative;
+  z-index: 1;
+}
+.welcome-scene {
+  display: block;
+  width: calc(100% + 2rem);
+  height: clamp(13rem, 40vw, 20rem);
+  margin: 0.5rem -1rem 0;
+}
+@media (min-width: 640px) {
+  .welcome-hero {
+    --room: calc(100vw - 16rem); /* the sidebar */
+    margin-top: -33px;
+  }
+}
+/* Wide enough for the big tree to stand beside the words instead of under them. */
+@media (min-width: 1024px) {
+  .welcome-hero {
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - 68px);
+    padding: 1.5rem 0 calc(var(--room) * 0.195);
+  }
+  .welcome-scene {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3;
+    overflow: visible; /* the big tree reaches above the hills */
+    margin: 0;
+  }
+}
+.scene-oak {
+  transform: translate(1190px, 386px) scale(1.15);
+}
+@media (min-width: 1024px) {
+  .scene-oak {
+    transform: translate(1226px, 392px) scale(1.65);
+  }
+}
+.scene-sun {
+  fill: var(--c-scene-sun);
+}
+.scene-far {
+  fill: var(--c-scene-far);
+}
+.scene-mid {
+  fill: var(--c-scene-mid);
+}
+.scene-near {
+  fill: var(--c-scene-near);
+}
+.scene-leaf {
+  fill: var(--c-scene-leaf);
+}
+.scene-leaf-lit {
+  fill: var(--c-scene-leaf-lit);
+}
+.income .scene-leaf {
+  fill: var(--c-scene-income);
+}
+.income .scene-leaf-lit {
+  fill: var(--c-scene-income-lit);
+}
+.scene-trunk,
+.scene-bench {
+  fill: var(--c-scene-wood);
+}
+.scene-path {
+  fill: var(--c-scene-path);
+}
+.scene-people {
+  fill: var(--c-scene-people);
+}
+.scene-page {
+  fill: var(--c-bg);
+}
+/* Beside the pinned story the same sky carries on below the hill. */
+.welcome-hero:has(+ div > .story.pinned) .scene-page {
+  fill: var(--c-sky-1);
+}
+
+/* Once, on arrival. Everything starts visible, so a paused tab still shows a whole picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-scene .scene-sun {
+    animation: scene-rise 2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .scene-grow {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: scene-grow 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+@keyframes scene-rise {
+  from {
+    transform: translateY(56px);
+  }
+}
+@keyframes scene-grow {
+  from {
+    transform: scale(0.6);
+  }
+}
+@media print {
+  .welcome-hero {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  .welcome-scene {
+    display: none;
+  }
+}

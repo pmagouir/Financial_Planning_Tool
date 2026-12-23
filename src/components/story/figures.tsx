@@ -108,10 +108,10 @@ export function YearBlocks({ w, h }: FigureSize, spend: string) {
         </g>
       ))}
       <text className="quiet" y={h - 4}>
-        Year 1
+        1 year
       </text>
       <text className="quiet" x={w} y={h - 4} textAnchor="end">
-        Year 25
+        about 25
       </text>
     </>
   );
@@ -175,7 +175,7 @@ export function SavingsRange({ w, h }: FigureSize) {
       {ends.map((e, k) => (
         <g key={e.name} className="draw-in" style={at(0.8 + k * 0.05, 0.08)}>
           <text className="num" x={right + 10} y={y(e.value) + 1}>
-            {formatLarge(e.value)}
+            {e.value < 1_000_000 ? formatLarge(e.value) : `$${(e.value / 1_000_000).toFixed(1)}M`}
           </text>
           <text className="quiet" x={right + 10} y={y(e.value) + 18}>
             {e.name}
@@ -194,9 +194,8 @@ export function SavingsRange({ w, h }: FigureSize) {
 
 /** Chapter 4: the gap between savings and the number, for the plan and two changes to it. */
 export function GapRows({ w, h }: FigureSize) {
-  const low = 600_000;
-  const high = 950_000;
-  const x = (v: number) => 8 + ((v - low) / (high - low)) * (w - 16);
+  // From zero, so the distance still to go is drawn at its true share of the number.
+  const x = (v: number) => (v / 1_000_000) * w;
   const top = 34;
   const row = (h - top) / PLAN_ROWS.length;
   return (
@@ -215,8 +214,12 @@ export function GapRows({ w, h }: FigureSize) {
       {PLAN_ROWS.map((r, k) => {
         const y = top + k * row;
         const mark = y + 46;
-        const gap = r.savings - r.number;
-        const tone = gap < 0 ? 'var(--c-warn)' : 'var(--c-money)';
+        // From the rounded figures on screen, so a reader's own subtraction agrees.
+        const gap = (Math.round(r.savings / 1000) - Math.round(r.number / 1000)) * 1000;
+        // The middle of 1,000 simulations moves by about $17,000 from one draw to the next, so a
+        // smaller gap than that says nothing about being short or ahead.
+        const even = Math.abs(gap) < 20_000;
+        const tone = even ? 'var(--c-ink)' : gap < 0 ? 'var(--c-warn)' : 'var(--c-money)';
         return (
           <g key={r.label} className="draw-in" style={at(k * 0.32, 0.16)}>
             <line x1={0} x2={w} y1={y} y2={y} stroke="var(--c-line)" />
@@ -228,25 +231,36 @@ export function GapRows({ w, h }: FigureSize) {
             </text>
             <line x1={0} x2={w} y1={mark} y2={mark} stroke="var(--c-line)" strokeWidth={2} />
             <line
-              x1={x(r.savings)}
-              x2={x(r.number)}
+              x1={0}
+              x2={x(r.savings)}
               y1={mark}
               y2={mark}
-              stroke={tone}
+              stroke="var(--c-money)"
               strokeWidth={5}
             />
+            {gap < 0 && !even && (
+              <line
+                x1={x(r.savings)}
+                x2={x(r.number)}
+                y1={mark}
+                y2={mark}
+                stroke={tone}
+                strokeWidth={5}
+              />
+            )}
             <rect className="fill-number" x={x(r.number) - 2} y={mark - 10} width={4} height={20} />
             <circle className="fill-savings" cx={x(r.savings)} cy={mark} r={6} />
-            <text className="quiet" y={mark + 27}>
+            <text className="num quiet" y={mark + 27} style={{ fontWeight: 400 }}>
               {formatLarge(r.savings)} of {formatLarge(r.number)}
             </text>
             <text
               x={w}
               y={mark + 27}
               textAnchor="end"
-              style={{ fill: `${tone.slice(0, -1)}-text)` }}
+              className={even ? undefined : 'num'}
+              style={{ fill: even ? tone : `${tone.slice(0, -1)}-text)` }}
             >
-              {about(Math.abs(gap))} {gap < 0 ? 'short' : 'ahead'}
+              {even ? 'about even' : `${about(Math.abs(gap))} ${gap < 0 ? 'short' : 'ahead'}`}
             </text>
           </g>
         );

@@ -125,10 +125,21 @@
   transition: transform 0.35s ease-out;
 }
 
+.story-skip {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--c-interactive-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Choices */
 .story-choice {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 22rem;
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
@@ -137,7 +148,7 @@
 }
 .story-choice button {
   min-height: 44px;
-  padding: 0.5rem 0.875rem;
+  padding: 0.5rem 0.25rem;
   border: 1px solid var(--c-control);
   border-radius: 0.5rem;
   font-family: var(--font-mono);
@@ -189,16 +200,17 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  opacity: 0;
+  /* A little above center, level with the chapter's heading and first lines. */
+  padding-bottom: 8svh;
   visibility: hidden;
-  transition:
-    opacity 0.35s ease,
-    visibility 0s 0.35s;
 }
 .story-stage .story-figure.is-active {
-  opacity: 1;
   visibility: visible;
-  transition: opacity 0.35s ease;
+}
+/* Room below the last chapter, so its figure stays until its text has gone. */
+.story.pinned [data-beat]:last-child {
+  min-height: calc(118svh - var(--story-header));
+  padding-bottom: calc(2rem + 18svh);
 }
 .story-stage .story-canvas {
   flex: 0 1 auto;
@@ -217,5 +229,9 @@
 @media print {
   .story [data-figure] {
     --draw: 1 !important;
+  }
+  .story [data-beat],
+  .story-figure {
+    break-inside: avoid;
   }
 }

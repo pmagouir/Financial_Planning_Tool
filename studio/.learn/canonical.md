@@ -454,6 +454,18 @@ A checklist, never a calculator: no prices, coverage amounts or products (CFP Bo
 | Adults with a will ("a will that describes what to do with their assets and belongings after they die") | **32%** (living will or advance directive: 31%) | Pew Research Center, 8,750 U.S. adults, Sept 2–8 2025 (E51a, E51d) | FAM-18 |
 | Federal estate-tax filing threshold | **$15,000,000** for 2026 ($13,990,000 for 2025) | IRS "Estate tax" page (E47a, E47b); reassurance line only, never computed | F18 |
 
+## 16. Welcome story example — 2026-12-23
+
+One example person, today's dollars, before income tax: age 40, retires at 67, plans to 95, spends $4,500 a month, saves $1,000 a month, has $100,000, takes home $5,500, app defaults otherwise. Figures live in `src/data/storyExample.ts` and are recomputed from the engine by `storyExample.test.ts`. Blind check, 400,000 paths: `studio/specs/scroll-story.md`.
+
+| Case | Number | Middle savings | Lasts to 95 |
+|---|---|---|---|
+| Example | $884,521 | $655,284 | 43.7% |
+| Spend $4,200, save $1,300 | $796,069 | $789,065 | 63.0% |
+| The same, retiring at 70 | $751,740 | $916,925 | 75.9% |
+
+At $4,000 and $5,000 a month the number is $737,101 and $1,031,941. The third case is 75.0% with 400,000 paths, so the page says "near the low end" of the healthy zone and never "inside" it. A gap under $20,000 between the number and middle savings reads "about even", since the middle result moves by about $17,000 from one draw of 1,000 to the next.
+
 ## Update protocol
 
 1. Update this file FIRST when any formula, reference value, or token changes.

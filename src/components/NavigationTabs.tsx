@@ -544,99 +544,111 @@ export function NavigationTabs() {
                     setAttempt((a) => a + 1);
                   }}
                 >
-                  <Suspense
-                    fallback={
-                      <div className="py-20 text-center text-sm text-text-secondary" role="status">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    {pending && isResult ? (
-                      <section className="space-y-4 rounded-2xl border border-overlay/10 p-6">
-                        <h2 className="text-2xl font-semibold">Is your spending complete?</h2>
-                        <p>
-                          You’ve listed {formatMonthly(res.currentMonthlySpend)} in current
-                          spending. Another {formatMonthly(res.unallocated)} is unassigned. Missing
-                          bills could make your outlook look better than it is.
-                        </p>
-                        <div className="grid gap-3 sm:grid-cols-2">
-                          <div className="rounded-xl border border-overlay/20 p-4">
-                            <h3>Current retirement budget</h3>
-                            <strong>{formatMonthly(res.retirementMonthlySpend)}</strong>
-                            {res.planReady && res.resultsValid && !res.planToAgeTooLow && (
-                              <p>
-                                Provisional · {simulationLabel(res.successProbability)} simulations
-                                last through age {i.planToAge}
-                              </p>
-                            )}
-                          </div>
-                          {res.reserve > 0 && (
+                  {/* Welcome loads nothing lazily, and React hides a large Suspense boundary behind its
+                      fallback in the server HTML until scripts run. So it renders without one. */}
+                  {activeTab === 'welcome' ? (
+                    renderContent()
+                  ) : (
+                    <Suspense
+                      fallback={
+                        <div
+                          className="py-20 text-center text-sm text-text-secondary"
+                          role="status"
+                        >
+                          Loading…
+                        </div>
+                      }
+                    >
+                      {pending && isResult ? (
+                        <section className="space-y-4 rounded-2xl border border-overlay/10 p-6">
+                          <h2 className="text-2xl font-semibold">Is your spending complete?</h2>
+                          <p>
+                            You’ve listed {formatMonthly(res.currentMonthlySpend)} in current
+                            spending. Another {formatMonthly(res.unallocated)} is unassigned.
+                            Missing bills could make your outlook look better than it is.
+                          </p>
+                          <div className="grid gap-3 sm:grid-cols-2">
                             <div className="rounded-xl border border-overlay/20 p-4">
-                              <h3>Keep room for unlisted bills</h3>
-                              <strong>{formatMonthly(res.estimatedLifestyle)}</strong>
-                              {alternate !== null && (
+                              <h3>Current retirement budget</h3>
+                              <strong>{formatMonthly(res.retirementMonthlySpend)}</strong>
+                              {res.planReady && res.resultsValid && !res.planToAgeTooLow && (
                                 <p>
-                                  Provisional · {simulationLabel(alternate)} simulations last
-                                  through age {i.planToAge}
+                                  Provisional · {simulationLabel(res.successProbability)}{' '}
+                                  simulations last through age {i.planToAge}
                                 </p>
                               )}
-                              <p>
-                                Adds {formatMonthly(res.reserve)} to Other spending in retirement.
-                                Review it as you enter bills.
-                              </p>
                             </div>
-                          )}
-                        </div>
-                        <p>
-                          These estimates depend on spending. Even 100% in a simulation is no
-                          guarantee.
-                        </p>
-                        <div className="flex flex-wrap gap-3">
-                          <Button onClick={() => goTo('step1')}>Finish my budget</Button>
-                          <Button variant="ghost" onClick={() => goTo('step2')}>
-                            Review retirement spending
-                          </Button>
-                          {res.reserve > 0 && (
-                            <Button
-                              variant="ghost"
-                              onClick={() => {
-                                setRetirementSpend('retMisc', i.retMisc + res.reserve);
-                                const updated = results.get();
-                                setReviewed(
-                                  [
-                                    i.takeHomePay,
-                                    updated.currentMonthlySpend,
-                                    updated.retirementMonthlySpend,
-                                    updated.unallocated,
-                                  ].join('|')
-                                );
-                              }}
-                            >
-                              Keep {formatMonthly(res.estimatedLifestyle)} for retirement spending
-                            </Button>
-                          )}
-                          <Button variant="ghost" onClick={() => setReviewed(reviewKey)}>
-                            Use {formatMonthly(res.retirementMonthlySpend)} for now
-                          </Button>
-                        </div>
-                      </section>
-                    ) : (
-                      <>
-                        {pending && activeTab === 'step2' && (
-                          <p className="mb-5 rounded-xl border border-overlay/10 p-4" role="status">
-                            Budget in progress. Check all expenses before using your retirement
-                            estimate.
+                            {res.reserve > 0 && (
+                              <div className="rounded-xl border border-overlay/20 p-4">
+                                <h3>Keep room for unlisted bills</h3>
+                                <strong>{formatMonthly(res.estimatedLifestyle)}</strong>
+                                {alternate !== null && (
+                                  <p>
+                                    Provisional · {simulationLabel(alternate)} simulations last
+                                    through age {i.planToAge}
+                                  </p>
+                                )}
+                                <p>
+                                  Adds {formatMonthly(res.reserve)} to Other spending in retirement.
+                                  Review it as you enter bills.
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                          <p>
+                            These estimates depend on spending. Even 100% in a simulation is no
+                            guarantee.
                           </p>
-                        )}
-                        {mounted &&
-                          activeTab === 'summary' &&
-                          res.planReady &&
-                          res.resultsValid &&
-                          !res.planToAgeTooLow && <PlanComparison />}
-                        {renderContent()}
-                      </>
-                    )}
-                  </Suspense>
+                          <div className="flex flex-wrap gap-3">
+                            <Button onClick={() => goTo('step1')}>Finish my budget</Button>
+                            <Button variant="ghost" onClick={() => goTo('step2')}>
+                              Review retirement spending
+                            </Button>
+                            {res.reserve > 0 && (
+                              <Button
+                                variant="ghost"
+                                onClick={() => {
+                                  setRetirementSpend('retMisc', i.retMisc + res.reserve);
+                                  const updated = results.get();
+                                  setReviewed(
+                                    [
+                                      i.takeHomePay,
+                                      updated.currentMonthlySpend,
+                                      updated.retirementMonthlySpend,
+                                      updated.unallocated,
+                                    ].join('|')
+                                  );
+                                }}
+                              >
+                                Keep {formatMonthly(res.estimatedLifestyle)} for retirement spending
+                              </Button>
+                            )}
+                            <Button variant="ghost" onClick={() => setReviewed(reviewKey)}>
+                              Use {formatMonthly(res.retirementMonthlySpend)} for now
+                            </Button>
+                          </div>
+                        </section>
+                      ) : (
+                        <>
+                          {pending && activeTab === 'step2' && (
+                            <p
+                              className="mb-5 rounded-xl border border-overlay/10 p-4"
+                              role="status"
+                            >
+                              Budget in progress. Check all expenses before using your retirement
+                              estimate.
+                            </p>
+                          )}
+                          {mounted &&
+                            activeTab === 'summary' &&
+                            res.planReady &&
+                            res.resultsValid &&
+                            !res.planToAgeTooLow && <PlanComparison />}
+                          {renderContent()}
+                        </>
+                      )}
+                    </Suspense>
+                  )}
                 </ErrorBoundary>
               </motion.div>
             </div>

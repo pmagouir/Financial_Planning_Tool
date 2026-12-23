@@ -156,7 +156,7 @@ describe('Stage 2 — targets, structure and focus', () => {
   it('every view is wrapped in the error boundary', () => {
     const nav = read('components/NavigationTabs.tsx');
     expect(nav).toMatch(
-      /<ErrorBoundary[\s\S]*<Suspense[\s\S]*\{renderContent\(\)\}[\s\S]*<\/Suspense>\s*<\/ErrorBoundary>/
+      /<ErrorBoundary[\s\S]*<Suspense[\s\S]*\{renderContent\(\)\}[\s\S]*<\/Suspense>\s*\)\}\s*<\/ErrorBoundary>/
     );
   });
 

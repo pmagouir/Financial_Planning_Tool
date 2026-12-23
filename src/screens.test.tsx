@@ -123,7 +123,7 @@ describe('NavigationTabs — structure and focus', () => {
 
   it('choosing a step moves focus to its h1', async () => {
     await render(<NavigationTabs />);
-    await click(byText('button', /Build a detailed plan/)!);
+    await click(byText('button', /Skip to the full plan/)!);
     expect(document.activeElement?.tagName).toBe('H1');
     expect(document.activeElement?.textContent).toBe('Step 1: Current Reality');
   });
@@ -393,11 +393,38 @@ describe('Welcome — one h1 per view and true claims', () => {
     expect(host.textContent).toMatch(/income tax in retirement is left out until you add a rate/);
   });
 
-  it('stats show their real values on first render (no "0%")', async () => {
+  it('a first visit opens on the story, and typing an age does not close it', async () => {
     await render(<Welcome />);
-    // The stats state real facts about the app (proxy audit: the old 4% / 25x read as the plan's own).
-    expect(host.textContent).toContain('7 steps');
-    expect(host.textContent).toContain('1,000');
+    expect(host.querySelectorAll('[data-beat]')).toHaveLength(4);
+    expect(host.querySelectorAll('[data-figure][role="img"][aria-label]')).toHaveLength(4);
+    set({ currentAge: 35 });
+    expect(host.querySelectorAll('[data-beat]')).toHaveLength(4);
+  });
+
+  it('a saved plan starts with the story closed, one button away', async () => {
+    set({ currentAge: 35 });
+    await render(<Welcome />);
+    expect(host.querySelector('[data-story]')).toBeNull();
+    await click(byText('button', 'See how the number works')!);
+    expect(host.querySelector('[data-story]')).not.toBeNull();
+  });
+
+  it('the story changes views without writing to the plan', async () => {
+    await render(<Welcome />);
+    const before = JSON.stringify(inputs.get());
+    await click(host.querySelector('[data-choose="4000"]')!);
+    expect(host.querySelector('[data-option][data-on]')!.textContent).toContain('$737,000');
+    expect(host.querySelector('#story-enough svg')!.textContent).toContain('$737,000');
+    expect(JSON.stringify(inputs.get())).toBe(before);
+  });
+
+  it('the story is complete in the server render, figures and every view', () => {
+    // The whole app, as the page is built: Welcome must not wait behind a loading message.
+    const html = renderToString(<NavigationTabs />);
+    expect(html).not.toContain('Loading…');
+    expect(html.match(/data-figure/g)).toHaveLength(4);
+    expect(html.match(/data-option/g)).toHaveLength(3);
+    expect(html).not.toContain('NaN');
   });
 });
 
@@ -670,7 +697,7 @@ describe('Household cash and uncertainty', () => {
 describe('Optional savings in Quick Start', () => {
   const panel = () => host.querySelector('#quick-other-savings') as HTMLFieldSetElement;
   const toggle = () => host.querySelector('[aria-controls="quick-other-savings"]')!;
-  it('shows pay guidance without expanding optional savings', async () => {
+  it('keeps pay guidance one tap away, outside optional savings', async () => {
     await render(<QuickStart />);
     const rows = [...host.querySelectorAll('dt')].map((term) => [
       term.textContent,
@@ -683,7 +710,12 @@ describe('Optional savings in Quick Start', () => {
       ['Monthly', 'No change'],
     ]);
     for (const el of [...host.querySelectorAll('dt'), byText('strong', 'Self-employed?')!]) {
-      expect(el.closest('details,[hidden]')).toBeNull();
+      // Folded by the owner's decision of 2026-12-23: one tap away, and the label names who needs it.
+      const fold = el.closest('details')!;
+      expect(fold.querySelector('summary')!.textContent).toBe(
+        'Not paid monthly, or self-employed?'
+      );
+      expect(fold.parentElement!.closest('details,[hidden]')).toBeNull();
     }
     expect(panel().hidden).toBe(true);
   });

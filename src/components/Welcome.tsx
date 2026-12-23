@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState } from 'react';
+import { inputs, results } from '../stores/financialPlan';
 import { FintechCard } from './ui/FintechCard';
 import { Reveal } from './ui/Reveal';
-import { CountUp } from './ui/CountUp';
-import { TryItDemo } from './TryItDemo';
+import { Button } from './ui/Button';
+import { NumberStory } from './story/NumberStory';
 import { QuickStart } from './QuickStart';
 
 interface WelcomeProps {
@@ -51,18 +53,30 @@ const pillars = [
   },
 ];
 
-const stats = [
-  { count: 7, format: (n: number) => `${Math.round(n)} steps`, label: 'Start to finish' },
-  {
-    count: 1000,
-    format: (n: number) => Math.round(n).toLocaleString('en-US'),
-    label: 'Simulated markets per plan',
-  },
-  { count: 0, format: (n: number) => `${Math.round(n)}`, label: 'Data leaves your browser' },
-  { count: 0, format: (n: number) => `$${Math.round(n)}`, label: 'Cost, with no upsells' },
-];
+// A saved plan means the visitor has met the number before, so the story starts closed.
+const hasPlan = () => inputs.get().currentAge > 0 || results.get().currentMonthlySpend > 0;
 
 export function Welcome({ onStart }: WelcomeProps) {
+  // Open on the server and for a first visit. Decided once, after mount, so entering an age in the
+  // form below never closes the story above it.
+  const [storyOpen, setStoryOpen] = useState(true);
+  useEffect(() => {
+    if (hasPlan()) setStoryOpen(false);
+  }, []);
+  const story = useRef<HTMLDivElement>(null);
+  const goToStory = useRef(false);
+  const showStory = () => {
+    const first = story.current?.querySelector<HTMLElement>('[data-beat] h2');
+    if (!first) return;
+    goToStory.current = false;
+    first.focus({ preventScroll: true });
+    first.closest('[data-beat]')?.scrollIntoView();
+  };
+  // Opened from the headline link: move there once the story is on the page.
+  useEffect(() => {
+    if (storyOpen && goToStory.current) showStory();
+  }, [storyOpen]);
+
   return (
     <div className="space-y-12">
       {/* ── Hero Section ─────────────────────────────────────────────────────── */}
@@ -70,26 +84,6 @@ export function Welcome({ onStart }: WelcomeProps) {
         className="relative text-center py-6 sm:py-12 space-y-5"
         style={{ borderRadius: '24px', overflow: 'hidden' }}
       >
-        {/* Eyebrow label */}
-        <Reveal>
-          <div
-            style={{
-              display: 'inline-block',
-              padding: '4px 14px',
-              borderRadius: '999px',
-              border: '1px solid color-mix(in srgb, var(--c-interactive) 35%, transparent)',
-              background: 'color-mix(in srgb, var(--c-interactive) 8%, transparent)',
-              fontSize: '0.75rem',
-              letterSpacing: '0.05em',
-              color: 'var(--c-interactive-text)',
-              fontWeight: 500,
-              position: 'relative',
-            }}
-          >
-            Spending · Investing · Behavior
-          </div>
-        </Reveal>
-
         {/* Main headline. An h2: the view's one h1 is "Welcome" in the banner. */}
         <Reveal delay={0.08}>
           <h2
@@ -108,8 +102,9 @@ export function Welcome({ onStart }: WelcomeProps) {
             className="text-lg max-w-xl mx-auto leading-relaxed"
             style={{ color: 'var(--c-muted)', position: 'relative' }}
           >
-            A free plan for your whole household: your safety net, your retirement number, and the
-            moves that matter. No accounts. Nothing leaves your browser.
+            Your number is what you need saved before you can stop working. See how it&apos;s made,
+            then find yours.
+            <span className="block mt-2">No accounts. Nothing leaves your browser.</span>
           </p>
         </Reveal>
 
@@ -171,80 +166,38 @@ export function Welcome({ onStart }: WelcomeProps) {
                 Select Step 1 to begin
               </div>
             )}
-            <div style={{ fontSize: '0.75rem', color: 'var(--c-muted)' }}>
-              {onStart && (
-                <button type="button" className="text-sm underline min-h-11" onClick={onStart}>
-                  Build a detailed plan
-                </button>
-              )}
-            </div>
+            <button
+              type="button"
+              className="text-sm underline min-h-11"
+              style={{ color: 'var(--c-interactive-text)' }}
+              onClick={() => {
+                if (storyOpen) return showStory();
+                goToStory.current = true;
+                setStoryOpen(true);
+              }}
+            >
+              See how it works
+            </button>
           </div>
         </Reveal>
+      </div>
+
+      {/* ── The story — how the number is made, for someone who has never made a plan ──────── */}
+      <div ref={story}>
+        {storyOpen ? (
+          <NumberStory />
+        ) : (
+          <div className="text-center">
+            <Button variant="ghost" onClick={() => setStoryOpen(true)}>
+              See how the number works
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* ── Quick start — three questions, a first estimate (Stage 4.1) ────────── */}
       <Reveal>
         <QuickStart onStart={onStart} />
-      </Reveal>
-
-      {/* ── Try It — live interactive demo ───────────────────────────────────── */}
-      <Reveal>
-        <TryItDemo />
-      </Reveal>
-
-      {/* ── Stats Strip ──────────────────────────────────────────────────────── */}
-      <Reveal>
-        {/* 2×2 on phones (4-up crushes the labels under ~640px), 4-up on desktop. Dividers via nth-child. */}
-        <style>{`
-        .welcome-stats { display: grid; grid-template-columns: repeat(2, 1fr); }
-        .welcome-stats > div { border-right: 1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent); }
-        .welcome-stats > div:nth-child(2n) { border-right: none; }
-        .welcome-stats > div:nth-child(n + 3) { border-bottom: none; }
-        @media (min-width: 640px) {
-          .welcome-stats { grid-template-columns: repeat(4, 1fr); }
-          .welcome-stats > div,
-          .welcome-stats > div:nth-child(2n),
-          .welcome-stats > div:nth-child(n + 3) { border-right: 1px solid color-mix(in srgb, var(--c-overlay) 6%, transparent); border-bottom: none; }
-          .welcome-stats > div:last-child { border-right: none; }
-        }
-      `}</style>
-        <div
-          className="welcome-stats"
-          style={{
-            borderRadius: '12px',
-            border: '1px solid color-mix(in srgb, var(--c-overlay) 7%, transparent)',
-            background: 'color-mix(in srgb, var(--c-overlay) 2%, transparent)',
-            overflow: 'hidden',
-          }}
-        >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              style={{
-                padding: '18px 12px',
-                textAlign: 'center',
-              }}
-            >
-              <div
-                className="text-2xl font-bold text-text-primary"
-                style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}
-              >
-                <CountUp value={stat.count} format={stat.format} />
-              </div>
-              <div
-                style={{
-                  fontSize: '0.7rem',
-                  color: 'var(--c-muted)',
-                  marginTop: '4px',
-                  letterSpacing: '0.04em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
       </Reveal>
 
       {/* ── How It Works — Numbered Step Flow ────────────────────────────────── */}
@@ -279,7 +232,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                 pointerEvents: 'none',
                 zIndex: 0,
               }}
-              className="hidden md:block"
+              className="hidden lg:block"
             />
 
             {steps.map((step, idx) => (
@@ -360,9 +313,9 @@ export function Welcome({ onStart }: WelcomeProps) {
             ))}
           </div>
 
-          {/* Mobile fallback: vertical list (shown below md, grid above) */}
+          {/* Mobile fallback: vertical list (shown below 1024px, since the sidebar takes 256px) */}
           <style>{`
-          @media (max-width: 767px) {
+          @media (max-width: 1023px) {
             .step-flow-grid {
               grid-template-columns: 1fr !important;
             }

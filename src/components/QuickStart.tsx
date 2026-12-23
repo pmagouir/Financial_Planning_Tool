@@ -136,6 +136,10 @@ export function QuickStart({ onStart }: QuickStartProps) {
         >
           Your first retirement estimate
         </h2>
+        <p className="text-text-primary">
+          Now use your own numbers. A rough figure beats a blank, and nothing you type leaves this
+          browser.
+        </p>
         <p className="text-sm text-text-secondary">
           Replace the sample pay. Use monthly totals. For couples, add both partners’ amounts on
           each line. This first estimate uses one age and one Social Security estimate. Add your
@@ -144,29 +148,34 @@ export function QuickStart({ onStart }: QuickStartProps) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-        <div className="sm:col-span-2 rounded-xl border border-overlay/20 p-4 text-sm space-y-3">
-          <p className="font-semibold">
-            Convert each person’s pay, deductions and employer contributions to monthly amounts.
-          </p>
-          <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-            {[
-              ['Weekly', '× 52 ÷ 12'],
-              ['Every two weeks', '× 26 ÷ 12'],
-              ['Twice a month', '× 2'],
-              ['Monthly', 'No change'],
-            ].map(([frequency, factor]) => (
-              <div key={frequency} className="flex flex-wrap justify-between gap-x-2">
-                <dt>{frequency}</dt>
-                <dd className="font-semibold tabular-nums">{factor}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>
-            <strong>Self-employed?</strong> Average the last 12 months after business expenses and
-            taxes. Include the money you later transfer to savings. Count transfers between your own
-            accounts only once.
-          </p>
-        </div>
+        <details className="sm:col-span-2 rounded-xl border border-overlay/20 p-4 text-sm">
+          <summary className="cursor-pointer font-semibold min-h-6">
+            Not paid monthly, or self-employed?
+          </summary>
+          <div className="mt-3 space-y-3">
+            <p className="font-semibold">
+              Convert each person’s pay, deductions and employer contributions to monthly amounts.
+            </p>
+            <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+              {[
+                ['Weekly', '× 52 ÷ 12'],
+                ['Every two weeks', '× 26 ÷ 12'],
+                ['Twice a month', '× 2'],
+                ['Monthly', 'No change'],
+              ].map(([frequency, factor]) => (
+                <div key={frequency} className="flex flex-wrap justify-between gap-x-2">
+                  <dt>{frequency}</dt>
+                  <dd className="font-semibold tabular-nums">{factor}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              <strong>Self-employed?</strong> Average the last 12 months after business expenses and
+              taxes. Include the money you later transfer to savings. Count transfers between your
+              own accounts only once.
+            </p>
+          </div>
+        </details>
         <MoneyInput
           label="Your age"
           currency={false}

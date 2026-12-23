@@ -228,3 +228,14 @@ To be written into the skill during the build, with a planted defect for the fir
 **Also fixed on Welcome:** the page now arrives complete in the server's HTML instead of behind "Loading…", and the step list no longer overflows sideways between 768 and 1023px.
 
 **Not done, for a later change to the form:** contribution fields clip at 704px wide, the "Quick start" label sits above the heading, and "a rough figure beats a blank" appears twice.
+
+## Second pass, 2026-12-23: one landscape
+
+Preston: "there is no aesthetic or graphic to welcome you to the site." Then, on the first draft of the picture: "easy on the tree math."
+
+- Welcome opens on a drawn landscape (`WelcomeScene.tsx`), day in the light theme and moonrise in the dark one. The story below stays in it, and on wide screens the land is pinned while the text passes over it on cards.
+- Everything that grows is to scale from $0 (`story/figures.tsx`). Only the hills behind chapters 1, 2 and 4 are scenery.
+- A tree's height is money. An orchard with one tree for each year was built and dropped, because it asked the reader to count.
+- Chapter 4 leads with how often the money lasts, because "$165K ahead" above "76 in 100" read as two verdicts.
+- The long notes are folded under "What this assumes", with their words unchanged. They open in print.
+- Words changed from the approved text: "block" is gone, chapter 2 says "at $4,500 a month", and the captions are shorter.

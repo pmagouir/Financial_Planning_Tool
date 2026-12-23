@@ -144,6 +144,18 @@ describe.each(Object.entries(THEMES))('computed contrast, %s theme', (_mode, c) 
     }
   });
 
+  it('the Welcome headline, copy and link reach 4.5:1 on the picture sky', () => {
+    for (const name of ['ink', 'money', 'muted', 'interactive-text'])
+      expect(contrast(c[name], c['scene-sky']), name).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('the story labels reach 4.5:1 on every sky and on the ground', () => {
+    for (const sky of ['sky-1', 'sky-2', 'sky-3', 'sky-4'])
+      for (const name of ['ink', 'muted', 'money-text', 'warn-text'])
+        expect(contrast(c[name], c[sky]), `${name} on ${sky}`).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c.ink, c['scene-near'])).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('filled buttons: white text reaches 4.5:1 at rest and on hover', () => {
     expect(contrast(WHITE, c['interactive-fill'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(WHITE, c['interactive-hover'])).toBeGreaterThanOrEqual(4.5);

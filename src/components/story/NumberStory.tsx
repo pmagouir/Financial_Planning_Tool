@@ -1,5 +1,5 @@
 import { Story, type Beat } from './Story';
-import { GapRows, SavingsRange, YearBar, YearBlocks, about, total } from './figures';
+import { GapTrees, NumberTree, SavingsHills, YearOfTrees, about, total } from './figures';
 import {
   AVERAGE_SS_MONTHLY,
   EXAMPLE,
@@ -25,8 +25,9 @@ const beats: readonly Beat[] = [
   {
     id: 'story-cost',
     title: 'What will retirement cost?',
-    height: 270,
-    figure: YearBar,
+    height: 330,
+    ground: 74,
+    figure: YearOfTrees,
     describe: `A year of spending is ${formatCurrency(year)}. Social Security pays ${formatCurrency(EXAMPLE.socialSecurity)} and savings must cover ${formatCurrency(need)}.`,
     caption: "One year of retirement spending, in today's dollars. Example.",
     body: (
@@ -47,14 +48,16 @@ const beats: readonly Beat[] = [
   {
     id: 'story-enough',
     title: 'How much is enough?',
-    height: 290,
-    figure: YearBlocks,
-    caption: `Savings needed at ${EXAMPLE.retireAt}, in today's dollars. Each block is one year. Example.`,
+    height: 380,
+    ground: 28,
+    figure: NumberTree,
+    caption: `Savings needed at ${EXAMPLE.retireAt}, in today's dollars. Example.`,
     body: (
       <p>
-        A common starting estimate is about 25 of those years, or <b>{about(now.number)}</b>. The
-        plan runs {EXAMPLE.planTo - EXAMPLE.retireAt} years, from {EXAMPLE.retireAt} to{' '}
-        {EXAMPLE.planTo}, so it counts on the money still invested growing faster than prices.
+        A common starting estimate is about 25 of those years, or <b>{about(now.number)}</b> at{' '}
+        {formatCurrency(EXAMPLE.spend)} a month. The plan runs {EXAMPLE.planTo - EXAMPLE.retireAt}{' '}
+        years, from {EXAMPLE.retireAt} to {EXAMPLE.planTo}, so it counts on the money still invested
+        growing faster than prices.
       </p>
     ),
     choices: {
@@ -63,18 +66,16 @@ const beats: readonly Beat[] = [
       views: SPEND_VIEWS.map((v) => ({
         id: String(v.spend),
         label: `${formatCurrency(v.spend)}/mo`,
-        describe: `At ${formatCurrency(v.spend)} a month, savings must cover ${formatCurrency(v.need)} a year. About 25 blocks of that size make ${total(v.number)}.`,
+        describe: `At ${formatCurrency(v.spend)} a month, savings must cover ${formatCurrency(v.need)} a year. About 25 of those years make ${total(v.number)}.`,
         text:
           v.spend === EXAMPLE.spend ? (
             <p>
-              Spending sets the size of every block. At{' '}
-              <b>{formatCurrency(SPEND_VIEWS[0].spend)}</b> a month, the number drops to{' '}
-              <b>{total(SPEND_VIEWS[0].number)}</b>.
+              Spending sets the number. At <b>{formatCurrency(SPEND_VIEWS[0].spend)}</b> a month,
+              the number drops to <b>{total(SPEND_VIEWS[0].number)}</b>.
             </p>
           ) : (
             <p>
-              At <b>{formatCurrency(v.spend)}</b> a month, every block is{' '}
-              {v.spend < EXAMPLE.spend ? 'smaller' : 'bigger'} and the number{' '}
+              At <b>{formatCurrency(v.spend)}</b> a month, the number{' '}
               {v.spend < EXAMPLE.spend ? 'drops' : 'rises'} to <b>{total(v.number)}</b>.
             </p>
           ),
@@ -85,11 +86,12 @@ const beats: readonly Beat[] = [
   {
     id: 'story-range',
     title: 'Will I get there?',
-    height: 300,
-    figure: SavingsRange,
+    height: 350,
+    ground: 40,
+    figure: SavingsHills,
     describe: `Savings grow from ${formatCurrency(EXAMPLE.saved)} at ${EXAMPLE.age} to ${about(middle)} at ${EXAMPLE.retireAt} in the middle simulation, below their number of ${about(now.number)}. A 1-in-10 rough market gives about ${about(rough)} or less, and a 1-in-10 strong one about ${million(strong, 1)} or more.`,
     caption:
-      "Retirement savings by age, in today's dollars. At each age, the shaded range covers the middle 8 in 10 simulations. Example.",
+      "Retirement savings by age, in today's dollars. The hills are a rough, a middle and a strong market. Example.",
     body: (
       <>
         <p>
@@ -111,14 +113,15 @@ const beats: readonly Beat[] = [
   {
     id: 'story-gap',
     title: "What if I'm short?",
-    height: 330,
-    figure: GapRows,
+    height: 400,
+    ground: 112,
+    figure: GapTrees,
     describe: PLAN_ROWS.map(
       (r) =>
         `${r.label}: savings of ${about(r.savings)} against a number of ${about(r.number)}, lasting to ${EXAMPLE.planTo} in about ${lasts(r.lasts)} of 100 simulations.`
     ).join(' '),
     caption:
-      "Savings in the middle simulation, and the number, at retirement. Today's dollars. Each line starts at $0. Example.",
+      "Savings at retirement in the middle of 1,000 simulations, against the number. Today's dollars. Example.",
     body: (
       <>
         <p>

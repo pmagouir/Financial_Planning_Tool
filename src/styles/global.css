@@ -33,6 +33,24 @@
   --c-violet-text: #5e3f99;
   --c-overlay: #1f2a24; /* hairline and hover washes (used at 2–12%) */
   --c-shadow: rgb(31 42 36 / 0.12);
+  /* The Welcome picture only (WelcomeScene). Never used for data or controls. */
+  --c-scene-sky: #f6ecd6;
+  --c-scene-sun: #eab25a;
+  --c-scene-far: #d3dcc0;
+  --c-scene-mid: #a9c09a;
+  --c-scene-near: #82ab7e;
+  --c-scene-leaf: #2f6e49;
+  --c-scene-leaf-lit: #4b8a5c;
+  --c-scene-wood: #6a4a36;
+  --c-scene-path: #f1e2c2;
+  --c-scene-people: #1f2a24;
+  --c-scene-income: #a8925f; /* trees Social Security pays for */
+  --c-scene-income-lit: #c2ae7e;
+  /* The story's sky, chapter by chapter: morning to late light. */
+  --c-sky-1: #f6ecd6;
+  --c-sky-2: #eef0dc;
+  --c-sky-3: #f7e9cb;
+  --c-sky-4: #f9e2bd;
 }
 
 @media screen {
@@ -62,6 +80,22 @@
     --c-violet-text: #a78bfa;
     --c-overlay: #ffffff;
     --c-shadow: rgb(0 0 0 / 0.5);
+    --c-scene-sky: #0e1730;
+    --c-scene-sun: #efe6c8;
+    --c-scene-far: #263a62;
+    --c-scene-mid: #1c3a4c;
+    --c-scene-near: #1b4a48;
+    --c-scene-leaf: #23694f;
+    --c-scene-leaf-lit: #328263;
+    --c-scene-wood: #6f5850;
+    --c-scene-path: #4a6470;
+    --c-scene-people: #8093b5;
+    --c-scene-income: #7d86a8;
+    --c-scene-income-lit: #9aa3c4;
+    --c-sky-1: #0e1730;
+    --c-sky-2: #0f1c34;
+    --c-sky-3: #131a38;
+    --c-sky-4: #1a1a36;
   }
 }
 

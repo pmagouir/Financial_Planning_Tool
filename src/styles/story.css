@@ -2,7 +2,18 @@
    dark theme follows the existing switch. Green is savings, violet is retirement spending, ink is
    the number; teal and blue stay reserved for controls. */
 .story {
-  --story-header: 72px;
+  --story-header: 68px;
+  --room: 100vw;
+  --pad: 1rem;
+  position: relative;
+  width: var(--room);
+  margin-left: calc(50% - var(--room) / 2);
+}
+@media (min-width: 640px) {
+  .story {
+    --room: calc(100vw - 16rem);
+    --pad: max(2rem, (var(--room) - 76rem) / 2);
+  }
 }
 .story h2 {
   font-size: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
@@ -38,21 +49,101 @@
 }
 .story .story-note {
   max-width: 54ch;
-  margin-bottom: 0;
+}
+.story .story-note summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 0.7rem 0;
+  color: var(--c-ink2);
+  cursor: pointer;
+}
+.story .story-note summary:hover {
+  color: var(--c-ink);
+}
+.story .story-note p {
+  margin-bottom: 0.5rem;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
 }
 .story [data-beat] {
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--c-line);
+  padding: 2.5rem var(--pad) 0;
   scroll-margin-top: var(--story-header);
 }
 
-/* Figures */
+/* Figures. The land runs edge to edge; the words around it keep the page margin. */
 .story-figure {
-  max-width: 34rem;
-  margin: 1.5rem 0;
+  margin: 1.5rem calc(var(--pad) * -1);
 }
 .story-figure figcaption {
-  margin-top: 0.75rem;
+  margin: 0.75rem var(--pad) 0;
+}
+[data-sky] {
+  transition: background-color 0.9s ease-out;
+}
+[data-sky='1'] {
+  background: var(--c-sky-1);
+}
+[data-sky='2'] {
+  background: var(--c-sky-2);
+}
+[data-sky='3'] {
+  background: var(--c-sky-3);
+}
+[data-sky='4'] {
+  background: var(--c-sky-4);
+}
+.scene-haze {
+  opacity: 0.6;
+}
+/* The middle path is the answer, so it is the solid hill; the strong market stays pale behind it. */
+.hill-strong {
+  fill: color-mix(in srgb, var(--c-scene-far) 60%, transparent);
+}
+.hill-middle {
+  fill: var(--c-scene-near);
+}
+.hill-rough {
+  fill: color-mix(in srgb, var(--c-scene-leaf) 22%, var(--c-scene-near));
+}
+.shortfall {
+  stroke: var(--c-warn);
+  stroke-width: 5px;
+}
+.story [data-figure] .warn {
+  fill: var(--c-warn-text);
+}
+.story-rise {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.draw-rise {
+  transform: translateY(calc((1 - clamp(0, var(--draw, 1) / 0.85, 1)) * 38%));
+  transform-box: fill-box;
+}
+.ridge {
+  fill: none;
+  stroke: var(--c-money);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.number-line {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 2px;
+  stroke-dasharray: 6 5;
+}
+.number-under {
+  fill: none;
+  stroke: var(--c-sky-4);
+  stroke-width: 4px;
+}
+.land-rule {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 2px;
+}
+.story-canvas {
+  overflow: hidden; /* trunks run below the ground line */
 }
 .story-canvas svg {
   display: block;
@@ -78,7 +169,7 @@
 }
 .story [data-figure] .halo {
   paint-order: stroke;
-  stroke: var(--c-bg);
+  stroke: var(--c-sky-3);
   stroke-width: 5px;
   stroke-linejoin: round;
 }
@@ -96,7 +187,7 @@
 }
 /* The whole shape shows faintly before it draws. */
 .pale {
-  fill-opacity: 0.16;
+  opacity: 0.2;
 }
 
 /* Drawing on scroll. --at is when a part starts and --for how long it takes, as shares of --draw.
@@ -172,49 +263,128 @@
   display: none;
 }
 
-/* Pinned: the figure stays beside its text. Set only when the story is wide and tall enough. */
+/* Pinned: the land fills the window and each chapter's words pass over it on a sheet of paper. */
 .story.pinned {
+  --card: clamp(20rem, var(--room) * 0.38, 27rem);
+  --text: calc(var(--pad) + var(--card));
   display: grid;
-  grid-template-columns: minmax(0, 43fr) minmax(0, 52fr);
-  column-gap: 5%;
-  align-items: start;
+  grid-template-columns: var(--text) minmax(0, 1fr);
+}
+.story.pinned > * {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+.story.pinned > .story-beats {
+  grid-column: 1;
+}
+.story.pinned > .story-stage {
+  grid-column: 2;
+}
+.story.pinned .story-beats {
+  z-index: 2;
 }
 .story.pinned [data-beat] {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--story-header));
+  padding: 2rem 0 2rem var(--pad);
+}
+.story.pinned [data-beat]:first-child {
+  align-items: start;
+  padding-top: clamp(2rem, 10svh, 6rem);
+}
+.pinned .story-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-height: calc(100svh - var(--story-header));
-  padding: 2rem 0;
-  border-top: 0;
+  padding: clamp(1.25rem, var(--room) * 0.027, 1.75rem);
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: 0.75rem;
 }
+.pinned .story-choice button {
+  font-size: 0.8125rem;
+}
+.pinned .story-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pinned .story-card .story-note,
+.pinned .story-card .story-note p {
+  font-size: 0.8125rem;
+}
+.story-land,
 .story-stage {
   position: sticky;
   top: var(--story-header);
+  align-self: start;
+  width: 100%;
   height: calc(100svh - var(--story-header));
+}
+.story-land {
+  display: flex;
+  align-items: flex-end;
+}
+.story-land > div {
+  width: 100%;
+  height: 148px;
+  background: var(--c-scene-near);
+}
+.story-stage {
+  z-index: 1;
 }
 .story-stage .story-figure {
   position: absolute;
   inset: 0;
-  max-width: none;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  /* A little above center, level with the chapter's heading and first lines. */
-  padding-bottom: 8svh;
+  background: none;
   visibility: hidden;
 }
 .story-stage .story-figure.is-active {
   visibility: visible;
 }
+/* The drawing reaches back under the text, so the land stays unbroken; its marks do not. */
+.story-stage .story-canvas {
+  position: absolute;
+  left: calc(-1 * var(--text));
+  width: var(--room);
+  height: 100%;
+}
+/* Both views share one cell, so the buttons above them stay put. */
+.pinned .story-views {
+  display: grid;
+}
+.pinned .story-views > [data-option] {
+  grid-area: 1 / 1;
+}
+.story.is-ready.pinned [data-option]:not([data-on]) {
+  display: block;
+  visibility: hidden;
+}
+.story-stage figcaption {
+  position: absolute;
+  right: var(--pad);
+  bottom: 1.25rem;
+  left: 40px;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--c-ink);
+}
+.story.pinned [data-figure] .big {
+  font-size: 48px;
+}
+/* The land ends in the page color, as the opening picture does. */
+.story.pinned > .story-edge {
+  align-self: end;
+  z-index: 2;
+  width: 100%;
+  height: 18px;
+  margin-bottom: -1px;
+  fill: var(--c-bg);
+}
 /* Room below the last chapter, so its figure stays until its text has gone. */
 .story.pinned [data-beat]:last-child {
   min-height: calc(118svh - var(--story-header));
   padding-bottom: calc(2rem + 18svh);
-}
-.story-stage .story-canvas {
-  flex: 0 1 auto;
-  min-height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,5 +403,12 @@
   .story [data-beat],
   .story-figure {
     break-inside: avoid;
+  }
+}
+@media print {
+  .story-note::details-content {
+    display: block;
+    content-visibility: visible;
+    block-size: auto;
   }
 }

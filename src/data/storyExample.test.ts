@@ -44,6 +44,10 @@ describe('Welcome story: every figure matches the engine', () => {
     expect(r.withdrawalRate * (r.withdrawalRate < 1 ? 100 : 1)).toBeCloseTo(WITHDRAWAL_PCT, 2);
   });
 
+  it('chapter 1: Social Security covers whole months, so each tree is one color', () => {
+    expect(EXAMPLE.socialSecurity % EXAMPLE.spend).toBe(0);
+  });
+
   it.each(SPEND_VIEWS)('chapter 2: $spend a month', (view) => {
     const { r, number } = run({ spend: view.spend });
     expect(number).toBe(view.number);

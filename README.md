@@ -18,15 +18,19 @@ Three frameworks form the intellectual backbone of every design and calculation 
 
 ---
 
-## The Five-Step Flow
+## The Guided Flow
+
+Four numbered steps, plus Safety Net, Summary and Insurance & Estate. Welcome and the menu use the same names and numbers.
 
 | Step | What it does |
 |------|--------------|
 | **1 — Current Reality** | Enter take-home pay and spending. Animated stacked bar (Fixed / Investing / Guilt-Free) with Ramit Sethi benchmarks updates live. |
+| **Safety Net** | Set an emergency fund target from your fixed costs, and see when your debts are paid off. |
 | **2 — Retirement Design** | Adjust planned retirement spending with smart defaults pre-filled from Step 1. Per-category bar chart (Today vs Retirement) updates live as you move sliders. |
 | **3 — Your Number** | Your required retirement portfolio in today's dollars, with a five-row calculation chain: monthly spending, × 12, × inflation, − guaranteed income, ÷ withdrawal rate. |
 | **4 — Investment Path** | Enter current portfolio and contributions. A seeded Monte Carlo (1,000 paths) shows a 10th–90th percentile cone, the median path, the success odds, and the levers that close a gap. |
 | **Summary** | Median net-worth path with a 10th-percentile downside band (accumulation + withdrawal), success probability, progress bar, spending comparison, key assumptions. |
+| **Insurance & Estate** | A checklist of the insurance and documents that protect the people who rely on you. No prices or products. |
 
 ---
 

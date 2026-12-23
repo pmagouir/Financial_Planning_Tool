@@ -418,6 +418,21 @@ describe('Welcome — one h1 per view and true claims', () => {
     expect(JSON.stringify(inputs.get())).toBe(before);
   });
 
+  it('lists the steps with the names and numbers the menu uses', async () => {
+    await render(<Welcome />);
+    const listed = [...host.querySelectorAll('[data-step]')].map((card) => {
+      const number = card.textContent!.match(/^Step (\d)/)?.[1];
+      const name = card.getAttribute('data-step')!;
+      return number ? `Step ${number}: ${name}` : name;
+    });
+    expect(listed).toHaveLength(7);
+    await render(<NavigationTabs />);
+    const menu = [...host.querySelectorAll('nav button, [role="tab"]')].map((b) =>
+      (b.getAttribute('aria-label') ?? b.textContent!).trim()
+    );
+    expect(menu.filter((label) => listed.includes(label)).slice(0, 7)).toEqual(listed);
+  });
+
   it('the story is complete in the server render, figures and every view', () => {
     // The whole app, as the page is built: Welcome must not wait behind a loading message.
     const html = renderToString(<NavigationTabs />);
@@ -625,6 +640,35 @@ describe('Safety Net — debt payoff', () => {
     expect(host.textContent).not.toMatch(BANNED);
     expect(host.textContent).not.toMatch(NOT_PATTERN);
     expect(host.textContent).not.toMatch(/—/);
+  });
+});
+
+describe('Quick Start copy and layout', () => {
+  it('says each thing once, beside the field it concerns', async () => {
+    await render(<QuickStart />);
+    const text = host.textContent!;
+    expect(text).not.toContain('Quick start');
+    expect(text.match(/rough figure beats a blank/gi)).toHaveLength(1);
+    const help = (label: string) => {
+      const field = byText('label', label) as HTMLLabelElement;
+      const input = document.getElementById(field.htmlFor)!;
+      return document.getElementById(input.getAttribute('aria-describedby')!)!.textContent;
+    };
+    expect(help('Your age')).toContain('one age and one Social Security benefit');
+    for (const label of [
+      'Monthly take-home pay deposited',
+      'About how much do you spend a month?',
+      'Retirement savings today',
+    ])
+      expect(help(label)).toMatch(/For couples, (add|include) both partners’/);
+  });
+  it('sizes the field columns by the form, not the window', async () => {
+    await render(<QuickStart />);
+    expect(host.querySelector('[class*="sm:grid-cols"]')).toBeNull();
+    expect(host.querySelector('[class*="sm:col-span"]')).toBeNull();
+    const rows = host.querySelectorAll('[class*="@lg:grid-cols-3"]');
+    expect(rows).toHaveLength(2);
+    for (const row of rows) expect(row.closest('[class~="@container"]')).not.toBeNull();
   });
 });
 

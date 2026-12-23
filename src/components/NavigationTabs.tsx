@@ -99,7 +99,7 @@ const tabs: Tab[] = [
   { id: 'step3', label: 'Step 3: Your Number', shortLabel: 'Number', icon: Target },
   { id: 'step4', label: 'Step 4: Investment Path', shortLabel: 'Invest', icon: TrendingUp },
   { id: 'summary', label: 'Summary', shortLabel: 'Summary', icon: ClipboardList },
-  { id: 'checklist', label: 'Insurance & Estate', shortLabel: 'Protect', icon: ShieldCheck },
+  { id: 'checklist', label: 'Insurance & Estate', shortLabel: 'Insure', icon: ShieldCheck },
   { id: 'divider', label: '', shortLabel: '', icon: null, isDivider: true },
   {
     id: 'compound',

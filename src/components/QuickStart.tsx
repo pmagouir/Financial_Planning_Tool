@@ -117,18 +117,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
           ? 'Bank transfers and savings exceed your deposited pay. Check the amounts.'
           : 'Your savings leave nothing for bills. Check your deposits and transfers.';
 
+  // @container: the field columns follow the form's width, not the window's, because the sidebar
+  // takes 256px of the window.
   return (
     <section
       aria-labelledby="quick-start-heading"
-      className="rounded-2xl border border-overlay/10 bg-overlay/[0.02] p-4 sm:p-7"
+      className="@container rounded-2xl border border-overlay/10 bg-overlay/[0.02] p-4 sm:p-7"
     >
       <div className="text-center space-y-1 mb-5">
-        <div
-          className="text-xs font-semibold uppercase tracking-widest"
-          style={{ color: 'var(--c-interactive-text)' }}
-        >
-          Quick start
-        </div>
         <h2
           id="quick-start-heading"
           tabIndex={-1}
@@ -137,18 +133,11 @@ export function QuickStart({ onStart }: QuickStartProps) {
           Your first retirement estimate
         </h2>
         <p className="text-text-primary">
-          Now use your own numbers. A rough figure beats a blank, and nothing you type leaves this
-          browser.
-        </p>
-        <p className="text-sm text-text-secondary">
-          Replace the sample pay. Use monthly totals. For couples, add both partners’ amounts on
-          each line. This first estimate uses one age and one Social Security estimate. Add your
-          partner in the full plan. Entries save in this browser.
+          Now use your own numbers. They save in this browser, and nothing you type leaves it.
         </p>
       </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-        <details className="sm:col-span-2 rounded-xl border border-overlay/20 p-4 text-sm">
+      <div className="grid grid-cols-1 @lg:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <details className="@lg:col-span-2 rounded-xl border border-overlay/20 p-4 text-sm">
           <summary className="cursor-pointer font-semibold min-h-6">
             Not paid monthly, or self-employed?
           </summary>
@@ -156,7 +145,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
             <p className="font-semibold">
               Convert each person’s pay, deductions and employer contributions to monthly amounts.
             </p>
-            <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            <dl className="grid gap-x-6 gap-y-1 @lg:grid-cols-2">
               {[
                 ['Weekly', '× 52 ÷ 12'],
                 ['Every two weeks', '× 26 ÷ 12'],
@@ -183,19 +172,19 @@ export function QuickStart({ onStart }: QuickStartProps) {
           min={18}
           max={100}
           placeholder="e.g. 35"
-          helperText="Sets how long your money needs to last."
+          helperText="Sets how long your money needs to last. For couples, this first estimate uses one age and one Social Security benefit. Add your partner in the full plan."
           value={mounted ? i.currentAge : 0}
           onChange={(value) => inputs.setKey('currentAge', Math.round(value))}
         />
         <MoneyInput
           label="Monthly take-home pay deposited"
           placeholder="e.g. 5,000"
-          helperText="Sum deposits across checking and savings after taxes, insurance and payroll deductions. Include split deposits. Exclude employer contributions."
+          helperText="Replace the sample with your monthly total. For couples, add both partners’ pay. Sum deposits across checking and savings after taxes, insurance and payroll deductions. Include split deposits. Exclude employer contributions."
           max={10_000_000}
           value={mounted ? i.takeHomePay : 0}
           onChange={(value) => inputs.setKey('takeHomePay', value)}
         />
-        <div className="sm:col-span-2">
+        <div className="@lg:col-span-2">
           {mounted && res.currentMonthlySpend > 0 ? (
             <p className="text-sm text-text-secondary">
               Your budget lists {formatMonthly(res.currentMonthlySpend)} of spending. Edit it in
@@ -205,7 +194,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
             <MoneyInput
               label="About how much do you spend a month?"
               placeholder="e.g. 4,200"
-              helperText="Everything you pay for: housing, food, childcare, debt payments, travel and fun. Leave out savings and investing. This drives your number more than anything else, so a rough figure beats a blank."
+              helperText="Your monthly total for housing, food, childcare, debt payments, travel and fun. For couples, include both partners’ spending. Leave out savings and investing. This drives your number more than anything else, so a rough figure beats a blank."
               max={10_000_000}
               value={mounted ? i.monthlySpend : 0}
               onChange={(value) => inputs.setKey('monthlySpend', value)}
@@ -213,7 +202,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
           )}
         </div>
         {readOnlyContribution ? (
-          <div className="sm:col-span-2">
+          <div className="@lg:col-span-2">
             <MoneyInput
               label="Saved monthly investment total (read-only)"
               readOnly
@@ -223,13 +212,14 @@ export function QuickStart({ onStart }: QuickStartProps) {
             />
           </div>
         ) : (
-          <fieldset className="sm:col-span-2 min-w-0 space-y-3">
+          <fieldset className="@lg:col-span-2 min-w-0 space-y-3">
             <legend className="font-semibold">Retirement contributions per month</legend>
             <p className="text-sm text-text-secondary">
-              Count each dollar once. Convert both paycheck deductions and employer amounts to
-              monthly dollars using the same pay schedule. Use $0 if none.
+              For couples, add both partners’ amounts on each line. Count each dollar once. Convert
+              both paycheck deductions and employer amounts to monthly dollars using the same pay
+              schedule. Use $0 if none.
             </p>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 @lg:grid-cols-3">
               <MoneyInput
                 label="From your bank account"
                 placeholder="e.g. 200"
@@ -257,13 +247,13 @@ export function QuickStart({ onStart }: QuickStartProps) {
             </div>
           </fieldset>
         )}
-        <div className="sm:col-span-2">
+        <div className="@lg:col-span-2">
           <EmployerStatus checked={mounted && i.employerUnknown} />
           {readOnlyContribution && (
             <p className="text-sm">Review employer dollars under Investments in Current Reality.</p>
           )}
         </div>
-        <div className="sm:col-span-2 min-w-0 rounded-xl border border-overlay/20">
+        <div className="@lg:col-span-2 min-w-0 rounded-xl border border-overlay/20">
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 p-4 text-left rounded-xl hover:bg-overlay/5"
@@ -297,7 +287,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
               savings each month, including direct deposits to savings. Leave out balances and money
               for routine bills.
             </p>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 @lg:grid-cols-3">
               <MoneyInput
                 label="Emergency fund"
                 helperText="Set aside for unexpected costs."
@@ -325,7 +315,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
         <MoneyInput
           label="Retirement savings today"
           placeholder="e.g. 20,000"
-          helperText="401(k), IRA and other investments, added together. Leave out checking and emergency cash."
+          helperText="401(k), IRA and other investments, added together. For couples, include both partners’ accounts. Leave out checking and emergency cash."
           max={10_000_000_000}
           value={mounted ? i.currentPortfolio : 0}
           onChange={(value) => inputs.setKey('currentPortfolio', value)}
@@ -442,7 +432,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
             <h3 className="font-semibold">
               Monthly investing · {formatMonthly(res.retirementContribMonthly)} from listed sources
             </h3>
-            <div className="grid gap-3 sm:grid-cols-2 text-sm">
+            <div className="grid gap-3 @lg:grid-cols-2 text-sm">
               <p>
                 From deposited pay
                 <br />
@@ -517,7 +507,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
               )}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 @lg:grid-cols-3 gap-4">
               <Figure
                 label="Your number"
                 value={formatLarge(toToday(res.requiredPortfolio))}

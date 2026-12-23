@@ -1,0 +1,117 @@
+
+Chapters 1 to 3. The example
+{
+  retireAt: 67,
+  years: 28,
+  ratePct: 4.07,
+  spendYear: '$54,000',
+  number: '$884,521',
+  median: '$655,284',
+  success: 0.437,
+  ready: true
+}
+at 67, today's dollars: {
+  roughMarket: '$338,290',
+  middle: '$655,284',
+  strongMarket: '$1,338,511',
+  yearsOfBlocks: 24.57,
+  bridge: 0
+}
+┌─────────┬─────┬────────┬────────┬─────────┐
+│ (index) │ age │ rough  │ middle │ strong  │
+├─────────┼─────┼────────┼────────┼─────────┤
+│ 0       │ 40  │ 100000 │ 100000 │ 100000  │
+│ 1       │ 43  │ 108598 │ 143445 │ 189378  │
+│ 2       │ 46  │ 133862 │ 192762 │ 280649  │
+│ 3       │ 49  │ 159474 │ 240691 │ 377139  │
+│ 4       │ 52  │ 193301 │ 300103 │ 497614  │
+│ 5       │ 55  │ 222579 │ 372965 │ 628414  │
+│ 6       │ 58  │ 254266 │ 420266 │ 769625  │
+│ 7       │ 61  │ 281079 │ 494597 │ 935657  │
+│ 8       │ 64  │ 308987 │ 574236 │ 1127888 │
+│ 9       │ 67  │ 338290 │ 655284 │ 1338511 │
+└─────────┴─────┴────────┴────────┴─────────┘
+
+Chapter 2, spend $4,000
+{
+  retireAt: 67,
+  years: 28,
+  ratePct: 4.07,
+  spendYear: '$48,000',
+  number: '$737,101',
+  median: '$655,284',
+  success: 0.559,
+  ready: true
+}
+
+Chapter 2, spend $5,000
+{
+  retireAt: 67,
+  years: 28,
+  ratePct: 4.07,
+  spendYear: '$60,000',
+  number: '$1,031,941',
+  median: '$655,284',
+  success: 0.347,
+  ready: true
+}
+
+Chapter 4, move $300 from spending to saving
+{
+  retireAt: 67,
+  years: 28,
+  ratePct: 4.07,
+  spendYear: '$50,400',
+  number: '$796,069',
+  median: '$789,065',
+  success: 0.63,
+  ready: true
+}
+
+Chapter 4, work to 70
+{
+  retireAt: 70,
+  years: 25,
+  ratePct: 4.31,
+  spendYear: '$54,000',
+  number: '$835,267',
+  median: '$751,097',
+  success: 0.576,
+  ready: true
+}
+
+Chapter 4, both
+{
+  retireAt: 70,
+  years: 25,
+  ratePct: 4.31,
+  spendYear: '$50,400',
+  number: '$751,740',
+  median: '$916,925',
+  success: 0.759,
+  ready: true
+}
+
+Not used: save $300 more and spend the same
+{
+  retireAt: 67,
+  years: 28,
+  ratePct: 4.07,
+  spendYear: '$54,000',
+  number: '$884,521',
+  median: '$789,065',
+  success: 0.564,
+  ready: true
+}
+
+Not used: both, work to 69
+{
+  retireAt: 69,
+  years: 26,
+  ratePct: 4.23,
+  spendYear: '$50,400',
+  number: '$765,957',
+  median: '$871,097',
+  success: 0.705,
+  ready: true
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { inputs, results } from '../stores/financialPlan';
 import { FintechCard } from './ui/FintechCard';
+import { ClipboardList, LifeBuoy, ShieldCheck } from 'lucide-react';
 import { Reveal } from './ui/Reveal';
 import { Button } from './ui/Button';
 import { NumberStory } from './story/NumberStory';
@@ -10,16 +11,21 @@ interface WelcomeProps {
   onStart?: () => void;
 }
 
-// Aesthetic 2.0: color encodes meaning, not sequence — the five steps share one quiet
-// treatment (emerald numerals on a neutral bubble) instead of the old five-color rainbow.
+// Aesthetic 2.0: color encodes meaning, not sequence — every step shares one quiet
+// treatment (a money-green numeral or icon on a neutral bubble). Names, numbers and icons match
+// the menu in NavigationTabs: only the four planning steps carry a number.
 const steps = [
-  { num: '01', title: 'Current Reality', desc: 'Map where your money actually goes today.' },
-  { num: '02', title: 'Safety Net', desc: 'An emergency fund and a plan for your debts.' },
-  { num: '03', title: 'Retirement Design', desc: 'Picture the life you want in retirement.' },
-  { num: '04', title: 'Your Number', desc: 'What you need saved, and when income starts.' },
-  { num: '05', title: 'Investment Path', desc: "See if you're on track, and what to do if not." },
-  { num: '06', title: 'Summary', desc: 'Your plan and your next moves at a glance.' },
-  { num: '07', title: 'Protect', desc: 'Insurance and documents for the people who rely on you.' },
+  { mark: '1', title: 'Current Reality', desc: 'Map where your money actually goes today.' },
+  { mark: LifeBuoy, title: 'Safety Net', desc: 'An emergency fund and a plan for your debts.' },
+  { mark: '2', title: 'Retirement Design', desc: 'Picture the life you want in retirement.' },
+  { mark: '3', title: 'Your Number', desc: 'What you need saved, and when income starts.' },
+  { mark: '4', title: 'Investment Path', desc: "See if you're on track, and what to do if not." },
+  { mark: ClipboardList, title: 'Summary', desc: 'Your plan and your next moves at a glance.' },
+  {
+    mark: ShieldCheck,
+    title: 'Insurance & Estate',
+    desc: 'Insurance and documents for the people who rely on you.',
+  },
 ];
 
 const pillars = [
@@ -247,7 +253,8 @@ export function Welcome({ onStart }: WelcomeProps) {
           <div className="text-center space-y-1">
             <h2 className="text-xl font-semibold text-text-primary">How it works</h2>
             <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)' }}>
-              Seven short steps, start to finish. Each one saves as you go.
+              Four numbered steps, plus a safety net, a summary and an insurance checklist. Each one
+              saves as you go.
             </p>
           </div>
 
@@ -278,7 +285,8 @@ export function Welcome({ onStart }: WelcomeProps) {
 
             {steps.map((step, idx) => (
               <div
-                key={step.num}
+                key={step.title}
+                data-step={step.title}
                 style={{
                   position: 'relative',
                   zIndex: 1,
@@ -307,7 +315,7 @@ export function Welcome({ onStart }: WelcomeProps) {
                     'color-mix(in srgb, var(--c-overlay) 3%, transparent)';
                 }}
               >
-                {/* Step number bubble — one quiet treatment for all five (Aesthetic 2.0) */}
+                {/* Step number bubble — or the menu icon for the three without a number */}
                 <div
                   style={{
                     display: 'inline-flex',
@@ -321,18 +329,27 @@ export function Welcome({ onStart }: WelcomeProps) {
                     marginBottom: '12px',
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: '0.65rem',
-                      fontWeight: 600,
-                      color: 'var(--c-money)',
-                      letterSpacing: '0.05em',
-                      fontFamily: 'var(--font-mono)',
-                      fontVariantNumeric: 'tabular-nums',
-                    }}
-                  >
-                    {step.num}
-                  </span>
+                  {typeof step.mark === 'string' ? (
+                    <span
+                      style={{
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                        color: 'var(--c-money)',
+                        fontFamily: 'var(--font-mono)',
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
+                    >
+                      <span className="sr-only">Step </span>
+                      {step.mark}
+                    </span>
+                  ) : (
+                    <step.mark
+                      size={15}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      style={{ color: 'var(--c-money)' }}
+                    />
+                  )}
                 </div>
 
                 <div

@@ -58,7 +58,7 @@ const PIN_HEIGHT = 521;
 const FIRST_WIDTH = 375;
 const MARGIN = 16;
 /** Beside the text, the ground also holds the caption. */
-const pinnedGround = (w: number) => (w < 900 ? 172 : 148);
+const pinnedGround = (w: number) => (w < 900 ? 204 : 164);
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));

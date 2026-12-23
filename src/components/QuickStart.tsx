@@ -534,7 +534,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
                 ? `keep saving ${formatMonthly(i.monthlyContrib)}${i.contribPhases.length > 0 ? ' until your planned changes in saving' : ''}, `
                 : 'add nothing more to savings, '}
               retire in {i.retYear} at {retireAge}, and claim about{' '}
-              {formatCurrency(i.socialSecurity)} a year from Social Security at {i.ssClaimAge}.
+              {formatCurrency(i.socialSecurity)} a year from Social Security at {i.ssClaimAge}.{' '}
               {i.retTaxRate > 0
                 ? `Includes income tax at ${i.retTaxRate}% of retirement income, `
                 : 'Leaves out income tax in retirement, which you can add under Your Number, '}

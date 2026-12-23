@@ -662,6 +662,32 @@ describe('Quick Start copy and layout', () => {
     ])
       expect(help(label)).toMatch(/For couples, (add|include) both partners’/);
   });
+  it.each([
+    [0, 0, 'Leaves out income tax in retirement, which you can add under Your Number'],
+    [0, 300, 'Leaves out income tax in retirement, which you can add under Your Number'],
+    [12, 300, 'Includes income tax at 12% of retirement income'],
+  ])(
+    'keeps a space between sentences in the estimate note (tax rate %i, saving %i)',
+    async (retTaxRate, monthlyContrib, taxText) => {
+      set({ currentAge: 40, currentPortfolio: 90000, takeHomePay: 5000 });
+      set({ retTaxRate, monthlyContrib });
+      const read = async () => {
+        await render(<QuickStart />);
+        return byText('p', /Treat it as an estimate\.$/)!.textContent!;
+      };
+      const claim = `Social Security at ${inputs.get().ssClaimAge}. ${taxText}, with a `;
+      for (const spending of ['Assumes you spend', 'Uses the spending in your plan']) {
+        if (spending.startsWith('Uses')) set({ hasModifiedRetirement: true, retHousing: 2000 });
+        const note = await read();
+        expect(note).toContain(spending);
+        expect(note).toContain(claim);
+        expect(note).toContain(monthlyContrib ? ', keep saving $300' : ', add nothing more');
+        expect(note).toContain(', retire in ');
+        // A comma or full stop never runs straight into the next word.
+        expect(note).not.toMatch(/[.,][A-Za-z]/);
+      }
+    }
+  );
   it('sizes the field columns by the form, not the window', async () => {
     await render(<QuickStart />);
     expect(host.querySelector('[class*="sm:grid-cols"]')).toBeNull();

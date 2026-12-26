@@ -70,12 +70,22 @@ export function QuickStart({ onStart }: QuickStartProps) {
   const ageEntered = mounted && i.currentAge >= 18;
   const [draftAge, setDraftAge] = useState<string | null>(null);
   const proposedAge = Number(draftAge);
-  const invalidAge = draftAge !== null;
+  // Someone who already chose a retirement age confirms a change to it. On a first visit the age
+  // simply applies when they leave the field.
+  const [confirmAge] = useState(() => inputs.get().hasSetRetYear);
+  const [leftAge, setLeftAge] = useState(false);
+  const invalidAge = draftAge !== null && (confirmAge || leftAge);
   const ageOK =
     ageEntered &&
     /^\d+$/.test(draftAge ?? '') &&
     proposedAge >= i.currentAge &&
     proposedAge < i.planToAge;
+  const commitFirstAge = () => {
+    if (confirmAge || draftAge === null) return;
+    if (ageOK) setRetirementYear(CURRENT_YEAR + proposedAge - i.currentAge);
+    if (ageOK || draftAge.trim() === '') setDraftAge(null);
+    else setLeftAge(true);
+  };
   const readOnlyContribution =
     mounted && (i.k401 > 0 || i.ira > 0 || i.hsa > 0 || i.taxable > 0 || i.hasModifiedContrib);
   const [zeroConfirmed, setZeroConfirmed] = useState(false);
@@ -103,7 +113,7 @@ export function QuickStart({ onStart }: QuickStartProps) {
         i.currentAge +
         ' to ' +
         (i.planToAge - 1) +
-        '. Your previous plan is unchanged.';
+        (confirmAge ? '. Your previous plan is unchanged.' : '.');
   else if (res.reviewSpending)
     prompt =
       'You’ve started a budget. Review your expenses in the full plan before relying on an estimate.';
@@ -334,14 +344,21 @@ export function QuickStart({ onStart }: QuickStartProps) {
             placeholder={String(DEFAULT_RETIREMENT_AGE)}
             disabled={!ageEntered}
             value={draftAge ?? (ageEntered ? String(retireAge) : '')}
-            onChange={(event) => setDraftAge(event.target.value)}
+            onChange={(event) => {
+              setDraftAge(event.target.value);
+              setLeftAge(false);
+            }}
+            onBlur={commitFirstAge}
+            onKeyDown={(event) => event.key === 'Enter' && commitFirstAge()}
           />
           <p id="retirement-age-hint" className="text-sm text-text-secondary">
             {ageEntered
-              ? 'Saved age: ' + retireAge + '. Changes require confirmation.'
+              ? confirmAge
+                ? 'Saved age: ' + retireAge + '. Changes require confirmation.'
+                : 'Starts at ' + DEFAULT_RETIREMENT_AGE + '. Change it to the age you have in mind.'
               : 'Enter your current age first.'}
           </p>
-          {invalidAge && (
+          {confirmAge && invalidAge && (
             <div className="flex flex-wrap gap-2">
               <Button
                 disabled={!ageOK}
@@ -446,7 +463,8 @@ export function QuickStart({ onStart }: QuickStartProps) {
                 match)
               </p>
             </div>
-            <p className="text-sm">
+            {/* A typed spending total has its own check, above. */}
+            <p className="text-sm" hidden={res.spendingStated}>
               {res.unallocated < 0
                 ? formatMonthly(-res.unallocated) + ' over budget.'
                 : res.unallocated === 0

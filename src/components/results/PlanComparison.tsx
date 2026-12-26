@@ -97,9 +97,9 @@ export function FundingNote() {
           account, choose whether this amount is separate or already included.
         </p>
       )}
-      {r.unallocated > 0 && (
+      {r.unassigned >= 0.5 && (
         <p>
-          <strong>{formatMonthly(r.unallocated)} unassigned.</strong> Check for missing bills.
+          <strong>{formatMonthly(r.unassigned)} unassigned.</strong> Check for missing bills.
         </p>
       )}
       <div>

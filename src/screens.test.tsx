@@ -755,6 +755,31 @@ describe('Household cash and uncertainty', () => {
     set({ employerUnknown: false });
     expect(results.get().needsFundingReview).toBe(false);
   });
+  it('applies a first retirement age on leaving the field, and confirms a change to a saved one', async () => {
+    const age = () => host.querySelector<HTMLInputElement>('#retirement-age-edit')!;
+    const type = async (value: string) => {
+      fireRange(age(), Number(value));
+      await act(async () => {
+        age().dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+      });
+    };
+    set({ currentAge: 40, takeHomePay: 5500, monthlySpend: 4500, monthlyContrib: 1000, currentPortfolio: 100000 }); // prettier-ignore
+    await render(<QuickStart />);
+    await type('67');
+    expect(inputs.get().retYear).toBe(new Date().getFullYear() + 27);
+    expect(host.textContent).toContain('Your projection at 67');
+    expect(host.textContent).not.toMatch(/Confirm age|Provisional|unaccounted/);
+    await type('30');
+    expect(host.textContent).toContain('Enter a whole retirement age from 40');
+    await type('66');
+    expect(inputs.get().retYear).toBe(new Date().getFullYear() + 26);
+
+    await render(<div />);
+    await render(<QuickStart />); // a returning visitor
+    await type('70');
+    expect(inputs.get().retYear).toBe(new Date().getFullYear() + 26);
+    expect(host.textContent).toContain('Confirm age 70');
+  });
   it('blocks an estimate when transfers exhaust the deposit', async () => {
     set({ currentAge: 40, currentPortfolio: 20000, takeHomePay: 3000, emergency: 3000 });
     await render(<QuickStart />);

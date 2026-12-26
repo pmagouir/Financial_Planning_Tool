@@ -213,3 +213,26 @@ describe('Spending sensitivity', () => {
     expect(spendingSensitivity(950)).toEqual([]);
   });
 });
+
+it('a typed spending total counts as a purpose for pay, so nothing is called unassigned', () => {
+  inputs.set({
+    ...DEFAULTS,
+    currentAge: 40,
+    takeHomePay: 5500,
+    monthlySpend: 4500,
+    monthlyContrib: 1000,
+    currentPortfolio: 100_000,
+  });
+  expect(results.get().unassigned).toBe(0);
+  expect(results.get().needsFundingReview).toBe(false);
+  // Pay that is neither spent nor saved, or spending above pay, still needs a look.
+  inputs.setKey('takeHomePay', 6500);
+  expect(results.get().unassigned).toBe(1000);
+  expect(results.get().needsFundingReview).toBe(true);
+  inputs.setKey('takeHomePay', 5000);
+  expect(results.get().needsFundingReview).toBe(true);
+  // Once bills are itemized, the budget decides again.
+  inputs.set({ ...inputs.get(), takeHomePay: 5500, rent: 2000 });
+  expect(results.get().unassigned).toBe(2500);
+  expect(results.get().needsFundingReview).toBe(true);
+});

@@ -132,6 +132,10 @@ const beats: readonly Beat[] = [
           simulations.
         </p>
         <p>
+          Reaching the number in the middle simulation still leaves real risk, because half of the
+          simulations end with less.
+        </p>
+        <p>
           If they also work until {SHIFT.retireAt}, it lasts in about {lasts(both.lasts)} of 100.
           That is near the low end of the healthy zone this app uses, 75 to 90 of 100.
         </p>

@@ -59,7 +59,7 @@ function useMoves(): Move[] {
       },
     ];
   const needsCash = !sn.starterMet || (sn.fullTarget !== null && !sn.fullMet && !d.highRateDebt);
-  if (needsCash && sn.monthlyDeposit === 0 && res.unallocated <= 0) {
+  if (needsCash && sn.monthlyDeposit === 0 && res.unassigned <= 0) {
     const target = sn.starterMet ? sn.fullTarget! : sn.starterTarget;
     moves.push({
       key: 'funding-choice',

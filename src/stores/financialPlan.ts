@@ -772,6 +772,10 @@ function computePlan(i: FinancialInputs, currentYear: number) {
   const totalAllocated =
     currentFixed + i.debtExtra + currentInvestFromTakeHome + currentSavings + currentGuiltFree;
   const unallocated = i.takeHomePay - totalAllocated;
+  // Pay with no stated purpose. Before a budget is itemized, a spending total the user typed is a
+  // purpose too, so it is not reported as unassigned.
+  const spendingStated = i.monthlySpend > 0 && !hasSpending(i);
+  const unassigned = unallocated - (spendingStated ? i.monthlySpend : 0);
 
   const anySpending = hasSpending(i);
   const fromTakeHome = unitemizedSpending(i);
@@ -1039,6 +1043,8 @@ function computePlan(i: FinancialInputs, currentYear: number) {
     currentGuiltFree,
     totalAllocated,
     unallocated,
+    spendingStated, // a typed spending total stands in for an itemized budget
+    unassigned, // pay with no stated purpose, after that total
     // The 11 retirement categories, today vs retirement (one mapping, read by Step 2 and Step 5)
     categoryBreakdown,
     currentMonthlySpend, // Fixed Costs + Guilt-Free Spending, monthly
@@ -1144,7 +1150,7 @@ export const results = computed(inputs, (raw) => {
   const i = sanitizeInputs(raw ?? DEFAULTS, currentYear);
   const plan = computePlan(i, currentYear);
   // Arithmetic ceiling only. Unassigned dollars are never proof of affordability.
-  const contributionFits = plan.monthlyShortfall <= Math.max(0, plan.unallocated);
+  const contributionFits = plan.monthlyShortfall <= Math.max(0, plan.unassigned);
   const reviewSpending = hasSpending(i) && plan.unallocated > 0;
   const funding = fundingFor(plan, i.monthlyContrib);
   const estimatedLifestyle =
@@ -1160,7 +1166,7 @@ export const results = computed(inputs, (raw) => {
     ...plan,
     needsFundingReview:
       i.employerUnknown ||
-      !hasSpending(i) ||
+      !spendingAccounted(i, plan.unassigned) ||
       reviewSpending ||
       funding.extra > 0 ||
       funding.shortfall > 0 ||
@@ -1175,6 +1181,11 @@ export const results = computed(inputs, (raw) => {
   };
 });
 
+// Spending is accounted for when it is itemized, or when a typed total and the listed saving use up
+// deposited pay to the dollar.
+const spendingAccounted = (i: FinancialInputs, unassigned: number): boolean =>
+  hasSpending(i) || (i.monthlySpend > 0 && Math.abs(unassigned) < 0.5);
+
 // A positive remainder has no confirmed purpose. Do not promise it is available.
 // Count a dollar only once. Reductions do not release money until its source is changed.
 function fundingFor(plan: Plan, amount: number) {
@@ -1183,8 +1194,8 @@ function fundingFor(plan: Plan, amount: number) {
   return {
     extra,
     reduction: Math.max(0, -change),
-    shortfall: Math.max(0, extra - plan.unallocated),
-    unresolved: Math.min(extra, Math.max(0, plan.unallocated)),
+    shortfall: Math.max(0, extra - plan.unassigned),
+    unresolved: Math.min(extra, Math.max(0, plan.unassigned)),
   };
 }
 
@@ -1200,9 +1211,9 @@ export function compareInvesting(amount: number) {
     needsFundingReview:
       i.employerUnknown ||
       results.get().reviewSpending ||
-      !hasSpending(i) ||
+      !spendingAccounted(i, results.get().unassigned) ||
       amount !== results.get().retirementContribMonthly ||
-      results.get().unallocated < 0,
+      results.get().unassigned < 0,
     probability: preview.successProbability,
     spending: preview.retirementMonthlySpend,
     change: amount - i.monthlyContrib,

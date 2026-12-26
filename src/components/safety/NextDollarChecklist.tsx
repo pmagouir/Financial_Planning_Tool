@@ -26,7 +26,7 @@ const ORDER_SOURCES = [
 export function NextDollarChecklist() {
   const res = useStore(results);
   const s = res.safetyNet;
-  const needsSource = res.needsFundingReview || res.unallocated <= 0;
+  const needsSource = res.needsFundingReview || res.unassigned <= 0;
 
   const copy: Record<OrderStepId, { title: string; detail: string; unknown: string }> = {
     starter: {
